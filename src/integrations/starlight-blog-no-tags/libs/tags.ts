@@ -1,10 +1,10 @@
-import type { GetStaticPathsResult } from 'astro'
-import { slug } from 'github-slugger'
-import starlightConfig from 'virtual:starlight/user-config'
+import type { GetStaticPathsResult } from "astro"
+import { slug } from "github-slugger"
+import starlightConfig from "virtual:starlight/user-config"
 
-import { DefaultLocale, type Locale } from '../../../../node_modules/starlight-blog/libs/i18n.ts'
-import { getPathWithLocale } from '../../../../node_modules/starlight-blog/libs/page.ts'
-import { getBlogConfig, getBlogEntries, type StarlightBlogEntry } from './content'
+import { DefaultLocale, type Locale } from "../../../../node_modules/starlight-blog/libs/i18n.ts"
+import { getPathWithLocale } from "../../../../node_modules/starlight-blog/libs/page.ts"
+import { getBlogConfig, getBlogEntries, type StarlightBlogEntry } from "./content"
 
 const config = getBlogConfig()
 
@@ -30,7 +30,7 @@ export async function getTagsStaticPaths() {
 
   if (starlightConfig.isMultilingual) {
     for (const localeKey of Object.keys(starlightConfig.locales)) {
-      const locale = localeKey === 'root' ? undefined : localeKey
+      const locale = localeKey === "root" ? undefined : localeKey
 
       const entryTags = await getAllTags(locale)
 
@@ -84,6 +84,6 @@ type StarlightBlogEntryTags = Map<
   StarlightBlogEntryTagSlug,
   {
     entries: StarlightBlogEntry[]
-    label: StarlightBlogEntryTag['label']
+    label: StarlightBlogEntryTag["label"]
   }
 >

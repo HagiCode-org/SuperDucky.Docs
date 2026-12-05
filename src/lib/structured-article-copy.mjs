@@ -1,6 +1,6 @@
 // Reader-facing labels of the structured comparison articles, one entry per docs locale.
 // Same wording as the `compare.*` copy of the marketing site so both surfaces read alike.
-import { resolveArticleLocale } from './articles.mjs';
+import { resolveArticleLocale } from "./articles.mjs"
 
 const COPY = {
   "en-US": {
@@ -93,8 +93,8 @@ const COPY = {
     ctaDescription: "Установите HagiCode Desktop, подключите свой CLI и работайте так же, как сейчас.",
     ctaButton: "Установить HagiCode Desktop",
   },
-};
+}
 
 export function getStructuredArticleCopy(locale) {
-  return COPY[resolveArticleLocale(locale)] ?? COPY['en-US'];
+  return COPY[resolveArticleLocale(locale)] ?? COPY["en-US"]
 }

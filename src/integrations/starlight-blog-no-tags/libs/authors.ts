@@ -1,11 +1,11 @@
-import type { GetStaticPathsResult } from 'astro'
-import { slug } from 'github-slugger'
-import starlightConfig from 'virtual:starlight/user-config'
+import type { GetStaticPathsResult } from "astro"
+import { slug } from "github-slugger"
+import starlightConfig from "virtual:starlight/user-config"
 
-import type { StarlightBlogAuthor } from '../../../../node_modules/starlight-blog/schema'
-import { DefaultLocale, type Locale } from '../../../../node_modules/starlight-blog/libs/i18n.ts'
-import { getPathWithLocale } from '../../../../node_modules/starlight-blog/libs/page.ts'
-import { getBlogConfig, getBlogEntries, type StarlightBlogEntry } from './content'
+import type { StarlightBlogAuthor } from "../../../../node_modules/starlight-blog/schema"
+import { DefaultLocale, type Locale } from "../../../../node_modules/starlight-blog/libs/i18n.ts"
+import { getPathWithLocale } from "../../../../node_modules/starlight-blog/libs/page.ts"
+import { getBlogConfig, getBlogEntries, type StarlightBlogEntry } from "./content"
 
 const config = getBlogConfig()
 
@@ -31,7 +31,7 @@ export async function getAuthorsStaticPaths() {
 
   if (starlightConfig.isMultilingual) {
     for (const localeKey of Object.keys(starlightConfig.locales)) {
-      const locale = localeKey === 'root' ? undefined : localeKey
+      const locale = localeKey === "root" ? undefined : localeKey
 
       const entryAuthors = await getAllAuthors(locale)
 
@@ -55,11 +55,11 @@ export function getEntryAuthors(entry: StarlightBlogEntry): StarlightBlogAuthor[
 
   if (!entry.data.authors) {
     authors.push(...Object.values(config.authors))
-  } else if (typeof entry.data.authors === 'string') {
+  } else if (typeof entry.data.authors === "string") {
     authors.push(getAuthorFromConfig(entry.data.authors))
   } else if (Array.isArray(entry.data.authors)) {
     for (const author of entry.data.authors) {
-      if (typeof author === 'string') {
+      if (typeof author === "string") {
         authors.push(getAuthorFromConfig(author))
       } else {
         authors.push(author)
