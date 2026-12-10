@@ -27,6 +27,10 @@ This repository is the standalone SuperDucky documentation site (https://sd.hagi
 
 Run commands from the repository root (`repos/SuperDucky.Docs/`).
 
+## Git workflow
+
+This repository follows the `local-hub-source` form (see `hagi:repo-workflow`). Commit on `main` and `git push origin main` to the NAS hub; `.gitea/workflows/sync-main.yml` relays `main` to GitHub (fast-forward only). Never push to the GitHub remote yourself, and never force-push.
+
 ## Key Commands
 
 Run from the repository root. Most commands chain `prepare:docs-runtime` first so generated locale resources and the assembled content tree exist before Astro or TypeScript run.
