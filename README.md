@@ -64,3 +64,23 @@ Edit your save files from the same place. This feature is not released yet.
 ![Animated illustration of save editing](readme-assets/save-editing-en.gif)
 
 More topics will appear here as the documentation grows. Use the documentation site's language selector to choose your preferred reading language.
+
+## Development
+
+Requires Node.js 24 (the version CI uses) and pnpm, which is pinned in `package.json` (run `corepack enable` once).
+
+```bash
+pnpm install
+pnpm run dev          # http://localhost:31265 (PORT_DOCS changes the port)
+pnpm run build:ci     # the build and checks that CI runs
+pnpm run test:fast    # TypeScript check only, no build
+pnpm run verify:blog  # blog checks
+```
+
+## Repository layout
+
+- `src/`: Astro and Starlight site; documentation and blog content live in `src/content/docs/`
+- `scripts/`: content preparation, verification and sync tooling
+- `tests/`: script and content workflow tests (`node --test`)
+- `public/`: static files served as-is
+- `.github/workflows/`: docs CI, the GitHub Pages deployment and the IndexNow submission
