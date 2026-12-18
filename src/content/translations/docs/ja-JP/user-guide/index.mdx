@@ -1,0 +1,51 @@
+---
+title: インターフェースの概要
+description: SuperDucky のインターフェースを紹介します。左側のナビゲーション、現在のゲームの切り替え、テーマ、各ページの役割を説明します。
+sidebar:
+  order: 1
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+SuperDucky のインターフェースは、左側にナビゲーションバー、右側にページの内容があります。このセクションでは各ページを順に説明します。使っているページに直接移動することもできます。
+
+![ダークテーマの Mod 管理ページ。ナビゲーションバー、グループ一覧、Mod カードを表示しています](../../img/screenshots/product/dark-theme-en-us/original.avif)
+
+## ナビゲーションバー
+
+上から順に次のとおりです。
+
+| 項目 | 役割 |
+|------|------|
+| **現在のゲーム** | 管理するゲームを切り替えます。ゲームごとに Mod、プロファイル、設定があり、アプリ全体が切り替えに従います |
+| **テーマボタン** | ライトテーマとダークテーマを切り替えます |
+| **ホーム** | クイックアクション |
+| **Mod 管理** | Mod のグループ分け、有効化、並べ替え、プレビューを行います。[Mod とグループ](/ja-JP/user-guide/mods-and-groups)を参照してください |
+| **Mod Local Repository** | 各 Mod が持ったすべてのバージョンをこのコンピューターに保存します。既定ではオフで、ゲームごとに有効にします。[Mod ローカルリポジトリ](/ja-JP/user-guide/mod-local-repository)を参照してください |
+| **Mod Marketplace** | Workshop の Mod を閲覧して購読し、フォルダーから ZIP をインストールします。[Mod マーケットプレイス](/ja-JP/user-guide/marketplace)を参照してください |
+| **Save Gallery** | ゲーム内ギャラリーの収集進捗です。Escape from Duckov のみ対応します |
+| **Log System** | ゲームのログをリアルタイムで表示します。[ゲームログ](/ja-JP/user-guide/logs)を参照してください |
+| **Chat** | 感謝とサポートのページです。フィードバックとコミュニティのリンクがあります |
+| **Settings** | パス、言語、マーケットプレイス、デバッグ、プライバシーを設定します。[設定](/ja-JP/user-guide/settings)を参照してください |
+
+バーの下部には、アプリのバージョンと **ゲームを起動** ボタンが表示されます。バーの端にある小さな矢印をクリックすると、アイコンだけの表示に折りたためます。起動すると全画面の進行画面が開きます。[ゲームの起動](/ja-JP/user-guide/launching-the-game)を参照してください。
+
+項目はゲームによって異なります。Probably Stolen と The Binding of Isaac にはセーブギャラリーがないため、これらのゲームに切り替えると、その項目は表示されなくなります。
+
+## セーブギャラリー
+
+セーブギャラリー（Escape from Duckov のみ）には、ゲーム内の収集進捗が表示されます。タグやレア度で絞り込み、検索し、比較対象に追加できます。ギャラリーのデータは、ゲーム側の SuperDucky.Connector Mod がエクスポートしたアイテム情報から取得されます。ページに「機能が無効です」と表示される場合は、「設定 → ギャラリー設定 → 機能スイッチ」でオンにしてください。
+
+## 各ページのガイド
+
+<CardGrid>
+  <LinkCard title="Mod とグループ" href="/ja-JP/user-guide/mods-and-groups" description="スキャン、絞り込み、一括操作、依存関係ヘルスチェック。" />
+  <LinkCard title="プロファイルと読み込み順" href="/ja-JP/user-guide/load-order-and-profiles" description="並べ替え、結果のプレビュー、プロファイル、復元履歴。" />
+  <LinkCard title="ゲームの起動" href="/ja-JP/user-guide/launching-the-game" description="起動の進行画面、起動の中止、起動前のチェック。" />
+  <LinkCard title="Mod ローカルリポジトリ" href="/ja-JP/user-guide/mod-local-repository" description="各 Mod の保存済みバージョン。期間を理由に削除されない理由。" />
+  <LinkCard title="Probably Stolen" href="/ja-JP/user-guide/probably-stolen" description="Mod マニフェスト、機能の承認、セーブのバックアップ。" />
+  <LinkCard title="The Binding of Isaac" href="/ja-JP/user-guide/isaac" description="Mod フォルダー、有効化と無効化、読み込み順がないこと、既知の制限。" />
+  <LinkCard title="Mod マーケットプレイス" href="/ja-JP/user-guide/marketplace" description="Workshop の購読とローカル ZIP のインストール。" />
+  <LinkCard title="ゲームログ" href="/ja-JP/user-guide/logs" description="ログを使って、Mod が読み込まれなかった理由を調べます。" />
+  <LinkCard title="設定" href="/ja-JP/user-guide/settings" description="パス、起動待機時間、言語、プライバシー。" />
+</CardGrid>

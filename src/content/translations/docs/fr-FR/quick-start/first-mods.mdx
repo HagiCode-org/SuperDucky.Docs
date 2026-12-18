@@ -1,0 +1,50 @@
+---
+title: Gérer vos premiers mods
+description: Le parcours complet dans SuperDucky, du regroupement et de l'activation des mods à la prévisualisation de l'ordre de chargement final, à l'enregistrement et au lancement du jeu.
+sidebar:
+  order: 2
+---
+
+Une fois les chemins définis, cliquez sur **Gestion des mods** à gauche. SuperDucky analyse le dossier local et le dossier du Steam Workshop, et liste ce qu'il trouve. Les mods nouvellement détectés vont par défaut dans « Non groupés ».
+
+![Page Gestion des mods avec la liste des groupes à gauche, les cartes des mods à droite, et les boutons Profil, Restaurer l'historique et Actualiser en haut](../../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
+
+La page comporte trois parties :
+
+- **Liste des groupes (à gauche)** : la couleur, le nom et le nombre de mods de chaque groupe.
+- **Cartes des mods (à droite)** : chaque carte affiche l'icône, le nom, l'auteur, la version et la source du mod ; un interrupteur en haut à droite l'active ou le désactive.
+- **Barre supérieure** : le profil en cours, « Restaurer l'historique » et « Actualiser » ; en dessous, la bannière de santé des dépendances.
+
+## 1. Créer des groupes
+
+1. Cliquez sur **Nouveau** au-dessus de la liste des groupes, saisissez un nom comme « Combat » ou « Interface », puis cliquez sur **Créer**.
+2. Faites glisser des cartes de mods dans un groupe, ou sélectionnez des cartes et utilisez **Déplacer vers le groupe** dans la barre d'actions groupées.
+3. Vous pouvez aussi faire glisser les groupes pour changer leur ordre.
+
+« Non groupés » est le groupe par défaut. Il reçoit les mods nouvellement détectés et ne peut pas être supprimé.
+
+## 2. Activer des mods
+
+- Cliquez sur l'interrupteur en haut à droite d'une carte pour activer ou désactiver un seul mod.
+- **Tout activer** et **Tout désactiver** dans la barre d'outils agissent sur le résultat du filtre en cours. Affinez d'abord la liste avec **Source**, **État** ou la zone de recherche ; c'est plus sûr.
+
+La bannière verte « La configuration des mods est saine » signifie qu'aucun problème de dépendance n'a été détecté. Si une dépendance manque ou si l'ordre est incorrect, la bannière indique le nombre d'erreurs et d'avertissements ; ouvrez-la pour voir le rapport, activer une dépendance manquante en un clic, ou ignorer un problème.
+
+## 3. Prévisualiser l'ordre final
+
+Cliquez sur **Aperçu des résultats** en haut à droite. Tous les groupes sont fusionnés en une seule liste, dans l'ordre de chargement réel, ce qui vous permet de le vérifier avant de lancer le jeu. Le tri par glisser-déposer n'est pas disponible en mode aperçu ; cliquez à nouveau sur le bouton pour en sortir.
+
+![Aperçu des résultats avec tous les groupes fusionnés en une liste, et une note en bas de page indiquant que le tri par glisser-déposer n'est pas disponible en mode aperçu](../../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
+
+## 4. Enregistrer et lancer
+
+- Après une modification, la page affiche « Vous avez des modifications non enregistrées ». Cliquez sur **Enregistrer les modifications** pour les appliquer.
+- Cliquez sur **Lancer le jeu** en bas à gauche. SuperDucky synchronise d'abord la configuration des mods avec le jeu, puis le démarre via Steam.
+
+:::caution
+Au lancement, SuperDucky coupe brièvement sa propre connexion Steam pour ne pas entrer en conflit avec le jeu. Si Steam indique que « le jeu est en cours d'exécution », augmentez « Délai d'attente avant le lancement du jeu » dans « Paramètres → Options du jeu ».
+:::
+
+La page de progression plein écran affichée pendant un lancement, et la manière d'interrompre un lancement, sont décrites dans [Lancer le jeu](/fr-FR/user-guide/launching-the-game).
+
+Si quelque chose ne va pas dans le jeu, ouvrez le [Journal du jeu](/fr-FR/user-guide/logs) pour voir si le mod a bien été chargé.

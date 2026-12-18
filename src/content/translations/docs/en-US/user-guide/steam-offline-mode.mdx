@@ -1,0 +1,69 @@
+---
+title: Steam Offline Mode
+description: Use SuperDucky without Steam. Learn which Steam features are turned off, what happens at startup, and how to go back online.
+sidebar:
+  order: 11
+---
+
+SuperDucky can run without Steam. This is offline mode. Offline, SuperDucky makes no request to Steam, so the Steam Workshop features are off and the rest of the app works as before. Local mods, profiles, the local folder source and the save gallery are not affected.
+
+## Two settings
+
+Both settings are in **Settings → Market → Steam market settings → Steam connection**.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Stay offline permanently** | Off | SuperDucky starts offline every time and does not check whether Steam is running. While it is on, going online from the app is refused; turn the setting off first. |
+| **Ask when Steam is not running** | On | When Steam is not running at startup, SuperDucky asks whether to use offline mode. Turn it off to skip the question and start online. |
+
+Turning **Stay offline permanently** on takes effect at once, for the current session too. Turning it off saves the setting, and SuperDucky then checks whether Steam is running and goes online when it is.
+
+## What happens at startup
+
+At startup SuperDucky checks the saved settings and whether Steam is running:
+
+| Stay offline permanently | Steam running | Ask when Steam is not running | Result |
+| --- | --- | --- | --- |
+| On | (not checked) | (not used) | Offline, without asking |
+| Off | Yes | (not used) | Online, no dialog |
+| Off | No | On | Startup dialog |
+| Off | No | Off | Offline for this session |
+
+The startup dialog offers:
+
+- **Open Steam**: starts the Steam client.
+- **Retry detection**: checks again. If Steam is running, SuperDucky goes online and the dialog closes.
+- **Use offline mode**: goes offline for this session. Check **Remember my choice** first to also turn on **Stay offline permanently**, so the next startups go offline without asking.
+- **Close** (X, Escape, or a click outside): keeps SuperDucky online for this session. The dialog is shown again at the next startup.
+
+## What is disabled offline
+
+While SuperDucky is offline:
+
+- Steam Workshop is shown as unavailable in the market source list and cannot be selected. If it was selected when offline began, the market moves to the local folder.
+- Subscribing to and unsubscribing from Steam Workshop mods is refused, including the subscribe buttons in the mod details dialog, the dependency tree, the health report and the launcher dependency check.
+- **View on Steam** buttons and links to `steamcommunity.com`, `steampowered.com` or `steam:` addresses are disabled.
+- Searching and trending for Steam Workshop mods are unavailable. Mod details that are already cached still open.
+- Automatic Steam mod updates do not contact Steam.
+
+A disabled control shows the reason when you hover over it or focus it.
+
+Cached Steam data stays readable offline, including cache entries that have expired.
+
+The installed-mod details dialog uses this cache for an installed Workshop mod of either game: when the cache has a description, it shows that description as BBCode in place of the local one, and when it has images, it shows the first in the preview and the full set as a gallery above the description. Without cache data, the dialog shows the local description and image as before.
+
+## Going back online
+
+While offline, the top of the page shows **Offline mode: Steam features are off** with a **Go online** button. It checks whether Steam is running:
+
+- If Steam is running, SuperDucky goes online and the Steam features become available.
+- If Steam is not running, SuperDucky stays offline and says so. Start the Steam client and try again.
+- If **Stay offline permanently** is on, SuperDucky stays offline and the message says to turn that setting off in market settings first.
+
+Turning **Stay offline permanently** off in settings also checks Steam and goes online when it is running.
+
+For more about the market, see [Mod Marketplace](/en-US/user-guide/marketplace).
+
+## Errors
+
+Steam requests refused while offline return the error code `errors.steam.offline`. The main process also checks Steam URLs before opening them, so a link that bypasses the interface is refused as well.

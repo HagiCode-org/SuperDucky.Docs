@@ -1,0 +1,47 @@
+---
+title: Telemetria e privacidade
+description: Quais dados anônimos de telemetria o SuperDucky coleta, o que ele não coleta, como visualizar ou desligar nas Configurações e onde os dados do app ficam no seu computador.
+sidebar:
+  order: 11
+---
+
+## Onde os dados ficam neste computador
+
+O SuperDucky guarda suas configurações, perfis e caches na pasta de dados do app. A pasta de dados se chama `superducky`. A versão da Microsoft Store é um app empacotado, e o Windows pode redirecionar o que ela grava em `%APPDATA%/superducky/` para o armazenamento próprio do app, então siga o caminho exibido em "Configurações → Básico → Local de configuração e dados".
+
+`config/settings.json` guarda as configurações globais (idioma, chave de telemetria, caminhos personalizados). Os caminhos de mods, perfis, versões do histórico e caches de cada jogo ficam em `games/<jogo>/`. "Local de configuração e dados" em "Configurações → Básico" mostra o local em uso.
+
+Ao atualizar a partir da versão de jogo único, os dados antigos são migrados para a pasta do Escape from Duckov. Os arquivos originais são totalmente copiados para `migration-backups/<horário>/` antes, e nunca são excluídos nem sobrescritos.
+
+## Telemetria
+
+O SuperDucky usa o Microsoft Application Insights para coletar telemetria **anônima** que ajuda a melhorar o produto:
+
+- **Dados de desempenho**: tempo de inicialização, velocidade de carregamento das páginas, tempo de resposta dos recursos, uso de memória e de CPU;
+- **Uso de recursos**: quais páginas são visitadas, quais recursos de gerenciamento de mods são usados, ações de perfis, navegação no mercado e mudanças nas configurações;
+- **Relatórios de erro anônimos**: erros de script, informações de falhas e operações que não deram certo. As mensagens de erro são anonimizadas antes do envio, com caminhos de arquivo e detalhes pessoais semelhantes removidos.
+
+O que ela **não** coleta:
+
+- nomes, endereços de e-mail, nomes de usuário ou outras informações de identidade pessoal;
+- endereços IP (o serviço está configurado para não registrá-los);
+- caminhos exatos de arquivos, que são substituídos por marcadores como `[MOD_PATH]` e `[STEAM_PATH]`;
+- identificadores persistentes que acompanham você entre sessões; nenhum cookie de rastreamento é usado.
+
+Os dados não são vendidos nem usados para direcionar anúncios.
+
+## Visualizar e desligar
+
+Em **Privacidade e telemetria** em "Configurações → Básico" você pode:
+
+- ver se a coleta de dados está ativada;
+- desligar a coleta de dados;
+- ler a declaração de privacidade completa.
+
+## Dados do Repositório Local de Mods
+
+Com o [Repositório Local de Mods](/pt-BR/user-guide/mod-local-repository) ativado, as versões arquivadas de cada mod ficam guardadas neste computador em `games/<jogo>/mod-history/`, um repositório por mod. O SuperDucky apenas lê a pasta Steam e a pasta local `Mods`, nunca as altera, e nunca exclui versões arquivadas automaticamente.
+
+## Sobre os saves do jogo
+
+O SuperDucky altera a configuração do jogo somente quando você salva uma configuração, troca de suíte ou inicia o jogo. No Probably Stolen, o save recebe um backup antes de cada gravação; veja [Probably Stolen](/pt-BR/user-guide/probably-stolen). O The Binding of Isaac não cria arquivo de backup: ele apenas cria ou remove `disable.it` em cada pasta de mod, e restaura o estado que registrou antes de uma gravação que falhar; veja [The Binding of Isaac](/pt-BR/user-guide/isaac).

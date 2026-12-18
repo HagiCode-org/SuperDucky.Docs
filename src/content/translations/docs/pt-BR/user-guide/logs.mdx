@@ -1,0 +1,51 @@
+---
+title: Log do jogo
+description: Leia o log do jogo ao vivo na página Sistema de Logs do SuperDucky, pesquise nele, use a rolagem automática, abra-o em um editor e descubra se um mod foi carregado.
+sidebar:
+  order: 8
+---
+
+Quando um mod não surte efeito, a pista mais clara está no log do jogo. A página Sistema de Logs lê o log do jogo atual ao vivo dentro do SuperDucky, então você não precisa procurar o arquivo de log por conta própria.
+
+![Página do Sistema de Logs monitorando o log do Escape from Duckov com uma linha de carregamento para cada mod](../../img/screenshots/user-guide/game-log-en-us/original.avif)
+
+## Como usar
+
+1. Clique em **Sistema de Logs** na barra de navegação.
+2. Clique em **Iniciar monitoramento**. Um selo "Monitorando" aparece no canto superior direito e as novas linhas são adicionadas ao vivo.
+3. Clique em **Parar monitoramento** quando quiser ler com calma.
+
+A barra de ferramentas:
+
+| Botão | O que faz |
+|-------|-----------|
+| **Parar monitoramento** | Pausa a leitura de novas linhas do log |
+| **Limpar** | Limpa o que a página mostra |
+| **Editor** | Abre o arquivo de log em um editor |
+| **Pasta** | Abre a pasta que contém o log |
+| **Topo / Fim** | Vai para o início ou o fim do log |
+| **Pesquisar logs** | Mostra apenas as linhas que contêm a palavra-chave |
+| **Rolagem automática** | Mantém a visualização na linha mais recente |
+
+O rodapé mostra o estado do monitoramento, o número de linhas exibidas (por exemplo `18 / 18`) e o tamanho do log.
+
+## Como ler
+
+:::note
+O log da captura de tela são dados de demonstração, não o formato real de saída do jogo. Um log real depende do jogo e de cada mod.
+:::
+
+Ao depurar um mod, use o log assim:
+
+- **Pesquise pelo nome do mod**: digite o nome do mod na caixa de pesquisa para ver apenas as suas linhas, com o número de correspondências. Se nada corresponder, o jogo provavelmente nunca encontrou o mod; volte ao Gerenciamento de Mods e confira se ele está ativado e salvo.
+- **Confira a ordem**: a ordem em que os mods registram seu carregamento é a ordem de carregamento real, que você pode comparar com "Prévia dos resultados".
+- **Procure erros**: pesquise por `error`, `exception` ou pelo nome do mod; o erro geralmente fica ao lado das linhas de carregamento desse mod.
+- **Veja se chegou ao fim**: após uma inicialização normal, o log continua crescendo. Um log que para no meio indica que um mod ou o próprio jogo falhou ali.
+
+Os três jogos guardam seus logs em lugares diferentes, e o SuperDucky os encontra sozinho. Se a página estiver vazia, certifique-se de que o jogo foi iniciado pelo menos uma vez e de que o caminho dos dados do jogo (Escape from Duckov), a pasta de saves (Probably Stolen) ou a pasta de dados do jogo (The Binding of Isaac) estão definidos em [Configurações](/pt-BR/user-guide/settings).
+
+O log do The Binding of Isaac costuma ser o `log.txt` na pasta de dados do jogo. Esse local ainda não foi verificado em uma máquina real; veja [The Binding of Isaac](/pt-BR/user-guide/isaac).
+
+## Log do próprio SuperDucky
+
+O log do próprio SuperDucky é separado do log do jogo. Em "Configurações → Ferramentas de depuração" você pode definir o nível do log (DEBUG, INFO, WARN, ERROR) e a rotação do log, abrir a pasta de logs e **exportar logs recentes / exportar todos os logs**. Anexe um log exportado ao relatar um problema.

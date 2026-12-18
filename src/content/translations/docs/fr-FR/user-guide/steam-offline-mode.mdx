@@ -1,0 +1,69 @@
+---
+title: Mode hors ligne Steam
+description: Utiliser SuperDucky sans Steam. Découvrez les fonctions Steam désactivées, ce qui se passe au démarrage et comment repasser en ligne.
+sidebar:
+  order: 11
+---
+
+SuperDucky peut fonctionner sans Steam. C’est le mode hors ligne. Hors ligne, SuperDucky n’envoie aucune requête à Steam : les fonctions du Steam Workshop sont donc désactivées, et le reste de l’application fonctionne comme avant. Les mods locaux, les profils, la source « Dossier local » et la galerie des sauvegardes ne sont pas concernés.
+
+## Deux paramètres
+
+Les deux paramètres se trouvent dans **Paramètres → Marché → Paramètres du marché Steam → Connexion Steam**.
+
+| Paramètre | Par défaut | Rôle |
+| --- | --- | --- |
+| **Rester hors ligne en permanence** | Désactivé | SuperDucky démarre hors ligne à chaque fois et ne vérifie pas si Steam est lancé. Tant que ce paramètre est activé, le passage en ligne depuis l’application est refusé ; désactivez-le d’abord. |
+| **Demander si Steam n’est pas lancé** | Activé | Si Steam n’est pas lancé au démarrage, SuperDucky demande si le mode hors ligne doit être utilisé. Désactivé, la question est ignorée et SuperDucky démarre en ligne. |
+
+Activer **Rester hors ligne en permanence** prend effet immédiatement, y compris pour la session en cours. Le désactiver enregistre le paramètre ; SuperDucky vérifie alors si Steam est lancé et passe en ligne si c’est le cas.
+
+## Comportement au démarrage
+
+Au démarrage, SuperDucky contrôle les paramètres enregistrés et si Steam est lancé :
+
+| Rester hors ligne en permanence | Steam lancé | Demander si Steam n’est pas lancé | Résultat |
+| --- | --- | --- | --- |
+| Activé | (non vérifié) | (non utilisé) | Hors ligne, sans demander |
+| Désactivé | Oui | (non utilisé) | En ligne, aucune boîte de dialogue |
+| Désactivé | Non | Activé | Boîte de dialogue de démarrage |
+| Désactivé | Non | Désactivé | Hors ligne pour cette session |
+
+La boîte de dialogue de démarrage propose :
+
+- **Ouvrir Steam** : lance le client Steam.
+- **Réessayer la détection** : vérifie à nouveau. Si Steam est lancé, SuperDucky passe en ligne et la boîte de dialogue se ferme.
+- **Utiliser le mode hors ligne** : passe hors ligne pour cette session. Cochez d’abord **Se souvenir de mon choix** pour activer aussi **Rester hors ligne en permanence**, afin que les démarrages suivants se fassent hors ligne sans question.
+- **Fermer** (croix, Échap ou clic à l’extérieur) : garde SuperDucky en ligne pour cette session. La boîte de dialogue réapparaît au démarrage suivant.
+
+## Ce qui est désactivé hors ligne
+
+Lorsque SuperDucky est hors ligne :
+
+- Le Steam Workshop apparaît comme indisponible dans la liste des sources du marché et ne peut pas être sélectionné. S’il était sélectionné au moment du passage hors ligne, le marché bascule sur le dossier local.
+- L’abonnement et le désabonnement aux mods du Steam Workshop sont refusés, y compris les boutons d’abonnement de la boîte de détails du mod, de l’arbre des dépendances, du rapport de santé et de la vérification des dépendances du lanceur.
+- Les boutons **Voir sur Steam** et les liens vers `steamcommunity.com`, `steampowered.com` ou les adresses `steam:` sont désactivés.
+- La recherche et les tendances des mods du Steam Workshop sont indisponibles. Les détails d’un mod déjà en cache s’ouvrent toujours.
+- Les mises à jour automatiques des mods Steam ne contactent pas Steam.
+
+Un contrôle désactivé affiche la raison lorsque vous le survolez ou que vous lui donnez le focus.
+
+Les données Steam en cache restent lisibles hors ligne, y compris les entrées de cache expirées.
+
+La boîte de détails d’un mod installé utilise ce cache pour un mod du Workshop installé, quel que soit le jeu : lorsque le cache contient une description, elle remplace la description locale, affichée en BBCode ; lorsqu’il contient des images, la première apparaît dans l’aperçu et l’ensemble dans une galerie au-dessus de la description. Sans données en cache, la boîte affiche comme avant la description et l’image locales.
+
+## Repasser en ligne
+
+Hors ligne, le haut de la page affiche **Mode hors ligne : les fonctions Steam sont désactivées** avec un bouton **Passer en ligne**. Il vérifie si Steam est lancé :
+
+- Si Steam est lancé, SuperDucky passe en ligne et les fonctions Steam deviennent disponibles.
+- Si Steam n’est pas lancé, SuperDucky reste hors ligne et l’indique. Lancez le client Steam, puis réessayez.
+- Si **Rester hors ligne en permanence** est activé, SuperDucky reste hors ligne et le message indique qu’il faut d’abord désactiver ce paramètre dans les paramètres du marché.
+
+Désactiver **Rester hors ligne en permanence** dans les paramètres vérifie aussi Steam et passe en ligne s’il est lancé.
+
+Pour en savoir plus sur le marché, consultez [Marché des mods](/fr-FR/user-guide/marketplace).
+
+## Erreurs
+
+Les requêtes Steam refusées hors ligne renvoient le code d’erreur `errors.steam.offline`. Le processus principal vérifie aussi les adresses Steam avant de les ouvrir, de sorte qu’un lien qui contourne l’interface est refusé également.

@@ -1,0 +1,50 @@
+---
+title: Die ersten Mods verwalten
+description: Der vollständige Ablauf in SuperDucky vom Gruppieren und Aktivieren der Mods über die Vorschau der endgültigen Ladereihenfolge bis zum Speichern und Starten des Spiels.
+sidebar:
+  order: 2
+---
+
+Sobald die Pfade festgelegt sind, klicken Sie links auf **Mod-Verwaltung**. SuperDucky durchsucht den lokalen Ordner und den Steam-Workshop-Ordner und listet auf, was es findet. Neu gefundene Mods landen standardmäßig in „Ohne Gruppe“.
+
+![Seite Mod-Verwaltung mit der Gruppenliste links, Mod-Karten rechts und den Schaltflächen Profil, Verlauf wiederherstellen und Aktualisieren oben](../../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
+
+Die Seite besteht aus drei Teilen:
+
+- **Gruppenliste (links)**: die Farbe, der Name und die Anzahl der Mods jeder Gruppe.
+- **Mod-Karten (rechts)**: Jede Karte zeigt Symbol, Name, Autor, Version und Quelle des Mods. Ein Schalter oben rechts aktiviert oder deaktiviert ihn.
+- **Obere Leiste**: das aktuelle Profil, „Verlauf wiederherstellen“ und „Aktualisieren“. Darunter liegt das Banner des Abhängigkeits-Gesundheitschecks.
+
+## 1. Gruppen erstellen
+
+1. Klicken Sie oberhalb der Gruppenliste auf **Neu**, geben Sie einen Namen wie „Kampf“ oder „Oberfläche“ ein und klicken Sie auf **Erstellen**.
+2. Ziehen Sie Mod-Karten in eine Gruppe oder wählen Sie Karten aus und nutzen Sie **In Gruppe verschieben** in der Stapelleiste.
+3. Gruppen lassen sich ebenfalls per Ziehen umordnen.
+
+„Ohne Gruppe“ ist die Standardgruppe. Sie nimmt neu gefundene Mods auf und kann nicht gelöscht werden.
+
+## 2. Mods aktivieren
+
+- Klicken Sie auf den Schalter oben rechts auf einer Karte, um einen einzelnen Mod zu aktivieren oder zu deaktivieren.
+- **Alle aktivieren** und **Alle deaktivieren** in der Werkzeugleiste wirken auf das aktuelle Filterergebnis. Grenzen Sie die Liste vorher mit **Quelle**, **Status** oder dem Suchfeld ein; das ist sicherer.
+
+Das grüne Banner „Mod-Konfiguration ist in Ordnung“ bedeutet, dass kein Abhängigkeitsproblem gefunden wurde. Fehlt eine Abhängigkeit oder stimmt die Reihenfolge nicht, zeigt das Banner die Zahl der Fehler und Warnungen. Öffnen Sie es, um den Bericht zu sehen, eine fehlende Abhängigkeit mit einem Klick zu aktivieren oder ein Problem zu ignorieren.
+
+## 3. Die endgültige Reihenfolge vorab ansehen
+
+Klicken Sie oben rechts auf **Ergebnisse vorab ansehen**. Alle Gruppen werden in einer Liste in der tatsächlichen Ladereihenfolge zusammengeführt, sodass Sie sie vor dem Start des Spiels prüfen können. Im Vorschaumodus ist das Sortieren per Ziehen nicht verfügbar; klicken Sie erneut auf die Schaltfläche, um ihn zu verlassen.
+
+![Ergebnisse vorab ansehen: alle Gruppen in einer Liste zusammengeführt, mit einem Hinweis in der Fußzeile, dass das Sortieren per Ziehen im Vorschaumodus nicht verfügbar ist](../../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
+
+## 4. Speichern und starten
+
+- Nach einer Änderung zeigt die Seite „Sie haben ungespeicherte Änderungen“. Klicken Sie auf **Änderungen speichern**, um sie zu übernehmen.
+- Klicken Sie unten links auf **Spiel starten**. SuperDucky gleicht zuerst die Mod-Konfiguration mit dem Spiel ab und startet es dann über Steam.
+
+:::caution
+Beim Start trennt SuperDucky kurz seine eigene Steam-Verbindung, damit es nicht mit dem Spiel kollidiert. Meldet Steam „Spiel läuft“, erhöhen Sie unter „Einstellungen → Spieloptionen“ die „Wartezeit beim Spielstart“.
+:::
+
+Die Vollbild-Fortschrittsanzeige während eines Starts und wie Sie einen Start abbrechen, sind unter [Spiel starten](/de-DE/user-guide/launching-the-game) beschrieben.
+
+Wenn im Spiel etwas schiefgeht, öffnen Sie das [Spielprotokoll](/de-DE/user-guide/logs), um zu sehen, ob der Mod geladen wurde.

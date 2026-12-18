@@ -1,0 +1,51 @@
+---
+title: Visão geral da interface
+description: Conheça a interface do SuperDucky - a navegação à esquerda, o seletor de jogo atual, o tema e a finalidade de cada página.
+sidebar:
+  order: 1
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+A interface do SuperDucky tem uma barra de navegação à esquerda e o conteúdo da página à direita. Esta seção descreve cada página em ordem; vá direto à que você está usando.
+
+![Página de Gerenciamento de Mods no tema escuro, com a barra de navegação, a lista de grupos e os cartões de mods](../../img/screenshots/product/dark-theme-en-us/original.avif)
+
+## Barra de navegação
+
+De cima para baixo:
+
+| Item | O que faz |
+|------|-----------|
+| **Jogo atual** | Troca o jogo que você gerencia. Cada jogo tem seus próprios mods, perfis e configurações, e todo o app acompanha a troca |
+| **Botão de tema** | Alterna entre os temas claro e escuro |
+| **Início** | Ações rápidas |
+| **Gerenciamento de Mods** | Agrupe, ative, ordene e visualize mods; veja [Mods e grupos](/pt-BR/user-guide/mods-and-groups) |
+| **Repositório Local de Mods** | Todas as versões que cada mod já teve, guardadas neste computador; desativado por padrão e ativado por jogo; veja [Repositório Local de Mods](/pt-BR/user-guide/mod-local-repository) |
+| **Mercado de Mods** | Navegue e assine mods da Oficina, instale ZIPs de uma pasta; veja [Mercado de mods](/pt-BR/user-guide/marketplace) |
+| **Galeria de Saves** | Progresso de coleção da galeria dentro do jogo; somente Escape from Duckov |
+| **Sistema de Logs** | Log do jogo ao vivo; veja [Log do jogo](/pt-BR/user-guide/logs) |
+| **Chat** | Página de agradecimentos e apoio, com links de feedback e comunidade |
+| **Configurações** | Caminhos, idioma, mercado, depuração e privacidade; veja [Configurações](/pt-BR/user-guide/settings) |
+
+A parte inferior da barra mostra a versão do app e o botão **Iniciar jogo**. Clique na pequena seta na borda da barra para recolhê-la e mostrar apenas os ícones. Ao iniciar, abre-se uma página de progresso em tela cheia; veja [Iniciando o jogo](/pt-BR/user-guide/launching-the-game).
+
+Os itens variam conforme o jogo: Probably Stolen e The Binding of Isaac não têm Galeria de Saves, então esse item desaparece quando você troca para eles.
+
+## Galeria de Saves
+
+A Galeria de Saves (somente Escape from Duckov) mostra o seu progresso de coleção dentro do jogo. Você pode filtrar por tag ou raridade, pesquisar e adicionar itens a uma comparação. Os dados da galeria vêm das informações de itens exportadas pelo mod SuperDucky.Connector do lado do jogo. Se a página disser "Recurso desativado", ative-o em "Configurações → Configurações da galeria → Chaves de recursos".
+
+## Guias das páginas
+
+<CardGrid>
+  <LinkCard title="Mods e grupos" href="/pt-BR/user-guide/mods-and-groups" description="Varredura, filtragem, ações em lote e a verificação de saúde das dependências." />
+  <LinkCard title="Ordem de carregamento e perfis" href="/pt-BR/user-guide/load-order-and-profiles" description="Reordenar, prévia dos resultados, perfis e Restaurar histórico." />
+  <LinkCard title="Iniciando o jogo" href="/pt-BR/user-guide/launching-the-game" description="A página de progresso do lançamento, abortar um lançamento e as verificações antes de iniciar." />
+  <LinkCard title="Repositório Local de Mods" href="/pt-BR/user-guide/mod-local-repository" description="Cada versão armazenada de cada mod, e por que nada é excluído por idade." />
+  <LinkCard title="Probably Stolen" href="/pt-BR/user-guide/probably-stolen" description="Manifestos de mods, aprovação de capacidades e backups de saves." />
+  <LinkCard title="The Binding of Isaac" href="/pt-BR/user-guide/isaac" description="Pastas de mods, ativar e desativar, sem ordem de carregamento, e limites conhecidos." />
+  <LinkCard title="Mercado de mods" href="/pt-BR/user-guide/marketplace" description="Assinaturas da Oficina e instalações locais por ZIP." />
+  <LinkCard title="Log do jogo" href="/pt-BR/user-guide/logs" description="Use o log para descobrir por que um mod não carregou." />
+  <LinkCard title="Configurações" href="/pt-BR/user-guide/settings" description="Caminhos, tempo de espera para iniciar, idioma e privacidade." />
+</CardGrid>

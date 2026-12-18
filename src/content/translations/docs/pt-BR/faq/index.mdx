@@ -1,0 +1,66 @@
+---
+title: FAQ
+description: Perguntas comuns sobre o SuperDucky - jogos compatíveis, mods que não surtem efeito, Steam dizendo que o jogo está em execução, aprovação de capacidades do Probably Stolen e onde relatar problemas.
+sidebar:
+  order: 1
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Quais jogos e plataformas são compatíveis?
+
+Escape from Duckov, Probably Stolen e The Binding of Isaac. O SuperDucky é distribuído pela Microsoft Store e pelo GitHub Releases (as versões mais recentes e as anteriores estão no GitHub) e funciona no Windows 10 / 11. Veja [Download e instalação](/pt-BR/installation).
+
+## Os mods de jogos diferentes afetam uns aos outros?
+
+Não. Cada jogo tem seus próprios caminhos de mods, perfis, grupos e caches, guardados em `games/<jogo>/` na pasta de dados do usuário. Trocar de jogo muda o app inteiro para os dados desse jogo.
+
+## Ativei um mod, mas ele não faz nada no jogo
+
+Verifique nesta ordem; os passos completos estão em [Mod não carregado](/pt-BR/faq/mod-not-loading):
+
+1. Você clicou em **Salvar alterações** depois da mudança?
+2. Você iniciou pelo botão **Iniciar jogo** do SuperDucky? (No Probably Stolen, o save só é gravado assim.)
+3. O banner "A configuração de mods está saudável" mostra um erro de dependência?
+4. Pesquise o nome do mod no [log do jogo](/pt-BR/user-guide/logs).
+
+## O Steam diz "o jogo está em execução" depois que clico em Iniciar jogo
+
+Ao iniciar a partir do SuperDucky, ele desliga brevemente a própria conexão com o Steam. Se a espera for curta demais, a conexão ainda não foi liberada e o Steam acha que o jogo já está rodando. Aumente o **Tempo de espera para iniciar o jogo** em "Configurações → Opções do jogo"; os valores de referência estão em [Configurações](/pt-BR/user-guide/settings).
+
+## Por que o Probably Stolen me pede para confirmar capacidades?
+
+Apenas um mod **recém-ativado** que declara capacidades, ou um mod já ativado que **adiciona** uma capacidade que você ainda não aprovou, dispara a caixa. Cada mod precisa de sua própria caixa de seleção, não há "aprovar tudo" e as aprovações não são memorizadas. Cancelar não grava nada. Veja [Probably Stolen](/pt-BR/user-guide/probably-stolen).
+
+## O Probably Stolen diz que está em execução e pede para eu fechá-lo
+
+O SuperDucky nunca edita o save enquanto o jogo roda. Feche o jogo e inicie novamente. Se o jogo estiver fechado e você ainda vir isso, a verificação de processo falhou e o SuperDucky assume com segurança que o jogo está rodando; aguarde um momento ou reinicie o SuperDucky e tente de novo.
+
+## Meu mod da Oficina não aparece no Gerenciamento de Mods
+
+Clique em **Atualizar** para fazer uma nova varredura, e confira se o caminho pasta da Oficina Steam em "Configurações → Opções do jogo" está correto. Um mod que você acabou de assinar precisa terminar de ser baixado pelo Steam primeiro.
+
+## Onde ficam meus dados, e eles são enviados a algum lugar?
+
+Veja [Telemetria e privacidade](/pt-BR/faq/data-and-privacy).
+
+## O que acontece se eu abortar um lançamento?
+
+O aborto só tem efeito em pontos seguros, e depois de um aborto bem-sucedido o jogo não é iniciado. Um save que já foi gravado permanece, com o arquivo de backup ao lado. Depois que o jogo foi entregue ao Steam, o aborto apenas interrompe a espera; o Steam ainda pode abrir o jogo. Veja [Iniciando o jogo](/pt-BR/user-guide/launching-the-game).
+
+## O Repositório Local de Mods vai ocupar muito espaço, e ele é excluído automaticamente?
+
+A página mostra o **Tamanho do repositório** em uso. O SuperDucky não exclui versões arquivadas por causa da idade delas, e não há nenhuma ação que exclua uma versão arquivada. Veja [Repositório Local de Mods](/pt-BR/user-guide/mod-local-repository).
+
+## Quais idiomas a interface suporta?
+
+Dez: 简体中文, 繁體中文, English (US), 日本語, 한국어, Deutsch, Français, Español, Português (Brasil) e Русский. Troque o idioma em Configurações; a mudança tem efeito imediato. Os detalhes estão em [Configurações](/pt-BR/user-guide/settings#idioma-de-exibição).
+
+## Onde relato problemas?
+
+Abra uma issue no [GitHub Issues](https://github.com/ducky7go/SuperDucky/issues). Anexar o log exportado em "Configurações → Ferramentas de depuração" facilita muito encontrar a causa.
+
+<CardGrid>
+  <LinkCard title="Mod não carregado" href="/pt-BR/faq/mod-not-loading" description="Passos desde salvar e iniciar até dependências e logs." />
+  <LinkCard title="Telemetria e privacidade" href="/pt-BR/faq/data-and-privacy" description="O que é coletado, o que não é, e onde os dados ficam." />
+</CardGrid>

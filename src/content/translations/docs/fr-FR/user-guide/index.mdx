@@ -1,0 +1,51 @@
+---
+title: Présentation de l'interface
+description: Découvrez l'interface de SuperDucky : la navigation de gauche, le sélecteur de jeu en cours, le thème et la fonction de chaque page.
+sidebar:
+  order: 1
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+L'interface de SuperDucky comporte une barre de navigation à gauche et le contenu de la page à droite. Cette section présente chaque page tour à tour ; allez directement à celle que vous utilisez.
+
+![Page Gestion des mods en thème sombre, avec la barre de navigation, la liste des groupes et les cartes des mods](../../img/screenshots/product/dark-theme-en-us/original.avif)
+
+## Barre de navigation
+
+De haut en bas :
+
+| Élément | Fonction |
+|---------|----------|
+| **Jeu en cours** | Change le jeu que vous gérez. Chaque jeu a ses propres mods, profils et paramètres, et toute l'application suit le changement |
+| **Bouton de thème** | Bascule entre le thème clair et le thème sombre |
+| **Accueil** | Actions rapides |
+| **Gestion des mods** | Grouper, activer, trier et prévisualiser les mods ; voir [Mods et groupes](/fr-FR/user-guide/mods-and-groups) |
+| **Dépôt local des mods** | Chaque version qu'a eue chaque mod, conservée sur cet ordinateur ; désactivé par défaut et activé jeu par jeu ; voir [Dépôt local des mods](/fr-FR/user-guide/mod-local-repository) |
+| **Marché des mods** | Parcourir et s'abonner aux mods du Workshop, installer des ZIP depuis un dossier ; voir [Marché des mods](/fr-FR/user-guide/marketplace) |
+| **Galerie des sauvegardes** | Progression de la collection de la galerie en jeu ; Escape from Duckov uniquement |
+| **Système de journaux** | Journal du jeu en direct ; voir [Journal du jeu](/fr-FR/user-guide/logs) |
+| **Discussion** | Page de remerciements et de soutien, avec liens vers les retours et la communauté |
+| **Paramètres** | Chemins, langue, marché, débogage et confidentialité ; voir [Paramètres](/fr-FR/user-guide/settings) |
+
+Le bas de la barre affiche la version de l'application et le bouton **Lancer le jeu**. Cliquez sur la petite flèche au bord de la barre pour la réduire aux seules icônes. Le lancement ouvre une page de progression plein écran ; voir [Lancer le jeu](/fr-FR/user-guide/launching-the-game).
+
+Les éléments varient selon le jeu : Probably Stolen et The Binding of Isaac n'ont pas de Galerie des sauvegardes, donc cet élément disparaît lorsque vous passez à l'un de ces jeux.
+
+## Galerie des sauvegardes
+
+La Galerie des sauvegardes (Escape from Duckov uniquement) affiche votre progression dans la collection en jeu. Vous pouvez filtrer par étiquette ou rareté, rechercher, et ajouter des objets à une comparaison. Les données de la galerie proviennent des informations d'objets exportées par le mod SuperDucky.Connector côté jeu. Si la page affiche « Fonction désactivée », activez-la dans « Paramètres → Paramètres de la galerie → Commutateurs de fonctions ».
+
+## Guides des pages
+
+<CardGrid>
+  <LinkCard title="Mods et groupes" href="/fr-FR/user-guide/mods-and-groups" description="Analyse, filtrage, actions groupées et vérification de santé des dépendances." />
+  <LinkCard title="Ordre de chargement et profils" href="/fr-FR/user-guide/load-order-and-profiles" description="Réordonner, aperçu des résultats, profils et restauration de l'historique." />
+  <LinkCard title="Lancer le jeu" href="/fr-FR/user-guide/launching-the-game" description="La page de progression du lancement, l'interruption d'un lancement et les contrôles avant le lancement." />
+  <LinkCard title="Dépôt local des mods" href="/fr-FR/user-guide/mod-local-repository" description="Chaque version enregistrée de chaque mod, et pourquoi rien n'est supprimé avec le temps." />
+  <LinkCard title="Probably Stolen" href="/fr-FR/user-guide/probably-stolen" description="Manifestes des mods, approbation des capacités et sauvegardes des parties." />
+  <LinkCard title="The Binding of Isaac" href="/fr-FR/user-guide/isaac" description="Dossiers des mods, activation et désactivation, pas d'ordre de chargement, limites connues." />
+  <LinkCard title="Marché des mods" href="/fr-FR/user-guide/marketplace" description="Abonnements au Workshop et installations de ZIP locaux." />
+  <LinkCard title="Journal du jeu" href="/fr-FR/user-guide/logs" description="Utiliser le journal pour comprendre pourquoi un mod ne s'est pas chargé." />
+  <LinkCard title="Paramètres" href="/fr-FR/user-guide/settings" description="Chemins, délai d'attente au lancement, langue et confidentialité." />
+</CardGrid>

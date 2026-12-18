@@ -1,0 +1,78 @@
+---
+title: Ladereihenfolge und Profile
+description: Wie SuperDucky die Reihenfolge der Mods bildet, wie Sie die Endreihenfolge mit Ergebnisse vorab ansehen prüfen, wie Sie Konfigurationen als Profile speichern und wechseln und wie Sie aus dem Verlauf wiederherstellen.
+sidebar:
+  order: 3
+---
+
+Die Ladereihenfolge der Mods kann ihr Verhalten verändern. Diese Seite erklärt, wie die Reihenfolge entsteht, wie Sie sie vorab ansehen und wie Sie mehrere Konfigurationen als Profile behalten.
+
+:::note
+The Binding of Isaac hat keine Ladereihenfolge. Seine Mods sind nur aktiviert oder deaktiviert. Gruppen und Profile funktionieren wie gewohnt, aber Ergebnisse vorab ansehen, das Sortieren innerhalb einer Gruppe und „An den Anfang / das Ende verschieben“ erscheinen dafür nicht. Siehe [The Binding of Isaac](/de-DE/user-guide/isaac).
+:::
+
+## So entsteht die Reihenfolge
+
+Ordnen Sie die Gruppen von oben nach unten an und innerhalb jeder Gruppe die Karten von der ersten bis zur letzten. Diese eine lange Folge ist die Ladereihenfolge, und früher stehende Mods laden zuerst. Daher gilt:
+
+- Eine **Gruppe** zu verschieben verschiebt alle Mods darin;
+- Umordnen **innerhalb** einer Gruppe betrifft nur die Mods dieser Gruppe;
+- nur **aktivierte** Mods nehmen am Laden teil.
+
+## Ergebnisse vorab ansehen
+
+Klicken Sie oben rechts in der Mod-Verwaltung auf **Ergebnisse vorab ansehen**. Alle Gruppen werden in einer Liste zusammengeführt, und jede Karte ist in der Farbe ihrer Gruppe eingefärbt. So bestätigen Sie die Endreihenfolge, bevor Sie starten.
+
+![Ergebnisse vorab ansehen: alle Gruppen zusammengeführt, Karten nach Gruppe eingefärbt](../../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
+
+Alle aktivieren, Alle deaktivieren und Sortieren per Ziehen sind in der Vorschau nicht verfügbar. Klicken Sie erneut auf **Ergebnisse vorab ansehen**, um zurückzukehren. Ist nichts aktiviert, bittet die Vorschau Sie, zuerst einige Mods zu aktivieren.
+
+## Profile
+
+Ein **Profil** ist eine vollständige Mod-Konfiguration: welche Gruppen es gibt, welche Mods aktiviert sind und in welcher Reihenfolge. Halten Sie verschiedene Profile für verschiedene Spielweisen, zum Beispiel „Alltag“ und „Test“, und wechseln Sie, wann immer Sie möchten.
+
+Das Auswahlfeld „Profil:“ oben zeigt das aktuelle Profil. Klicken Sie darauf, um die **Profilverwaltung** zu öffnen:
+
+| Aktion | Funktion |
+|--------|----------|
+| **Neu** | Ein Profil erstellen. Wählen Sie „Leeres Profil erstellen“ oder „Kopieren von“ einem bestehenden Profil |
+| **Umbenennen** | Den Anzeigenamen ändern |
+| **Wechseln zu** | Das gewählte Profil zum aktuellen machen (die Markierung „Aktiv“ wandert dorthin) |
+| **Löschen** | Ein Profil entfernen. Mindestens ein Profil muss bleiben, und das aktive Profil kann nicht gelöscht werden |
+| **BML-Import** | Nur Escape from Duckov: Gruppen und Aktivierungszustand aus der `ModGroupConfig.json` von BML als neues Profil importieren |
+
+Jedes Spiel hat eigene Profile, daher beeinflussen sie sich nie gegenseitig.
+
+## Konfigurations-Leitfaden
+
+In der **Profilverwaltung** wählen Sie eine Konfiguration, und der Hauptbereich zeigt den **Konfigurations-Leitfaden**. Er hat drei Reiter. Jeder Reiter ist eine kurze Animation, die Sie abspielen und anhalten können. Sie wird aus den eigenen Daten der gewählten Konfiguration gezeichnet (sie enthält Beispielnamen). Unter jedem Reiter steht die echte Steuerung für diese Einstellung.
+
+| Reiter | Was er erklärt |
+|--------|----------------|
+| Was eine Konfiguration ist | Eine Konfiguration merkt sich, welche Mods aktiviert sind und in welcher Reihenfolge sie stehen. Ein Wechsel der Konfiguration ersetzt die ganze Liste; die Mod-Dateien selbst werden nie verschoben. |
+| Beständigkeit | Ist sie eingeschaltet, vergleicht SuperDucky vor jedem Start die Mods der Konfiguration und stellt jeden wieder her, der von seiner aufgezeichneten Version abweicht. Dafür muss zuerst das [Mod-Lokal-Repository](/de-DE/user-guide/mod-local-repository) eingeschaltet sein. |
+| Speicherstand-Zuordnung | Eine Konfiguration kann vermerken, zu welchem Speicherstand sie gehört. Die Zuordnung ist nur ein Vermerk; SuperDucky kopiert, wechselt oder schreibt einen Speicherstand nie um. |
+
+![Reiter „Was eine Konfiguration ist“ des Konfigurations-Leitfadens: eine Konfiguration ist eine Liste von Mods mit einer Ladereihenfolge](../../img/screenshots/user-guide/suite-guide-en-us/original.avif)
+
+So funktioniert die Beständigkeit:
+
+- Wenn Sie die Beständigkeit einschalten, wird der aktuelle Inhalt jedes Mods zuerst im Mod-Lokal-Repository gespeichert. Ein Mod ohne Ordner oder ohne lesbare Identität wird übersprungen, und der Hinweis listet ihn auf.
+- Vor jedem Start werden die Mods erneut verglichen. Lässt sich ein Mod nicht auf seine aufgezeichnete Version zurücksetzen, wird der Start verweigert, und Sie wählen **Reparieren und starten**, **Trotzdem starten** oder **Abbrechen**.
+- Das Ausschalten der Beständigkeit ist jederzeit möglich, ohne weitere Bedingung.
+
+## Verlauf wiederherstellen
+
+Jedes Mal, wenn Sie ein Profil speichern, behält SuperDucky eine Verlaufsversion. Klicken Sie oben auf **Verlauf wiederherstellen**, um Zeitpunkt, Anzahl der Gruppen, Anzahl der Mods und Anzahl der aktivierten Mods jeder Version zu sehen.
+
+Wählen Sie eine Version und klicken Sie auf **Wiederherstellen**. Sie wird nur in den Editor geladen, sodass Sie sie zuerst prüfen und dann auf **Änderungen speichern** klicken können. Gefällt sie Ihnen nicht, speichern Sie nicht; die gespeicherte Konfiguration bleibt unverändert.
+
+## Was beim Speichern geschieht
+
+„Änderungen speichern“ schreibt das aktuelle Profil in die eigenen Daten von SuperDucky. Wie es das Spiel erreicht, hängt vom Spiel ab:
+
+- **Escape from Duckov**: Beim Speichern wird die Mod-Konfiguration auch in den Datenordner des Spiels abgeglichen.
+- **Probably Stolen**: Das Speichern von Gruppen und das Wechseln von Profilen schreibt **nicht** den Speicherstand des Spiels. Das Schreiben erfolgt, wenn Sie **das Spiel starten**; siehe [Probably Stolen](/de-DE/user-guide/probably-stolen).
+- **The Binding of Isaac**: Es hat keine Ladereihenfolge. Das Speichern von Gruppen und das Wechseln von Profilen schreibt den Aktivierungszustand der Mods (`disable.it`); siehe [The Binding of Isaac](/de-DE/user-guide/isaac).
+
+In beiden Fällen gleicht **Spiel starten** unten links zuerst ab und startet das Spiel dann über Steam. Die Fortschrittsseite beim Start und wie Sie einen Start abbrechen, sind unter [Spiel starten](/de-DE/user-guide/launching-the-game) beschrieben.

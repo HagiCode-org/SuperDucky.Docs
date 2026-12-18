@@ -1,0 +1,121 @@
+---
+title: The Binding of Isaac
+description: Gerencie mods de The Binding of Isaac (Steam 250900) com o SuperDucky - metadata.xml, ativação e desativação, sem ordem de carregamento, além de histórico de mods, saves, logs e limites conhecidos.
+sidebar:
+  order: 7
+---
+
+O SuperDucky oferece suporte a The Binding of Isaac (以撒的结合, ID do app Steam 250900). Rebirth, Repentance e Repentance+ são tratados aqui como um único jogo. O gerenciamento de mods funciona de forma muito parecida com a dos outros dois jogos, com duas diferenças claras: **não há ordem de carregamento** e **não há aprovação de capacidades**.
+
+Na primeira vez que você trocar para este jogo, precisa configurá-lo; veja [Primeiro lançamento](/pt-BR/quick-start/first-launch).
+
+:::note
+Tudo o que estiver escrito com "geralmente" ou "normalmente" nesta página foi inferido dos arquivos do jogo e de práticas comuns. Não foi verificado em uma máquina real. A pasta de dados no Linux, a pasta de cópias dos mods, como a ativação e a desativação passam a valer, o local do log e o nome do processo foram verificados em uma máquina Linux real (veja abaixo). Os caminhos e o comportamento no Windows não foram verificados em uma máquina real. O SuperDucky não consegue ler quais mods o jogo realmente carregou.
+:::
+
+## Formato dos mods
+
+Um mod de The Binding of Isaac é uma pasta com um `metadata.xml` dentro. O SuperDucky lê o nome, o diretório, o `<id>`, a versão e as tags desse arquivo. Ele lê apenas esse arquivo, não o código Lua do mod.
+
+- **Mods locais** ficam na pasta `mods` dentro da pasta de instalação do jogo, uma subpasta por mod. Se o jogo carrega essa pasta no Linux ainda não foi verificado.
+- **Mods da Oficina** ficam na pasta de conteúdo da Oficina do Steam `steamapps/workshop/content/250900/`, uma pasta por mod assinado, nomeada com o número do item da Oficina. No Linux o jogo carrega a cópia que ele faz de cada mod da Oficina; veja "Ativar e desativar" abaixo.
+
+O SuperDucky diferencia os mods pela identidade. A identidade de um mod local é o `<id>` no `metadata.xml`, ou o seu `<directory>` se não houver `<id>`, ou o nome da pasta se não houver nenhum dos dois. A identidade de um mod da Oficina é o nome da sua pasta, que é o número do item da Oficina.
+
+- Um `metadata.xml` sem `<id>` gera um aviso. Um mod cujo arquivo está danificado, ou cuja identidade não pode ser lida, é marcado como inválido e não pode ser ativado.
+- Se o mesmo mod aparecer tanto localmente quanto na Oficina com a mesma identidade, as duas cópias são marcadas como conflito e nenhuma pode ser ativada. Remova uma delas primeiro.
+
+## Caminhos
+
+The Binding of Isaac é um jogo nativo, e o SuperDucky não usa um prefixo do Proton para ele.
+
+- **Pasta de dados do jogo** (chamada "Pasta de dados do jogo" nas Configurações): a pasta que contém os saves, o log e as configurações do jogo. No Linux é `~/.local/share/binding of isaac afterbirth+/`. No Windows normalmente é `%UserProfile%\Documents\My Games\Binding of Isaac Repentance+\` (caminhos do Windows não verificados em uma máquina real).
+- **Pasta de cópias dos mods** (somente Linux): `~/.local/share/binding of isaac afterbirth+ mods/`, ao lado da pasta de dados do jogo. O jogo copia cada mod da Oficina para ela e carrega somente a partir dali. O SuperDucky a encontra a partir da pasta de dados do jogo; não é uma configuração. Ela só é detectada quando essa pasta já existe.
+- **Pasta de instalação e pasta da Oficina**: o SuperDucky as detecta pelas pastas de biblioteca do Steam.
+- **Pasta de mods locais**: o SuperDucky a detecta automaticamente apenas quando ela já existe. Se não for detectada, escolha a pasta `mods` no diretório do jogo manualmente em Configurações.
+
+## Ativar e desativar
+
+- **Ativado**: a pasta do mod **não** tem `disable.it`.
+- **Desativado**: a pasta do mod tem um arquivo `disable.it` vazio.
+
+No Linux o jogo carrega os mods da Oficina somente a partir da pasta de cópias, então a ativação e a desativação funcionam assim:
+
+- Um `disable.it` na cópia: o jogo não carrega o mod, e o arquivo permanece no lugar.
+- Um `disable.it` somente na pasta da Oficina, quando a cópia já existe: o jogo o ignora e o mod carrega normalmente.
+- Quando a cópia ainda não foi feita, um `disable.it` na pasta da Oficina é copiado junto para a nova cópia, então o jogo também não carrega esse mod.
+
+Assim, o SuperDucky cria ou remove `disable.it` tanto na cópia quanto na pasta da Oficina, e mantém os dois iguais. Uma cópia que o jogo fizer depois começa no mesmo estado. Ainda não foi verificado se o jogo mantém o `disable.it` de uma cópia quando atualiza um mod da Oficina.
+
+O SuperDucky apenas cria ou remove esse arquivo. Ele não altera nenhum outro arquivo do mod e não exclui o mod. Um mod desativado permanece na lista.
+
+A sincronização acontece em dois momentos: uma vez quando você salva grupos ou troca de suíte, e outra vez quando você clica em **Iniciar jogo**.
+
+Regras para gravação:
+
+- As gravações são **recusadas enquanto o jogo está em execução**. Feche o jogo primeiro. Se o SuperDucky não conseguir saber se o jogo está em execução, ele também considera que o jogo está rodando.
+- Antes de gravar, o SuperDucky guarda o estado original de cada `disable.it`. Se uma gravação falhar no meio, ele restaura os arquivos alterados a partir desse registro. Nenhum arquivo de backup é criado.
+- Se o SuperDucky for encerrado à força durante uma gravação, essas alterações não podem ser restauradas automaticamente.
+
+## Sem ordem de carregamento
+
+The Binding of Isaac não tem ordem de carregamento, e o SuperDucky não grava uma. Os controles que dependem da ordem ficam ocultos: "Mover para o início" e "Mover para o fim", os movimentos para cima e para baixo dentro de um grupo, a ordenação por arrastar dentro de um grupo e a parte de ordem do guia de suítes.
+
+Grupos, ativação e desativação continuam funcionando, e arrastar um mod para um grupo funciona como antes. O SuperDucky não verifica a ordem em que o jogo carrega os mods.
+
+## Sem aprovação de capacidades
+
+Os mods de The Binding of Isaac não precisam de aprovação de capacidades. Iniciar o jogo nunca mostra a caixa "Confirmar capacidades do mod".
+
+## Oficina, mercado e conquistas
+
+- **Mercado de mods**: navegue, assine e cancele a assinatura de mods da Oficina para o ID do app Steam 250900. Veja [Mercado de mods](/pt-BR/user-guide/marketplace).
+- **Instalação por ZIP**: ao instalar um ZIP de uma pasta, o SuperDucky identifica o mod pelo `metadata.xml`. As instalações são recusadas enquanto o The Binding of Isaac estiver em execução.
+- **Página de conquistas**: disponível.
+
+## Histórico de mods e suítes persistentes
+
+O histórico de mods está ativado. Ele funciona em conjunto com o [Repositório Local de Mods](/pt-BR/user-guide/mod-local-repository), que vem desativado por padrão e é ativado por jogo em Configurações.
+
+- Quando os arquivos de um mod mudam (arquivos adicionados, alterados ou removidos), isso conta como uma nova versão.
+- Ativar ou desativar um mod (adicionar ou remover `disable.it`) **não** cria uma nova versão.
+- A imagem de prévia na pasta raiz do mod (por exemplo `previewpic.jpg`) conta para uma versão, então alterar a prévia cria uma nova versão.
+- Quando uma suíte persistente restaura o conteúdo de uma versão, ela mantém o estado atual de ativação de cada mod: um mod que estava desativado antes da restauração continua desativado.
+- No Linux, o histórico lê e grava a cópia que o jogo carrega. Para um mod da Oficina que já foi copiado, "restaurar versão" grava na cópia, então o jogo carrega o conteúdo restaurado. Ainda não foi verificado se uma atualização da Oficina sobrescreve o conteúdo restaurado na cópia; veja os limites conhecidos abaixo.
+
+## Saves
+
+No Linux o jogo grava seu save como `<data>.abp_persistentgamedata1.dat` (o slot 1 é o que foi medido), com `options.ini` ao lado. A lista de saves do SuperDucky tem uma entrada por slot, de 1 a 3. Um nome pode carregar um prefixo `<data>.`, e também pode carregar um prefixo `rep_`, `rep+` ou `abp_`. Quando um slot tem vários arquivos com data, somente o modificado mais recentemente é listado; os outros não são saves. O padrão de nome de arquivo no Windows (sem data) ainda não foi verificado em uma máquina real.
+
+O SuperDucky apenas lê a lista de saves e nunca altera um save. Vincular uma suíte a um save está temporariamente desativado. Os vínculos já existentes ainda podem ser vistos.
+
+## Logs
+
+O log do jogo é o `log.txt` na pasta de dados do jogo (verificado no Linux). O jogo o reescreve a cada inicialização em vez de acrescentar conteúdo, então ele guarda apenas a inicialização mais recente. Você pode lê-lo na página [Log do jogo](/pt-BR/user-guide/logs). O local dele no Windows ainda não foi verificado em uma máquina real.
+
+## Como difere dos outros jogos
+
+| Recurso | Escape from Duckov | Probably Stolen | The Binding of Isaac |
+|---------|-------------------|-----------------|----------------------|
+| Manifesto do mod | `info.ini` | `manifest.xml` | `metadata.xml` |
+| Mercado da Oficina | Sim | Sim | Sim |
+| Log do jogo | Sim | Sim | Sim (local no Windows não verificado em uma máquina real) |
+| Ordem de carregamento | Sim | Sim | Não |
+| Aprovação de capacidades | Não | Sim | Não |
+| Galeria de saves | Sim | Não | Não |
+| Mercado NuGet | Sim | Não | Não |
+| Importação do BML | Sim | Não | Não |
+| Verificação de dependências do lançador | Sim | Não | Não |
+| Quando a sincronização falha | Ainda inicia o jogo | Bloqueia o lançamento | Ainda inicia o jogo |
+
+## Limites conhecidos
+
+- Não há ordem de carregamento nem interface de depuração. O SuperDucky não consegue confirmar quais mods o jogo realmente carregou; ele só consegue ver o estado de `disable.it` na pasta do mod (a cópia, no Linux).
+- No Linux, o histórico lê e grava a cópia de um mod da Oficina quando ela existe, e a pasta da Oficina quando não existe. Ainda não foi verificado se uma atualização da Oficina sobrescreve o conteúdo restaurado na cópia.
+- Após um cancelamento de assinatura, uma cópia que o jogo deixou para trás aparece como um mod local.
+- Ainda não foi verificado se o jogo mantém o `disable.it` de uma cópia quando atualiza um mod da Oficina.
+- Em alguns ambientes de desktop Linux (XWayland), o próprio jogo pode travar ao iniciar. Isso é um problema do jogo; o SuperDucky não altera o jogo para contornar isso.
+- O macOS não é suportado.
+- O pacote de títulos atualmente cobre apenas uma pequena amostra de títulos da Oficina, então a maioria dos mods mostra o nome vindo do `metadata.xml`.
+- Galeria de saves, mercado NuGet, importação do BML, verificação de dependências do lançador, aprovação de capacidades e recarregamento a quente não são oferecidos.
+- Esta página ainda não tem capturas de tela da interface.

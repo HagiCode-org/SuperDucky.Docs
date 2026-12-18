@@ -1,0 +1,79 @@
+---
+title: Mods e grupos
+description: Varra, filtre e ative mods no SuperDucky, organize-os em grupos, use ações em lote e leia a verificação de saúde das dependências.
+sidebar:
+  order: 2
+---
+
+O Gerenciamento de Mods é a página principal do SuperDucky. Esta página explica como encontrar e ativar mods, organizá-los em grupos e o que faz a verificação de saúde das dependências.
+
+![Página de Gerenciamento de Mods do Escape from Duckov com o grupo Combate selecionado e três mods ativados](../../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
+
+## De onde vêm os mods
+
+O SuperDucky faz a varredura em dois lugares:
+
+- **Local**: mods que você colocou manualmente na pasta local de mods, ou instalou por ZIP pelo mercado.
+- **Oficina Steam**: mods que você assinou, baixados pelo Steam na pasta da Oficina.
+
+Um selo em cada cartão mostra a origem. Os mods recém-encontrados vão para o grupo padrão "Sem grupo". Clique em **Atualizar** no canto superior direito para fazer uma nova varredura.
+
+Se a lista estiver vazia, os caminhos geralmente ainda não foram definidos. Clique em "Abrir configurações" na página e confira as pastas de mods em [Configurações](/pt-BR/user-guide/settings).
+
+## Progresso da varredura
+
+Enquanto o SuperDucky faz a varredura, a página mostra "Varrendo mods..." e quatro etapas: Lendo configurações, Varrendo mods instalados, Associando mods aos grupos e Preparando sua lista. A etapa atual fica destacada, e a página mostra "Etapa N de 4".
+
+A varredura não informa uma porcentagem, então o progresso acompanha as etapas reais em vez de uma porcentagem. Após 3 segundos, a página mostra o tempo decorrido. Se a varredura ainda estiver em andamento após 10 segundos, ela diz "Bibliotecas grandes de mods demoram mais. Nada está errado; a lista aparece quando a varredura terminar."
+
+## Encontrar mods
+
+A barra de ferramentas oferece quatro formas de restringir a lista:
+
+- **Origem**: somente mods locais ou somente da Oficina.
+- **Status**: somente mods ativados ou somente desativados.
+- **Caixa de pesquisa**: pesquise por nome, autor ou descrição; pressione `/` para focá-la.
+- **Visualização**: visualizações padrão, compacta e de linha única. A compacta ou a de linha única é mais fácil de navegar com muitos mods.
+
+Depois de filtrar, **Ativar filtrados** e **Desativar filtrados** agem somente sobre os mods visíveis. Sem filtro, os mesmos botões dizem **Ativar todos** e **Desativar todos**. Se os filtros ocultarem todos os mods, a página informa isso e oferece "Limpar pesquisa e filtros".
+
+## Grupos
+
+Os grupos mantêm mods relacionados juntos, por exemplo "Combate", "Interface" ou "Ajudantes da loja". Cada grupo tem uma cor e um nome, e a ordem dos grupos também define a ordem de carregamento (veja [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles)).
+
+- **Novo**: clique em "Novo" acima da lista de grupos e digite um nome.
+- **Editar e excluir**: selecione um grupo e abra o menu "…" acima da lista para "Editar" e "Excluir". Excluir um grupo que contém mods pergunta para qual grupo movê-los.
+- **Reordenar grupos**: arraste a alça à esquerda de um grupo, ou escolha "Mover para cima" ou "Mover para baixo" no mesmo menu "…".
+- **Grupo padrão**: "Sem grupo" recebe os mods recém-encontrados e não pode ser excluído.
+
+Para ver os mods de todos os grupos de uma vez, use [Prévia dos resultados](/pt-BR/user-guide/load-order-and-profiles).
+
+## Mover e ordenar mods
+
+- **Arraste** a alça de um cartão para reordená-lo dentro do grupo ou soltá-lo em outro grupo.
+- O menu de um cartão oferece: ativar/desativar, mover para cima, mover para baixo, mover para o início do grupo, mover para o fim do grupo, enviar para grupo, abrir pasta e ver na Steam.
+- **Ações em lote**: selecione vários cartões e uma barra de ações em lote aparece para ativar, desativar, mover para um grupo ou mover para o início ou o fim de um grupo. Pressione `Esc` para limpar a seleção.
+
+Depois de mover mods, a página diz "Você tem alterações não salvas". Clique em **Salvar alterações** para aplicá-las.
+
+## Verificação de saúde das dependências
+
+O banner no topo mostra se a configuração atual está saudável. O SuperDucky verifica:
+
+| Verificação | Significado |
+|-------------|-------------|
+| Existência da dependência | Cada dependência declarada está instalada |
+| Dependência ativada | Cada dependência está ativada |
+| Verificação de ordem | Uma dependência carrega antes do mod que a necessita |
+| Detecção de ciclos | Os mods não dependem uns dos outros em um laço |
+| Nomes duplicados | Não há dois mods ativados com o mesmo nome |
+
+Quando tudo está bem, o banner é verde, com "A configuração de mods está saudável". Caso contrário, ele mostra o número de erros e avisos, e **Ver relatório** permite:
+
+- **Ativar** uma dependência faltando ou desativada diretamente, ou usar **Assinar na Steam**;
+- **Localizar dependência** ou **Localizar mod** para encontrar os mods na lista;
+- **Ignorar** um problema que você sabe ser inofensivo, e **Restaurar** depois.
+
+:::tip
+Erros dizem "corrija antes de salvar"; avisos podem ser salvos. Um erro de dependência pode impedir o jogo de funcionar corretamente, então trate-os primeiro.
+:::

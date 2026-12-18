@@ -1,0 +1,66 @@
+---
+title: FAQ
+description: SuperDucky 자주 묻는 질문 - 지원 게임, 적용되지 않는 모드, Steam이 게임 실행 중이라고 말하는 경우, Probably Stolen 권한 승인, 문제 보고 위치.
+sidebar:
+  order: 1
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## 어떤 게임과 플랫폼을 지원하나요?
+
+Escape from Duckov, Probably Stolen, The Binding of Isaac입니다. SuperDucky는 Microsoft Store와 GitHub Releases로 배포되며(최신 버전과 이전 버전은 GitHub에 있습니다), Windows 10 / 11에서 실행됩니다. [다운로드 및 설치](/ko-KR/installation)를 참고하세요.
+
+## 서로 다른 게임의 모드가 서로 영향을 주나요?
+
+아닙니다. 게임마다 고유한 모드 경로, 프로필, 그룹, 캐시가 있으며, 사용자 데이터 폴더의 `games/<game>/` 아래에 저장됩니다. 게임을 전환하면 앱 전체가 그 게임의 데이터로 바뀝니다.
+
+## 모드를 활성화했는데 게임에서 아무 일도 일어나지 않습니다
+
+다음 순서로 확인하세요. 전체 단계는 [모드가 로드되지 않을 때](/ko-KR/faq/mod-not-loading)에 있습니다.
+
+1. 변경한 후 **변경 사항 저장**을 클릭했나요?
+2. SuperDucky의 **게임 실행** 버튼으로 시작했나요? (Probably Stolen은 그때에만 세이브를 기록합니다.)
+3. "모드 설정이 정상입니다" 배너에 의존성 오류가 표시되나요?
+4. [게임 로그](/ko-KR/user-guide/logs)에서 모드 이름을 검색해 보세요.
+
+## 게임 실행을 클릭했더니 Steam이 "게임이 실행 중"이라고 합니다
+
+SuperDucky에서 실행하면 자체 Steam 연결을 잠시 끕니다. 대기 시간이 너무 짧으면 연결이 아직 해제되지 않아, Steam이 게임이 이미 실행 중이라고 판단합니다. "설정 → 게임 옵션"에서 **게임 실행 대기 시간**을 늘리세요. 참고 값은 [설정](/ko-KR/user-guide/settings)에 있습니다.
+
+## Probably Stolen은 왜 권한 확인을 요구하나요?
+
+권한을 선언한 **새로 활성화된** 모드나, 이미 활성화된 모드가 아직 승인하지 않은 권한을 **추가**한 경우에만 대화 상자가 나타납니다. 각 모드마다 개별 체크박스가 필요하며, "모두 승인"은 없고, 승인 내용은 기억하지 않습니다. 취소하면 아무것도 기록되지 않습니다. [Probably Stolen](/ko-KR/user-guide/probably-stolen)을 참고하세요.
+
+## Probably Stolen이 실행 중이라며 게임을 닫으라고 합니다
+
+SuperDucky는 게임이 실행 중일 때 세이브를 절대 편집하지 않습니다. 게임을 닫고 다시 실행하세요. 게임을 닫았는데도 이 메시지가 보이면 프로세스 확인이 실패한 것이며, SuperDucky는 안전을 위해 게임이 실행 중이라고 간주합니다. 잠시 기다리거나 SuperDucky를 다시 시작한 뒤 재시도하세요.
+
+## 워크숍 모드가 모드 관리에 보이지 않습니다
+
+**새로고침**을 클릭해 다시 검색하고, "설정 → 게임 옵션"의 Steam 워크숍 폴더 경로가 맞는지 확인하세요. 방금 구독한 모드는 Steam에서 다운로드가 먼저 끝나야 합니다.
+
+## 내 데이터는 어디에 있으며 업로드되나요?
+
+[원격 측정과 개인정보 보호](/ko-KR/faq/data-and-privacy)를 참고하세요.
+
+## 실행을 중단하면 어떻게 되나요?
+
+중단은 안전한 지점에서만 적용되며, 중단에 성공하면 게임은 시작되지 않습니다. 이미 기록된 세이브는 옆의 백업 파일과 함께 그대로 남습니다. 게임을 Steam에 넘긴 후에는 중단이 대기만 멈추며, Steam이 게임을 여는 중일 수 있습니다. [게임 실행](/ko-KR/user-guide/launching-the-game)을 참고하세요.
+
+## 모드 로컬 저장소가 많은 공간을 차지하나요? 자동으로 삭제되나요?
+
+페이지에는 사용 중인 **저장소 크기**가 표시됩니다. SuperDucky는 보관된 버전을 기간이 지났다는 이유로 삭제하지 않으며, 보관된 버전을 삭제하는 기능도 없습니다. [모드 로컬 저장소](/ko-KR/user-guide/mod-local-repository)를 참고하세요.
+
+## 인터페이스는 어떤 언어를 지원하나요?
+
+열 가지입니다. 简体中文, 繁體中文, English (US), 日本語, 한국어, Deutsch, Français, Español, Português (Brasil), Русский입니다. 설정에서 언어를 바꾸면 즉시 적용됩니다. 자세한 내용은 [설정](/ko-KR/user-guide/settings#표시-언어)에 있습니다.
+
+## 문제는 어디에 보고하나요?
+
+[GitHub Issues](https://github.com/ducky7go/SuperDucky/issues)에 이슈를 남겨 주세요. "설정 → 디버그 도구"에서 내보낸 로그를 첨부하면 원인을 훨씬 쉽게 찾을 수 있습니다.
+
+<CardGrid>
+  <LinkCard title="모드가 로드되지 않을 때" href="/ko-KR/faq/mod-not-loading" description="저장과 실행부터 의존성과 로그까지의 단계." />
+  <LinkCard title="원격 측정과 개인정보 보호" href="/ko-KR/faq/data-and-privacy" description="수집되는 항목, 수집되지 않는 항목, 데이터 위치." />
+</CardGrid>

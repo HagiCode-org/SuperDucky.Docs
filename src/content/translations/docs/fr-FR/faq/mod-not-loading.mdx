@@ -1,0 +1,49 @@
+---
+title: Mod non chargé
+description: Étapes à suivre lorsqu'un mod est activé dans SuperDucky mais ne fait rien dans le jeu - enregistrement, méthode de lancement, chemins, dépendances, conflits et journaux.
+sidebar:
+  order: 10
+---
+
+Déterminez d'abord la couche défaillante : SuperDucky ne voit pas le mod, il le voit mais il n'est pas activé, ou il a été transmis au jeu et le jeu ne l'a pas chargé.
+
+## Étape 1 : SuperDucky voit-il le mod ?
+
+- Cliquez sur **Actualiser** dans la gestion des mods.
+- La liste est vide : vérifiez le **Dossier local des mods** et le **Dossier Steam Workshop** dans « Paramètres → Options du jeu », ou utilisez **Détection automatique des chemins**.
+- Un seul mod manque :
+  - Escape from Duckov : le dossier doit contenir un fichier `info.ini`.
+  - Probably Stolen : le dossier doit contenir un fichier `manifest.xml` qui contient `<Capabilities>`. Un mod sans `<Capabilities>` ne peut pas être activé.
+  - The Binding of Isaac : le dossier doit contenir un fichier `metadata.xml`.
+- Deux mods Probably Stolen affichent un conflit : ils partagent le même `<ID>`. Supprimez-en un et l'autre pourra être activé.
+- Le même mod The Binding of Isaac présent à la fois dans le dossier local `mods` et dans le dossier Workshop affiche un conflit. Supprimez l'une des deux copies.
+
+## Étape 2 : avez-vous activé et enregistré ?
+
+- Après activation, la page indique « Vous avez des modifications non enregistrées ». Cliquez sur **Enregistrer les modifications**.
+- Utilisez « Aperçu des résultats » pour confirmer que le mod apparaît dans la liste de chargement finale.
+
+## Étape 3 : avez-vous lancé le jeu de la bonne manière ?
+
+- **Probably Stolen** n'écrit sa sauvegarde que lorsque vous cliquez sur **Lancer le jeu** de SuperDucky. Un démarrage depuis Steam utilise ce qui a été écrit en dernier.
+- **The Binding of Isaac** écrit l'état d'activation des mods lorsque vous enregistrez les groupes, changez de suite ou lancez le jeu. Un démarrage depuis Steam utilise l'état écrit en dernier.
+- Un mod nouvellement activé qui possède des capacités doit être coché et confirmé dans la boîte de dialogue. Annuler la boîte de dialogue n'écrit rien.
+- Si vous voyez « en cours d'exécution, fermez d'abord le jeu », quittez le jeu puis relancez-le.
+
+## Étape 4 : les dépendances sont-elles saines ?
+
+Si la bannière en haut n'indique pas « La configuration des mods est saine », cliquez sur **Voir le rapport** :
+
+- dépendance manquante : abonnez-vous-y ou installez-la ;
+- dépendance non activée : activez-la ;
+- mauvais ordre : placez la dépendance avant le mod qui en a besoin ;
+- deux mods portant le même nom sont activés : ne gardez que l'un des deux.
+
+## Étape 5 : lisez le journal du jeu
+
+Ouvrez le [journal du jeu](/fr-FR/user-guide/logs), cliquez sur **Démarrer la surveillance**, lancez le jeu et recherchez le nom du mod. Aucune ligne du tout signifie que le jeu n'a pas trouvé le mod (retour à l'étape 1) ; des lignes d'erreur signifient que vous devez les signaler avec le journal exporté.
+
+## Toujours bloqué
+
+- Réglez le niveau de journalisation sur DEBUG dans « Paramètres → Outils de débogage », reproduisez le problème une fois, puis **exportez les journaux récents**.
+- Ouvrez un ticket sur [GitHub Issues](https://github.com/ducky7go/SuperDucky/issues) en indiquant le jeu, la version de SuperDucky (en bas de la barre de navigation), le nom du mod et ce que vous avez fait.

@@ -1,0 +1,56 @@
+---
+title: Spiel starten
+description: Was die Vollbildseite „Fortschritt beim Spielstart“ in jeder Phase zeigt, wie Sie einen laufenden Start abbrechen und was die Prüfungen vor dem Start tun.
+sidebar:
+  order: 4
+---
+
+Klicken Sie unten in der Navigationsleiste auf **Spiel starten**. SuperDucky übergibt die Mod-Konfiguration an das Spiel und startet es dann über Steam. Während des Starts deckt eine Vollbildseite „Fortschritt beim Spielstart“ das Fenster ab. Sie zeigt jede Phase, und Sie können den Start von dort abbrechen.
+
+![Vollbildseite Fortschritt beim Spielstart: vier Phasen in der Reihenfolge, darunter die Schaltfläche Start abbrechen](../../img/screenshots/user-guide/launch-stage-en-us/original.avif)
+
+## Vier Phasen
+
+Die Fortschrittsseite zeigt vier Phasen in dieser Reihenfolge:
+
+| Phase | Bedeutung |
+|-------|-----------|
+| Konfiguration prüfen | Prüft jedes Mitglied der aktuellen Konfiguration |
+| Mod-Dateien prüfen | Eine dauerhafte Konfiguration vergleicht hier die Dateien jedes Mods; siehe unten |
+| Speicherstand schreiben | Schreibt die aktivierten Mods und ihre Ladereihenfolge in das Spiel (The Binding of Isaac hat keine Ladereihenfolge und schreibt nur den Aktivierungszustand) |
+| Übergabe an Steam | Das Spiel wurde an Steam übergeben; die Seite wartet, bis das Spiel erscheint |
+
+Während der Vorbereitung lautet der Titel „Wird für `<game>` vorbereitet“. Nach der Übergabe lautet er „`<game>` wird an Steam übergeben“, mit einem Countdown, der zeigt, wie viele Sekunden noch bleiben, bis der Workshop wieder verbunden wird.
+
+Wenn Sie die Seite nicht geöffnet lassen möchten, klicken Sie auf **Im Hintergrund fortfahren** (oder drücken Sie `Esc`). Der Start läuft weiter; die Seite deckt das Fenster nur nicht mehr ab.
+
+## Start abbrechen
+
+Die Fortschrittsseite hat eine Schaltfläche **Start abbrechen**, und dieselbe Schaltfläche steht unter der Schaltfläche zum Starten. Ein Abbruch unterbricht den Start nicht zu jedem beliebigen Zeitpunkt:
+
+- Er hält nur an sicheren Punkten an: zwischen den Mitgliedern einer Konfiguration, zwischen den Modprüfungen und bevor der Speicherstand geschrieben oder das Spiel an Steam übergeben wird.
+- Der Speicherstand bleibt nie halb geschrieben. Wurde er vor dem Abbruch bereits geschrieben, bleibt dieses Schreiben bestehen, und seine Sicherungsdatei liegt daneben.
+- Nach einem erfolgreichen Abbruch startet das Spiel nicht, und die Seite meldet „Start abgebrochen. Das Spiel wurde nicht gestartet.“
+
+:::caution
+Nachdem das Spiel an Steam übergeben wurde, beendet ein Abbruch nur das Warten von SuperDucky und stellt die Verbindung zum Workshop wieder her. Hat Steam bereits begonnen, das Spiel zu starten, kann SuperDucky das nicht mehr zurücknehmen. Die Seite meldet dann „Warten beendet. Steam öffnet das Spiel möglicherweise trotzdem.“
+:::
+
+## Prüfungen vor dem Start
+
+Vor jedem Start prüft SuperDucky, was es dem Spiel übergeben will. Was geprüft wird, hängt von der Konfiguration und vom Spiel ab:
+
+- **Eine dauerhafte Konfiguration.** Bevor der Speicherstand abgeglichen wird, vergleicht SuperDucky jede Datei jedes Mods mit der aufgezeichneten Version. Ein Mod, dessen Dateien alle übereinstimmen, wird nur gelesen, nie geschrieben. Ein abweichender Mod wird durch die aufgezeichnete Version ersetzt. Der Ersatz wird in einen temporären Ordner neben dem Mod kopiert, geprüft und erst dann eingesetzt. Schlägt etwas fehl, wird zurückgerollt.
+  - Lässt sich ein Mod nicht vergleichen oder ist seine aufgezeichnete Version nicht mehr im Repository, wird der Start verweigert. Nichts wird geschrieben, und das Spiel startet nicht. Die Seite bietet dann drei Möglichkeiten: **Reparieren und starten** (räumt auf, was ein unterbrochener Austausch hinterlassen hat, und prüft das Repository erneut), **Trotzdem starten** (diesmal keine Prüfung, nichts wird geschrieben) oder **Abbrechen**.
+- **Genehmigung der Fähigkeiten bei Probably Stolen.** Ein neu aktivierter Mod, der Fähigkeiten deklariert, zeigt zuerst einen Genehmigungsdialog. Die Fortschrittsseite tritt zur Seite, bis Sie den Dialog erledigt haben.
+- **Fehler beim Abgleich.** Schlägt der Abgleich bei Escape from Duckov oder The Binding of Isaac fehl, startet das Spiel trotzdem, und der Fehler wird auf der Fortschrittsseite angezeigt. Bei Probably Stolen stoppt ein fehlgeschlagener Abgleich den Start, und das Spiel startet nicht.
+
+Die Prüfungen einer dauerhaften Konfiguration nutzen einen Cache. SuperDucky merkt sich den Hash jeder Datei, sodass eine unveränderte Datei nicht erneut gelesen wird und spätere Prüfungen schneller sind. Das Ergebnis ist dasselbe, als würde jede Datei gelesen. SuperDucky liest jede Datei bei der ersten Prüfung, bei jeder 20. Prüfung oder wenn seit der letzten vollständigen Prüfung mehr als 24 Stunden vergangen sind, erneut.
+
+Zu dauerhaften Konfigurationen siehe [Ladereihenfolge und Konfigurationen](/de-DE/user-guide/load-order-and-profiles). Zu gespeicherten Versionen siehe [Mod-Lokal-Repository](/de-DE/user-guide/mod-local-repository).
+
+## Start verweigert, oder Steam meldet, das Spiel laufe bereits
+
+- Probably Stolen verweigert das Schreiben des Speicherstands, solange das Spiel läuft. Sehen Sie „Probably Stolen läuft. Schließen Sie das Spiel und starten Sie dann erneut.“, beenden Sie zuerst das Spiel.
+- The Binding of Isaac verweigert das Schreiben seines Aktivierungszustands, solange das Spiel läuft. Sehen Sie „The Binding of Isaac läuft. Schließen Sie das Spiel, bevor Sie synchronisieren.“, beenden Sie zuerst das Spiel.
+- Meldet Steam, das Spiel laufe bereits, wurde die Steam-Verbindung, die SuperDucky kurz hält, noch nicht freigegeben. Erhöhen Sie die **Wartezeit beim Spielstart** in den [Einstellungen](/de-DE/user-guide/settings).

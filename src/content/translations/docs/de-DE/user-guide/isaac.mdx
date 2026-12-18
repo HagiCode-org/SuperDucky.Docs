@@ -1,0 +1,121 @@
+---
+title: The Binding of Isaac
+description: Mods von The Binding of Isaac (Steam 250900) mit SuperDucky verwalten - metadata.xml, Aktivieren und Deaktivieren, keine Ladereihenfolge, dazu Modverlauf, Speicherstände, Protokolle und bekannte Grenzen.
+sidebar:
+  order: 7
+---
+
+SuperDucky unterstützt The Binding of Isaac (以撒的结合, Steam-App-ID 250900). Rebirth, Repentance und Repentance+ gelten hier als ein Spiel. Die Mod-Verwaltung funktioniert ähnlich wie bei den beiden anderen Spielen, mit zwei deutlichen Unterschieden: Es gibt **keine Ladereihenfolge** und **keine Bestätigung von Fähigkeiten**.
+
+Beim ersten Wechsel zu diesem Spiel müssen Sie es einrichten; siehe [Erster Start](/de-DE/quick-start/first-launch).
+
+:::note
+Alles, was auf dieser Seite mit „meist“ oder „normalerweise“ formuliert ist, ergibt sich aus den Dateien des Spiels und üblicher Praxis. Es wurde nicht auf einem echten Rechner geprüft. Der Datenordner unter Linux, der Kopierordner für Mods, die Wirkung von Aktivieren und Deaktivieren, der Ort des Protokolls und der Prozessname wurden auf einem echten Linux-Rechner geprüft (siehe unten). Windows-Pfade und das Verhalten unter Windows wurden nicht auf einem echten Rechner geprüft. SuperDucky kann nicht lesen, welche Mods das Spiel tatsächlich geladen hat.
+:::
+
+## Mod-Format
+
+Ein Mod für The Binding of Isaac ist ein Ordner mit einer `metadata.xml` darin. SuperDucky liest daraus Name, Verzeichnis, `<id>`, Version und Tags. Es liest nur diese Datei, nicht den Lua-Code im Mod.
+
+- **Lokale Mods** liegen im Ordner `mods` im Installationsordner des Spiels, je ein Unterordner pro Mod. Ob das Spiel diesen Ordner unter Linux lädt, wurde noch nicht geprüft.
+- **Workshop-Mods** liegen im Inhaltsordner des Steam-Workshops `steamapps/workshop/content/250900/`, je ein Ordner pro abonniertem Mod, benannt nach seiner Workshop-Nummer. Unter Linux lädt das Spiel stattdessen die Kopie, die es von jedem Workshop-Mod anlegt; siehe „Aktivieren und Deaktivieren“ unten.
+
+SuperDucky unterscheidet Mods über ihre Identität. Die Identität eines lokalen Mods ist die `<id>` in der `metadata.xml`, oder sein `<directory>`, wenn es keine `<id>` gibt, oder sein Ordnername, wenn es keines von beiden gibt. Die Identität eines Workshop-Mods ist sein Ordnername, also die Workshop-Nummer.
+
+- Eine `metadata.xml` ohne `<id>` ergibt eine Warnung. Ein Mod, dessen Datei beschädigt ist oder dessen Identität sich nicht lesen lässt, wird als ungültig markiert und kann nicht aktiviert werden.
+- Erscheint derselbe Mod lokal und im Workshop mit derselben Identität, werden beide Kopien als Konflikt markiert, und keine von beiden kann aktiviert werden. Entfernen Sie zuerst eine davon.
+
+## Pfade
+
+The Binding of Isaac ist ein natives Spiel, und SuperDucky verwendet dafür kein Proton-Präfix.
+
+- **Spieldatenordner** (in den Einstellungen „Spieldatenordner“ genannt): der Ordner mit den Speicherständen, dem Protokoll und den Einstellungen des Spiels. Unter Linux ist es `~/.local/share/binding of isaac afterbirth+/`. Unter Windows ist es normalerweise `%UserProfile%\Documents\My Games\Binding of Isaac Repentance+\` (Windows-Pfade nicht auf einem echten Rechner geprüft).
+- **Kopierordner für Mods** (nur Linux): `~/.local/share/binding of isaac afterbirth+ mods/`, neben dem Spieldatenordner. Das Spiel kopiert jeden Workshop-Mod dorthin und lädt nur von dort. SuperDucky findet ihn aus dem Spieldatenordner; er ist keine Einstellung. Er wird nur erkannt, wenn dieser Ordner bereits existiert.
+- **Installationsordner und Workshop-Ordner**: SuperDucky erkennt sie über die Bibliotheksordner von Steam.
+- **Ordner für lokale Mods**: SuperDucky erkennt ihn nur automatisch, wenn er bereits existiert. Wird er nicht erkannt, wählen Sie in den Einstellungen den Ordner `mods` im Spielverzeichnis von Hand aus.
+
+## Aktivieren und Deaktivieren
+
+- **Aktiviert**: Im Ordner des Mods liegt **keine** `disable.it`.
+- **Deaktiviert**: Im Ordner des Mods liegt eine leere Datei `disable.it`.
+
+Unter Linux lädt das Spiel Workshop-Mods nur aus dem Kopierordner, daher funktionieren Aktivieren und Deaktivieren so:
+
+- Eine `disable.it` in der Kopie: Das Spiel lädt den Mod nicht, und die Datei bleibt an ihrem Platz.
+- Eine `disable.it` nur im Workshop-Ordner, wenn die Kopie bereits existiert: Das Spiel ignoriert sie, und der Mod lädt normal.
+- Wenn die Kopie noch nicht angelegt wurde, wird eine `disable.it` im Workshop-Ordner mit in die neue Kopie übernommen, sodass das Spiel auch diesen Mod nicht lädt.
+
+SuperDucky erstellt oder löscht `disable.it` daher sowohl in der Kopie als auch im Workshop-Ordner und hält beide gleich. Eine Kopie, die das Spiel später anlegt, startet im selben Zustand. Ob das Spiel die `disable.it` einer Kopie beibehält, wenn es einen Workshop-Mod aktualisiert, wurde noch nicht geprüft.
+
+SuperDucky erstellt oder löscht nur diese Datei. Es ändert keine andere Datei im Mod und löscht den Mod nicht. Ein deaktivierter Mod bleibt in der Liste.
+
+Der Abgleich erfolgt zu zwei Zeitpunkten: einmal, wenn Sie Gruppen speichern oder Konfigurationen wechseln, und ein weiteres Mal, wenn Sie auf **Spiel starten** klicken.
+
+Regeln für das Schreiben:
+
+- Schreibvorgänge werden **verweigert, solange das Spiel läuft**. Schließen Sie zuerst das Spiel. Kann SuperDucky nicht feststellen, ob das Spiel läuft, behandelt es das Spiel ebenfalls als laufend.
+- Bevor es schreibt, merkt sich SuperDucky den ursprünglichen Zustand jeder `disable.it`. Schlägt ein Schreibvorgang auf halbem Weg fehl, stellt es die geänderten Dateien anhand dieser Aufzeichnung wieder her. Es wird keine Sicherungsdatei angelegt.
+- Wird SuperDucky während eines Schreibvorgangs gewaltsam beendet, lassen sich diese Änderungen nicht automatisch zurücknehmen.
+
+## Keine Ladereihenfolge
+
+The Binding of Isaac hat keine Ladereihenfolge, und SuperDucky schreibt auch keine. Die Steuerelemente, die von der Reihenfolge abhängen, sind ausgeblendet: „An den Anfang verschieben“ und „Ans Ende verschieben“, das Verschieben nach oben und unten innerhalb einer Gruppe, das Sortieren per Ziehen innerhalb einer Gruppe und der Teil zur Reihenfolge im Konfigurations-Leitfaden.
+
+Gruppen, Aktivieren und Deaktivieren funktionieren weiterhin, und einen Mod per Ziehen in eine Gruppe zu legen, funktioniert wie zuvor. SuperDucky prüft nicht, in welcher Reihenfolge das Spiel Mods lädt.
+
+## Keine Bestätigung von Fähigkeiten
+
+Mods für The Binding of Isaac brauchen keine Bestätigung von Fähigkeiten. Beim Start des Spiels erscheint nie der Dialog „Fähigkeiten des Mods bestätigen“.
+
+## Workshop, Markt und Errungenschaften
+
+- **Mod-Markt**: Workshop-Mods für die Steam-App-ID 250900 durchsuchen, abonnieren und das Abo beenden. Siehe [Mod-Markt](/de-DE/user-guide/marketplace).
+- **ZIP-Installation**: Wenn Sie eine ZIP-Datei aus einem Ordner installieren, identifiziert SuperDucky den Mod über seine `metadata.xml`. Installationen werden verweigert, solange The Binding of Isaac läuft.
+- **Seite Errungenschaften**: verfügbar.
+
+## Modverlauf und dauerhafte Konfigurationen
+
+Der Modverlauf ist eingeschaltet. Er arbeitet mit dem [Mod-Lokal-Repository](/de-DE/user-guide/mod-local-repository) zusammen, das standardmäßig aus ist und pro Spiel in den Einstellungen eingeschaltet wird.
+
+- Ändern sich die Dateien eines Mods (Dateien hinzugefügt, geändert oder entfernt), zählt das als neue Version.
+- Das Aktivieren oder Deaktivieren eines Mods (Hinzufügen oder Entfernen von `disable.it`) erstellt **keine** neue Version.
+- Das Vorschaubild im Stammordner des Mods (zum Beispiel `previewpic.jpg`) zählt zu einer Version, daher erstellt eine Änderung des Vorschaubilds eine neue Version.
+- Stellt eine dauerhafte Konfiguration den Inhalt einer Version wieder her, behält sie den aktuellen Aktivierungszustand jedes Mods bei: Ein Mod, der vor der Wiederherstellung deaktiviert war, bleibt deaktiviert.
+- Unter Linux liest und schreibt der Verlauf die Kopie, die das Spiel lädt. Bei einem kopierten Workshop-Mod schreibt „Version wiederherstellen“ in die Kopie, sodass das Spiel den wiederhergestellten Inhalt lädt. Ob ein Workshop-Update den wiederhergestellten Inhalt in der Kopie überschreibt, wurde noch nicht geprüft; siehe die bekannten Grenzen unten.
+
+## Speicherstände
+
+Unter Linux schreibt das Spiel seinen Speicherstand als `<date>.abp_persistentgamedata1.dat` (Steckplatz 1 ist der gemessene), mit `options.ini` daneben. Die Liste der Speicherstände von SuperDucky hat einen Eintrag pro Steckplatz 1 bis 3. Ein Name kann ein Präfix `<date>.` tragen und außerdem ein Präfix `rep_`, `rep+` oder `abp_`. Hat ein Steckplatz mehrere datierte Dateien, wird nur die zuletzt geänderte aufgelistet; die anderen sind keine Speicherstände. Das Muster der Dateinamen unter Windows (ohne Datum) wurde nicht auf einem echten Rechner geprüft.
+
+SuperDucky liest nur die Liste der Speicherstände und ändert nie einen Speicherstand. Das Zuordnen einer Konfiguration zu einem Speicherstand ist vorübergehend abgeschaltet. Bereits bestehende Zuordnungen bleiben sichtbar.
+
+## Protokolle
+
+Das Spielprotokoll ist `log.txt` im Spieldatenordner (unter Linux geprüft). Das Spiel schreibt es bei jedem Start neu, statt es anzuhängen, daher enthält es nur den letzten Start. Sie können es auf der Seite [Spielprotokoll](/de-DE/user-guide/logs) lesen. Sein Ort unter Windows wurde nicht auf einem echten Rechner geprüft.
+
+## Wie es sich von den anderen Spielen unterscheidet
+
+| Funktion | Escape from Duckov | Probably Stolen | The Binding of Isaac |
+|----------|-------------------|-----------------|----------------------|
+| Mod-Manifest | `info.ini` | `manifest.xml` | `metadata.xml` |
+| Workshop-Markt | Ja | Ja | Ja |
+| Spielprotokoll | Ja | Ja | Ja (Ort unter Windows nicht auf einem echten Rechner geprüft) |
+| Ladereihenfolge | Ja | Ja | Nein |
+| Bestätigung von Fähigkeiten | Nein | Ja | Nein |
+| Speicherstand-Galerie | Ja | Nein | Nein |
+| NuGet-Markt | Ja | Nein | Nein |
+| BML-Import | Ja | Nein | Nein |
+| Abhängigkeitsprüfung des Starters | Ja | Nein | Nein |
+| Wenn der Abgleich fehlschlägt | Startet das Spiel trotzdem | Blockiert den Start | Startet das Spiel trotzdem |
+
+## Bekannte Grenzen
+
+- Es gibt keine Ladereihenfolge und keine Debug-Schnittstelle. SuperDucky kann nicht bestätigen, welche Mods das Spiel tatsächlich geladen hat; es kann nur den Zustand von `disable.it` im Mod-Ordner sehen (unter Linux die Kopie).
+- Unter Linux liest und schreibt der Verlauf für einen Workshop-Mod, der eine Kopie hat, die Kopie, und für einen ohne Kopie den Workshop-Ordner. Ob ein Workshop-Update den wiederhergestellten Inhalt in der Kopie überschreibt, wurde noch nicht geprüft.
+- Nach dem Abo-Beenden erscheint eine Kopie, die das Spiel zurückgelassen hat, als lokaler Mod.
+- Ob das Spiel die `disable.it` einer Kopie beibehält, wenn es einen Workshop-Mod aktualisiert, wurde noch nicht geprüft.
+- Auf einigen Linux-Desktops (XWayland) kann das Spiel selbst beim Start abstürzen. Das ist ein Problem des Spiels; SuperDucky ändert das Spiel nicht, um es zu umgehen.
+- macOS wird nicht unterstützt.
+- Das Titelpaket deckt derzeit nur eine kleine Auswahl von Workshop-Titeln ab, daher zeigen die meisten Mods den Namen aus der `metadata.xml`.
+- Speicherstand-Galerie, NuGet-Markt, BML-Import, Abhängigkeitsprüfung des Starters, Bestätigung von Fähigkeiten und Hot Reload werden nicht angeboten.
+- Diese Seite hat noch keine Screenshots der Oberfläche.

@@ -1,0 +1,51 @@
+---
+title: Überblick über die Oberfläche
+description: Lernen Sie die Oberfläche von SuperDucky kennen - die linke Navigation, den Umschalter für das aktuelle Spiel, das Design und den Zweck jeder Seite.
+sidebar:
+  order: 1
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Die Oberfläche von SuperDucky hat eine Navigationsleiste links und den Seiteninhalt rechts. Dieser Abschnitt behandelt jede Seite der Reihe nach. Springen Sie direkt zu der Seite, die Sie gerade verwenden.
+
+![Seite Mod-Verwaltung im dunklen Design mit der Navigationsleiste, der Gruppenliste und den Mod-Karten](../../img/screenshots/product/dark-theme-en-us/original.avif)
+
+## Navigationsleiste
+
+Von oben nach unten:
+
+| Eintrag | Funktion |
+|---------|----------|
+| **Aktuelles Spiel** | Wechselt das Spiel, das Sie verwalten. Jedes Spiel hat eigene Mods, Profile und Einstellungen, und die ganze App folgt dem Wechsel |
+| **Design-Schaltfläche** | Wechselt zwischen hellem und dunklem Design |
+| **Startseite** | Schnellaktionen |
+| **Mod-Verwaltung** | Mods gruppieren, aktivieren, sortieren und vorab ansehen; siehe [Mods und Gruppen](/de-DE/user-guide/mods-and-groups) |
+| **Mod-Lokal-Repository** | Jede Version, die ein Mod jemals hatte, auf diesem Computer gespeichert; standardmäßig aus und pro Spiel einschaltbar; siehe [Mod-Lokal-Repository](/de-DE/user-guide/mod-local-repository) |
+| **Mod-Markt** | Workshop-Mods durchsuchen und abonnieren, ZIP-Dateien aus einem Ordner installieren; siehe [Mod-Markt](/de-DE/user-guide/marketplace) |
+| **Speicherstand-Galerie** | Sammelfortschritt der Galerie im Spiel; nur Escape from Duckov |
+| **Protokollsystem** | Spielprotokoll live; siehe [Spielprotokoll](/de-DE/user-guide/logs) |
+| **Chat** | Seite mit Dank und Unterstützung, mit Feedback- und Community-Links |
+| **Einstellungen** | Pfade, Sprache, Markt, Fehlersuche und Datenschutz; siehe [Einstellungen](/de-DE/user-guide/settings) |
+
+Unten in der Leiste stehen die Version der App und die Schaltfläche **Spiel starten**. Klicken Sie auf den kleinen Pfeil am Rand der Leiste, um sie auf reine Symbole zu reduzieren. Beim Starten öffnet sich eine Vollbildseite mit dem Fortschritt; siehe [Spiel starten](/de-DE/user-guide/launching-the-game).
+
+Die Einträge unterscheiden sich je nach Spiel: Probably Stolen und The Binding of Isaac haben keine Speicherstand-Galerie, daher verschwindet dieser Eintrag, wenn Sie zu ihnen wechseln.
+
+## Speicherstand-Galerie
+
+Die Speicherstand-Galerie (nur Escape from Duckov) zeigt Ihren Sammelfortschritt im Spiel. Sie können nach Tag oder Seltenheit filtern, suchen und Einträge zu einem Vergleich hinzufügen. Die Daten der Galerie stammen von den Gegenstandsinformationen, die der Mod SuperDucky.Connector auf der Spielseite exportiert. Zeigt die Seite „Funktion deaktiviert“, schalten Sie sie unter „Einstellungen → Einstellungen der Galerie → Funktionsschalter“ ein.
+
+## Leitfäden zu den Seiten
+
+<CardGrid>
+  <LinkCard title="Mods und Gruppen" href="/de-DE/user-guide/mods-and-groups" description="Suche, Filtern, Stapelaktionen und der Abhängigkeits-Gesundheitscheck." />
+  <LinkCard title="Ladereihenfolge und Profile" href="/de-DE/user-guide/load-order-and-profiles" description="Umordnen, Ergebnisse vorab ansehen, Profile und Verlauf wiederherstellen." />
+  <LinkCard title="Spiel starten" href="/de-DE/user-guide/launching-the-game" description="Die Fortschrittsseite beim Start, Abbrechen eines Starts und die Prüfungen vor dem Start." />
+  <LinkCard title="Mod-Lokal-Repository" href="/de-DE/user-guide/mod-local-repository" description="Jede gespeicherte Version jedes Mods und warum nichts nach Alter gelöscht wird." />
+  <LinkCard title="Probably Stolen" href="/de-DE/user-guide/probably-stolen" description="Mod-Manifeste, Bestätigung von Fähigkeiten und Sicherungen von Speicherständen." />
+  <LinkCard title="The Binding of Isaac" href="/de-DE/user-guide/isaac" description="Mod-Ordner, Aktivieren und Deaktivieren, keine Ladereihenfolge und bekannte Grenzen." />
+  <LinkCard title="Mod-Markt" href="/de-DE/user-guide/marketplace" description="Workshop-Abonnements und lokale ZIP-Installationen." />
+  <LinkCard title="Spielprotokoll" href="/de-DE/user-guide/logs" description="Mit dem Protokoll herausfinden, warum ein Mod nicht geladen wurde." />
+  <LinkCard title="Einstellungen" href="/de-DE/user-guide/settings" description="Pfade, Wartezeit beim Start, Sprache und Datenschutz." />
+</CardGrid>

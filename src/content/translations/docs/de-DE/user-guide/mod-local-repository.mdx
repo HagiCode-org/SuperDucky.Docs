@@ -1,0 +1,66 @@
+---
+title: Mod-Lokal-Repository
+description: Mit eingeschaltetem Mod-Lokal-Repository bewahrt SuperDucky jede Version auf, die ein Mod jemals hatte. Diese Seite behandelt den Schalter, Jetzt prüfen, den Versionsverlauf, die Wiederverwendung archivierter Versionen und warum gespeicherte Versionen nie wegen ihres Alters gelöscht werden.
+sidebar:
+  order: 5
+---
+
+Das Mod-Lokal-Repository bewahrt auf diesem Computer jede Version auf, die ein Mod jemals hatte. Es umfasst Steam-Workshop-Mods und den lokalen Ordner `Mods` des Spiels. Nutzen Sie es, um nachzusehen, was ein Update geändert hat, und um eine frühere Version zu finden, wenn ein Update einen Mod beschädigt.
+
+Es speichert und zeigt Versionen nur an. Das Spiel lädt immer, was jetzt im Mod-Ordner liegt, und SuperDucky wechselt nicht für Sie auf eine alte Version. Das Einzige, was eine gespeicherte Version wieder in den Mod-Ordner bringt, ist eine [dauerhafte Konfiguration](/de-DE/user-guide/load-order-and-profiles), und zwar nur beim Start.
+
+![Seite Mod-Lokal-Repository: archivierte Mods, eine Karte pro Mod](../../img/screenshots/user-guide/mod-local-repository-list-en-us/original.avif)
+
+## Wo Sie es finden
+
+- **Mod-Lokal-Repository** in der Navigationsleiste, nach **Mod-Verwaltung**. Jedes Spiel hat diesen Eintrag. Er ist erst verfügbar, wenn das Spiel die Einrichtung abgeschlossen hat.
+- Die Seite Einstellungen des Spiels enthält ebenfalls einen Block zum Mod-Lokal-Repository mit dem Schalter und einem Link zur Seite.
+
+## Standardmäßig aus
+
+Das Mod-Lokal-Repository wird pro Spiel eingestellt und ist standardmäßig aus. Solange es aus ist, archiviert SuperDucky nichts und führt keinen geplanten Vergleich aus.
+
+Ist es eingeschaltet:
+
+- vergleicht SuperDucky die Mods in einem Intervall und archiviert jede neue Version, die es findet. Das Standardintervall beträgt 60 Minuten; Sie können eine ganze Zahl von Minuten zwischen 5 und 1440 festlegen.
+- **Jetzt prüfen** führt sofort einen Vergleich durch. Solange der Schalter aus ist, steht „Jetzt prüfen“ nicht zur Verfügung, und die Seite bittet Sie, den Schalter zuerst einzuschalten.
+
+| Beschriftung in der App | Ort |
+|-------------------------|-----|
+| Verlauf der Versionen von Workshop- und lokalen Mods führen | Der Schalter in den Einstellungen |
+| Standardmäßig aus. Solange er aus ist, archiviert SuperDucky nichts und führt keine geplante Prüfung aus. | Hinweis unter dem Schalter |
+| Alle vergleichen nach | Text vor dem Feld für das Intervall |
+| Minuten (5 bis 1440) | Text nach dem Feld für das Intervall |
+| Jetzt prüfen | Schaltfläche in den Einstellungen und auf der Seite des Repositorys |
+
+## Seite des Repositorys
+
+- **Solange er aus ist:** Die Seite erklärt, was das Mod-Lokal-Repository ist, und bietet **Mod-Lokal-Repository einschalten** an. Zuvor archivierte Mods bleiben darunter lesbar, nur zum Lesen, mit dem Hinweis, dass solange er aus ist nichts Neues archiviert wird.
+- **Solange er an ist:** Die Seite zeigt die Summen, **Jetzt prüfen** und eine Zeile pro gespeichertem Mod. Öffnen Sie eine Zeile, um die Versionen dieses Mods zu sehen.
+
+![Versionsverlauf eines Mods: jede archivierte Version mit ihrem Fingerabdruck und der Version, die der Mod angibt](../../img/screenshots/user-guide/mod-local-repository-versions-en-us/original.avif)
+
+## Wie Versionen unterschieden werden
+
+- **Jede Version wird über ihren Inhalts-Fingerabdruck erkannt.** Ein Vergleich, der denselben Inhalt wieder findet, fügt keine Version hinzu.
+- **Die Zeit der Version ist der Zeitpunkt, zu dem SuperDucky sie archiviert hat**, in der Ortszeit. Es ist nicht das Datum, an dem der Autor den Mod veröffentlicht hat. Die vom Autor angegebene Versionsnummer wird nur als zweitrangiger Text angezeigt.
+- **Die Rückkehr zu einer archivierten Version nutzt sie wieder.** Kehrt ein Mod-Ordner zu einer Version zurück, die bereits gespeichert ist, verwendet SuperDucky die gespeicherte Kopie und speichert keine zweite.
+- **Aktueller Inhalt, der noch nicht archiviert ist, wird zuerst angezeigt, in einer eigenen Zeile:** „Steam aktuell, noch nicht archiviert“ oder „Aktuell im Ordner Mods, noch nicht archiviert“. Diese Zeile hat keine Zeitangabe.
+
+## Nie wegen ihres Alters gelöscht
+
+- Eine gespeicherte Version wird nicht entfernt, weil sie alt ist, lange nicht genutzt wurde oder seit einiger Zeit nicht mehr auf Steam zu sehen ist. Keine geplante Aufgabe löscht gespeicherte Versionen.
+- SuperDucky hat keine Aktion, die eine archivierte Version löscht.
+- Die Seite zeigt die Größe des Repositorys.
+
+## Grenzen
+
+- **Originale werden nur gelesen.** SuperDucky kopiert aus dem Steam-Ordner und dem lokalen Ordner `Mods` und verändert sie nie.
+- **Es nutzt das mitgelieferte Git.** Die Archivierung verwendet das Git, das mit SuperDucky ausgeliefert wird. Kann Git nicht laufen, pausiert das Repository: Nichts wird archiviert oder gelesen, und die Seite nennt den Grund.
+- **Ein beschädigtes Repository betrifft nur seinen Mod.** Lässt sich das Repository eines Mods nicht lesen, meldet die Seite das Problem nur für diesen Mod. Es wird so belassen und nicht repariert, neu aufgebaut oder gelöscht.
+- **Sie können keine alte Version zum Laden auswählen.** Es gibt noch keine Funktion „Zu dieser Version wechseln“.
+
+## Verwandte Seiten
+
+- [Ladereihenfolge und Konfigurationen](/de-DE/user-guide/load-order-and-profiles): wie eine dauerhafte Konfiguration gespeicherte Versionen beim Start nutzt.
+- [Spiel starten](/de-DE/user-guide/launching-the-game): die Prüfungen vor dem Start und wie Sie einen Start abbrechen.

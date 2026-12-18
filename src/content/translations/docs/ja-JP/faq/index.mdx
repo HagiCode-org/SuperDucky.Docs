@@ -1,0 +1,66 @@
+---
+title: FAQ
+description: SuperDucky のよくある質問。対応ゲーム、Mod が効かない場合、Steam が「ゲームは実行中」と表示する場合、Probably Stolen の機能承認、問題の報告先を説明します。
+sidebar:
+  order: 1
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## どのゲームとプラットフォームに対応していますか？
+
+Escape from Duckov、Probably Stolen、The Binding of Isaac です。SuperDucky は Microsoft Store と GitHub Releases で配布されており（最新版と過去のバージョンは GitHub にあります）、Windows 10 / 11 で動作します。[ダウンロードとインストール](/ja-JP/installation)を参照してください。
+
+## 異なるゲームの Mod は互いに影響しますか？
+
+いいえ。各ゲームには独自の Mod パス、プロファイル、グループ、キャッシュがあり、ユーザーデータフォルダーの `games/<game>/` に保存されます。ゲームを切り替えると、アプリ全体がそのゲームのデータに切り替わります。
+
+## Mod を有効にしましたが、ゲームで何も起きません
+
+次の順序で確認してください。手順の詳細は [Mod が読み込まれない](/ja-JP/faq/mod-not-loading)にあります。
+
+1. 変更の後に **変更を保存** をクリックしましたか？
+2. SuperDucky の **ゲームを起動** ボタンから起動しましたか？（Probably Stolen では、セーブはこの時点でのみ書き込まれます。）
+3. 「Mod 構成は正常です」のバナーに依存関係のエラーが表示されていませんか？
+4. [ゲームログ](/ja-JP/user-guide/logs)で Mod 名を検索してください。
+
+## ゲームの起動をクリックすると Steam が「ゲームは実行中」と表示します
+
+SuperDucky から起動するとき、SuperDucky は一時的に自身の Steam 接続を切断します。待機時間が短すぎると、接続がまだ解放されておらず、Steam はゲームが既に実行中だと判断します。「設定 → ゲームオプション」の **ゲーム起動待機時間** を長くしてください。目安の値は[設定](/ja-JP/user-guide/settings)にあります。
+
+## Probably Stolen が機能の承認を求めるのはなぜですか？
+
+承認ダイアログが表示されるのは、**新たに有効化された** Mod が機能を宣言している場合、または既に有効な Mod が、まだ承認していない機能を **追加** した場合だけです。各 Mod に個別のチェックボックスが必要で、「すべて承認」はなく、承認内容は記憶されません。キャンセルしても何も書き込まれません。[Probably Stolen](/ja-JP/user-guide/probably-stolen)を参照してください。
+
+## Probably Stolen が「実行中」と表示して、ゲームを閉じるように求めます
+
+ゲームの実行中は、SuperDucky がセーブを編集することはありません。ゲームを閉じてから、もう一度起動してください。ゲームを閉じているのにこの表示が出る場合は、プロセスの確認に失敗しており、SuperDucky は安全のためゲームが実行中だと判断しています。少し待つか、SuperDucky を再起動してから再試行してください。
+
+## Workshop の Mod が Mod 管理に表示されません
+
+**再読み込み** をクリックして再スキャンし、「設定 → ゲームオプション」の Steam Workshop フォルダーのパスが正しいか確認してください。購読したばかりの Mod は、Steam でダウンロードが完了している必要があります。
+
+## データはどこにあり、アップロードされますか？
+
+[テレメトリとプライバシー](/ja-JP/faq/data-and-privacy)を参照してください。
+
+## 起動を中止するとどうなりますか？
+
+中止は安全なタイミングでのみ反映され、中止が成功するとゲームは起動しません。既に書き込まれたセーブはそのまま残り、そのバックアップファイルが隣にあります。ゲームが Steam に引き渡された後の中止は、待機を止めるだけです。Steam がゲームを開く可能性は残ります。[ゲームの起動](/ja-JP/user-guide/launching-the-game)を参照してください。
+
+## Mod ローカルリポジトリは多くの容量を使いますか？自動で削除されますか？
+
+ページには使用中の **リポジトリのサイズ** が表示されます。SuperDucky は、期間を理由に保存済みのバージョンを削除することはなく、保存済みのバージョンを削除する操作もありません。[Mod ローカルリポジトリ](/ja-JP/user-guide/mod-local-repository)を参照してください。
+
+## インターフェースはどの言語に対応していますか？
+
+10 言語です。简体中文、繁體中文、English (US)、日本語、한국어、Deutsch、Français、Español、Português (Brasil)、Русский があります。言語は設定で変更でき、変更はすぐに反映されます。詳細は [設定](/ja-JP/user-guide/settings#表示言語)にあります。
+
+## 問題はどこに報告すればよいですか？
+
+[GitHub Issues](https://github.com/ducky7go/SuperDucky/issues) で Issue を作成してください。「設定 → デバッグツール」からエクスポートしたログを添付すると、原因を特定しやすくなります。
+
+<CardGrid>
+  <LinkCard title="Mod が読み込まれない" href="/ja-JP/faq/mod-not-loading" description="保存、起動、依存関係、ログまでの手順。" />
+  <LinkCard title="テレメトリとプライバシー" href="/ja-JP/faq/data-and-privacy" description="収集する内容、収集しない内容、データの保存場所。" />
+</CardGrid>

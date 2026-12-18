@@ -1,0 +1,51 @@
+---
+title: Spielprotokoll
+description: Das Spielprotokoll auf der Seite Protokollsystem live lesen, durchsuchen, automatisch scrollen, im Editor öffnen und erkennen, ob ein Mod geladen wurde.
+sidebar:
+  order: 8
+---
+
+Wenn ein Mod nicht wirkt, steckt der deutlichste Hinweis im Spielprotokoll. Die Seite Protokollsystem liest das Protokoll des aktuellen Spiels live in SuperDucky, sodass Sie die Protokolldatei nicht selbst suchen müssen.
+
+![Seite Protokollsystem mit Überwachung des Escape-from-Duckov-Protokolls und einer Ladezeile für jeden Mod](../../img/screenshots/user-guide/game-log-en-us/original.avif)
+
+## Verwendung
+
+1. Klicken Sie in der Navigationsleiste auf **Protokollsystem**.
+2. Klicken Sie auf **Überwachung starten**. Oben rechts erscheint eine Anzeige „Wird überwacht“, und neue Zeilen werden live angehängt.
+3. Klicken Sie auf **Überwachung beenden**, wenn Sie in Ruhe lesen möchten.
+
+Die Werkzeugleiste:
+
+| Schaltfläche | Funktion |
+|--------------|----------|
+| **Überwachung beenden** | Hält das Lesen neuer Protokollzeilen an |
+| **Leeren** | Leert die Anzeige der Seite |
+| **Editor** | Öffnet die Protokolldatei im Editor |
+| **Ordner** | Öffnet den Ordner, der das Protokoll enthält |
+| **Oben / Unten** | Springt zum Anfang oder Ende des Protokolls |
+| **Protokolle durchsuchen** | Zeigt nur die Zeilen, die ein Stichwort enthalten |
+| **Automatisch scrollen** | Hält die Ansicht auf der neuesten Zeile |
+
+Die Fußzeile zeigt den Überwachungsstatus, die Anzahl der angezeigten Zeilen (zum Beispiel `18 / 18`) und die Größe des Protokolls.
+
+## So lesen Sie es
+
+:::note
+Das Protokoll im Screenshot sind Demodaten, nicht das echte Ausgabeformat des Spiels. Ein echtes Protokoll hängt vom Spiel und von jedem Mod ab.
+:::
+
+Wenn Sie einen Mod prüfen, nutzen Sie das Protokoll so:
+
+- **Nach dem Namen des Mods suchen**: Geben Sie den Namen des Mods in das Suchfeld ein, um nur seine Zeilen mit der Zahl der Treffer zu sehen. Findet sich nichts, hat das Spiel den Mod wahrscheinlich nie gefunden. Gehen Sie zurück zur Mod-Verwaltung und prüfen Sie, ob er aktiviert und gespeichert ist.
+- **Die Reihenfolge prüfen**: Die Reihenfolge, in der die Mods ihr Laden protokollieren, ist die echte Ladereihenfolge, die Sie mit „Ergebnisse vorab ansehen“ vergleichen können.
+- **Nach Fehlern suchen**: Suchen Sie nach `error`, `exception` oder dem Namen des Mods. Der Fehler steht meist neben den Ladezeilen dieses Mods.
+- **Prüfen, ob es bis zum Ende kam**: Nach einem normalen Start wächst das Protokoll weiter. Ein Protokoll, das auf halbem Weg aufhört, bedeutet, dass ein Mod oder das Spiel selbst dort fehlgeschlagen ist.
+
+Die drei Spiele legen ihre Protokolle an unterschiedlichen Orten ab, und SuperDucky findet sie selbst. Ist die Seite leer, stellen Sie sicher, dass das Spiel einmal gestartet wurde und dass der Spieldatenpfad (Escape from Duckov), der Speicherordner (Probably Stolen) oder der Spieldatenordner (The Binding of Isaac) in den [Einstellungen](/de-DE/user-guide/settings) festgelegt ist.
+
+Das Protokoll von The Binding of Isaac liegt meist als `log.txt` in seinem Spieldatenordner. Dieser Ort wurde auf einem echten Rechner noch nicht geprüft; siehe [The Binding of Isaac](/de-DE/user-guide/isaac).
+
+## Das eigene Protokoll von SuperDucky
+
+Das Protokoll von SuperDucky ist vom Spielprotokoll getrennt. Unter „Einstellungen → Fehlersuchwerkzeuge“ legen Sie die Protokollstufe (DEBUG, INFO, WARN, ERROR) und die Rotation fest, öffnen den Protokollordner und **exportieren aktuelle Protokolle / alle Protokolle**. Fügen Sie ein exportiertes Protokoll bei, wenn Sie ein Problem melden.

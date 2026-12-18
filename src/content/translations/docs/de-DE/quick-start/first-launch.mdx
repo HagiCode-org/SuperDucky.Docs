@@ -1,0 +1,63 @@
+---
+title: Erster Start
+description: Lesen und akzeptieren Sie die Vereinbarungen einschließlich des Risikohinweises, bestehen Sie die Schnellprüfung, wählen Sie dann ein Spiel, erkennen Sie die Mod-Ordnerpfade oder legen Sie sie fest und schließen Sie die Einrichtung ab.
+sidebar:
+  order: 1
+---
+
+Wenn Sie SuperDucky zum ersten Mal öffnen, erscheint vor dem Einrichtungsassistenten für das Spiel die **Systemeinrichtung**. Die Systemeinrichtung gilt für alle Spiele und wird nur einmal durchgeführt: Sie wählen die Anzeigesprache, akzeptieren die Vereinbarungen und bestehen die Schnellprüfung. Der anschließende Assistent arbeitet jeweils mit einem Spiel: Sie wählen das Spiel und teilen der App mit, wo Ihre Mods liegen.
+
+## 1. Sprache wählen
+
+Wählen Sie auf dem Schritt „Anzeigesprache wählen“ die Oberflächensprache. SuperDucky unterstützt zehn Sprachen; die vollständige Liste finden Sie unter [Einstellungen](/de-DE/user-guide/settings#anzeigesprache). Sie können die Sprache später unter „Einstellungen → Grundeinstellungen“ ändern; die Änderung wirkt sofort.
+
+## 2. Vereinbarungen lesen und akzeptieren
+
+Es gibt sechs Vereinbarungen: Altersvoraussetzung, Hinweis zur Beta, Risikohinweis, Endbenutzer-Lizenzvereinbarung, Datenschutzerklärung und Datenerfassung.
+
+- Jede muss **besiegelt** werden, indem Sie ihre Schaltfläche gedrückt halten („Halten zum Besiegeln“), oder indem Sie die Leertaste oder die Eingabetaste gedrückt halten. Sobald eine Vereinbarung besiegelt ist, öffnet sich die nächste von selbst.
+- Lesen Sie jede Vereinbarung, bevor Sie sie besiegeln. Sie können ein Siegel bis zum Klick auf **Akzeptieren und weiter** zurücknehmen.
+- Wenn alle sechs besiegelt sind, meldet die Seite, dass sie bereit sind; klicken Sie dann auf **Akzeptieren und weiter**. Solange eine noch offen ist, zeigt die Seite „Akzeptieren Sie alle Vereinbarungen, um fortzufahren.“
+
+![Der Risikohinweis nach dem Besiegeln](../../img/screenshots/user-guide/first-run-disclosure-en-us/original.avif)
+
+## 3. Schnellprüfung bestehen
+
+Nach den Vereinbarungen folgt eine zehnteilige Schnellprüfung, die bestätigt, dass Sie die App verstanden haben.
+
+- Die ersten drei Fragen sind Additionen, bei denen beide Summanden und das Ergebnis zwischen 0 und 100 liegen. Die anderen sieben sind Multiple-Choice-Fragen zu SuperDucky.
+- Jede Frage hat vier Antwortmöglichkeiten, und die Reihenfolge der Optionen ändert sich jedes Mal, wenn die Frage gezeigt wird.
+- Eine falsche Antwort wird markiert, und die Frage bleibt stehen, bis Sie die richtige Option wählen.
+- Alle zehn müssen richtig beantwortet werden, bevor Sie fortfahren können. Haben Sie die Prüfung bestanden, erscheint sie nicht erneut, auch nicht, wenn Sie später ein anderes Spiel einrichten.
+
+![Eine Frage der Schnellprüfung: vier Optionen, oben die aktuelle Fragennummer](../../img/screenshots/user-guide/first-run-quiz-en-us/original.avif)
+
+## 4. Spiel wählen
+
+Der erste Schritt der „Spieleinrichtung“ ist **Spiel wählen**. Jedes Spiel wird einzeln eingerichtet, wählen Sie also nur das, das Sie nutzen. Ein bereits eingerichtetes Spiel ist mit „Eingerichtet“ markiert, die anderen mit „Noch nicht eingerichtet“. Sie können ein weiteres Spiel jederzeit später einrichten, wenn Sie es verwalten möchten.
+
+## 5. Pfade konfigurieren
+
+Der Schritt „Pfade konfigurieren“ fragt, wo Ihre Mods liegen:
+
+| Pfad | Bedeutung |
+|------|-----------|
+| **Lokaler Mod-Pfad** | Der Ordner mit Mods, die Sie von Hand installiert haben |
+| **Steam-Mod-Pfad** | Der Ordner, in den Steam Workshop-Mods herunterlädt |
+| **Spieldatenpfad / Speicherordner / Spieldatenordner** | Dient dazu, Ihre Mod-Konfiguration mit dem Spiel abzugleichen (heißt „Spieldatenpfad“ bei Escape from Duckov, „Speicherordner“ bei Probably Stolen und „Spieldatenordner“ bei The Binding of Isaac) |
+
+Am einfachsten ist **Pfade automatisch erkennen**. Ist das Spiel über Steam installiert, versucht SuperDucky, diese Ordner für Sie zu finden. Prüfen Sie danach, ob sie stimmen. Sie können auch auf das Ordnersymbol klicken, um zu suchen. Zum Fortfahren ist mindestens der lokale Mod-Pfad nötig. Die Seite Einstellungen nennt dieselben beiden Einträge „Lokaler Mod-Ordner“ und „Steam-Workshop-Ordner“.
+
+Die Standardorte für jedes Spiel:
+
+| Spiel | Lokale Mods | Spieldaten |
+|-------|-------------|------------|
+| Escape from Duckov | `Duckov_Data/Mods` im Spielordner | `%UserProfile%\AppData\LocalLow\TeamSoda\Duckov\` |
+| Probably Stolen | `Mods` im Spielordner, je ein Unterordner pro Mod mit einer `manifest.xml` darin | `%UserProfile%\AppData\LocalLow\Questing Goose Studio\Probably Stolen\` |
+| The Binding of Isaac | Der Ordner `mods` im Spielordner, je ein Unterordner pro Mod mit einer `metadata.xml` darin (ob das Spiel das unter Linux lädt, wurde noch nicht geprüft) | Linux: `~/.local/share/binding of isaac afterbirth+/`, die Kopien der Workshop-Mods liegen im Schwesterordner `binding of isaac afterbirth+ mods/`; Windows: `%UserProfile%\Documents\My Games\Binding of Isaac Repentance+\` (Windows; nicht auf einem echten Rechner geprüft) |
+
+## 6. Abschluss
+
+Die letzte Seite listet die wichtigsten Funktionen auf. Klicken Sie auf **Einrichtung abschließen und SuperDucky starten**, um zu beginnen. Die Pfade können Sie nach dem Assistenten jederzeit in den Einstellungen ändern.
+
+Weiter: [Die ersten Mods verwalten](/de-DE/quick-start/first-mods).

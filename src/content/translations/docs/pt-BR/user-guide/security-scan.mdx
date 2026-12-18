@@ -1,0 +1,89 @@
+---
+title: Verificação de segurança de mods
+description: Verificar os sinais de segurança de um mod no SuperDucky, ler as evidências estáticas, os trechos do ILSpy e a cobertura, saber quando verificar de novo, verificar todos os mods e entender o que um acerto de regra significa e o que não significa.
+sidebar:
+  order: 10
+---
+
+Antes de instalar ou manter um mod, a verificação de segurança mostra quais APIs sensíveis os seus assemblies chamam. A verificação roda no seu computador e também funciona sem internet quando os arquivos do mod estão locais. Ela se aplica a Escape from Duckov e Probably Stolen no Windows x64 e no Linux x64; o verificador, o runtime .NET e o ILSpy necessários já vêm com o aplicativo.
+
+O resultado de uma verificação é uma pista, não um veredito. Um acerto de regra só indica que o código do mod contém uma chamada a uma API que uma regra monitora. Ativar o mod ou não é decisão sua.
+
+## Verificar um mod
+
+1. Em **Gerenciamento de mods**, abra os detalhes de um mod instalado, ou em **Mercado de mods**, abra um item baixado da Oficina Steam.
+2. Abra a aba **Segurança** nos detalhes do mod e clique em **Verificar sinais de segurança**. Um item da Oficina precisa de uma cópia local antes de ser verificado.
+3. Enquanto a verificação estiver em andamento, você pode clicar em **Cancelar verificação**. Se a verificação falhar, clique em **Tentar verificar novamente**.
+
+A aba Segurança mostra no topo o texto de situação do mod. Ela tem três partes: a situação (texto e cor), os dados da comunidade Steam (data do primeiro envio, número de avaliações, assinaturas, visualizações, curtidas e motivos de risco) e a verificação local (o relatório e o botão **Verificar sinais de segurança**). Um mod local não tem dados da comunidade Steam, e um item da Oficina que não está instalado precisa de uma cópia local para ser verificado.
+
+As abas **Dependências** e **Local** não mostram dados de verificação ou de risco, para que as informações de segurança de uma dependência não sejam confundidas com as do mod atual.
+
+## Ler o relatório
+
+### Evidências estáticas e trechos do ILSpy
+
+O relatório começa pelas evidências extraídas dos assemblies. Cada acerto de regra mostra:
+
+- o assembly e o método
+- a API correspondente
+- o local no código (um deslocamento `IL_` ou uma posição nos metadados)
+
+Clique em **Ver trecho C# com o ILSpy** para ver no relatório o código descompilado daquele método, o que ajuda a entender em que contexto a chamada acontece. Se o trecho não puder ser gerado, o local original ainda permite encontrar o código.
+
+### Cobertura
+
+**Cobertura** mostra quantos assemblies foram realmente analisados. Expanda **Detalhes da verificação e impressões digitais SHA-256** para ver:
+
+- DLLs ausentes
+- pré-requisitos que ficam fora do escopo da verificação
+- referências que não puderam ser resolvidas
+- binários nativos não cobertos
+- declarações de capacidades (em Probably Stolen, o relatório lê os `<Capabilities>` do mesmo manifesto e mostra, para as correspondências confirmadas, se a capacidade correspondente está declarada; em Escape from Duckov esse item não está disponível)
+
+As evidências válidas dos assemblies analisados continuam aparecendo mesmo quando há lacunas. A mensagem **Nenhuma regra integrada teve correspondência no código analisado** descreve apenas o código analisado e as regras integradas desta versão. Ela não significa que o mod inteiro é seguro.
+
+O escopo muda de jogo para jogo: em Escape from Duckov, o `<name>.dll` da pasta raiz, em que `name` é o valor de `info.ini`; em Probably Stolen, as DLLs listadas em `<Assemblies>` no `manifest.xml`.
+
+### O que um acerto significa
+
+- **Um acerto indica**: o código analisado faz referência a uma API que uma regra monitora.
+- **Um acerto não indica**: que o mod é malicioso. Muitos mods legítimos também chamam essas APIs.
+- **O que fazer**: leia as evidências e o trecho do ILSpy, considere a finalidade e a origem do mod e então decida se vai ativá-lo.
+
+## Quando verificar de novo
+
+Depois de atualizar, substituir ou editar os arquivos de um mod, o relatório pode indicar que ele está **vencido** ou que não é possível verificar a cópia atual. Nesse caso, clique em **Verificar novamente** para gerar um relatório que corresponda aos arquivos atuais.
+
+Para conferir quais arquivos uma verificação cobriu, expanda **Detalhes da verificação e impressões digitais SHA-256**: ali você vê o instantâneo daquela verificação e a impressão digital de cada arquivo.
+
+## Verificar todos os mods
+
+O cabeçalho da página Gerenciamento de mods tem o botão **Scan all mods**, na mesma linha de **Refresh**. Ao clicar, abre-se a página **Segurança** e começa a verificação, na ordem da lista, de todos os mods instalados que podem ser verificados: mods locais e mods da Oficina que têm ID da Oficina. Mods do NuGet e itens da Oficina sem ID não entram. O progresso e o resumo aparecem na página **Segurança**.
+
+- **Mods ignorados**: um mod só é ignorado quando o relatório salvo está concluído e atual, ou seja, ainda corresponde aos arquivos atuais e às regras do verificador (sem alterações). Mods sem relatório, com relatório vencido ou não verificável, ou cuja verificação falhou ou foi cancelada são verificados de novo.
+- **Progresso**: durante a execução, o topo da página **Segurança** mostra uma barra de progresso, o nome do mod atual e a contagem de verificados, ignorados e com falha.
+- **Stop**: cancela a verificação em andamento e não inicia os mods que estavam na fila. O resumo indica em que ponto parou.
+- **Sair da página**: trocar de página não interrompe a verificação; ao voltar para a página **Segurança**, aparece o mesmo progresso.
+- **Trocar de jogo**: mudar o jogo ativo cancela a execução e não verifica os mods do novo jogo.
+- **Falha individual**: um mod com falha é apenas contado como falha, e a execução continua com o próximo mod. Se o próprio verificador não puder rodar (por exemplo, a plataforma não é compatível), a execução inteira termina cedo e o resumo informa o motivo.
+- **Botão desabilitado**: o botão fica desabilitado quando o verificador não está disponível, quando o jogo atual não tem suporte à verificação ou quando não há nenhum mod verificável; passe o mouse sobre ele para ver o motivo. Durante uma verificação, o botão continua clicável e, ao clicar, apenas abre a página **Segurança** para acompanhar a verificação em andamento.
+
+Enquanto uma verificação completa estiver em execução, a aba **Segurança** nos detalhes de um mod mostra apenas um aviso. Ela não inicia uma verificação individual nem cancela a verificação completa. Quando a execução termina, a aba volta a funcionar normalmente.
+
+## Página Segurança
+
+A página **Segurança** na barra lateral reúne, em um mesmo cartão para cada mod instalado, dois tipos de informação:
+
+- À esquerda: os dados da comunidade do cache local da Steam (data do primeiro envio, número de avaliações, assinaturas e nível de risco).
+- À direita: um resumo do seu próprio relatório de verificação (número de acertos de regras, gravidade, cobertura e data da verificação).
+
+A barra de situação no topo conta os mods em quatro grupos: **com acertos de regras**, **não verificados**, **requer atenção** e **sem acertos**. Clique em um item da legenda para filtrar. **Verificar todos os mods não verificados** verifica um a um os mods que não têm relatório, e você pode interromper a qualquer momento.
+
+Os relatórios salvos continuam podendo ser consultados em uma plataforma onde o verificador não está disponível.
+
+## Páginas relacionadas
+
+- Para baixar e atualizar mods, veja [Mercado de mods](/pt-BR/user-guide/marketplace).
+- Para conferir se um mod foi carregado, veja [Log do jogo](/pt-BR/user-guide/logs).
+- Para outras configurações do aplicativo, veja [Configurações](/pt-BR/user-guide/settings).

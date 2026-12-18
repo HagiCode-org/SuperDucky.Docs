@@ -1,0 +1,60 @@
+---
+title: Mercado de mods
+description: Explore, busque y suscríbase a mods del Steam Workshop en SuperDucky, compruebe dependencias e instale mods locales desde archivos ZIP en una carpeta.
+sidebar:
+  order: 7
+---
+
+El mercado es donde encuentra e instala mods nuevos. Tiene varias fuentes, cada una un **proveedor** entre el que cambia en la parte superior de la página.
+
+| Proveedor | Qué hace | Juegos |
+|-----------|----------|--------|
+| **Steam Workshop** | Explorar, buscar, suscribirse y darse de baja de mods del Workshop | Escape from Duckov, Probably Stolen, The Binding of Isaac |
+| **Carpeta local** | Instalar mods desde archivos ZIP en una carpeta | Los tres juegos |
+| **Fuente NuGet** | Obtener mods desde una fuente NuGet | Solo Escape from Duckov |
+
+:::note
+El proveedor Steam Workshop necesita que el cliente de Steam esté en ejecución. Si la página dice que no hay ninguna fuente de mods disponible, inicie Steam e inténtelo de nuevo.
+:::
+
+## Steam Workshop
+
+La página se abre en **Mods en tendencia**. Escriba una palabra clave, una etiqueta o un autor y haga clic en **Buscar** para ver resultados.
+
+- **Ordenar**: relevancia, actualizados recientemente, actualizados hace más tiempo, mejor valorados, peor valorados, más suscritos, menos suscritos, más descargados.
+- **Vista**: grande (con vistas previas y detalles), normal y mínima (una lista que muestra más por pantalla). Defina la vista predeterminada y el tamaño de página en "Configuración → Mercado de mods"; aún puede cambiarla temporalmente en la página.
+- **Tarjetas**: muestran autor, valoración, suscriptores y hora de actualización. **Ver detalles** abre las capturas, la descripción y las dependencias.
+
+### Suscribirse y dependencias
+
+- Haga clic en **Suscribirse** y Steam descarga el mod. Un mod suscrito muestra "Suscrito"; cuando existe una versión nueva muestra "Actualización disponible" y un botón **Actualizar**.
+- Haga clic en **Cancelar suscripción** para eliminar la suscripción.
+- El panel **Dependencias** de los detalles enumera cada dependencia como instalada, faltante o desconocida, y puede **suscribirse a todas las dependencias faltantes** a la vez. Las dependencias circulares se marcan.
+- Si un mod tiene muy pocos suscriptores o su autor está en su lista de bloqueados, se aplican los ajustes de "Seguridad de suscripciones" de abajo.
+
+Los mods suscritos se descargan en la carpeta del Workshop. Vuelva a Gestión de mods y haga clic en **Actualizar**, y aparecerán en "Sin grupo".
+
+### Seguridad de suscripciones
+
+En "Configuración → Mercado de mods → Ajustes del mercado de Steam":
+
+- **Mínimo de suscriptores**: los mods por debajo de este número desaparecen de las listas, las búsquedas y las tendencias; `0` lo desactiva. Los mods que ya tiene suscritos siempre permanecen visibles.
+- **Autores bloqueados**: introduzca un ID de Steam de 17 dígitos o un enlace `steamcommunity.com/profiles/`, y los mods de ese autor dejan de aparecer. No se aceptan enlaces de perfil personalizados (`/id/...`).
+- **Confirmar antes de suscribirse**: muestra el número de suscriptores y el historial del autor antes de iniciar una suscripción de Steam; aun así puede continuar.
+- **Actualización automática de mods de Steam**: detecta actualizaciones de sus mods suscritos e inicia la descarga; "Historial de actualizaciones" muestra el registro.
+
+## Carpeta local
+
+Cuando los mods llegan como archivos ZIP, use este proveedor para instalarlos en lote:
+
+1. Haga clic en **Elegir carpeta** y seleccione la carpeta que contiene los ZIP. **Cada ZIP es un mod**.
+2. La lista muestra el ID del mod, la versión y el nombre de archivo leídos de cada archivo. Un archivo sin un manifiesto válido muestra "No se puede instalar" con el motivo.
+3. Haga clic en **Instalar** junto a un archivo, o en **Instalar todos**.
+4. Cada resultado es "Instalado", "Reemplazado", "Omitido" o "Fallido", con un resumen abajo. Un conflicto con un mod existente muestra "Entra en conflicto con …".
+
+La identidad del mod del archivo se lee primero (`info.ini` para Escape from Duckov, `manifest.xml` para Probably Stolen, `metadata.xml` para The Binding of Isaac) y se vuelve a comprobar antes de colocar el mod; el mod termina en una carpeta con el nombre de su ID. Las instalaciones se rechazan mientras Probably Stolen o The Binding of Isaac estén en ejecución.
+
+## Solo Escape from Duckov: NuGet y BML
+
+- **Fuente NuGet**: puede activarse o desactivarse en "Configuración → Mercado de mods".
+- **Importación BML**: importe una configuración de BML desde la gestión de perfiles; véase [Orden de carga y perfiles](/es-ES/user-guide/load-order-and-profiles).

@@ -1,0 +1,79 @@
+---
+title: Mods y grupos
+description: Analice, filtre y active mods en SuperDucky, organícelos en grupos, use las acciones por lote y lea la comprobación de salud de dependencias.
+sidebar:
+  order: 2
+---
+
+Gestión de mods es la página principal de SuperDucky. Esta página explica cómo encontrar y activar mods, organizarlos en grupos y qué hace la comprobación de salud de dependencias.
+
+![Página Gestión de mods de Escape from Duckov con el grupo Combate seleccionado y tres mods activados](../../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
+
+## De dónde vienen los mods
+
+SuperDucky analiza dos lugares:
+
+- **Local**: mods que colocó a mano en la carpeta local de mods, o que instaló desde un ZIP a través del mercado.
+- **Steam Workshop**: mods a los que se suscribió, que Steam descargó en la carpeta del Workshop.
+
+Una insignia en cada tarjeta muestra el origen. Los mods recién detectados van al grupo predeterminado "Sin grupo". Haga clic en **Actualizar** en la esquina superior derecha para analizar de nuevo.
+
+Si la lista está vacía, normalmente las rutas aún no están configuradas. Haga clic en "Abrir configuración" en la página y revise las carpetas de mods en [Configuración](/es-ES/user-guide/settings).
+
+## Progreso del análisis
+
+Mientras SuperDucky analiza, la página muestra "Analizando mods..." y cuatro pasos: Leyendo la configuración, Analizando los mods instalados, Asignando mods a grupos y Preparando su lista. El paso actual aparece resaltado, y la página muestra "Paso N de 4".
+
+El análisis no informa de un porcentaje, así que el progreso sigue los pasos reales y no un porcentaje. Después de 3 segundos, la página muestra el tiempo transcurrido. Si el análisis sigue en marcha después de 10 segundos, indica "Las bibliotecas grandes de mods tardan más. No pasa nada; la lista aparece cuando termina el análisis."
+
+## Encontrar mods
+
+La barra de herramientas ofrece cuatro formas de reducir la lista:
+
+- **Origen**: solo mods locales o solo del Workshop.
+- **Estado**: solo mods activados o solo desactivados.
+- **Cuadro de búsqueda**: busque por nombre, autor o descripción; pulse `/` para enfocarlo.
+- **Vista**: vistas predeterminada, compacta y de una sola línea. La vista compacta o de una línea es más cómoda para explorar con muchos mods.
+
+Después de filtrar, **Activar filtrados** y **Desactivar filtrados** actúan solo sobre los mods que puede ver. Sin filtro, los mismos botones dicen **Activar todo** y **Desactivar todo**. Si los filtros ocultan todos los mods, la página lo indica y ofrece "Borrar búsqueda y filtros".
+
+## Grupos
+
+Los grupos mantienen juntos los mods relacionados, por ejemplo "Combate", "Interfaz" o "Ayudantes de tienda". Cada grupo tiene un color y un nombre, y el orden de los grupos también determina el orden de carga (véase [Orden de carga y perfiles](/es-ES/user-guide/load-order-and-profiles)).
+
+- **Nuevo**: haga clic en "Nuevo" encima de la lista de grupos e introduzca un nombre.
+- **Editar y eliminar**: seleccione un grupo y abra el menú "…" encima de la lista para "Editar" y "Eliminar". Al eliminar un grupo que contiene mods se pregunta a qué grupo moverlos.
+- **Reordenar grupos**: arrastre el asa a la izquierda de un grupo, o elija "Subir" o "Bajar" en el mismo menú "…".
+- **Grupo predeterminado**: "Sin grupo" recibe los mods recién analizados y no se puede eliminar.
+
+Para ver los mods de todos los grupos a la vez, use [Vista previa de resultados](/es-ES/user-guide/load-order-and-profiles).
+
+## Mover y ordenar mods
+
+- **Arrastre** el asa de una tarjeta para reordenarla dentro de su grupo o soltarla en otro grupo.
+- El menú de una tarjeta ofrece: activar/desactivar, subir, bajar, mover al inicio del grupo, mover al final del grupo, enviar a grupo, abrir carpeta y ver en Steam.
+- **Acciones por lote**: seleccione varias tarjetas y aparecerá una barra de acciones para activar, desactivar, mover a un grupo o mover al inicio o al final de un grupo. Pulse `Esc` para borrar la selección.
+
+Después de mover mods, la página indica "Tiene cambios sin guardar". Haga clic en **Guardar cambios** para aplicarlos.
+
+## Comprobación de salud de dependencias
+
+El banner superior muestra si la configuración actual está en buen estado. SuperDucky comprueba:
+
+| Comprobación | Significado |
+|--------------|-------------|
+| Existencia de la dependencia | Cada dependencia declarada está instalada |
+| Dependencia activada | Cada dependencia está activada |
+| Comprobación de orden | Una dependencia se carga antes del mod que la necesita |
+| Detección de ciclos | Los mods no dependen unos de otros en un bucle |
+| Nombres duplicados | Ningún par de mods activados comparte nombre |
+
+Cuando todo está bien, el banner es un "La configuración de mods está en buen estado" en verde. En caso contrario muestra el número de errores y advertencias, y **Ver informe** le permite:
+
+- **Activar** una dependencia que falta o está desactivada directamente, o usar **Suscribirse en Steam**;
+- **Localizar dependencia** o **Localizar mod** para encontrar los mods en la lista;
+- **Ignorar** un problema que sepa que es inofensivo, y **Restaurar** después.
+
+:::tip
+Los errores indican "corríjalos antes de guardar"; las advertencias pueden guardarse. Un error de dependencia puede impedir que el juego funcione correctamente, así que resuélvalos primero.
+:::

@@ -1,0 +1,49 @@
+---
+title: Mod wird nicht geladen
+description: Schritte, wenn ein Mod in SuperDucky aktiviert ist, im Spiel aber nichts bewirkt - Speichern, Startweg, Pfade, Abhängigkeiten, Konflikte und Protokolle.
+sidebar:
+  order: 10
+---
+
+Ermitteln Sie zuerst, welche Ebene versagt: SuperDucky sieht den Mod nicht, es sieht ihn, aber er ist nicht aktiviert, oder er wurde an das Spiel übergeben, und das Spiel hat ihn nicht geladen.
+
+## Schritt 1: Sieht SuperDucky den Mod?
+
+- Klicken Sie in der Mod-Verwaltung auf **Aktualisieren**.
+- Die Liste ist leer: Prüfen Sie den **Lokaler Mod-Ordner** und den **Steam-Workshop-Ordner** unter „Einstellungen → Spieloptionen“ oder verwenden Sie **Pfade automatisch erkennen**.
+- Nur ein Mod fehlt:
+  - Escape from Duckov: Der Ordner braucht eine `info.ini`.
+  - Probably Stolen: Der Ordner braucht eine `manifest.xml`, die `<Capabilities>` enthält. Ein Mod ohne `<Capabilities>` kann nicht aktiviert werden.
+  - The Binding of Isaac: Der Ordner braucht eine `metadata.xml`.
+- Zwei Mods von Probably Stolen zeigen beide einen Konflikt: Sie haben dieselbe `<ID>`. Entfernen Sie einen, dann kann der andere aktiviert werden.
+- Derselbe Mod von The Binding of Isaac im lokalen Ordner `mods` und im Workshop-Ordner zeigt einen Konflikt. Entfernen Sie eine der beiden Kopien.
+
+## Schritt 2: Haben Sie aktiviert und gespeichert?
+
+- Nach dem Aktivieren zeigt die Seite „Sie haben ungespeicherte Änderungen“. Klicken Sie auf **Änderungen speichern**.
+- Nutzen Sie „Ergebnisse vorab ansehen“, um zu bestätigen, dass der Mod in der endgültigen Ladeliste erscheint.
+
+## Schritt 3: Haben Sie auf die richtige Weise gestartet?
+
+- **Probably Stolen** schreibt seinen Speicherstand nur, wenn Sie auf **Spiel starten** von SuperDucky klicken. Ein Start aus Steam verwendet, was zuletzt geschrieben wurde.
+- **The Binding of Isaac** schreibt den Aktivierungszustand des Mods, wenn Sie Gruppen speichern, Konfigurationen wechseln oder das Spiel starten. Ein Start aus Steam verwendet den zuletzt geschriebenen Zustand.
+- Ein neu aktivierter Mod mit Fähigkeiten muss im Dialog angehakt und bestätigt werden. Brechen Sie den Dialog ab, wird nichts geschrieben.
+- Sehen Sie „läuft, schließen Sie zuerst das Spiel“, beenden Sie das Spiel und starten Sie erneut.
+
+## Schritt 4: Sind die Abhängigkeiten in Ordnung?
+
+Ist das Banner oben nicht „Mod-Konfiguration ist in Ordnung“, klicken Sie auf **Bericht anzeigen**:
+
+- fehlende Abhängigkeit: abonnieren oder installieren Sie sie;
+- Abhängigkeit nicht aktiviert: aktivieren Sie sie;
+- falsche Reihenfolge: verschieben Sie die Abhängigkeit vor den Mod, der sie benötigt;
+- zwei Mods mit demselben Namen aktiviert: behalten Sie nur einen.
+
+## Schritt 5: Das Spielprotokoll lesen
+
+Öffnen Sie das [Spielprotokoll](/de-DE/user-guide/logs), klicken Sie auf **Überwachung starten**, starten Sie das Spiel und suchen Sie nach dem Namen des Mods. Gar keine Zeilen bedeuten, dass das Spiel den Mod nicht gefunden hat (zurück zu Schritt 1). Zeilen mit Fehlern bedeuten, dass Sie sie zusammen mit dem exportierten Protokoll melden sollten.
+
+## Immer noch festgefahren
+
+- Stellen Sie unter „Einstellungen → Fehlersuchwerkzeuge“ die Protokollstufe auf DEBUG, reproduzieren Sie das Problem einmal und **exportieren Sie aktuelle Protokolle**.
+- Eröffnen Sie ein Issue auf [GitHub Issues](https://github.com/ducky7go/SuperDucky/issues) mit Angabe des Spiels, der Version von SuperDucky (unten in der Navigationsleiste), des Namens des Mods und dessen, was Sie getan haben.

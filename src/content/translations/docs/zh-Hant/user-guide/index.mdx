@@ -1,0 +1,51 @@
+---
+title: 介面總覽
+description: 認識 SuperDucky 介面——左側導覽列、目前遊戲切換器、主題，以及每個頁面的用途。
+sidebar:
+  order: 1
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+SuperDucky 的介面左側是導覽列，右側是頁面內容。本節會逐一介紹每個頁面；你可以直接跳到正在使用的那一頁。
+
+![深色主題下的模組管理頁面，包含導覽列、分組列表與模組卡片](../../img/screenshots/product/dark-theme-en-us/original.avif)
+
+## 導覽列
+
+由上到下：
+
+| 項目 | 功能 |
+|------|------|
+| **目前遊戲** | 切換你管理的遊戲。每款遊戲都有各自的模組、設定檔與設定，整個應用程式會隨切換而改變 |
+| **主題按鈕** | 在淺色與深色主題之間切換 |
+| **首頁** | 快速操作 |
+| **模組管理** | 分組、啟用、排序與預覽模組；請參見[模組與分組](/zh-Hant/user-guide/mods-and-groups) |
+| **模組本機儲存庫** | 保存每個模組出現過的所有版本，保存在這台電腦上；預設關閉，依遊戲個別開啟；請參見[模組本機儲存庫](/zh-Hant/user-guide/mod-local-repository) |
+| **模組市集** | 瀏覽並訂閱創意工坊模組，從資料夾安裝 ZIP 檔；請參見[模組市集](/zh-Hant/user-guide/marketplace) |
+| **存檔圖庫** | 遊戲內圖鑑的收集進度；僅限《逃离鸭科夫》 |
+| **日誌系統** | 即時遊戲日誌；請參見[遊戲日誌](/zh-Hant/user-guide/logs) |
+| **聊天** | 感謝與支持頁面，提供回饋與社群連結 |
+| **設定** | 路徑、語言、市集、除錯與隱私；請參見[設定](/zh-Hant/user-guide/settings) |
+
+導覽列底部顯示應用程式版本與 **啟動遊戲** 按鈕。點選導覽列邊緣的小箭頭，可將導覽列收合為僅顯示圖示。啟動遊戲時會開啟全螢幕進度頁面；請參見[啟動遊戲](/zh-Hant/user-guide/launching-the-game)。
+
+各遊戲的項目有所不同：《深空当铺》與《以撒的結合》沒有存檔圖庫，因此切換到這兩款遊戲時該項目會消失。
+
+## 存檔圖庫
+
+存檔圖庫（僅限《逃离鸭科夫》）顯示你在遊戲內的收集進度。你可以依標籤或稀有度篩選、搜尋，並將項目加入比較。圖庫資料來自遊戲端 SuperDucky.Connector 模組匯出的物品資訊。若頁面顯示「功能已停用」，請在「設定 → 圖庫設定 → 功能開關」中開啟。
+
+## 頁面指南
+
+<CardGrid>
+  <LinkCard title="模組與分組" href="/zh-Hant/user-guide/mods-and-groups" description="掃描、篩選、批次操作與相依項目健康檢查。" />
+  <LinkCard title="載入順序與設定檔" href="/zh-Hant/user-guide/load-order-and-profiles" description="重新排序、預覽結果、設定檔與還原歷史。" />
+  <LinkCard title="啟動遊戲" href="/zh-Hant/user-guide/launching-the-game" description="啟動進度頁面、中止啟動，以及啟動前的檢查。" />
+  <LinkCard title="模組本機儲存庫" href="/zh-Hant/user-guide/mod-local-repository" description="每個模組已保存的所有版本，以及為何不會因時間而刪除。" />
+  <LinkCard title="深空当铺" href="/zh-Hant/user-guide/probably-stolen" description="模組清單、能力核准與存檔備份。" />
+  <LinkCard title="以撒的結合" href="/zh-Hant/user-guide/isaac" description="模組資料夾、啟用與停用、沒有載入順序，以及已知限制。" />
+  <LinkCard title="模組市集" href="/zh-Hant/user-guide/marketplace" description="創意工坊訂閱與本機 ZIP 安裝。" />
+  <LinkCard title="遊戲日誌" href="/zh-Hant/user-guide/logs" description="使用日誌找出模組沒有載入的原因。" />
+  <LinkCard title="設定" href="/zh-Hant/user-guide/settings" description="路徑、啟動等待時間、語言與隱私。" />
+</CardGrid>

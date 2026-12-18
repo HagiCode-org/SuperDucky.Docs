@@ -1,0 +1,69 @@
+---
+title: Modo offline do Steam
+description: Use o SuperDucky sem o Steam. Saiba quais recursos do Steam ficam desativados, o que acontece na inicialização e como voltar a ficar online.
+sidebar:
+  order: 11
+---
+
+O SuperDucky pode funcionar sem o Steam. Esse é o modo offline. Offline, o SuperDucky não faz nenhuma solicitação ao Steam, por isso os recursos da Oficina Steam ficam desativados e o restante do aplicativo funciona como antes. Mods locais, perfis, a fonte de pasta local e a galeria de salvamentos não são afetados.
+
+## Duas configurações
+
+As duas configurações ficam em **Configurações → Mercado → Configurações do mercado Steam → Conexão com o Steam**.
+
+| Configuração | Padrão | O que faz |
+| --- | --- | --- |
+| **Permanecer offline permanentemente** | Desativada | O SuperDucky sempre inicia offline e não verifica se o Steam está em execução. Enquanto estiver ativada, passar para o modo online pelo aplicativo é recusado; desative a configuração antes. |
+| **Perguntar quando o Steam não estiver em execução** | Ativada | Se o Steam não estiver em execução na inicialização, o SuperDucky pergunta se deve usar o modo offline. Desativada, a pergunta é ignorada e o aplicativo inicia online. |
+
+Ativar **Permanecer offline permanentemente** tem efeito imediato, inclusive na sessão atual. Desativá-la salva a configuração; em seguida, o SuperDucky verifica se o Steam está em execução e fica online se estiver.
+
+## O que acontece na inicialização
+
+Na inicialização, o SuperDucky verifica as configurações salvas e se o Steam está em execução:
+
+| Permanecer offline permanentemente | Steam em execução | Perguntar quando o Steam não estiver em execução | Resultado |
+| --- | --- | --- | --- |
+| Ativada | (não verificado) | (não usado) | Offline, sem perguntar |
+| Desativada | Sim | (não usado) | Online, sem diálogo |
+| Desativada | Não | Ativada | Diálogo de inicialização |
+| Desativada | Não | Desativada | Offline nesta sessão |
+
+O diálogo de inicialização oferece:
+
+- **Abrir o Steam**: inicia o cliente Steam.
+- **Tentar detectar novamente**: verifica de novo. Se o Steam estiver em execução, o SuperDucky fica online e o diálogo fecha.
+- **Usar modo offline**: fica offline nesta sessão. Marque antes **Lembrar da minha escolha** para também ativar **Permanecer offline permanentemente**; assim, as próximas inicializações ficam offline sem perguntar.
+- **Fechar** (X, Esc ou clique fora do diálogo): mantém o SuperDucky online nesta sessão. O diálogo aparece novamente na próxima inicialização.
+
+## O que fica desativado offline
+
+Enquanto o SuperDucky estiver offline:
+
+- A Oficina Steam aparece como indisponível na lista de fontes do mercado e não pode ser selecionada. Se estava selecionada quando o modo offline começou, o mercado muda para a pasta local.
+- Assinar e cancelar a assinatura de mods da Oficina Steam é recusado, incluindo os botões de assinatura no diálogo de detalhes do mod, na árvore de dependências, no relatório de integridade e na verificação de dependências do iniciador.
+- Os botões **Ver no Steam** e os links para `steamcommunity.com`, `steampowered.com` ou endereços `steam:` ficam desativados.
+- A pesquisa e as tendências de mods da Oficina Steam não estão disponíveis. Detalhes de mods que já estão em cache continuam abrindo.
+- As atualizações automáticas de mods do Steam não entram em contato com o Steam.
+
+Um controle desativado mostra o motivo quando você passa o cursor sobre ele ou o seleciona.
+
+Os dados do Steam em cache continuam legíveis offline, inclusive entradas de cache expiradas.
+
+O diálogo de detalhes de um mod instalado usa esse cache para um mod da Oficina instalado em qualquer um dos dois jogos: quando o cache tem uma descrição, ela aparece em BBCode no lugar da descrição local; quando tem imagens, a primeira aparece na pré-visualização e o conjunto completo aparece como galeria acima da descrição. Sem dados em cache, o diálogo mostra a descrição e a imagem locais, como antes.
+
+## Voltar a ficar online
+
+Offline, o topo da página mostra **Modo offline: os recursos do Steam estão desativados** com o botão **Ficar online**. Ele verifica se o Steam está em execução:
+
+- Se o Steam estiver em execução, o SuperDucky fica online e os recursos do Steam ficam disponíveis.
+- Se o Steam não estiver em execução, o SuperDucky continua offline e informa isso. Inicie o cliente Steam e tente novamente.
+- Se **Permanecer offline permanentemente** estiver ativada, o SuperDucky continua offline e a mensagem orienta a desativar essa configuração primeiro nas configurações do mercado.
+
+Desativar **Permanecer offline permanentemente** nas configurações também verifica o Steam e fica online se ele estiver em execução.
+
+Para mais informações sobre o mercado, veja [Mercado de mods](/pt-BR/user-guide/marketplace).
+
+## Erros
+
+Solicitações ao Steam recusadas offline retornam o código de erro `errors.steam.offline`. O processo principal também verifica os endereços do Steam antes de abri-los, então um link que contorne a interface também é recusado.

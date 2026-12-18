@@ -1,0 +1,66 @@
+---
+title: Dépôt local des mods
+description: Avec le dépôt local des mods activé, SuperDucky conserve chaque version que chaque mod a eue. Cette page couvre l’interrupteur, Vérifier maintenant, l’historique des versions, la réutilisation des versions archivées et la raison pour laquelle les versions stockées ne sont jamais supprimées en raison de leur ancienneté.
+sidebar:
+  order: 5
+---
+
+Le dépôt local des mods conserve, sur cet ordinateur, chaque version que chaque mod a eue. Il couvre les mods du Steam Workshop et le dossier local `Mods` du jeu. Utilisez-le pour revenir sur ce qu’une mise à jour a changé, et pour retrouver une version antérieure lorsqu’une mise à jour casse un mod.
+
+Il se contente de stocker et d’afficher les versions. Le jeu charge toujours ce qui se trouve désormais dans le dossier des mods, et SuperDucky ne bascule pas automatiquement vers une ancienne version. Le seul élément qui remet une version stockée dans le dossier des mods est une [suite persistante](/fr-FR/user-guide/load-order-and-profiles), et uniquement au lancement.
+
+![Page Dépôt local des mods : mods archivés, une carte par mod](../../img/screenshots/user-guide/mod-local-repository-list-en-us/original.avif)
+
+## Où le trouver
+
+- **Dépôt local des mods** dans la barre de navigation, après **Gestion des mods**. Chaque jeu dispose de cette entrée. Elle n’est pas disponible tant que le jeu n’a pas terminé sa configuration.
+- La page Paramètres du jeu comporte également un bloc Dépôt local des mods avec l’interrupteur et un lien vers la page.
+
+## Désactivé par défaut
+
+Le dépôt local des mods se règle par jeu et est désactivé par défaut. Tant qu’il est désactivé, SuperDucky n’archive rien et n’exécute aucune comparaison planifiée.
+
+Lorsqu’il est activé :
+
+- SuperDucky compare les mods à intervalles réguliers et archive toute nouvelle version trouvée. L’intervalle par défaut est de 60 minutes ; vous pouvez définir un nombre entier de minutes entre 5 et 1440.
+- **Vérifier maintenant** lance immédiatement une comparaison. Lorsque l’interrupteur est désactivé, Vérifier maintenant n’est pas disponible, et la page vous demande d’abord d’activer l’interrupteur.
+
+| Libellé dans l’application | Emplacement |
+|----------------------------|-------------|
+| Conserver l’historique des versions des mods du Workshop et des mods locaux | L’interrupteur dans les Paramètres |
+| Désactivé par défaut. Tant qu’il est désactivé, SuperDucky n’archive rien et n’exécute aucune vérification planifiée. | Note sous l’interrupteur |
+| Comparer toutes les | Texte avant la case de l’intervalle |
+| minutes (5 à 1440) | Texte après la case de l’intervalle |
+| Vérifier maintenant | Bouton dans les Paramètres et sur la page du dépôt |
+
+## Page du dépôt
+
+- **Lorsqu’il est désactivé :** la page explique ce qu’est le dépôt local des mods et propose **Activer le dépôt local des mods**. Les mods archivés précédemment restent lisibles ci-dessous, en lecture seule, avec la mention que rien de nouveau n’est archivé tant qu’il est désactivé.
+- **Lorsqu’il est activé :** la page affiche les totaux, **Vérifier maintenant**, et une ligne par mod stocké. Ouvrez une ligne pour voir les versions de ce mod.
+
+![Historique des versions d’un mod : chaque version archivée avec son empreinte et la version déclarée par le mod](../../img/screenshots/user-guide/mod-local-repository-versions-en-us/original.avif)
+
+## Comment les versions sont distinguées
+
+- **Chaque version est identifiée par son empreinte de contenu.** Une comparaison qui retrouve le même contenu n’ajoute aucune version.
+- **L’heure de la version correspond au moment où SuperDucky l’a archivée**, en heure locale. Ce n’est pas la date de publication du mod par son auteur. Le numéro de version écrit par l’auteur n’est affiché qu’en texte secondaire.
+- **Revenir à une version archivée la réutilise.** Si un dossier de mod revient à une version déjà stockée, SuperDucky utilise la copie stockée et n’en enregistre pas une seconde.
+- **Le contenu actuel non encore archivé est affiché en premier, dans sa propre ligne :** « Steam actuel, pas encore archivé » ou « Actuel dans le dossier Mods, pas encore archivé ». Cette ligne n’a pas d’heure.
+
+## Jamais supprimées en raison de leur ancienneté
+
+- Une version stockée n’est pas retirée parce qu’elle est ancienne, qu’elle n’a pas été utilisée depuis longtemps ou qu’elle n’a pas été vue sur Steam depuis un moment. Aucune tâche planifiée ne supprime les versions stockées.
+- SuperDucky ne propose aucune action permettant de supprimer une version archivée.
+- La page affiche la taille du dépôt.
+
+## Limites
+
+- **Les originaux sont seulement lus.** SuperDucky copie depuis le dossier Steam et le dossier local `Mods` et ne les modifie jamais.
+- **Il utilise le Git intégré.** L’archivage utilise le Git livré avec SuperDucky. Si Git ne peut pas s’exécuter, le dépôt se met en pause : rien n’est archivé ni lu, et la page indique la raison.
+- **Un dépôt endommagé n’affecte que son mod.** Si le dépôt d’un mod ne peut pas être lu, la page signale le problème pour ce mod uniquement. Il est laissé en l’état et n’est ni réparé, ni reconstruit, ni supprimé.
+- **Vous ne pouvez pas choisir une ancienne version à charger.** Il n’existe pas encore de fonction « passer à cette version ».
+
+## Pages associées
+
+- [Ordre de chargement et suites](/fr-FR/user-guide/load-order-and-profiles) : comment une suite persistante utilise les versions stockées au lancement.
+- [Lancer le jeu](/fr-FR/user-guide/launching-the-game) : les vérifications avant le lancement et comment annuler un lancement.

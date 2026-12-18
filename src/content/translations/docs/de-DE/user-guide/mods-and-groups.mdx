@@ -1,0 +1,79 @@
+---
+title: Mods und Gruppen
+description: Mods in SuperDucky suchen, filtern und aktivieren, sie in Gruppen ordnen, Stapelaktionen verwenden und den Abhängigkeits-Gesundheitscheck lesen.
+sidebar:
+  order: 2
+---
+
+Die Mod-Verwaltung ist die Hauptseite von SuperDucky. Diese Seite erklärt, wie Sie Mods finden und aktivieren, sie in Gruppen ordnen und was der Abhängigkeits-Gesundheitscheck leistet.
+
+![Mod-Verwaltung für Escape from Duckov mit ausgewählter Gruppe „Kampf“ und drei aktivierten Mods](../../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
+
+## Woher die Mods stammen
+
+SuperDucky durchsucht zwei Orte:
+
+- **Lokal**: Mods, die Sie von Hand in den lokalen Mod-Ordner gelegt oder über den Mod-Markt aus einer ZIP-Datei installiert haben.
+- **Steam Workshop**: Mods, die Sie abonniert haben und die Steam in den Workshop-Ordner herunterlädt.
+
+Ein Kennzeichen auf jeder Karte zeigt die Quelle. Neu gefundene Mods landen in der Standardgruppe „Ohne Gruppe“. Klicken Sie oben rechts auf **Aktualisieren**, um erneut zu suchen.
+
+Ist die Liste leer, sind die Pfade meist noch nicht festgelegt. Klicken Sie auf der Seite auf „Einstellungen öffnen“ und prüfen Sie die Mod-Ordner in den [Einstellungen](/de-DE/user-guide/settings).
+
+## Fortschritt der Suche
+
+Während SuperDucky sucht, zeigt die Seite „Mods werden gesucht ...“ und vier Schritte: Einstellungen lesen, Installierte Mods suchen, Mods Gruppen zuordnen und Liste vorbereiten. Der aktuelle Schritt ist hervorgehoben, und die Seite zeigt „Schritt N von 4“.
+
+Die Suche meldet keinen Prozentwert, daher folgt der Fortschritt den echten Schritten und nicht einem Prozentwert. Nach 3 Sekunden zeigt die Seite die verstrichene Zeit. Läuft die Suche nach 10 Sekunden noch, heißt es: „Große Mod-Bibliotheken brauchen länger. Es ist nichts falsch; die Liste erscheint, wenn die Suche abgeschlossen ist.“
+
+## Mods finden
+
+Die Werkzeugleiste bietet vier Wege, die Liste einzugrenzen:
+
+- **Quelle**: nur lokale oder nur Workshop-Mods.
+- **Status**: nur aktivierte oder nur deaktivierte Mods.
+- **Suchfeld**: Suche nach Name, Autor oder Beschreibung; mit `/` fokussieren Sie es.
+- **Ansicht**: Standard-, Kompakt- und Einzeilenansicht. Bei vielen Mods lässt sich die Kompakt- oder Einzeilenansicht leichter durchblättern.
+
+Nach dem Filtern wirken **Gefilterte aktivieren** und **Gefilterte deaktivieren** nur auf die Mods, die Sie sehen. Ohne Filter heißen dieselben Schaltflächen **Alle aktivieren** und **Alle deaktivieren**. Blenden die Filter alle Mods aus, sagt die Seite das und bietet „Suche und Filter zurücksetzen“ an.
+
+## Gruppen
+
+Gruppen halten zusammengehörige Mods beisammen, zum Beispiel „Kampf“, „Oberfläche“ oder „Shop-Helfer“. Jede Gruppe hat eine Farbe und einen Namen. Die Reihenfolge der Gruppen bestimmt außerdem die Ladereihenfolge (siehe [Ladereihenfolge und Profile](/de-DE/user-guide/load-order-and-profiles)).
+
+- **Neu**: Klicken Sie oberhalb der Gruppenliste auf „Neu“ und geben Sie einen Namen ein.
+- **Bearbeiten und löschen**: Wählen Sie eine Gruppe aus und öffnen Sie das Menü „…“ über der Liste für „Bearbeiten“ und „Löschen“. Beim Löschen einer Gruppe mit Mods werden Sie gefragt, in welche Gruppe sie verschoben werden sollen.
+- **Gruppen umordnen**: Ziehen Sie den Griff links neben einer Gruppe oder wählen Sie „Nach oben“ oder „Nach unten“ im selben Menü „…“.
+- **Standardgruppe**: „Ohne Gruppe“ nimmt neu gefundene Mods auf und kann nicht gelöscht werden.
+
+Um die Mods aller Gruppen auf einmal zu sehen, nutzen Sie [Ergebnisse vorab ansehen](/de-DE/user-guide/load-order-and-profiles).
+
+## Mods verschieben und sortieren
+
+- **Ziehen** Sie den Griff auf einer Karte, um sie innerhalb ihrer Gruppe umzuordnen oder in eine andere Gruppe abzulegen.
+- Das Menü einer Karte bietet: aktivieren/deaktivieren, nach oben, nach unten, an den Anfang der Gruppe, ans Ende der Gruppe, in eine Gruppe senden, Ordner öffnen und auf Steam anzeigen.
+- **Stapelaktionen**: Wählen Sie mehrere Karten aus, dann erscheint eine Stapelleiste, um sie zu aktivieren, zu deaktivieren, in eine Gruppe zu verschieben oder an den Anfang oder das Ende einer Gruppe zu setzen. Mit `Esc` heben Sie die Auswahl auf.
+
+Nach dem Verschieben von Mods zeigt die Seite „Sie haben ungespeicherte Änderungen“. Klicken Sie auf **Änderungen speichern**, um sie zu übernehmen.
+
+## Abhängigkeits-Gesundheitscheck
+
+Das Banner oben zeigt, ob die aktuelle Konfiguration in Ordnung ist. SuperDucky prüft:
+
+| Prüfung | Bedeutung |
+|---------|-----------|
+| Vorhandensein der Abhängigkeit | Jede deklarierte Abhängigkeit ist installiert |
+| Aktivierung der Abhängigkeit | Jede Abhängigkeit ist aktiviert |
+| Reihenfolge | Eine Abhängigkeit lädt vor dem Mod, der sie benötigt |
+| Zykluserkennung | Mods hängen nicht in einer Schleife voneinander ab |
+| Doppelte Namen | Keine zwei aktivierten Mods haben denselben Namen |
+
+Ist alles in Ordnung, ist das Banner grün und zeigt „Mod-Konfiguration ist in Ordnung“. Andernfalls zeigt es die Zahl der Fehler und Warnungen, und **Bericht anzeigen** erlaubt Ihnen:
+
+- eine fehlende oder deaktivierte Abhängigkeit direkt zu **aktivieren** oder **Auf Steam abonnieren** zu nutzen;
+- **Abhängigkeit suchen** oder **Mod suchen** zu nutzen, um die Mods in der Liste zu finden;
+- ein Problem, das Sie für harmlos halten, zu **ignorieren** und es später wieder zu **wiederherzustellen**.
+
+:::tip
+Fehler lauten „vor dem Speichern beheben“; Warnungen dürfen gespeichert werden. Ein Abhängigkeitsfehler kann dazu führen, dass das Spiel nicht richtig funktioniert, daher sollten Sie diese zuerst beheben.
+:::

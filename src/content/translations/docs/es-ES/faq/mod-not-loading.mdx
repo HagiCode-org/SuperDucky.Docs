@@ -1,0 +1,49 @@
+---
+title: Mod que no se carga
+description: Pasos a seguir cuando un mod está activado en SuperDucky pero no hace nada en el juego: guardar, forma de iniciar, rutas, dependencias, conflictos y registros.
+sidebar:
+  order: 10
+---
+
+Primero determine en qué capa falla: SuperDucky no ve el mod, lo ve pero no está activado, o se entregó al juego y el juego no lo cargó.
+
+## Paso 1: ¿SuperDucky ve el mod?
+
+- Haga clic en **Actualizar** en Gestión de mods.
+- La lista está vacía: compruebe la **Carpeta de mods locales** y la **Carpeta del Steam Workshop** en "Configuración → Opciones del juego", o use **Detectar rutas automáticamente**.
+- Falta solo un mod:
+  - Escape from Duckov: la carpeta necesita un `info.ini`.
+  - Probably Stolen: la carpeta necesita un `manifest.xml` que contenga `<Capabilities>`. Un mod sin `<Capabilities>` no se puede activar.
+  - The Binding of Isaac: la carpeta necesita un `metadata.xml`.
+- Dos mods de Probably Stolen muestran conflicto: comparten el mismo `<ID>`. Elimine uno y el otro se podrá activar.
+- El mismo mod de The Binding of Isaac en la carpeta local `mods` y en la carpeta del Workshop muestra un conflicto. Elimine una de las dos copias.
+
+## Paso 2: ¿Activó y guardó?
+
+- Después de activar, la página indica "Tiene cambios sin guardar". Haga clic en **Guardar cambios**.
+- Use "Vista previa de resultados" para confirmar que el mod aparece en la lista final de carga.
+
+## Paso 3: ¿Inició de la forma correcta?
+
+- **Probably Stolen** escribe su partida solo cuando hace clic en **Iniciar juego** de SuperDucky. Iniciar desde Steam usa lo que se escribió por última vez.
+- **The Binding of Isaac** escribe el estado de activación de los mods cuando guarda grupos, cambia de suite o inicia el juego. Iniciar desde Steam usa el último estado escrito.
+- Un mod recién activado con capacidades debe marcarse y confirmarse en el cuadro. Cancelar el cuadro no escribe nada.
+- Si ve "en ejecución, cierre el juego primero", salga del juego e inicie de nuevo.
+
+## Paso 4: ¿Están sanas las dependencias?
+
+Si el banner superior no dice "La configuración de mods está en buen estado", haga clic en **Ver informe**:
+
+- dependencia faltante: suscríbase o instálela;
+- dependencia no activada: actívela;
+- orden incorrecto: mueva la dependencia antes del mod que la necesita;
+- dos mods con el mismo nombre activados: conserve solo uno.
+
+## Paso 5: Lea el registro del juego
+
+Abra el [Registro del juego](/es-ES/user-guide/logs), haga clic en **Iniciar monitorización**, inicie el juego y busque el nombre del mod. Si no aparece ninguna línea, el juego no encontró el mod (vuelva al paso 1); las líneas con errores indican que debe informarlos junto con el registro exportado.
+
+## Sigue atascado
+
+- Defina el nivel de registro en DEBUG en "Configuración → Herramientas de depuración", reproduzca el problema una vez y **exporte los registros recientes**.
+- Abra una incidencia en [GitHub Issues](https://github.com/ducky7go/SuperDucky/issues) indicando el juego, la versión de SuperDucky (abajo de la barra de navegación), el nombre del mod y lo que hizo.

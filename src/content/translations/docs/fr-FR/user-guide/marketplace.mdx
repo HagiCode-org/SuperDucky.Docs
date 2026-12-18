@@ -1,0 +1,60 @@
+---
+title: Marché des mods
+description: Parcourir, rechercher et s’abonner aux mods du Steam Workshop dans SuperDucky, vérifier les dépendances et installer des mods locaux depuis des archives ZIP placées dans un dossier.
+sidebar:
+  order: 7
+---
+
+Le marché est l’endroit où vous trouvez et installez de nouveaux mods. Il comporte plusieurs sources, chacune étant un **fournisseur** entre lequel vous basculez en haut de la page.
+
+| Fournisseur | Ce qu’il fait | Jeux |
+|-------------|---------------|------|
+| **Steam Workshop** | Parcourir, rechercher, s’abonner et se désabonner des mods du Workshop | Escape from Duckov, Probably Stolen, The Binding of Isaac |
+| **Dossier local** | Installer des mods depuis des archives ZIP placées dans un dossier | Les trois jeux |
+| **Flux NuGet** | Obtenir des mods depuis un flux NuGet | Escape from Duckov uniquement |
+
+:::note
+Le fournisseur Steam Workshop nécessite que le client Steam soit lancé. Si la page indique qu’aucune source de mods n’est disponible, démarrez Steam puis réessayez.
+:::
+
+## Steam Workshop
+
+La page s’ouvre sur **Mods populaires**. Saisissez un mot-clé, une étiquette ou un auteur, puis cliquez sur **Rechercher** pour afficher les résultats.
+
+- **Tri** : pertinence, mises à jour récentes, mises à jour les plus anciennes, mieux notés, moins bien notés, plus d’abonnés, moins d’abonnés, plus téléchargés.
+- **Affichage** : grand (avec aperçus et détails), normal et minimal (une liste qui affiche davantage de mods à l’écran). Définissez l’affichage par défaut et la taille de page dans « Paramètres → Marché des mods » ; vous pouvez toujours changer temporairement d’affichage sur la page.
+- **Cartes** : affichent l’auteur, la note, le nombre d’abonnés et la date de mise à jour. **Voir les détails** ouvre les captures d’écran, la description et les dépendances.
+
+### Abonnement et dépendances
+
+- Cliquez sur **S’abonner** et Steam télécharge le mod. Un mod auquel vous êtes abonné affiche « Abonné » ; lorsqu’une nouvelle version existe, il affiche « Mise à jour disponible » et un bouton **Mettre à jour**.
+- Cliquez sur **Se désabonner** pour supprimer l’abonnement.
+- Le panneau **Dépendances** des détails liste chaque dépendance comme installée, manquante ou inconnue, et permet de **s’abonner à toutes les dépendances manquantes** en une fois. Les dépendances circulaires sont signalées.
+- Si un mod a très peu d’abonnés ou si son auteur figure dans votre liste de blocage, les paramètres « Sécurité des abonnements » ci-dessous s’appliquent.
+
+Les mods auxquels vous êtes abonné sont téléchargés dans le dossier Workshop. Revenez à Gestion des mods et cliquez sur **Actualiser** : ils apparaissent dans « Sans groupe ».
+
+### Sécurité des abonnements
+
+Sous « Paramètres → Marché des mods → Paramètres du marché Steam » :
+
+- **Nombre minimal d’abonnés** : les mods en dessous de ce nombre disparaissent des listes, des recherches et des mods populaires ; `0` désactive ce filtre. Les mods auxquels vous êtes déjà abonné restent toujours visibles.
+- **Auteurs bloqués** : saisissez un identifiant Steam à 17 chiffres ou un lien `steamcommunity.com/profiles/`, et les mods de cet auteur cessent d’apparaître. Les liens de profil personnalisés (`/id/...`) ne sont pas acceptés.
+- **Confirmer avant de s’abonner** : affiche le nombre d’abonnés et l’historique de l’auteur avant le début d’un abonnement Steam ; vous pouvez toujours continuer.
+- **Mise à jour automatique des mods Steam** : détecte les mises à jour de vos mods auxquels vous êtes abonné et lance le téléchargement ; « Historique des mises à jour » en conserve la trace.
+
+## Dossier local
+
+Lorsque les mods se présentent sous forme d’archives ZIP, utilisez ce fournisseur pour les installer en lot :
+
+1. Cliquez sur **Choisir le dossier** et sélectionnez le dossier qui contient les ZIP. **Chaque ZIP correspond à un mod**.
+2. La liste affiche l’identifiant du mod, la version et le nom de fichier lus dans chaque archive. Une archive sans manifeste valide affiche « Installation impossible » avec la raison.
+3. Cliquez sur **Installer** pour une archive, ou sur **Tout installer**.
+4. Chaque résultat est « Installé », « Remplacé », « Ignoré » ou « Échec », avec un récapitulatif en bas de page. Un conflit avec un mod existant affiche « En conflit avec … ».
+
+L’identité du mod dans l’archive est lue en premier (`info.ini` pour Escape from Duckov, `manifest.xml` pour Probably Stolen, `metadata.xml` pour The Binding of Isaac) puis vérifiée à nouveau avant que le mod ne soit placé ; le mod se retrouve dans un dossier portant le nom de son identifiant. Les installations sont refusées pendant que Probably Stolen ou The Binding of Isaac est en cours d’exécution.
+
+## Escape from Duckov uniquement : NuGet et BML
+
+- **Flux NuGet** : peut être activé ou désactivé dans « Paramètres → Marché des mods ».
+- **Import BML** : importez une configuration BML depuis la gestion des profils ; voir [Ordre de chargement et profils](/fr-FR/user-guide/load-order-and-profiles).

@@ -1,0 +1,78 @@
+---
+title: Orden de carga y perfiles
+description: Cómo SuperDucky ordena los mods, cómo comprobar el orden final con Vista previa de resultados, cómo guardar y cambiar configuraciones con perfiles y cómo restaurar desde el historial.
+sidebar:
+  order: 3
+---
+
+El orden de carga de los mods puede cambiar su comportamiento. Esta página explica cómo se calcula el orden, cómo previsualizarlo y cómo mantener varias configuraciones como perfiles.
+
+:::note
+The Binding of Isaac no tiene orden de carga. Sus mods solo se activan o desactivan. Los grupos y perfiles funcionan como de costumbre, pero Vista previa de resultados, la ordenación dentro de un grupo y "Mover al inicio / final" no aparecen para él. Véase [The Binding of Isaac](/es-ES/user-guide/isaac).
+:::
+
+## Cómo se construye el orden
+
+Disponga los grupos de arriba abajo, y dentro de cada grupo las tarjetas de primera a última. Esa larga secuencia es el orden de carga, y los mods anteriores se cargan primero. Así:
+
+- mover un **grupo** mueve todos los mods que contiene;
+- reordenar **dentro** de un grupo afecta solo a los mods de ese grupo;
+- solo los mods **activados** participan en la carga.
+
+## Vista previa de resultados
+
+Haga clic en **Vista previa de resultados** en la esquina superior derecha de Gestión de mods. Todos los grupos se combinan en una sola lista, con cada tarjeta teñida del color de su grupo, para que pueda confirmar el orden final antes de iniciar el juego.
+
+![Vista previa de resultados con todos los grupos combinados y las tarjetas coloreadas por grupo](../../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
+
+Activar todo, Desactivar todo y la ordenación por arrastre no están disponibles en la vista previa; haga clic de nuevo en **Vista previa de resultados** para volver. Si no hay nada activado, la vista previa le pide que active algunos mods primero.
+
+## Perfiles
+
+Un **perfil** es una configuración completa de mods: qué grupos existen, qué mods están activados y en qué orden. Mantenga perfiles distintos para estilos de juego distintos, por ejemplo "Diario" y "Pruebas", y cambie cuando quiera.
+
+El desplegable "Perfil:" en la parte superior muestra el perfil actual. Haga clic en él para abrir **Gestión de perfiles**:
+
+| Acción | Qué hace |
+|--------|----------|
+| **Nuevo** | Crea un perfil. Elija "Crear un perfil en blanco" o "Copiar de" uno existente |
+| **Renombrar** | Cambia el nombre visible |
+| **Cambiar a** | Hace actual el perfil seleccionado (la marca "Activo" pasa a él) |
+| **Eliminar** | Elimina un perfil. Debe quedar al menos un perfil, y el perfil activo no se puede eliminar |
+| **Importar BML** | Solo Escape from Duckov: importa grupos y estado de activación desde el `ModGroupConfig.json` de BML como nuevo perfil |
+
+Cada juego tiene sus propios perfiles, así que nunca se afectan entre sí.
+
+## Guía de suites
+
+En **Gestión de perfiles**, elija una suite y el área principal muestra la **Guía de suites**. Tiene tres pestañas. Cada pestaña es una breve animación que puede reproducir y pausar, generada a partir de los datos propios de la suite seleccionada (incluye nombres de ejemplo). Debajo de cada pestaña está el control real de ese ajuste.
+
+| Pestaña | Qué explica |
+|---------|-------------|
+| Qué es una suite | Una suite recuerda qué mods están activados y su orden de carga. Cambiar de suite reemplaza toda la lista; los archivos de los mods nunca se mueven. |
+| Persistencia | Con ella activada, antes de cada inicio SuperDucky compara los mods de la suite y restaura los que difieran de sus versiones registradas. Requiere tener antes activado el [Repositorio local de mods](/es-ES/user-guide/mod-local-repository). |
+| Vinculación con partida | Una suite puede indicar a qué partida pertenece. La vinculación es solo una nota; SuperDucky nunca copia, cambia ni reescribe una partida. |
+
+![Pestaña “¿Qué es una suite?” de la guía de suites: una suite es una lista de mods y un orden de carga](../../img/screenshots/user-guide/suite-guide-en-us/original.avif)
+
+Cómo funciona la persistencia:
+
+- Cuando activa la persistencia, el contenido actual de cada mod se guarda primero en el Repositorio local de mods. Un mod sin carpeta o sin identidad legible se omite, y el aviso lo indica.
+- Antes de cada inicio los mods se comparan de nuevo. Si un mod no se puede devolver a su versión registrada, el inicio se rechaza y usted elige **Reparar e iniciar**, **Iniciar de todos modos** o **Cancelar**.
+- Desactivar la persistencia siempre es posible, sin ninguna otra condición.
+
+## Restaurar historial
+
+Cada vez que guarda un perfil, SuperDucky conserva una versión en el historial. Haga clic en **Restaurar historial** en la parte superior para ver la hora, el número de grupos, de mods y de mods activados de cada versión.
+
+Elija una versión y haga clic en **Restaurar**. Solo se carga en el editor, así que puede comprobarla y luego hacer clic en **Guardar cambios**. Si no le gusta, no guarde; la configuración guardada permanece intacta.
+
+## Qué ocurre al guardar
+
+"Guardar cambios" escribe el perfil actual en los datos propios de SuperDucky. Cómo llega al juego depende del juego:
+
+- **Escape from Duckov**: al guardar también se sincroniza la configuración de mods con la carpeta de datos del juego.
+- **Probably Stolen**: guardar grupos y cambiar de perfil **no** escribe la partida del juego. La escritura se produce cuando **inicia el juego**; véase [Probably Stolen](/es-ES/user-guide/probably-stolen).
+- **The Binding of Isaac**: no tiene orden de carga. Guardar grupos y cambiar de perfil escribe el estado de activación de los mods (`disable.it`); véase [The Binding of Isaac](/es-ES/user-guide/isaac).
+
+En ambos casos, **Iniciar juego** abajo a la izquierda sincroniza primero y luego inicia el juego mediante Steam. La página de progreso que se muestra durante un inicio, y cómo cancelarlo, se describen en [Iniciar el juego](/es-ES/user-guide/launching-the-game).

@@ -1,0 +1,84 @@
+---
+title: Configurações
+description: A página de Configurações do SuperDucky - configurações básicas, opções do jogo e tempo de espera para iniciar, assistente de instalação, mercado de mods, ferramentas de depuração, central de segurança e galeria de saves.
+sidebar:
+  order: 9
+---
+
+Clique em **Configurações** na barra de navegação. As categorias ficam à esquerda e suas opções à direita. Depois de uma alteração, acompanhe o estado de salvamento na página (salvando, salvo ou falhou).
+
+## Básico
+
+- **Idioma de exibição**: o idioma de todo o app. Há dez idiomas, listados em [Idioma de exibição](#idioma-de-exibição) abaixo. Ele se aplica imediatamente e permanece após reiniciar.
+- **Local de configuração e dados**: mostra o arquivo de configuração e a pasta de dados em uso, útil para backups e solução de problemas.
+- **Privacidade e telemetria**: visualize e controle a coleta de dados; veja [Telemetria e privacidade](/pt-BR/faq/data-and-privacy).
+
+## Idioma de exibição
+
+O SuperDucky oferece suporte aos dez idiomas de interface abaixo. Você pode escolher um na etapa "Escolher idioma de exibição" do primeiro lançamento e aqui, nas Configurações. O app inteiro troca de uma só vez.
+
+| Idioma da interface | Código |
+|---------------------|--------|
+| 简体中文 | zh-CN |
+| 繁體中文 | zh-Hant |
+| English (US) | en-US |
+| 日本語 | ja-JP |
+| 한국어 | ko-KR |
+| Deutsch | de-DE |
+| Français | fr-FR |
+| Español | es-ES |
+| Português (Brasil) | pt-BR |
+| Русский | ru-RU |
+
+![O seletor de idioma de exibição nas Configurações, listando os dez idiomas](../../img/screenshots/user-guide/settings-language-en-us/original.avif)
+
+## Opções do jogo
+
+Esta página trata do **jogo atual**; ao trocar de jogo, ela mostra as configurações desse jogo.
+
+- **Detectar caminhos automaticamente**: deixa o SuperDucky encontrar as pastas do jogo. Confira o resultado depois.
+- **Repositório Local de Mods**: ativa ou desativa o Repositório Local de Mods, define o intervalo de comparação e executa Verificar agora. Veja [Repositório Local de Mods](/pt-BR/user-guide/mod-local-repository).
+- **Pasta de mods locais**: a pasta com os mods que você instalou manualmente.
+- **Pasta da Oficina Steam**: onde o Steam baixa os mods da Oficina.
+- **Caminho dos dados do jogo** (Escape from Duckov) / **Pasta de saves** (Probably Stolen) / **Pasta de dados do jogo** (The Binding of Isaac): usado para sincronizar a configuração de mods com o jogo.
+- **Tempo de espera para iniciar o jogo**: ao iniciar o jogo, o SuperDucky desliga brevemente a própria conexão com o Steam para não entrar em conflito com o jogo, e a liga novamente depois. Este é o número de segundos que ele espera antes de fazer isso.
+
+### Definindo o tempo de espera para iniciar
+
+Certifique-se de que **o jogo tenha iniciado completamente dentro desse tempo** após você clicar em iniciar. Se a espera for curta demais, a conexão com o Steam ainda está retida pelo SuperDucky, e o Steam diz "o jogo está em execução" e se recusa a iniciá-lo. Valores de referência:
+
+| Ambiente | Sugestão |
+|----------|----------|
+| SSD, boa rede | 5–15 segundos |
+| Disco rígido, rede média | 20–30 segundos |
+| Rede lenta ou PC de baixo desempenho | 30–45 segundos |
+| Rede ruim | 45–60 segundos |
+
+## Assistente de instalação
+
+Você pode **redefinir o estado do assistente** para que o assistente de configuração apareça novamente na próxima vez. A redefinição se aplica somente ao jogo atual, que precisa ser configurado novamente antes de ser usado.
+
+O idioma de exibição e os acordos do primeiro lançamento não pertencem a um único jogo, então uma redefinição não os traz de volta. Uma verificação rápida que você já passou também não é pedida novamente após uma redefinição. Veja [Primeiro lançamento](/pt-BR/quick-start/first-launch).
+
+## Mercado de mods
+
+- **Modo de visualização padrão**: grande, normal ou mínimo.
+- **Tamanho da página**: automático ou um número fixo.
+- **Configurações do mercado Steam**: atualização automática, histórico de atualizações, tempo de cache e segurança das assinaturas; veja [Mercado de mods](/pt-BR/user-guide/marketplace).
+- **Configurações do mercado NuGet**: ativa ou desativa o feed NuGet (somente Escape from Duckov).
+
+## Ferramentas de depuração
+
+Defina o nível do log (DEBUG, INFO, WARN, ERROR), a rotação dos arquivos de log e quantos arquivos manter, abra a pasta de logs e exporte logs. Veja [Log do jogo](/pt-BR/user-guide/logs).
+
+## Central de segurança
+
+Quando você clica em um link externo no app, o SuperDucky primeiro mostra uma caixa de confirmação. Marque "Não mostrar novamente para links desse tipo" para adicionar o domínio a **Domínios confiáveis**, cujos links então abrem diretamente. Aqui você pode revisar e remover domínios confiáveis, ou limpar todos.
+
+## Galeria de saves
+
+Exibida somente para Escape from Duckov. Contém a chave de recurso da galeria e a ordenação das propriedades de comparação.
+
+## Relatando problemas
+
+Para problemas ou sugestões, abra uma issue no [GitHub Issues](https://github.com/ducky7go/SuperDucky/issues). A página Chat tem as informações do grupo da comunidade.

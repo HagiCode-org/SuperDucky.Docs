@@ -1,0 +1,152 @@
+---
+title: Visão geral do SuperDucky
+description: O SuperDucky é um gerenciador de mods para jogos de PC. Mantenha dezenas de mods sob controle, salve cada versão de cada mod, arraste para definir e visualizar a ordem de carregamento, troque conjuntos completos com perfis e gerencie as assinaturas e dependências da Oficina Steam. Ele oferece suporte a Escape from Duckov, Probably Stolen e The Binding of Isaac.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+O SuperDucky (nome em chinês “超级丫丫”) é um gerenciador de mods para jogos de PC. Um ou dois mods são fáceis de instalar manualmente. Com dezenas deles, fica difícil encontrá-los, a ordem de carregamento sai do lugar, uma atualização quebra algo e trocar para outro estilo de jogo pode virar uma bagunça. O SuperDucky reúne tudo isso em um só lugar.
+
+## Perguntas que esta página responde
+
+1. [Com dezenas de mods instalados, como manter a ordem?](#com-dezenas-de-mods-instalados-como-manter-a-ordem)
+2. [Uma atualização quebrou um mod. Posso ver o que mudou e recuperar a versão antiga?](#uma-atualização-quebrou-um-mod-posso-ver-o-que-mudou-e-recuperar-a-versão-antiga)
+3. [Como a ordem de carregamento é definida e posso conferi-la antes de iniciar?](#como-a-ordem-de-carregamento-é-definida-e-posso-conferi-la-antes-de-iniciar)
+4. [Como troco um conjunto inteiro de mods com um clique para outro estilo de jogo?](#como-troco-um-conjunto-inteiro-de-mods-com-um-clique-para-outro-estilo-de-jogo)
+5. [Como assino, cancelo a assinatura e atualizo mods da Oficina?](#como-assino-cancelo-a-assinatura-e-atualizo-mods-da-oficina)
+6. [Uma dependência está faltando ou na ordem errada. Como encontrar e corrigir?](#uma-dependência-está-faltando-ou-na-ordem-errada-como-encontrar-e-corrigir)
+7. [Um mod não está funcionando. Onde exatamente ele trava?](#um-mod-não-está-funcionando-onde-exatamente-ele-trava)
+
+As quatro primeiras são o núcleo do SuperDucky: gerenciamento de mods, o Repositório Local de Mods, a ordenação de mods e o gerenciamento de perfis. As três últimas são recursos de apoio.
+
+## Com dezenas de mods instalados, como manter a ordem?
+
+**Resposta: gerencie tudo na página Gerenciamento de Mods e reúna os mods em grupos.**
+
+![Página de Gerenciamento de Mods do SuperDucky, com a lista de grupos à esquerda e os cartões de mods ativados à direita](../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
+
+- **Uma lista para todas as origens**: o SuperDucky verifica a pasta local de Mods e a pasta da Oficina Steam, e cada mod aparece na mesma lista, com a origem indicada no cartão. Os mods recém-encontrados vão primeiro para "Sem grupo", para que nunca entrem na sua configuração sem você perceber.
+- **Encontre rapidamente**: filtre por origem (local / Oficina) e status (ativado / desativado), pesquise por nome, autor ou descrição (pressione `/` para focar a caixa de pesquisa) e escolha a visualização padrão, compacta ou de linha única.
+- **Aja sobre um lote de uma vez**: depois de filtrar, "Ativar filtrados" ou "Desativar filtrados" afeta apenas os mods visíveis; selecione vários cartões para ativar, desativar, mover para um grupo ou enviar para o início ou o fim de um grupo, tudo junto.
+- **Organize com grupos**: "Combate", "Interface", "Ajudantes da loja" e assim por diante. Cada grupo tem seu próprio nome e cor, e criar, editar, excluir e reordenar tudo acontece na lista de grupos. Ao excluir um grupo que contém mods, o SuperDucky pergunta para onde eles devem ir, para que nada se perca.
+- **Mudanças sob controle**: depois de mover um mod ou ativá-lo, a página mostra "Você tem alterações não salvas", e nada entra em vigor até você clicar em "Salvar alterações".
+
+Veja [Mods e grupos](/pt-BR/user-guide/mods-and-groups).
+
+## Uma atualização quebrou um mod. Posso ver o que mudou e recuperar a versão antiga?
+
+**Resposta: ative o Repositório Local de Mods. O SuperDucky guarda cada versão que cada mod já teve.**
+
+![Página do Repositório Local de Mods: mods arquivados, um cartão por mod](../img/screenshots/user-guide/mod-local-repository-list-en-us/original.avif)
+
+- **Arquivamento automático**: as origens são a Oficina Steam e a pasta `Mods` local do jogo. O SuperDucky compara os mods em intervalos (60 minutos por padrão, de 5 a 1440 minutos) e armazena qualquer nova versão; "Verificar agora" executa uma comparação quando você quiser.
+- **As versões são diferenciadas pelo conteúdo**: cada versão é identificada por uma impressão digital do conteúdo, então comparações repetidas do mesmo conteúdo não adicionam nada; a hora exibida é quando o SuperDucky arquivou a versão, não quando o autor a publicou.
+- **Fica fácil ver o que uma atualização mudou**: cada mod tem seu próprio histórico de versões, e o conteúdo atual que ainda não foi arquivado é marcado como não arquivado.
+- **Versões armazenadas nunca são excluídas por idade**: nenhuma programação as limpa e não há ação de excluir uma versão; quando a pasta do mod volta a uma versão que já estava armazenada, essa cópia é reutilizada em vez de armazenada de novo.
+- **Seus arquivos originais permanecem intactos**: o SuperDucky apenas copia da pasta do Steam e da pasta local `Mods` e nunca as modifica.
+- **Desativado por padrão, ativado por jogo**: enquanto estiver desativado, nada é arquivado e nenhuma comparação programada é executada.
+
+Ele apenas salva e exibe. A única coisa que devolve uma versão armazenada à pasta do mod é um perfil solidificado, e somente no momento do lançamento (veja a seção de perfis abaixo). Veja [Repositório Local de Mods](/pt-BR/user-guide/mod-local-repository).
+
+## Como a ordem de carregamento é definida e posso conferi-la antes de iniciar?
+
+**Resposta: arraste para reordenar e depois use "Prévia dos resultados" para ver a ordem final mesclada.**
+
+![Prévia dos resultados: todos os grupos mesclados, com os cartões coloridos por grupo](../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
+
+- **A regra é simples**: todos os grupos são desenrolados de cima para baixo, e cada grupo é organizado da frente para trás. Essa única ordem total é a ordem de carregamento. Quem está antes carrega primeiro, e apenas os mods ativados participam.
+- **Dois níveis de ajuste**: arraste um grupo para mover todos os seus mods juntos; arraste um cartão dentro de um grupo para afetar apenas esse grupo. O menu do cartão também oferece mover para cima, mover para baixo, mover para o início ou o fim do grupo, e enviar para um grupo.
+- **Confirme antes de iniciar**: "Prévia dos resultados" mescla todos os grupos em uma única lista, e cada cartão recebe a cor do seu grupo. Você pode ver se a ordem está certa antes de o jogo começar.
+- **Confira com o log**: a ordem em que os mods realmente carregam no jogo pode ser comparada com a prévia.
+
+O The Binding of Isaac não tem ordem de carregamento, apenas ativado e desativado. Veja [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles).
+
+## Como troco um conjunto inteiro de mods com um clique para outro estilo de jogo?
+
+**Resposta: salve cada estilo de jogo como um perfil, troque quando quiser e desfaça se necessário.**
+
+![Guia de Conjuntos "O que é um conjunto": um conjunto registra os mods ativados e a ordem deles, então trocar de conjunto muda a lista inteira](../img/screenshots/user-guide/suite-guide-en-us/original.avif)
+
+- **O que é um perfil**: uma configuração completa de mods: quais grupos existem, se cada mod está ativado e em que ordem. "Diário" e "Testes" podem ser dois perfis independentes, e trocar apenas substitui essa lista inteira; os arquivos dos mods em si não se movem.
+- **Gerenciamento completo**: crie (em branco ou copiado de um perfil existente), renomeie, troque e exclua. Deve restar pelo menos um perfil, e o perfil em uso não pode ser excluído. Para Escape from Duckov, você também pode importar de um `ModGroupConfig.json` do BML.
+- **Cada salvamento deixa um histórico**: "Restaurar histórico" mostra o horário de cada versão, o número de grupos, de mods e de mods ativados. Restaurar apenas carrega a versão no editor; confira e depois salve. Se não gostar, não salve, e a configuração salva não muda.
+- **Persistência**: quando ativada, o SuperDucky compara os mods do perfil antes de cada lançamento e os restaura para as versões registradas; se algum não puder ser restaurado, o lançamento é recusado e você escolhe "Reparar e iniciar", "Iniciar mesmo assim" ou "Cancelar". Ela depende do Repositório Local de Mods.
+- **Vínculo com o save**: um perfil pode registrar o nome do save ao qual pertence, o que ajuda a diferenciá-los. É apenas um registro; o SuperDucky não copia, troca nem reescreve saves.
+- **Perfis de jogos diferentes são independentes.**
+
+Veja [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles).
+
+## Como assino, cancelo a assinatura e atualizo mods da Oficina?
+
+**Resposta: gerencie a Oficina Steam diretamente no Mercado de Mods, sem alternar para o navegador.**
+
+- **Navegue e pesquise**: os mods populares são exibidos por padrão; pesquise por palavra-chave, tag ou autor, ordene por relevância, última atualização, melhor avaliação, mais assinados, mais baixados e outros critérios, e alterne entre as visualizações grande, normal e mínima.
+- **Assine e cancele a assinatura**: assine com um clique e o Steam baixa o mod. Um mod assinado mostra "Assinado", e "Atualização disponível" aparece quando há uma nova versão, que um clique atualiza. Clique em "Cancelar assinatura" quando não precisar mais dele. Depois de assinar, clique em "Atualizar" em Gerenciamento de Mods e o mod aparece em "Sem grupo".
+- **Segurança das assinaturas**: defina um número mínimo de assinantes (mods abaixo dele ficam ocultos das listas, e os que você já assinou permanecem sempre visíveis), bloqueie autores específicos e confira o número de assinantes e o histórico do autor antes de assinar.
+- **Atualizações automáticas**: o SuperDucky detecta atualizações de mods assinados e inicia o download, e "Histórico de atualizações" mantém o registro.
+- **Funciona com o lançamento**: ao clicar em "Iniciar jogo", o SuperDucky primeiro sincroniza a configuração de mods, depois entrega o jogo ao Steam e libera brevemente a própria conexão com o Steam, para que o Steam não informe "o jogo já está em execução".
+- **Recebeu um arquivo ZIP em vez disso?** Instale mods locais em lote a partir de uma pasta. A identidade do mod é verificada primeiro, e os resultados são instalados, substituídos, ignorados ou marcados como falha.
+
+Veja [Mercado de mods](/pt-BR/user-guide/marketplace) e [Iniciando o jogo](/pt-BR/user-guide/launching-the-game).
+
+## Uma dependência está faltando ou na ordem errada. Como encontrar e corrigir?
+
+**Resposta: a verificação de saúde das dependências no topo da página fica de olho e oferece botões de correção no próprio local.**
+
+- **Cinco verificações**: se uma dependência está instalada, se está ativada, se vem antes dos mods que a necessitam, se há um ciclo de dependências e se vários mods com o mesmo nome estão ativados.
+- **O resultado de relance**: quando tudo está bem, mostra "A configuração de mods está saudável"; com problemas, o banner mostra o número de erros e avisos.
+- **Corrija no local**: no relatório você pode "Ativar" uma dependência faltando ou desativada diretamente, ou assiná-la na Steam; use "Localizar dependência" e "Localizar mod" para encontrar os mods na lista; e "Ignorar" um problema que você sabe ser inofensivo, com a opção de restaurá-lo depois.
+- **O mercado também ajuda**: o painel de dependências nos detalhes de um mod lista cada dependência como instalada, faltando ou desconhecida, e assina todas as que faltam de uma vez.
+
+Corrija os erros antes de salvar; os avisos podem ser salvos como estão. Veja [Mods e grupos](/pt-BR/user-guide/mods-and-groups#verificação-de-saúde-das-dependências).
+
+## Um mod não está funcionando. Onde exatamente ele trava?
+
+**Resposta: abra o Sistema de Logs e leia o log do jogo ao vivo, sem procurar o arquivo de log por conta própria.**
+
+![Página do Sistema de Logs monitorando o log do Escape from Duckov, listando as mensagens de carregamento de cada mod](../img/screenshots/user-guide/game-log-en-us/original.avif)
+
+- Clique em "Iniciar monitoramento" e novas linhas são adicionadas ao vivo; pesquise palavras-chave, ative a rolagem automática ou abra o arquivo de log em um editor ou na sua pasta.
+- Pesquise o nome do mod: se nenhuma linha corresponder, o jogo normalmente nunca encontrou o mod; pesquise por `error` ou `exception` e o erro geralmente está logo ao lado do registro de carregamento desse mod.
+- Os três jogos guardam seus logs em lugares diferentes, e o SuperDucky os encontra sozinho.
+
+Veja [Log do jogo](/pt-BR/user-guide/logs).
+
+## Resumo
+
+| O que você quer fazer | Recurso | Em uma linha |
+|-----------------------|---------|--------------|
+| Manter muitos mods sob controle | Gerenciamento de mods e grupos | Uma lista, filtrar e pesquisar, ações em lote, grupos |
+| Revisar atualizações, manter versões antigas | Repositório Local de Mods | Cada versão salva por impressão digital do conteúdo, nunca excluída por idade |
+| Acertar a ordem de carregamento | Ordenação por arrastar e Prévia dos resultados | Veja a ordem final mesclada antes de iniciar |
+| Alternar entre várias configurações | Gerenciamento de perfis | Copiar, trocar, restaurar histórico, persistência, vínculo com o save |
+| Gerenciar a Oficina Steam | Mercado de mods | Assinar, cancelar assinatura, atualizar, segurança das assinaturas, atualizações automáticas |
+| Corrigir problemas de dependências | Verificação de saúde das dependências | Cinco verificações, ativar ou assinar no local, localizar e ignorar |
+| Descobrir por que um mod não carregou | Sistema de Logs | Monitoramento ao vivo, pesquisa, rolagem automática |
+
+Também há a página de progresso de lançamento em tela cheia (onde você pode abortar um lançamento), os acordos do primeiro lançamento e a verificação rápida, dez idiomas da interface e temas claro e escuro. O uso principal descrito acima não depende de nenhum deles.
+
+### Jogos compatíveis
+
+Cada jogo tem seus próprios mods, perfis e configurações. O SuperDucky é distribuído pela Microsoft Store e pelo GitHub Releases e funciona no Windows 10 / 11.
+
+| Jogo | ID do app Steam | Manifesto do mod | Observações |
+|------|-----------------|------------------|-------------|
+| Escape from Duckov | 3167020 | `info.ini` | O jogo padrão, com o conjunto completo de recursos |
+| Probably Stolen (深空当铺) | 4348910 | `manifest.xml` | Ativar um mod pede que você confirme as capacidades que ele declara; sem mercado NuGet nem galeria de saves |
+| The Binding of Isaac (以撒的结合) | 250900 | `metadata.xml` | Sem ordem de carregamento e sem aprovação de capacidades; sem galeria de saves nem mercado NuGet; um mod é ativado ou desativado pelo arquivo `disable.it` |
+
+As diferenças estão descritas em [Probably Stolen](/pt-BR/user-guide/probably-stolen) e [The Binding of Isaac](/pt-BR/user-guide/isaac).
+
+:::note
+As capturas de tela desta documentação usam mods de demonstração fictícios (autor `DuckModder`). Elas não mostram a biblioteca de mods real de ninguém.
+:::
+
+## Por onde começar
+
+<CardGrid>
+  <LinkCard title="Baixar e instalar" href="/pt-BR/installation" description="Obtenha o SuperDucky (超级丫丫) pela Microsoft Store ou pelo GitHub Releases, incluindo versões anteriores." />
+  <LinkCard title="Primeiro lançamento" href="/pt-BR/quick-start/first-launch" description="Escolha um idioma e um jogo, depois defina os caminhos das pastas de mods." />
+  <LinkCard title="Gerencie seus primeiros mods" href="/pt-BR/quick-start/first-mods" description="Agrupe, ative, visualize a ordem e depois inicie o jogo." />
+  <LinkCard title="FAQ" href="/pt-BR/faq" description="Mods que não carregam, onde os dados são guardados, telemetria e privacidade." />
+</CardGrid>

@@ -1,0 +1,78 @@
+---
+title: Ordre de chargement et profils
+description: Comment SuperDucky ordonne les mods, comment vérifier l'ordre final avec Aperçu des résultats, comment enregistrer et changer de configuration avec des profils, et comment restaurer depuis l'historique.
+sidebar:
+  order: 3
+---
+
+L'ordre de chargement des mods peut modifier leur comportement. Cette page explique comment cet ordre est déterminé, comment le prévisualiser, et comment conserver plusieurs configurations sous forme de profils.
+
+:::note
+The Binding of Isaac n'a pas d'ordre de chargement. Ses mods sont seulement activés ou désactivés. Les groupes et les profils fonctionnent comme d'habitude, mais Aperçu des résultats, le tri à l'intérieur d'un groupe et « Déplacer en tête / en fin » n'apparaissent pas pour ce jeu. Voir [The Binding of Isaac](/fr-FR/user-guide/isaac).
+:::
+
+## Comment l'ordre est construit
+
+Les groupes sont disposés de haut en bas, et à l'intérieur de chaque groupe les cartes sont disposées du premier au dernier. Cette longue séquence unique constitue l'ordre de chargement, et les mods situés plus haut se chargent en premier. Ainsi :
+
+- déplacer un **groupe** déplace tous les mods qu'il contient ;
+- réordonner **à l'intérieur** d'un groupe n'affecte que les mods de ce groupe ;
+- seuls les mods **activés** participent au chargement.
+
+## Aperçu des résultats
+
+Cliquez sur **Aperçu des résultats** en haut à droite de la Gestion des mods. Tous les groupes sont fusionnés en une seule liste, chaque carte étant teintée de la couleur de son groupe, ce qui vous permet de confirmer l'ordre final avant de lancer le jeu.
+
+![Aperçu des résultats avec tous les groupes fusionnés et les cartes colorées selon leur groupe](../../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
+
+Activer tout, Désactiver tout et le tri par glisser-déposer ne sont pas disponibles dans l'aperçu ; cliquez à nouveau sur **Aperçu des résultats** pour revenir. Si rien n'est activé, l'aperçu vous demande d'activer d'abord quelques mods.
+
+## Profils
+
+Un **profil** est une configuration complète des mods : quels groupes existent, quels mods sont activés, et dans quel ordre. Conservez des profils différents selon vos façons de jouer, par exemple « Quotidien » et « Test », et changez quand vous le souhaitez.
+
+La liste déroulante « Profil : » en haut affiche le profil en cours. Cliquez dessus pour ouvrir la **Gestion des profils** :
+
+| Action | Ce qu'elle fait |
+|--------|-----------------|
+| **Nouveau** | Crée un profil. Choisissez « Créer un profil vierge » ou « Copier depuis » un profil existant |
+| **Renommer** | Modifie le nom affiché |
+| **Passer à** | Fait du profil sélectionné le profil en cours (la marque « Actif » passe sur lui) |
+| **Supprimer** | Supprime un profil. Il doit en rester au moins un, et le profil actif ne peut pas être supprimé |
+| **Import BML** | Escape from Duckov uniquement : importe les groupes et l'état d'activation depuis le fichier `ModGroupConfig.json` de BML comme nouveau profil |
+
+Chaque jeu a ses propres profils, qui n'affectent donc jamais les autres.
+
+## Guide des suites
+
+Dans la **Gestion des profils**, sélectionnez une suite : la zone principale affiche le **Guide des suites**. Il comporte trois onglets. Chaque onglet est une courte animation que vous pouvez lire et mettre en pause, construite à partir des données propres à la suite sélectionnée (elle inclut des noms d'exemple). Sous chaque onglet se trouve la commande réelle de ce réglage.
+
+| Onglet | Ce qu'il explique |
+|--------|-------------------|
+| Qu'est-ce qu'une suite | Une suite mémorise quels mods sont activés et leur ordre de chargement. Changer de suite remplace toute la liste ; les fichiers des mods eux-mêmes ne bougent jamais. |
+| Persistance | Lorsqu'elle est activée, avant chaque lancement SuperDucky compare les mods de la suite et remet ceux qui diffèrent de leur version enregistrée. Elle nécessite d'abord d'activer le [Dépôt local des mods](/fr-FR/user-guide/mod-local-repository). |
+| Lien avec la sauvegarde | Une suite peut noter à quelle sauvegarde elle appartient. Ce lien n'est qu'une note ; SuperDucky ne copie, ne change et ne réécrit jamais une sauvegarde. |
+
+!["Qu'est-ce qu'une suite" : onglet du guide des suites, une suite est une liste de mods avec un ordre de chargement](../../img/screenshots/user-guide/suite-guide-en-us/original.avif)
+
+Fonctionnement de la persistance :
+
+- Lorsque vous activez la persistance, le contenu actuel de chaque mod est d'abord enregistré dans le Dépôt local des mods. Un mod sans dossier ou sans identité lisible est ignoré, et l'avis en fait la liste.
+- Avant chaque lancement, les mods sont à nouveau comparés. Si un mod ne peut pas être remis à sa version enregistrée, le lancement est refusé, et vous choisissez **Réparer et lancer**, **Lancer quand même** ou **Annuler**.
+- Désactiver la persistance est toujours possible, sans autre condition.
+
+## Historique de restauration
+
+Chaque fois que vous enregistrez un profil, SuperDucky conserve une version dans l'historique. Cliquez sur **Restaurer l’historique** en haut pour voir, pour chaque version, son heure, le nombre de groupes, le nombre de mods et le nombre de mods activés.
+
+Choisissez une version et cliquez sur **Restaurer**. Elle est seulement chargée dans l'éditeur, vous pouvez donc la vérifier puis cliquer sur **Enregistrer les modifications**. Si elle ne vous convient pas, n'enregistrez pas ; la configuration enregistrée reste intacte.
+
+## Ce qui se passe à l'enregistrement
+
+« Enregistrer les modifications » écrit le profil en cours dans les données propres à SuperDucky. La façon dont cela atteint le jeu dépend du jeu :
+
+- **Escape from Duckov** : l'enregistrement synchronise aussi la configuration des mods avec le dossier de données du jeu.
+- **Probably Stolen** : enregistrer des groupes et changer de profil n'écrivent **pas** la sauvegarde du jeu. L'écriture a lieu lorsque vous **lancez le jeu** ; voir [Probably Stolen](/fr-FR/user-guide/probably-stolen).
+- **The Binding of Isaac** : il n'a pas d'ordre de chargement. Enregistrer des groupes et changer de profil écrivent l'état d'activation des mods (`disable.it`) ; voir [The Binding of Isaac](/fr-FR/user-guide/isaac).
+
+Dans les deux cas, **Lancer le jeu** en bas à gauche synchronise d'abord, puis démarre le jeu via Steam. La page de progression affichée pendant un lancement, et la façon de l'interrompre, sont décrites dans [Lancer le jeu](/fr-FR/user-guide/launching-the-game).

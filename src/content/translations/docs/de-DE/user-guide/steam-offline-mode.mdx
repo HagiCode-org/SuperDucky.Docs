@@ -1,0 +1,69 @@
+---
+title: Steam-Offlinemodus
+description: SuperDucky ohne Steam nutzen. Erfahren Sie, welche Steam-Funktionen abgeschaltet sind, was beim Start passiert und wie Sie wieder online gehen.
+sidebar:
+  order: 11
+---
+
+SuperDucky kann ohne Steam laufen. Das ist der Offlinemodus. Offline sendet SuperDucky keine Anfrage an Steam. Deshalb sind die Steam-Workshop-Funktionen ausgeschaltet, und der Rest der App funktioniert wie zuvor. Lokale Mods, Profile, die Quelle „Lokaler Ordner“ und die Speicherstand-Galerie sind nicht betroffen.
+
+## Zwei Einstellungen
+
+Beide Einstellungen befinden sich unter **Einstellungen → Markt → Einstellungen des Steam-Markts → Steam-Verbindung**.
+
+| Einstellung | Standard | Was sie bewirkt |
+| --- | --- | --- |
+| **Dauerhaft offline bleiben** | Aus | SuperDucky startet jedes Mal offline und prüft nicht, ob Steam läuft. Solange diese Option aktiv ist, wird das Wechseln in den Online-Modus in der App abgelehnt. Schalten Sie die Option zuerst aus. |
+| **Nachfragen, wenn Steam nicht läuft** | Ein | Wenn Steam beim Start nicht läuft, fragt SuperDucky, ob der Offlinemodus verwendet werden soll. Ausgeschaltet wird die Frage übersprungen und online gestartet. |
+
+Wenn Sie **Dauerhaft offline bleiben** einschalten, gilt das sofort, auch für die aktuelle Sitzung. Beim Ausschalten wird die Einstellung gespeichert. SuperDucky prüft dann, ob Steam läuft, und geht online, wenn das der Fall ist.
+
+## Verhalten beim Start
+
+Beim Start prüft SuperDucky die gespeicherten Einstellungen und ob Steam läuft:
+
+| Dauerhaft offline bleiben | Steam läuft | Nachfragen, wenn Steam nicht läuft | Ergebnis |
+| --- | --- | --- | --- |
+| Ein | (nicht geprüft) | (nicht verwendet) | Offline, ohne Nachfrage |
+| Aus | Ja | (nicht verwendet) | Online, kein Dialog |
+| Aus | Nein | Ein | Startdialog |
+| Aus | Nein | Aus | Offline für diese Sitzung |
+
+Der Startdialog bietet:
+
+- **Steam öffnen**: startet den Steam-Client.
+- **Erneut erkennen**: prüft erneut. Läuft Steam, geht SuperDucky online und der Dialog schließt sich.
+- **Offlinemodus verwenden**: geht für diese Sitzung offline. Aktivieren Sie vorher **Meine Auswahl merken**, damit auch **Dauerhaft offline bleiben** eingeschaltet wird. Dann startet SuperDucky beim nächsten Mal offline, ohne nachzufragen.
+- **Schließen** (X, Escape oder ein Klick außerhalb): hält SuperDucky für diese Sitzung online. Der Dialog wird beim nächsten Start erneut angezeigt.
+
+## Was offline deaktiviert ist
+
+Solange SuperDucky offline ist:
+
+- Steam Workshop wird in der Liste der Markt-Quellen als nicht verfügbar angezeigt und kann nicht ausgewählt werden. War es ausgewählt, als der Offlinemodus begann, wechselt der Markt zum lokalen Ordner.
+- Das Abonnieren und Abbestellen von Steam-Workshop-Mods wird abgelehnt. Das betrifft auch die Abo-Schaltflächen im Mod-Detaildialog, im Abhängigkeitsbaum, im Gesundheitsbericht und in der Abhängigkeitsprüfung des Starters.
+- Schaltflächen **Auf Steam ansehen** und Links zu `steamcommunity.com`, `steampowered.com` oder `steam:`-Adressen sind deaktiviert.
+- Die Suche und die Trends für Steam-Workshop-Mods sind nicht verfügbar. Bereits zwischengespeicherte Mod-Details lassen sich weiterhin öffnen.
+- Automatische Updates von Steam-Mods kontaktieren Steam nicht.
+
+Ein deaktiviertes Steuerelement zeigt den Grund an, wenn Sie mit der Maus darauf zeigen oder es fokussieren.
+
+Zwischengespeicherte Steam-Daten bleiben offline lesbar, auch abgelaufene Cache-Einträge.
+
+Der Dialog für die Details installierter Mods verwendet diesen Cache für einen installierten Workshop-Mod eines der beiden Spiele: Wenn der Cache eine Beschreibung enthält, zeigt er diese als BBCode an, statt der lokalen Beschreibung. Enthält er Bilder, zeigt er im Vorschaubereich das erste und über der Beschreibung die vollständige Galerie. Ohne Cache-Daten zeigt der Dialog wie bisher die lokale Beschreibung und das lokale Bild.
+
+## Wieder online gehen
+
+Offline zeigt der obere Bereich der Seite **Offlinemodus: Steam-Funktionen sind aus** mit einer Schaltfläche **Online gehen**. Sie prüft, ob Steam läuft:
+
+- Läuft Steam, geht SuperDucky online und die Steam-Funktionen stehen zur Verfügung.
+- Läuft Steam nicht, bleibt SuperDucky offline und teilt das mit. Starten Sie den Steam-Client und versuchen Sie es erneut.
+- Ist **Dauerhaft offline bleiben** aktiv, bleibt SuperDucky offline, und die Meldung weist darauf hin, dass Sie diese Einstellung zuerst in den Markt-Einstellungen ausschalten müssen.
+
+Wenn Sie **Dauerhaft offline bleiben** in den Einstellungen ausschalten, prüft SuperDucky ebenfalls Steam und geht online, wenn Steam läuft.
+
+Weitere Informationen zum Markt finden Sie unter [Mod-Markt](/de-DE/user-guide/marketplace).
+
+## Fehler
+
+Steam-Anfragen, die offline abgelehnt werden, liefern den Fehlercode `errors.steam.offline`. Der Hauptprozess prüft Steam-Adressen außerdem, bevor er sie öffnet. Ein Link, der die Oberfläche umgeht, wird deshalb ebenfalls abgelehnt.

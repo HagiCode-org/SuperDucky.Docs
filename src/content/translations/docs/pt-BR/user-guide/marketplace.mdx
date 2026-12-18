@@ -1,0 +1,60 @@
+---
+title: Mercado de mods
+description: Navegue, pesquise e assine mods da Oficina Steam no SuperDucky, verifique dependências e instale mods locais a partir de arquivos ZIP em uma pasta.
+sidebar:
+  order: 7
+---
+
+O mercado é onde você encontra e instala novos mods. Ele tem várias origens, cada uma um **provedor** entre o qual você alterna no topo da página.
+
+| Provedor | O que faz | Jogos |
+|----------|-----------|-------|
+| **Oficina Steam** | Navegue, pesquise, assine e cancele a assinatura de mods da Oficina | Escape from Duckov, Probably Stolen, The Binding of Isaac |
+| **Pasta local** | Instala mods a partir de arquivos ZIP em uma pasta | Os três jogos |
+| **Feed NuGet** | Obtém mods de um feed NuGet | Somente Escape from Duckov |
+
+:::note
+O provedor da Oficina Steam precisa que o cliente Steam esteja em execução. Se a página disser que nenhuma origem de mods está disponível, inicie o Steam e tente novamente.
+:::
+
+## Oficina Steam
+
+A página abre em **Mods em alta**. Digite uma palavra-chave, tag ou autor e clique em **Pesquisar** para ver os resultados.
+
+- **Ordenar**: relevância, atualizados recentemente, atualizados há mais tempo, melhor avaliados, pior avaliados, mais assinados, menos assinados, mais baixados.
+- **Visualização**: grande (com prévias e detalhes), normal e mínima (uma lista que mostra mais itens por tela). Defina a visualização padrão e o tamanho da página em "Configurações → Mercado de mods"; você ainda pode alternar temporariamente na página.
+- **Cartões**: mostram autor, avaliação, assinantes e horário da atualização. **Ver detalhes** abre capturas de tela, a descrição e as dependências.
+
+### Assinatura e dependências
+
+- Clique em **Assinar** e o Steam baixa o mod. Um mod assinado mostra "Assinado"; quando existe uma nova versão, ele mostra "Atualização disponível" e um botão **Atualizar**.
+- Clique em **Cancelar assinatura** para remover a assinatura.
+- O painel **Dependências** nos detalhes lista cada dependência como instalada, faltando ou desconhecida, e pode **assinar todas as dependências faltando** de uma vez. Dependências circulares são sinalizadas.
+- Se um mod tiver muito poucos assinantes ou se o autor estiver na sua lista de bloqueio, valem as configurações de "Segurança das assinaturas" abaixo.
+
+Os mods assinados são baixados para a pasta da Oficina. Volte ao Gerenciamento de Mods e clique em **Atualizar**, e eles aparecem em "Sem grupo".
+
+### Segurança das assinaturas
+
+Em "Configurações → Mercado de mods → Configurações do mercado Steam":
+
+- **Mínimo de assinantes**: mods abaixo desse número desaparecem das listas, das pesquisas e dos mods em alta; `0` desativa a regra. Os mods que você já assinou sempre permanecem visíveis.
+- **Autores bloqueados**: informe um Steam ID de 17 dígitos ou um link `steamcommunity.com/profiles/`, e os mods desse autor deixam de aparecer. Links de perfil personalizados (`/id/...`) não são aceitos.
+- **Confirmar antes de assinar**: mostra o número de assinantes e o histórico do autor antes de a assinatura na Steam começar; você ainda pode continuar.
+- **Atualização automática de mods da Steam**: detecta atualizações dos seus mods assinados e inicia o download; "Histórico de atualizações" mostra o registro.
+
+## Pasta local
+
+Quando os mods vêm em arquivos ZIP, use este provedor para instalá-los em lote:
+
+1. Clique em **Escolher pasta** e selecione a pasta que contém os ZIPs. **Cada ZIP é um mod**.
+2. A lista mostra o ID, a versão e o nome do arquivo lidos de cada pacote. Um pacote sem um manifesto válido mostra "Não é possível instalar" com o motivo.
+3. Clique em **Instalar** ao lado de um pacote, ou em **Instalar todos**.
+4. Cada resultado é "Instalado", "Substituído", "Ignorado" ou "Falhou", com um resumo no rodapé. Um conflito com um mod existente mostra "Conflita com …".
+
+A identidade do mod no pacote é lida primeiro (`info.ini` para Escape from Duckov, `manifest.xml` para Probably Stolen, `metadata.xml` para The Binding of Isaac) e verificada novamente antes de o mod ser colocado; o mod acaba em uma pasta com o nome do seu ID. As instalações são recusadas enquanto o Probably Stolen ou o The Binding of Isaac estiverem em execução.
+
+## Somente Escape from Duckov: NuGet e BML
+
+- **Feed NuGet**: pode ser ativado ou desativado em "Configurações → Mercado de mods".
+- **Importação do BML**: importe uma configuração do BML pelo gerenciamento de perfis; veja [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles).

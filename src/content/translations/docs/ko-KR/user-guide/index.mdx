@@ -1,0 +1,51 @@
+---
+title: 인터페이스 개요
+description: SuperDucky 인터페이스를 알아봅니다. 왼쪽 탐색 막대, 현재 게임 전환, 테마, 각 페이지의 용도를 설명합니다.
+sidebar:
+  order: 1
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+SuperDucky 인터페이스는 왼쪽에 탐색 막대가 있고 오른쪽에 페이지 내용이 표시됩니다. 이 섹션은 각 페이지를 차례로 다룹니다. 지금 사용하는 페이지로 바로 이동해도 됩니다.
+
+![어두운 테마의 모드 관리 페이지: 탐색 막대, 그룹 목록, 모드 카드](../../img/screenshots/product/dark-theme-en-us/original.avif)
+
+## 탐색 막대
+
+위에서 아래로 다음과 같습니다.
+
+| 항목 | 설명 |
+|------|------|
+| **현재 게임** | 관리할 게임을 전환합니다. 게임마다 고유한 모드, 프로필, 설정이 있으며 앱 전체가 전환에 따라 바뀝니다 |
+| **테마 버튼** | 밝은 테마와 어두운 테마를 전환합니다 |
+| **홈** | 빠른 작업 |
+| **모드 관리** | 모드를 그룹화, 활성화, 정렬하고 미리 봅니다. [모드와 그룹](/ko-KR/user-guide/mods-and-groups)을 참고하세요 |
+| **모드 로컬 저장소** | 각 모드가 가졌던 모든 버전을 이 컴퓨터에 보관합니다. 기본값은 꺼짐이며 게임별로 켭니다. [모드 로컬 저장소](/ko-KR/user-guide/mod-local-repository)를 참고하세요 |
+| **모드 마켓** | 워크숍 모드를 둘러보고 구독하며, 폴더의 ZIP 파일을 설치합니다. [모드 마켓](/ko-KR/user-guide/marketplace)을 참고하세요 |
+| **세이브 갤러리** | 게임 내 갤러리의 수집 진행 상황입니다. Escape from Duckov에서만 제공됩니다 |
+| **로그 시스템** | 게임 로그를 실시간으로 봅니다. [게임 로그](/ko-KR/user-guide/logs)를 참고하세요 |
+| **채팅** | 감사와 지원 페이지이며, 피드백과 커뮤니티 링크가 있습니다 |
+| **설정** | 경로, 언어, 마켓, 디버그, 개인정보 보호. [설정](/ko-KR/user-guide/settings)을 참고하세요 |
+
+탐색 막대 하단에는 앱 버전과 **게임 실행** 버튼이 있습니다. 막대 가장자리의 작은 화살표를 클릭하면 아이콘만 남도록 접을 수 있습니다. 실행하면 전체 화면 진행 페이지가 열립니다. [게임 실행](/ko-KR/user-guide/launching-the-game)을 참고하세요.
+
+항목은 게임마다 다릅니다. Probably Stolen과 The Binding of Isaac에는 세이브 갤러리가 없으므로, 이 게임으로 전환하면 해당 항목이 사라집니다.
+
+## 세이브 갤러리
+
+세이브 갤러리(Escape from Duckov 전용)는 게임 내 수집 진행 상황을 보여 줍니다. 태그나 희귀도로 필터링하고, 검색하고, 항목을 비교 목록에 추가할 수 있습니다. 갤러리 데이터는 게임 쪽 SuperDucky.Connector 모드가 내보낸 아이템 정보에서 가져옵니다. 페이지에 "기능이 비활성화됨"이 표시되면 "설정 → 갤러리 설정 → 기능 스위치"에서 켜세요.
+
+## 페이지 안내
+
+<CardGrid>
+  <LinkCard title="모드와 그룹" href="/ko-KR/user-guide/mods-and-groups" description="검색, 필터링, 일괄 작업, 의존성 상태 검사." />
+  <LinkCard title="로드 순서와 프로필" href="/ko-KR/user-guide/load-order-and-profiles" description="순서 변경, 미리보기 결과, 프로필과 기록 복원." />
+  <LinkCard title="게임 실행" href="/ko-KR/user-guide/launching-the-game" description="실행 진행 페이지, 실행 중단, 실행 전 점검." />
+  <LinkCard title="모드 로컬 저장소" href="/ko-KR/user-guide/mod-local-repository" description="각 모드의 모든 저장된 버전, 기간이 지나도 삭제하지 않는 이유." />
+  <LinkCard title="Probably Stolen" href="/ko-KR/user-guide/probably-stolen" description="모드 매니페스트, 권한 승인, 세이브 백업." />
+  <LinkCard title="The Binding of Isaac" href="/ko-KR/user-guide/isaac" description="모드 폴더, 활성화와 비활성화, 로드 순서 없음, 알려진 제한." />
+  <LinkCard title="모드 마켓" href="/ko-KR/user-guide/marketplace" description="워크숍 구독과 로컬 ZIP 설치." />
+  <LinkCard title="게임 로그" href="/ko-KR/user-guide/logs" description="로그를 사용해 모드가 로드되지 않은 이유를 확인합니다." />
+  <LinkCard title="설정" href="/ko-KR/user-guide/settings" description="경로, 실행 대기 시간, 언어, 개인정보 보호." />
+</CardGrid>

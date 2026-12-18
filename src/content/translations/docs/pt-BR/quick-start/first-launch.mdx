@@ -1,0 +1,63 @@
+---
+title: Primeiro lançamento
+description: Leia e aceite os acordos, incluindo o aviso de risco, passe na verificação rápida, depois escolha um jogo, detecte ou defina os caminhos das pastas de mods e conclua a configuração.
+sidebar:
+  order: 1
+---
+
+Na primeira vez que você abrir o SuperDucky, ele abre a **Configuração do sistema** antes do assistente de configuração do jogo. A Configuração do sistema vale para todos os jogos e é feita apenas uma vez: escolha o idioma de exibição, aceite os acordos e passe na verificação rápida. O assistente que vem depois funciona com um jogo por vez: escolha o jogo e informe onde estão seus mods.
+
+## 1. Escolha um idioma
+
+Na etapa "Escolher idioma de exibição", selecione o idioma da interface. O SuperDucky oferece suporte a dez idiomas; a lista completa está em [Configurações](/pt-BR/user-guide/settings#idioma-de-exibição). Você pode mudar depois em "Configurações → Básico"; a mudança tem efeito imediato.
+
+## 2. Leia e aceite os acordos
+
+São seis acordos: Requisito de idade, Aviso de versão beta, Aviso de risco, Contrato de licença do usuário final, Política de privacidade e Coleta de dados.
+
+- Cada um deve ser **selado** mantendo pressionado o botão ("Manter pressionado para selar"), ou mantendo pressionada a barra de espaço ou Enter. Assim que um acordo é selado, o próximo se abre automaticamente.
+- Leia cada acordo antes de selá-lo. Você pode desfazer um selo até clicar em **Aceitar e continuar**.
+- Quando os seis estiverem selados, a página informa que estão prontos para continuar; então clique em **Aceitar e continuar**. Enquanto algum estiver aberto, a página diz "Aceite todos os acordos para continuar."
+
+![O acordo de aviso de risco depois de selado](../../img/screenshots/user-guide/first-run-disclosure-en-us/original.avif)
+
+## 3. Passe na verificação rápida
+
+Depois dos acordos vem uma verificação rápida de dez perguntas que confirma que você entendeu o app.
+
+- As três primeiras perguntas são somas, com as duas parcelas e o total entre 0 e 100. As outras sete são perguntas de múltipla escolha sobre o SuperDucky.
+- Cada pergunta tem quatro opções, e a ordem das opções muda toda vez que a pergunta é mostrada.
+- Uma resposta errada é marcada, e a pergunta permanece como está até você escolher a opção certa.
+- Todas as dez devem ser respondidas corretamente para continuar. Depois de passar, a verificação não aparece novamente, inclusive quando você configurar outro jogo mais tarde.
+
+![Uma pergunta da verificação rápida: quatro opções, com o número da pergunta atual no topo](../../img/screenshots/user-guide/first-run-quiz-en-us/original.avif)
+
+## 4. Escolha um jogo
+
+A primeira etapa da "Configuração do jogo" é **Escolher jogo**. Cada jogo é configurado separadamente, então escolha apenas aquele que você usa. Um jogo já configurado é marcado como "Configurado", e os demais como "Ainda não configurado". Você pode configurar outro jogo depois, quando quiser gerenciá-lo.
+
+## 5. Configure os caminhos
+
+A etapa "Configurar caminhos" pergunta onde estão seus mods:
+
+| Caminho | Significado |
+|---------|-------------|
+| **Caminho dos mods locais** | A pasta com os mods que você instalou manualmente |
+| **Caminho dos mods do Steam** | A pasta onde o Steam baixa os mods da Oficina |
+| **Caminho dos dados do jogo / pasta de saves / pasta de dados do jogo** | Usado para sincronizar sua configuração de mods com o jogo (chamado "Caminho dos dados do jogo" no Escape from Duckov, "Pasta de saves" no Probably Stolen e "Pasta de dados do jogo" no The Binding of Isaac) |
+
+A forma mais fácil é **Detectar caminhos automaticamente**. Se o jogo estiver instalado pelo Steam, o SuperDucky tenta encontrar essas pastas para você; confira depois se estão corretas. Você também pode clicar no ícone de pasta para navegar. Pelo menos o caminho dos mods locais é obrigatório para continuar. A página de Configurações chama esses dois itens de "Pasta de mods locais" e "Pasta da Oficina Steam".
+
+Os locais padrão de cada jogo:
+
+| Jogo | Mods locais | Dados do jogo |
+|------|-------------|---------------|
+| Escape from Duckov | `Duckov_Data/Mods` na pasta do jogo | `%UserProfile%\AppData\LocalLow\TeamSoda\Duckov\` |
+| Probably Stolen | `Mods` na pasta do jogo, uma subpasta por mod com um `manifest.xml` dentro | `%UserProfile%\AppData\LocalLow\Questing Goose Studio\Probably Stolen\` |
+| The Binding of Isaac | A pasta `mods` na pasta do jogo, uma subpasta por mod com um `metadata.xml` dentro (se o jogo o carrega no Linux ainda não foi verificado) | Linux: `~/.local/share/binding of isaac afterbirth+/`, com as cópias dos mods da Oficina na pasta irmã `binding of isaac afterbirth+ mods/`; Windows: `%UserProfile%\Documents\My Games\Binding of Isaac Repentance+\` (Windows; não verificado em uma máquina real) |
+
+## 6. Concluir
+
+A última página lista os principais recursos. Clique em **Concluir e começar a usar o SuperDucky** para começar. Você pode alterar os caminhos em Configurações a qualquer momento depois do assistente.
+
+Próximo: [Gerencie seus primeiros mods](/pt-BR/quick-start/first-mods).

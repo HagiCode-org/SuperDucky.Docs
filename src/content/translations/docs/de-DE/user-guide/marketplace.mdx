@@ -1,0 +1,60 @@
+---
+title: Mod-Markt
+description: Workshop-Mods in SuperDucky durchsuchen, suchen und abonnieren, Abhängigkeiten prüfen und lokale Mods aus ZIP-Archiven eines Ordners installieren.
+sidebar:
+  order: 7
+---
+
+Im Markt finden und installieren Sie neue Mods. Er hat mehrere Quellen, jede ist ein **Anbieter**, zwischen denen Sie oben auf der Seite wechseln.
+
+| Anbieter | Funktion | Spiele |
+|----------|----------|--------|
+| **Steam Workshop** | Workshop-Mods durchsuchen, suchen, abonnieren und Abo beenden | Escape from Duckov, Probably Stolen, The Binding of Isaac |
+| **Lokaler Ordner** | Mods aus ZIP-Archiven in einem Ordner installieren | Alle drei Spiele |
+| **NuGet-Feed** | Mods aus einem NuGet-Feed beziehen | Nur Escape from Duckov |
+
+:::note
+Der Anbieter Steam Workshop benötigt, dass der Steam-Client läuft. Meldet die Seite, es sei keine Modquelle verfügbar, starten Sie Steam und versuchen Sie es erneut.
+:::
+
+## Steam Workshop
+
+Die Seite öffnet sich bei **Angesagte Mods**. Geben Sie ein Stichwort, einen Tag oder einen Autor ein und klicken Sie auf **Suchen**, um Ergebnisse zu sehen.
+
+- **Sortierung**: Relevanz, zuletzt aktualisiert, zuletzt vor längerer Zeit aktualisiert, höchste Bewertung, niedrigste Bewertung, meistabonniert, wenigstabonniert, meistheruntergeladen.
+- **Ansicht**: groß (mit Vorschaubildern und Details), normal und minimal (eine Liste, die pro Bildschirm mehr zeigt). Die Standardansicht und die Seitengröße legen Sie unter „Einstellungen → Mod-Markt“ fest; auf der Seite können Sie vorübergehend weiterhin wechseln.
+- **Karten**: zeigen Autor, Bewertung, Abonnenten und Zeit der letzten Aktualisierung. **Details anzeigen** öffnet Screenshots, Beschreibung und Abhängigkeiten.
+
+### Abonnieren und Abhängigkeiten
+
+- Klicken Sie auf **Abonnieren**, und Steam lädt den Mod herunter. Ein abonnierter Mod zeigt „Abonniert“; gibt es eine neue Version, zeigt er „Update verfügbar“ und eine Schaltfläche **Aktualisieren**.
+- Klicken Sie auf **Abo beenden**, um das Abonnement zu entfernen.
+- Das Feld **Abhängigkeiten** in den Details listet jede Abhängigkeit als installiert, fehlend oder unbekannt auf und kann **alle fehlenden Abhängigkeiten** auf einmal abonnieren. Zirkuläre Abhängigkeiten werden markiert.
+- Hat ein Mod sehr wenige Abonnenten oder steht sein Autor auf Ihrer Sperrliste, greifen die unten beschriebenen Einstellungen zur Abo-Sicherheit.
+
+Abonnierte Mods werden in den Workshop-Ordner heruntergeladen. Kehren Sie zur Mod-Verwaltung zurück und klicken Sie auf **Aktualisieren**, dann erscheinen sie in „Ohne Gruppe“.
+
+### Abo-Sicherheit
+
+Unter „Einstellungen → Mod-Markt → Einstellungen des Steam-Markts“:
+
+- **Mindestanzahl Abonnenten**: Mods unterhalb dieser Zahl verschwinden aus Listen, Suche und Angesagt; `0` schaltet dies aus. Bereits abonnierte Mods bleiben immer sichtbar.
+- **Gesperrte Autoren**: Geben Sie eine 17-stellige Steam-ID oder einen Link `steamcommunity.com/profiles/` ein, dann erscheinen die Mods dieses Autors nicht mehr. Eigene Profillinks (`/id/...`) werden nicht akzeptiert.
+- **Vor dem Abonnieren bestätigen**: zeigt die Zahl der Abonnenten und den Verlauf des Autors, bevor ein Steam-Abonnement beginnt; Sie können trotzdem fortfahren.
+- **Automatische Steam-Modaktualisierung**: erkennt Updates Ihrer abonnierten Mods und startet den Download; „Update-Verlauf“ zeigt die Aufzeichnung.
+
+## Lokaler Ordner
+
+Wenn Mods als ZIP-Archive vorliegen, nutzen Sie diesen Anbieter, um sie gesammelt zu installieren:
+
+1. Klicken Sie auf **Ordner wählen** und wählen Sie den Ordner mit den ZIP-Dateien. **Jede ZIP-Datei ist ein Mod**.
+2. Die Liste zeigt die Mod-ID, die Version und den Dateinamen, die aus jedem Archiv gelesen wurden. Ein Archiv ohne gültiges Manifest zeigt „Installation nicht möglich“ mit dem Grund.
+3. Klicken Sie neben einem Archiv auf **Installieren** oder auf **Alle installieren**.
+4. Jedes Ergebnis lautet „Installiert“, „Ersetzt“, „Übersprungen“ oder „Fehlgeschlagen“, mit einer Zusammenfassung unten. Ein Konflikt mit einem vorhandenen Mod zeigt „Konflikt mit …“.
+
+Die Identität des Mods im Archiv wird zuerst gelesen (`info.ini` bei Escape from Duckov, `manifest.xml` bei Probably Stolen, `metadata.xml` bei The Binding of Isaac) und vor dem Ablegen des Mods erneut geprüft. Der Mod landet in einem Ordner, der nach seiner ID benannt ist. Installationen werden verweigert, solange Probably Stolen oder The Binding of Isaac läuft.
+
+## Nur Escape from Duckov: NuGet und BML
+
+- **NuGet-Feed**: kann unter „Einstellungen → Mod-Markt“ aktiviert oder deaktiviert werden.
+- **BML-Import**: importieren Sie eine BML-Konfiguration aus der Profilverwaltung; siehe [Ladereihenfolge und Profile](/de-DE/user-guide/load-order-and-profiles).

@@ -1,0 +1,89 @@
+---
+title: Análisis de seguridad de mods
+description: Analizar las señales de seguridad de un mod en SuperDucky, leer las pruebas estáticas, los fragmentos de ILSpy y la cobertura, saber cuándo volver a analizar, analizar todos los mods y entender qué significa una coincidencia de regla.
+sidebar:
+  order: 10
+---
+
+Antes de instalar o conservar un mod, el análisis de seguridad muestra qué API sensibles llaman sus ensamblados. El análisis se ejecuta en tu equipo y también funciona sin conexión cuando los archivos del mod están en local. Se aplica a Escape from Duckov y Probably Stolen en Windows x64 y Linux x64; el analizador, el runtime de .NET y ILSpy necesarios vienen incluidos en la aplicación.
+
+El resultado de un análisis es una pista, no un veredicto. Una coincidencia de regla solo indica que el código del mod contiene una llamada a una API que una regla vigila. Decidir si activas el mod depende de ti.
+
+## Analizar un mod
+
+1. En **Gestión de mods**, abre los detalles de un mod instalado, o en **Mercado de mods**, abre una entrada descargada del Taller de Steam.
+2. Abre la pestaña **Seguridad** de los detalles del mod y haz clic en **Analizar señales de seguridad**. Una entrada del Taller necesita primero una copia local.
+3. Mientras se analiza, puedes hacer clic en **Cancelar análisis**. Si el análisis falla, haz clic en **Reintentar análisis**.
+
+La pestaña Seguridad muestra arriba el texto de estado del mod. Tiene tres partes: el estado (texto y color), los datos de la comunidad de Steam (fecha de primera subida, número de valoraciones, suscripciones, visualizaciones, me gusta y motivos de riesgo) y el análisis local (el informe y el botón **Analizar señales de seguridad**). Un mod local no tiene datos de la comunidad de Steam, y una entrada del Taller que no está instalada necesita una copia local para poder analizarse.
+
+Las pestañas **Dependencias** y **Local** no muestran datos de análisis ni de riesgo, para que la información de seguridad de una dependencia no se confunda con la del mod actual.
+
+## Leer el informe
+
+### Pruebas estáticas y fragmentos de ILSpy
+
+El informe empieza por las pruebas extraídas de los ensamblados. Cada coincidencia de regla muestra:
+
+- el ensamblado y el método
+- la API que coincide
+- la ubicación en el código (un desplazamiento `IL_` o una posición de metadatos)
+
+Haz clic en **Ver fragmento C# con ILSpy** para ver en el informe el código descompilado de ese método, lo que ayuda a entender en qué contexto se produce la llamada. Si no se puede generar el fragmento, la ubicación original sigue sirviendo para encontrar el código.
+
+### Cobertura
+
+**Cobertura** indica cuántos ensamblados se analizaron realmente. Despliega **Detalles del análisis y huellas SHA-256** para ver:
+
+- las DLL que faltan
+- los requisitos previos que quedan fuera del análisis
+- las referencias que no se pudieron resolver
+- los binarios nativos que no están cubiertos
+- las declaraciones de capacidades (en Probably Stolen, el informe lee las `<Capabilities>` del mismo manifiesto y muestra, para las asignaciones confirmadas, si la capacidad correspondiente está declarada; en Escape from Duckov este dato no está disponible)
+
+Las pruebas válidas de los ensamblados analizados siguen mostrándose aunque haya huecos. La frase **No coincidió ninguna regla integrada en el código analizado** solo describe el código analizado y las reglas integradas de esta versión. No significa que todo el mod sea seguro.
+
+El alcance del análisis depende del juego: en Escape from Duckov, el `<name>.dll` de la carpeta raíz, donde `name` es el valor de `info.ini`; en Probably Stolen, las DLL listadas en `<Assemblies>` dentro de `manifest.xml`.
+
+### Qué significa una coincidencia
+
+- **Una coincidencia indica**: el código analizado hace referencia a una API que una regla vigila.
+- **Una coincidencia no indica**: que el mod sea malicioso. Muchos mods legítimos también llaman a estas API.
+- **Qué hacer**: revisa las pruebas y el fragmento de ILSpy, valora la finalidad y el origen del mod, y después decide si lo activas.
+
+## Cuándo volver a analizar
+
+Después de actualizar, reemplazar o editar los archivos de un mod, el informe puede indicar que está **caducado** o que no se puede verificar la copia actual. En ese caso, haz clic en **Volver a analizar** para generar un informe que coincida con los archivos actuales.
+
+Para comprobar qué archivos cubrió un análisis, despliega **Detalles del análisis y huellas SHA-256**, donde verás la instantánea de ese análisis y la huella de cada archivo.
+
+## Analizar todos los mods
+
+La cabecera de la página Gestión de mods tiene el botón **Scan all mods**, en la misma línea que **Refresh**. Al hacer clic, se abre la página **Seguridad** y empieza a analizar, en el orden de la lista, todos los mods instalados que se pueden analizar: los mods locales y los mods del Taller con ID de Taller. Los mods de NuGet y las entradas del Taller sin ID no están incluidos. El progreso y el resumen se muestran en la página **Seguridad**.
+
+- **Mods omitidos**: un mod solo se omite si su informe guardado está completado y vigente, es decir, si sigue coincidiendo con los archivos actuales y las reglas del analizador (sin cambios). Los mods sin informe, con informe caducado o no verificable, o cuyo análisis falló o se canceló, se vuelven a analizar.
+- **Progreso**: durante la ejecución, la parte superior de la página **Seguridad** muestra una barra de progreso, el nombre del mod actual y el número de mods analizados, omitidos y fallidos.
+- **Stop**: cancela el análisis en curso y no inicia los mods que quedan en cola. El resumen indica en qué punto se detuvo.
+- **Salir de la página**: cambiar a otra página no detiene el análisis; al volver a la página **Seguridad** aparece el mismo progreso.
+- **Cambiar de juego**: cambiar el juego activo cancela la ejecución y no analiza los mods del nuevo juego.
+- **Fallo individual**: un mod que falla solo se cuenta como fallido, y la ejecución continúa con el siguiente. Si el propio analizador no puede ejecutarse (por ejemplo, porque la plataforma no es compatible), la ejecución completa termina antes y el resumen indica el motivo.
+- **Botón desactivado**: el botón está desactivado cuando el analizador no está disponible, cuando el juego actual no admite análisis o cuando no hay ningún mod que se pueda analizar; pasa el ratón por encima para ver el motivo. Mientras hay un análisis en curso, el botón sigue siendo pulsable y, al pulsarlo, solo abre la página **Seguridad** para ver el análisis en marcha.
+
+Mientras se ejecuta un análisis completo, la pestaña **Seguridad** de los detalles de un mod solo muestra un aviso. No inicia un análisis individual ni cancela el análisis completo. Cuando termina la ejecución, la pestaña vuelve a funcionar con normalidad.
+
+## Página Seguridad
+
+La página **Seguridad** de la barra lateral reúne en una misma tarjeta, para cada mod instalado, dos tipos de información:
+
+- A la izquierda: los datos de la comunidad de la caché local de Steam (fecha de primera subida, número de valoraciones, suscripciones y nivel de riesgo).
+- A la derecha: un resumen de tu propio informe de análisis (número de coincidencias de reglas, gravedad, cobertura y fecha del análisis).
+
+La barra de estado de la parte superior cuenta los mods en cuatro grupos: **con coincidencias de reglas**, **sin analizar**, **requiere atención** y **sin coincidencias**. Haz clic en un elemento de la leyenda para filtrar. **Analizar todos los mods sin analizar** analiza uno a uno los mods que no tienen informe, y puedes detenerlo en cualquier momento.
+
+Los informes guardados se pueden seguir consultando en una plataforma donde el analizador no está disponible.
+
+## Páginas relacionadas
+
+- Para descargar y actualizar mods, consulta [Mercado de mods](/es-ES/user-guide/marketplace).
+- Para comprobar si un mod se ha cargado, consulta [Registro del juego](/es-ES/user-guide/logs).
+- Para otros ajustes de la aplicación, consulta [Configuración](/es-ES/user-guide/settings).

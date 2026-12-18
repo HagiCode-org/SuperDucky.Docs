@@ -1,0 +1,74 @@
+---
+title: Probably Stolen
+description: Gestione mods de Probably Stolen con SuperDucky: manifest.xml, declaraciones de capacidades y aprobación, copias de seguridad de partidas y en qué se diferencia de Escape from Duckov.
+sidebar:
+  order: 6
+---
+
+SuperDucky también admite Probably Stolen (深空当铺). Agrupar, activar, previsualizar y los perfiles funcionan exactamente igual que con Escape from Duckov. Las diferencias son el formato de los mods y la **aprobación de capacidades** al iniciar.
+
+Primero cambie a "Probably Stolen" en "Juego actual" en la parte superior de la barra de navegación. El primer cambio configura el juego; véase [Primer inicio](/es-ES/quick-start/first-launch).
+
+![Página Gestión de mods de Probably Stolen con el grupo Ayudantes de tienda mostrando tres mods, dos de ellos con una insignia de Capacidades](../../img/screenshots/user-guide/probably-stolen-mods-en-us/original.avif)
+
+## Formato de mods
+
+Un mod de Probably Stolen es una carpeta con un `manifest.xml` que contiene `<ID>`, `<Name>`, `<ModVersion>`, `<Assemblies>` y `<Capabilities>`. Los mods locales van en la carpeta `Mods` del juego, y los mods del Workshop están en la carpeta del Workshop de Steam.
+
+SuperDucky lee los manifiestos de forma estricta:
+
+- un mod **sin `<Capabilities>`** no se puede activar, porque el juego lo rechaza;
+- cuando el **mismo `<ID>`** aparece en dos lugares, ambos mods se marcan como en conflicto y ninguno se puede activar hasta que elimine uno.
+
+## Capacidades
+
+Una capacidad es un permiso que un mod declara en su manifiesto y necesita que el juego le conceda. Un mod con capacidades muestra una insignia "Capacidades: N" en su tarjeta; pase el ratón por encima para ver la lista.
+
+![Vista previa de los cinco mods de Probably Stolen teñidos por grupo, mostrando cada tarjeta su número de capacidades](../../img/screenshots/user-guide/probably-stolen-all-groups-en-us/original.avif)
+
+| Capacidad | Significado |
+|-----------|-------------|
+| Acceso a archivos | Puede leer y escribir archivos en este equipo |
+| Red | Puede acceder a la red |
+| Iniciar procesos | Puede iniciar otros programas |
+| Ejecutar código dinámico | Puede generar y ejecutar código mientras el juego se ejecuta |
+| Código nativo | Puede cargar bibliotecas nativas (no administradas) |
+| Otros ensamblados | Puede leer los detalles internos de otros ensamblados mediante reflexión |
+| Steam | Puede llamar a la interfaz del cliente de Steam |
+| Capacidad desconocida | No reconocida; permítala solo si confía en el mod |
+
+## Confirmación al iniciar
+
+Cambiar un interruptor en Gestión de mods solo modifica el perfil actual. Cuando hace clic en **Iniciar juego**, SuperDucky primero planifica la sincronización y luego decide si le pregunta:
+
+1. Si un mod está **recién activado** y declara capacidades, aparece un cuadro "Confirmar capacidades del mod" que enumera cada uno de esos mods y sus capacidades;
+2. Para un mod que ya está activado, se le pregunta de nuevo solo si su manifiesto declara una **nueva capacidad** que no ha aprobado antes; una lista reducida o sin cambios no pregunta nada;
+3. Cada mod necesita **su propia casilla** ("He leído estas capacidades y permito que este mod las use"). No hay "aprobar todo" ni aprobación recordada;
+4. Haga clic en **Confirmar e iniciar** cuando todos los mods estén marcados. **Cancelar** no escribe nada y no inicia el juego.
+
+## Archivo de partida y copias de seguridad
+
+SuperDucky activa, desactiva y ordena los mods editando la partida del juego `SaveFile.es3`. Solo cambia tres miembros de nivel superior: el orden de carga (`modOrder`), los registros de confianza (`modTrust`), y elimina la firma (`modTrustMac`) para que el juego vuelva a firmar el archivo. Cada otro byte se conserva.
+
+- Antes de cada escritura, la partida se copia a `SaveFile.es3.superducky-bak-<timestamp>`, y se conservan las 10 copias más recientes.
+- El nuevo contenido va a un archivo temporal, se vuelve a leer y se comprueba, y luego reemplaza al original.
+- Si la partida no tiene la forma esperada (por ejemplo, tiene BOM, no es UTF-8 o tiene claves de nivel superior duplicadas), SuperDucky **se niega a escribir** y no intenta repararla.
+- Las escrituras se rechazan mientras el juego está en ejecución. Cuando vea "Probably Stolen está en ejecución; cierre primero el juego", salga del juego. Si la comprobación del proceso falla, SuperDucky considera que el juego está en ejecución.
+
+## Mods del Workshop
+
+Los mods del Workshop de Probably Stolen se pueden activar. El registro escrito en la partida marca que proceden del Workshop. Aún no se han verificado por completo en una máquina real, así que la interfaz los etiqueta como "No verificado en una máquina real" y lo repite tras el inicio.
+
+## En qué se diferencia de Escape from Duckov
+
+| Función | Escape from Duckov | Probably Stolen |
+|---------|--------------------|-----------------|
+| Manifiesto del mod | `info.ini` | `manifest.xml` |
+| Mercado del Workshop | Sí | Sí |
+| Registro del juego | Sí | Sí |
+| Aprobación de capacidades | No | Sí |
+| Galería de partidas | Sí | No |
+| Mercado NuGet | Sí | No |
+| Importación BML | Sí | No |
+| Comprobación de dependencias del lanzador | Sí | No |
+| Si la sincronización falla | El juego se inicia igualmente | Se bloquea el inicio |
