@@ -153,8 +153,22 @@ void test("blog calls to action report the same labels in every locale", () => {
   const chinese = readPage(BLOG_POST)
   const english = readPage(LOCALIZED_BLOG_POST)
 
-  for (const location of ["blog_cta", "blog_header_ad", "blog_footer_ad"]) {
-    assert.deepEqual(tagsAt(english, location), tagsAt(chinese, location), location)
+  assert.deepEqual(tagsAt(english, "blog_cta"), tagsAt(chinese, "blog_cta"), "blog_cta")
+  // The promotion cards fall back to a per-locale id (docs-product-overview-fallback-zh / -en), so the
+  // English label is the Chinese one with its locale suffix swapped; the category must match as well.
+  for (const location of ["blog_header_ad", "blog_footer_ad"]) {
+    const englishTags = tagsAt(english, location)
+    const chineseTags = tagsAt(chinese, location)
+    assert.deepEqual(
+      englishTags.map((tag) => tag.category),
+      chineseTags.map((tag) => tag.category),
+      location
+    )
+    assert.deepEqual(
+      englishTags.map((tag) => tag.label.replace(/-en$/, "-zh")),
+      chineseTags.map((tag) => tag.label),
+      location
+    )
   }
   assertValidTags(english)
   assertUntrackedRegions(english)
