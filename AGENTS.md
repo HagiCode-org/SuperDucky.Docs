@@ -15,7 +15,7 @@ This repository is the standalone SuperDucky documentation site (https://sd.hagi
 ### Differences from `repos/docs`
 
 - Site URL `https://sd.hagicode.com`, hagilight `siteId` `superducky-docs`, GitHub repository `HagiCode-org/SuperDucky.Docs`, package `@hagicode/superducky-docs`.
-- Content is placeholder only: `product-overview`, `release-notes` and one welcome blog post (zh-CN baseline plus en-US translation). `src/data/release-notes/index.json` has no entries.
+- Content is placeholder only: `product-overview`, `release-notes` and one welcome blog post (zh-CN baseline in `src/content/docs/blog/`, translated into the other locales under `src/content/translations/docs/`). `src/data/release-notes/index.json` has no entries.
 - Structured articles read from `src/content/structured-articles/<locale>/<slug>.json` in this repository, not from `@hagicode/hagilight-core`, so the HagiCode `*-vs-hagicode` comparison articles never appear here.
 - The sidebar keeps the same section layout as `repos/docs` but drops any section whose directory under `src/content/docs/` has no pages yet.
 - The paused Azure Static Web Apps workflow, the Baidu and Bing site-verification files, and the HagiCode store screenshots were not copied. The IndexNow key is new (`public/<key>.txt`).
