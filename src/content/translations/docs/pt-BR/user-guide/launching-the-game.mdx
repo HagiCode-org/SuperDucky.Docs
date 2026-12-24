@@ -1,56 +1,56 @@
 ---
-title: Iniciando o jogo
-description: O que a página de "Progresso do lançamento do jogo" em tela cheia mostra em cada fase, como abortar um lançamento em andamento e o que as verificações antes do lançamento fazem.
+title: Iniciar jogo
+description: Depois de clicar em Iniciar jogo, mostra quais etapas aparecem na tela de progresso do início em tela cheia, como interromper um início em andamento e o que a verificação de mods antes do início faz.
 sidebar:
   order: 4
 ---
 
-Clique em **Iniciar jogo** na parte inferior da barra de navegação, e o SuperDucky entrega a configuração de mods ao jogo e depois o inicia pelo Steam. Durante o lançamento, uma página de "Progresso do lançamento do jogo" em tela cheia cobre a janela. Ela mostra cada fase, e você pode abortar o lançamento por ela.
+Ao clicar em **Iniciar jogo**, no canto inferior da barra de navegação, o SuperDucky entrega a configuração dos mods ao jogo e depois o inicia pela Steam. Durante o início, a janela fica coberta por uma tela de progresso em tela cheia, "Progresso do início do jogo". Nela você vê o andamento de cada etapa e pode interromper o início.
 
-![Página de progresso do lançamento em tela cheia: quatro fases em ordem, com o botão Abortar lançamento abaixo](../../img/screenshots/user-guide/launch-stage-en-us/original.avif)
+![Tela de progresso do início do jogo em tela cheia: as quatro etapas aparecem em sequência, e o botão "Cancelar início" fica na parte de baixo](../../img/screenshots/user-guide/launch-stage-en-us/original.avif)
 
-## Quatro fases
+## Quatro etapas
 
-A página de progresso mostra quatro fases, nesta ordem:
+A tela de progresso mostra quatro etapas, nesta ordem:
 
-| Fase | Significado |
-|------|-------------|
-| Verificar a suíte | Verifica cada membro da suíte atual |
-| Verificar os arquivos dos mods | Uma suíte persistente compara aqui os arquivos de cada mod; veja abaixo |
-| Gravar o save | Grava os mods ativados e a ordem de carregamento no jogo (The Binding of Isaac não tem ordem de carregamento e grava apenas o estado de ativação) |
-| Entregar ao Steam | O jogo foi entregue ao Steam; a página aguarda o jogo aparecer |
+| Etapa | Significado |
+|------|------|
+| Verificar o perfil | Confirma cada item do perfil atual |
+| Verificar os arquivos dos mods | Os perfis persistentes comparam os arquivos de cada mod com o registro nesta etapa, veja abaixo |
+| Gravar o save | Grava no jogo os mods ativados e a ordem de carregamento (The Binding of Isaac não tem ordem de carregamento, então grava apenas o estado de ativação) |
+| Passar para a Steam | O jogo já foi entregue à Steam, e a página aguarda o jogo aparecer |
 
-Durante a preparação, o título diz "Preparando `<jogo>`". Após a entrega, diz "Entregando `<jogo>` ao Steam", com uma contagem regressiva que mostra quantos segundos faltam para a Oficina se reconectar.
+Enquanto o jogo é preparado, o topo da página mostra "Preparando" seguido do nome do jogo. Depois que o jogo é entregue à Steam, a mensagem passa a dizer que o jogo está sendo passado para a Steam. Nessa fase, aparece uma contagem regressiva com os segundos que faltam para a conexão com o Steam Workshop ser restabelecida.
 
-Se você não quiser manter a página aberta, clique em **Continuar em segundo plano** (ou pressione `Esc`). O lançamento continua; a página simplesmente deixa de cobrir a janela.
+Se não quiser acompanhar a página o tempo todo, clique em **Continuar em segundo plano** (ou pressione `Esc`) para fechá-la. O início continua, só que a página deixa de cobrir a janela.
 
-## Abortar lançamento
+## Interromper o início
 
-A página de progresso tem um botão **Abortar lançamento**, e o mesmo botão fica abaixo do botão de lançamento. Um aborto não interrompe o lançamento em qualquer momento:
+A tela de progresso tem o botão **Cancelar início**, e o mesmo botão também aparece embaixo do botão de iniciar. A interrupção não acontece a qualquer momento:
 
-- Ele para apenas em pontos seguros: entre os membros de uma suíte, entre as verificações de mods e antes de o save ser gravado ou o jogo ser entregue ao Steam.
-- O save nunca fica pela metade. Se o save já tiver sido gravado antes do aborto, essa gravação permanece, e o arquivo de backup dela fica ao lado.
-- Depois de um aborto bem-sucedido, o jogo não é iniciado, e a página diz "Lançamento abortado. O jogo não foi iniciado."
+- Ela só para em pontos seguros: entre os itens do perfil, entre as verificações de cada mod, e antes de gravar o save ou de passar o jogo para a Steam.
+- O save não fica gravado pela metade. Se um save já tiver sido gravado antes da interrupção, essa gravação é mantida. Escape from Duckov e Probably Stolen fazem backup antes de sobrescrever arquivos existentes, e o backup fica na mesma pasta do arquivo original. The Binding of Isaac não cria arquivos de backup: na interrupção, os `disable.it` já alterados voltam ao estado anterior à gravação.
+- Depois de uma interrupção bem-sucedida, o jogo não é iniciado, e a página mostra "Início cancelado. O jogo não foi iniciado."
 
 :::caution
-Depois que o jogo foi entregue ao Steam, um aborto apenas interrompe a espera do SuperDucky e restaura a conexão com a Oficina. Se o Steam já tiver começado a iniciar o jogo, o SuperDucky não consegue desfazer isso. A página então diz "Espera interrompida. O Steam ainda pode abrir o jogo."
+Depois que o jogo é passado para a Steam, a interrupção só encerra a espera do SuperDucky e restabelece a conexão com o Workshop. Se a Steam já começou a abrir o jogo, o SuperDucky não consegue desfazer isso. Nesse caso, a página mostra "Parei de esperar. A Steam pode ainda abrir o jogo."
 :::
 
-## Verificações antes do lançamento
+## Verificação dos mods antes do início
 
-Antes de cada lançamento, o SuperDucky verifica o que está prestes a entregar ao jogo. O que ele verifica depende da suíte e do jogo:
+Antes de cada início, o SuperDucky verifica o que será entregue ao jogo. O que é feito depende do perfil e do jogo:
 
-- **Uma suíte persistente.** Antes de o save ser sincronizado, o SuperDucky compara cada arquivo de cada mod com a versão registrada. Um mod cujos arquivos coincidem é apenas lido, nunca gravado. Um mod que difere é substituído pela versão registrada. A substituição é copiada para uma pasta temporária ao lado do mod, verificada e só então trocada; qualquer falha desfaz a operação.
-  - Se um mod não puder ser comparado, ou se a versão registrada não estiver mais no repositório, o lançamento é recusado. Nada é gravado e o jogo não é iniciado. A página então oferece três opções: **Reparar e iniciar** (limpa o que uma troca interrompida deixou e verifica o repositório novamente), **Iniciar mesmo assim** (sem verificação desta vez, nada gravado) ou **Cancelar**.
-- **Aprovação de capacidades do Probably Stolen.** Um mod recém-ativado que declara capacidades primeiro mostra uma caixa de aprovação. A página de progresso se afasta até você resolver a caixa.
-- **Falhas de sincronização.** Se a sincronização falhar no Escape from Duckov ou no The Binding of Isaac, o jogo ainda é iniciado e o erro é exibido na página de progresso. No Probably Stolen, uma sincronização com falha interrompe o lançamento, e o jogo não é iniciado.
+- **Perfis persistentes.** Antes de sincronizar os saves, o SuperDucky compara cada arquivo de cada mod com a versão registrada. Mods cujos arquivos são idênticos são apenas lidos, sem gravação. Mods diferentes do registro são trocados pela versão registrada. A troca primeiro copia o conteúdo novo para uma pasta temporária ao lado do mod, e só substitui a pasta original depois que a comparação passa. Se qualquer etapa falhar, há reversão.
+  - Se um mod não puder ser comparado, ou se a versão registrada dele não existir mais no repositório, o início é recusado: nada é gravado e o jogo não é iniciado. A página oferece três escolhas: **Reparar e iniciar** (limpa os restos de uma troca interrompida e verifica o repositório de novo), **Iniciar mesmo assim** (pula a verificação só desta vez e não substitui nenhum arquivo de mod) ou **Cancelar**.
+- **Confirmação de capacidades no Probably Stolen.** Mods recém-ativados que declaram capacidades abrem primeiro uma caixa de confirmação. A página de progresso fica em segundo plano até você resolver a caixa.
+- **Falha na sincronização.** Escape from Duckov e The Binding of Isaac iniciam o jogo mesmo quando a sincronização falha, e o erro aparece no progresso do início. Probably Stolen bloqueia o início quando a sincronização falha, e o jogo não é iniciado.
 
-As verificações de uma suíte persistente usam um cache. O SuperDucky guarda o hash de cada arquivo, então um arquivo que não mudou não é lido novamente, e as verificações seguintes são mais rápidas. O resultado é o mesmo de ler todos os arquivos. O SuperDucky lê todos os arquivos novamente na primeira verificação, na 20ª verificação, ou quando se passam mais de 24 horas desde a última verificação completa.
+A verificação dos perfis persistentes usa cache. O SuperDucky guarda o hash de cada arquivo e não relê os arquivos que não mudaram, então as verificações seguintes ficam mais rápidas. O resultado é idêntico ao de ler tudo de novo. A cada leitura completa, o SuperDucky relê todos os arquivos: na primeira verificação com o cache, na 20ª verificação, ou quando se passaram mais de 24 horas desde a última verificação completa.
 
-Para suítes persistentes, veja [Ordem de carregamento e suítes](/pt-BR/user-guide/load-order-and-profiles). Para versões armazenadas, veja [Repositório Local de Mods](/pt-BR/user-guide/mod-local-repository).
+Os detalhes dos perfis persistentes estão em [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles), e a versão registrada é explicada em [Repositório local de mods](/pt-BR/user-guide/mod-local-repository).
 
-## Lançamento recusado, ou o Steam diz que o jogo já está em execução
+## Início recusado ou aviso de jogo em execução na Steam
 
-- O Probably Stolen se recusa a gravar o save enquanto o jogo está em execução. Se você vir "Probably Stolen está em execução. Feche o jogo e inicie novamente.", saia do jogo primeiro.
-- O The Binding of Isaac se recusa a gravar seu estado de ativação de mods enquanto o jogo está em execução. Se você vir "The Binding of Isaac está em execução. Feche o jogo antes de sincronizar.", saia do jogo primeiro.
-- Se o Steam disser que o jogo já está em execução, a conexão com o Steam que o SuperDucky mantém por um momento ainda não foi liberada. Aumente o **Tempo de espera para iniciar o jogo** em [Configurações](/pt-BR/user-guide/settings).
+- O Probably Stolen recusa a gravação de saves enquanto o jogo está em execução. Se aparecer "O Probably Stolen está em execução. Feche o jogo e inicie novamente.", feche o jogo primeiro.
+- The Binding of Isaac recusa a gravação do estado de ativação dos mods enquanto o jogo está em execução. Se aparecer "The Binding of Isaac está em execução. Feche o jogo antes de sincronizar.", feche o jogo primeiro.
+- Se a Steam mostrar "O jogo já está em execução", a conexão temporária que o SuperDucky mantém com a Steam ainda não foi liberada. Aumente o "Tempo de espera para iniciar o jogo" em [Configurações](/pt-BR/user-guide/settings).

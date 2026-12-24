@@ -1,60 +1,82 @@
 ---
 title: Mercado de mods
-description: Navegue, pesquise e assine mods da Oficina Steam no SuperDucky, verifique dependências e instale mods locais a partir de arquivos ZIP em uma pasta.
+description: Navegue, pesquise e assine mods do Steam Workshop no SuperDucky, confira as dependências e instale mods locais a partir de ZIPs em uma pasta.
 sidebar:
-  order: 7
+  order: 6
 ---
 
-O mercado é onde você encontra e instala novos mods. Ele tem várias origens, cada uma um **provedor** entre o qual você alterna no topo da página.
+O **Mercado de mods** serve para encontrar mods novos e instalá-los. O mercado tem várias fontes, e cada uma é um **provedor**, que você troca no topo da página.
 
-| Provedor | O que faz | Jogos |
-|----------|-----------|-------|
-| **Oficina Steam** | Navegue, pesquise, assine e cancele a assinatura de mods da Oficina | Escape from Duckov, Probably Stolen, The Binding of Isaac |
-| **Pasta local** | Instala mods a partir de arquivos ZIP em uma pasta | Os três jogos |
+| Provedor | Descrição | Jogos |
+|--------|----------|----------|
+| **Steam Workshop** | Navega, pesquisa, assina e cancela a assinatura de mods do Steam Workshop | Escape from Duckov, Probably Stolen, The Binding of Isaac |
+| **Pasta local** | Instala mods a partir de ZIPs em uma pasta | Os três jogos |
 | **Feed NuGet** | Obtém mods de um feed NuGet | Somente Escape from Duckov |
 
 :::note
-O provedor da Oficina Steam precisa que o cliente Steam esteja em execução. Se a página disser que nenhuma origem de mods está disponível, inicie o Steam e tente novamente.
+Ao usar o provedor Steam Workshop, o cliente Steam precisa estar em execução. Se aparecer "Nenhuma fonte de mods foi encontrada", inicie a Steam e tente novamente.
 :::
 
-## Oficina Steam
+## Steam Workshop
 
-A página abre em **Mods em alta**. Digite uma palavra-chave, tag ou autor e clique em **Pesquisar** para ver os resultados.
+Ao abrir a página, aparecem por padrão os **Mods em alta**. Digite palavras-chave, tags ou o nome de um autor na caixa de busca e clique em **Pesquisar** para ver os resultados.
 
-- **Ordenar**: relevância, atualizados recentemente, atualizados há mais tempo, melhor avaliados, pior avaliados, mais assinados, menos assinados, mais baixados.
-- **Visualização**: grande (com prévias e detalhes), normal e mínima (uma lista que mostra mais itens por tela). Defina a visualização padrão e o tamanho da página em "Configurações → Mercado de mods"; você ainda pode alternar temporariamente na página.
-- **Cartões**: mostram autor, avaliação, assinantes e horário da atualização. **Ver detalhes** abre capturas de tela, a descrição e as dependências.
+- **Ordenar por**: Relevância, Atualizados recentemente, Atualizados há mais tempo, Melhor avaliados, Pior avaliados, Mais assinados, Menos assinados ou Mais baixados.
+- **Visualização**: Cartões grandes (com imagem de prévia e detalhes), Normal e Mínimo (em lista, com mais itens na tela). O modo padrão e a quantidade de itens por página podem ser definidos em "Configurações → Mercado de mods". Na própria página, você ainda pode trocar temporariamente.
+- **Cartão**: mostra o autor, a avaliação, o número de assinantes e a data da última atualização. Clique em **Ver detalhes** para ver as capturas de prévia, a descrição e as dependências.
 
 ### Assinatura e dependências
 
-- Clique em **Assinar** e o Steam baixa o mod. Um mod assinado mostra "Assinado"; quando existe uma nova versão, ele mostra "Atualização disponível" e um botão **Atualizar**.
-- Clique em **Cancelar assinatura** para remover a assinatura.
-- O painel **Dependências** nos detalhes lista cada dependência como instalada, faltando ou desconhecida, e pode **assinar todas as dependências faltando** de uma vez. Dependências circulares são sinalizadas.
-- Se um mod tiver muito poucos assinantes ou se o autor estiver na sua lista de bloqueio, valem as configurações de "Segurança das assinaturas" abaixo.
+- Clique em **Assinar** e a Steam baixa o mod. Mods assinados aparecem como "Assinado". Quando há uma versão nova, aparece "Atualização disponível", e você clica em **Atualizar**.
+- Clique em **Cancelar assinatura** para cancelar. Isso exclui a pasta do mod no Workshop. Veja "Ações que excluem ou substituem pastas de mods" abaixo.
+- O painel **Dependências**, nos detalhes do mod, lista cada dependência como "Instalado", "Ausente" ou "Desconhecido", e permite **Assinar ausentes** de uma vez. Dependências circulares também são indicadas.
+- Antes de assinar, o SuperDucky consulta os dados da comunidade e avisa conforme a "Segurança de assinatura" configurada. Veja abaixo.
 
-Os mods assinados são baixados para a pasta da Oficina. Volte ao Gerenciamento de Mods e clique em **Atualizar**, e eles aparecem em "Sem grupo".
+Os mods assinados são baixados para a pasta do Workshop. Volte para o Gerenciamento de mods e clique em **Atualizar varredura de mods** para que eles apareçam em "Sem grupo".
 
-### Segurança das assinaturas
+### Segurança de assinatura
 
-Em "Configurações → Mercado de mods → Configurações do mercado Steam":
+Em "Configurações → Mercado de mods → Configurações do mercado Steam" você pode ajustar:
 
-- **Mínimo de assinantes**: mods abaixo desse número desaparecem das listas, das pesquisas e dos mods em alta; `0` desativa a regra. Os mods que você já assinou sempre permanecem visíveis.
-- **Autores bloqueados**: informe um Steam ID de 17 dígitos ou um link `steamcommunity.com/profiles/`, e os mods desse autor deixam de aparecer. Links de perfil personalizados (`/id/...`) não são aceitos.
-- **Confirmar antes de assinar**: mostra o número de assinantes e o histórico do autor antes de a assinatura na Steam começar; você ainda pode continuar.
-- **Atualização automática de mods da Steam**: detecta atualizações dos seus mods assinados e inicia o download; "Histórico de atualizações" mostra o registro.
+- **Mínimo de assinantes**: o padrão é `0`, ou seja, desativado. Mods com menos assinantes que esse valor deixam de aparecer na lista, na busca e nos mods em alta. Os mods que você já assinou continuam visíveis.
+- **Autores bloqueados**: vazio por padrão. Informe o Steam ID de 17 dígitos ou um link `steamcommunity.com/profiles/`. Os mods desse autor continuam aparecendo, mas são avaliados como "Evitar", e antes de assinar aparece um aviso com os motivos. Links de perfil personalizado (`steamcommunity.com/id/...`) não são aceitos.
+- **Confirmar antes de assinar**: desativado por padrão. Quando ativado, aparece uma caixa de confirmação antes de cada assinatura, com o número de assinantes e o histórico do autor. Você também pode bloquear o autor na própria caixa. Mesmo com um aviso, você ainda pode assinar.
+- **Atualização automática de mods da Steam**: desativada por padrão. Quando ativada, o SuperDucky verifica periodicamente as atualizações dos mods assinados e, para os que têm atualização, cancela a assinatura, exclui a pasta do mod e assina de novo. Esse processo não tem etapa de confirmação. Veja [Atualizações e versões de mods](/pt-BR/user-guide/updates). O "Histórico de atualizações de mods da Steam" mostra os registros (até 30).
+
+Com **Confirmar antes de assinar** desativado, só os mods avaliados como "Evitar" abrem caixa de confirmação. Se você cancelar nessa caixa, o lote inteiro de assinaturas não é executado. Quando a verificação de segurança não pode ser feita, com a confirmação ativada a caixa ainda abre, com a mensagem "As verificações de segurança não puderam ser feitas. Você ainda pode assinar.". Com a confirmação desativada, a assinatura segue normalmente.
+
+Ao iniciar o SuperDucky, também é verificado se algum mod assinado tem uma atualização que a Steam ainda não instalou, e antes de baixar ele pergunta. Essa verificação é independente da atualização automática acima. As explicações completas da verificação ao iniciar e da verificação manual estão em [Atualizações e versões de mods](/pt-BR/user-guide/updates).
+
+### Avisos da comunidade
+
+O SuperDucky usa os dados da comunidade do Steam guardados em cache local para alertar sobre mods que podem ser arriscados. Esses avisos são apenas sugestões e não significam que o mod tem problemas.
+
+- **Antes de assinar**: mods avaliados como "Evitar" mostram "Não recomendado" no cartão, e a caixa de confirmação da assinatura lista os motivos.
+- **Ao ativar**: depois de ativar um mod do Workshop, aparece um lembrete se a primeira publicação dele tiver menos de 14 dias, se tiver menos de 50 avaliações, ou se não houver dados da comunidade locais para ele. O lembrete não impede a ativação. Mods locais e NuGet não passam por essa verificação por padrão.
+
+### Ações que excluem ou substituem pastas de mods
+
+As ações abaixo excluem ou substituem pastas de mods. Confirme antes se você realmente precisa delas:
+
+- **Cancelar assinatura**: exclui a pasta do mod no Workshop. Com o SuperDucky offline, não é possível cancelar. A pasta só é excluída depois que a Steam confirma o cancelamento. Se a exclusão falhar, a pasta é mantida.
+- **Limpeza durante a varredura**: quando o SuperDucky está conectado à Steam, cada varredura de mods (incluindo **Atualizar varredura de mods**) verifica a pasta do Workshop, e as pastas de mods do Workshop cuja assinatura já foi cancelada são excluídas. Se o SuperDucky estiver offline, não conseguir ler a lista de assinaturas ou a lista estiver vazia, não há limpeza. A limpeza vale só para mods do Workshop. Mods locais não são afetados.
+- **Substituição por ZIP local**: se o ID do mod dentro do ZIP é igual ao de um mod local instalado, o conteúdo do ZIP substitui a pasta original, sem manter cópia. Se o mesmo ID vier de outra fonte, aparece a mensagem de conflito com o outro mod, e nada é substituído.
+- **Atualização automática do mercado**: quando ativada, os mods do Workshop com atualização são desassinados, a pasta é excluída e o mod é assinado de novo. Se a nova assinatura falhar, a pasta não é restaurada e o mod fica sem assinatura. Veja [Atualizações e versões de mods](/pt-BR/user-guide/updates).
 
 ## Pasta local
 
-Quando os mods vêm em arquivos ZIP, use este provedor para instalá-los em lote:
+Se os mods vieram como arquivos ZIP, use este provedor para instalá-los em lote:
 
 1. Clique em **Escolher pasta** e selecione a pasta que contém os ZIPs. **Cada ZIP é um mod**.
-2. A lista mostra o ID, a versão e o nome do arquivo lidos de cada pacote. Um pacote sem um manifesto válido mostra "Não é possível instalar" com o motivo.
-3. Clique em **Instalar** ao lado de um pacote, ou em **Instalar todos**.
-4. Cada resultado é "Instalado", "Substituído", "Ignorado" ou "Falhou", com um resumo no rodapé. Um conflito com um mod existente mostra "Conflita com …".
+2. A lista mostra, para cada ZIP, o ID do mod, a versão e o nome do arquivo. ZIPs sem manifesto válido aparecem como "Não é possível instalar", com o motivo.
+3. Clique em **Instalar** ao lado de um ZIP, ou em **Instalar todos**.
+4. O resultado é separado em "Instalado", "Substituído", "Ignorado" e "Falhou", com um resumo no rodapé da página. Se houver conflito com um mod existente, aparece a mensagem de conflito, como acima.
 
-A identidade do mod no pacote é lida primeiro (`info.ini` para Escape from Duckov, `manifest.xml` para Probably Stolen, `metadata.xml` para The Binding of Isaac) e verificada novamente antes de o mod ser colocado; o mod acaba em uma pasta com o nome do seu ID. As instalações são recusadas enquanto o Probably Stolen ou o The Binding of Isaac estiverem em execução.
+O ZIP é verificado primeiro pela identidade do mod (Escape from Duckov lê `info.ini`, Probably Stolen lê `manifest.xml` e The Binding of Isaac lê `metadata.xml`) e verificado de novo antes da instalação. O mod final vai para uma pasta com o ID dele como nome. Com Probably Stolen ou The Binding of Isaac em execução, a instalação é recusada.
 
-## Somente Escape from Duckov: NuGet e BML
+A aplicação não tem botão para desinstalar mods locais. Para remover um mod local, é preciso excluir a pasta manualmente.
 
-- **Feed NuGet**: pode ser ativado ou desativado em "Configurações → Mercado de mods".
-- **Importação do BML**: importe uma configuração do BML pelo gerenciamento de perfis; veja [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles).
+## Exclusivo de Escape from Duckov: NuGet e BML
+
+- **Feed NuGet**: desativado por padrão. Pode ser ativado ou desativado em "Configurações → Mercado de mods". Na primeira ativação, leia o aviso de risco e clique em "Entendo os riscos, ativar". Mods NuGet não participam da verificação de atualizações.
+- **Importação BML**: em **Gerenciamento de perfis**, clique em **Importação BML** para importar a configuração do BML como um novo perfil. Veja [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles).

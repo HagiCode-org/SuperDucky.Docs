@@ -1,12 +1,12 @@
 ---
 title: Visão geral do SuperDucky
-description: O SuperDucky é um gerenciador de mods para jogos de PC. Mantenha dezenas de mods em ordem, volte a uma versão anterior quando uma atualização quebrar algo, confira a ordem de carregamento antes de iniciar e troque uma configuração inteira com um clique. Ele é compatível com Escape from Duckov, Probably Stolen e The Binding of Isaac, e está disponível na Microsoft Store e no GitHub Releases.
+description: O SuperDucky (超级丫丫) é um gerenciador de mods para PC. Mantém dezenas de mods organizados, devolve os mods às versões registradas quando um perfil com persistência ativada é iniciado, mostra a ordem de carregamento antes de abrir o jogo e troca um conjunto inteiro de mods com um clique. Funciona com Escape from Duckov, Probably Stolen e The Binding of Isaac, no Windows e no Linux.
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductOverviewLead from '@/components/ProductOverviewLead.astro';
 
-O SuperDucky (nome em chinês “超级丫丫”) é um gerenciador de mods para jogos de PC. **Mantenha dezenas de mods em ordem, volte atrás quando uma atualização quebrar algo, confira a ordem de carregamento antes de iniciar e mude de estilo de jogo trocando um único perfil.**
+O SuperDucky (nome em chinês “超级丫丫”) é um gerenciador de mods para jogos de PC. **Dezenas de mods continuam organizados. Perfis com a persistência ativada antes de uma atualização voltam às versões registradas dos mods ao iniciar o jogo. Antes de abrir o jogo, você confere a ordem de carregamento, e trocar de estilo de jogo é só trocar de perfil.**
 
 <ProductOverviewLead
   primaryLabel="Baixar e instalar"
@@ -15,65 +15,73 @@ O SuperDucky (nome em chinês “超级丫丫”) é um gerenciador de mods para
   secondaryHref="/pt-BR/quick-start/first-mods"
   facts={[
     "Compatível com Escape from Duckov, Probably Stolen e The Binding of Isaac",
-    "Windows 10 / 11, pela Microsoft Store ou pelo GitHub Releases",
-    "Apenas copia do Steam e da pasta local Mods; nunca modifica seus arquivos originais",
+    "Windows 10 / 11 e Linux (x64). A versão para Windows pode ser obtida pela Microsoft Store ou pelo GitHub Releases",
+    "Ativar e ordenar não alteram o conteúdo dos mods. Cancelar assinatura, desinstalar, instalar um ZIP por cima, a persistência do perfil e a atualização automática do mercado, quando ativada, removem ou substituem as pastas dos mods",
   ]}
 />
 
-![Página de Gerenciamento de Mods do SuperDucky, com a lista de grupos à esquerda e os cartões de mods ativados à direita](../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
+![Página de Gerenciamento de mods do SuperDucky, com a lista de grupos à esquerda e os cartões dos mods ativados à direita](../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
 
 ## Jogos compatíveis
 
 Cada jogo tem seus próprios mods, perfis e configurações.
 
-| Jogo | ID do app Steam | Manifesto do mod | Observações |
-|------|-----------------|------------------|-------------|
-| Escape from Duckov | 3167020 | `info.ini` | O jogo padrão, com o conjunto completo de recursos |
-| Probably Stolen (深空当铺) | 4348910 | `manifest.xml` | Ativar um mod pede que você confirme as capacidades que ele declara; sem mercado NuGet nem galeria de saves |
-| The Binding of Isaac (以撒的结合) | 250900 | `metadata.xml` | Sem ordem de carregamento e sem aprovação de capacidades; sem galeria de saves nem mercado NuGet; um mod é ativado ou desativado pelo arquivo `disable.it` |
+| Jogo | ID do app na Steam | Manifesto do mod | Observações |
+|------|--------------------|------------------|-------------|
+| Escape from Duckov | 3167020 | `info.ini` | Jogo padrão e com o maior número de recursos |
+| Probably Stolen | 4348910 | `manifest.xml` | Ao ativar um mod, é preciso confirmar as capacidades que ele declara. Não tem mercado NuGet nem galeria de saves |
+| The Binding of Isaac | 250900 | `metadata.xml` | Sem ordem de carregamento nem confirmação de capacidades. Sem galeria de saves e sem mercado NuGet. Ativar e desativar são feitos pelo arquivo `disable.it` dentro da pasta do mod |
 
-As diferenças estão em [Probably Stolen](/pt-BR/user-guide/probably-stolen) e [The Binding of Isaac](/pt-BR/user-guide/isaac).
+As diferenças entre os jogos estão em [Probably Stolen](/pt-BR/user-guide/probably-stolen) e [The Binding of Isaac](/pt-BR/user-guide/isaac).
 
-## O que ele resolve
+## Que problema ele resolve
 
-Um ou dois mods são fáceis de instalar manualmente. Com dezenas deles, fica difícil encontrá-los, a ordem de carregamento sai do lugar, uma atualização quebra algo e trocar para outro estilo de jogo pode virar uma bagunça. Estes quatro recursos são o núcleo do SuperDucky:
+Instalar um ou dois mods é simples. Quando passam de algumas dezenas, fica fácil perder um mod, colocar a ordem errada ou ter problemas depois de uma atualização. Trocar de estilo de jogo também dá medo de bagunçar tudo. Estes são os quatro pontos centrais do SuperDucky:
 
-| O problema | O que o SuperDucky faz | Detalhes |
-|------------|------------------------|----------|
-| Mods demais para encontrar ou controlar | Uma única lista para mods locais e da Oficina; grupos, filtros e busca; ativação e desativação em lote | [Mods e grupos](/pt-BR/user-guide/mods-and-groups) |
-| Uma atualização quebrou um mod | Guarda cada versão que cada mod já teve, distinguidas pelo conteúdo e nunca apagadas por antiguidade | [Repositório Local de Mods](/pt-BR/user-guide/mod-local-repository) |
-| Dúvida se a ordem de carregamento está certa | Arraste para ordenar e use “Prévia dos resultados” para ver a ordem final mesclada antes de iniciar | [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles) |
-| Vontade de alternar entre estilos de jogo | Salve cada estilo como um perfil e troque com um clique; cada salvamento deixa um histórico que você pode restaurar | [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles) |
+| Problema que você enfrenta | Como o SuperDucky resolve | Detalhes |
+|----------------------------|---------------------------|----------|
+| Mods demais, difíceis de achar e de controlar | Uma lista reúne os mods locais e os do Steam Workshop. Use grupos, filtros e busca para organizar, e ative ou desative vários mods de uma vez | [Mods e grupos](/pt-BR/user-guide/mods-and-groups) |
+| O mod quebrou depois de uma atualização | O SuperDucky guarda cada versão que um mod já teve. Perfis com persistência ativada antes da atualização voltam às versões registradas ao iniciar o jogo. As exceções estão no link | [Atualizações e versões dos mods](/pt-BR/user-guide/updates#um-mod-quebrou-depois-de-uma-atualização) |
+| Não sabe se a ordem de carregamento está certa | Arraste para ordenar. Antes de iniciar, use “Prévia dos resultados” para ver a ordem final, com todos os grupos combinados | [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles) |
+| Quer alternar entre estilos de jogo | Salve cada estilo de jogo como um perfil e troque com um clique. Cada salvamento deixa um registro no histórico, e é possível restaurar | [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles) |
 
 ![Prévia dos resultados: todos os grupos mesclados, com os cartões coloridos por grupo](../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
 
-O Repositório Local de Mods vem desativado por padrão e é ativado por jogo; enquanto estiver desativado, nada é arquivado. A persistência de um perfil depende dele: quando ativada, o SuperDucky restaura os mods do perfil para as versões registradas antes de cada lançamento, e se algum não puder ser restaurado, o lançamento é recusado e você escolhe "Reparar e iniciar", "Iniciar mesmo assim" ou "Cancelar".
+Para confirmar se o SuperDucky resolve a sua necessidade específica, como migrar salvamentos para outro computador, usar sem a Steam aberta ou usar no Linux, veja [Cenários de uso e limitações](/pt-BR/scenarios). A página também lista o que o SuperDucky não faz e as diferenças entre os jogos.
 
-## Recursos ao redor do núcleo
+O Repositório local de mods vem desativado por padrão e precisa ser ativado separadamente para cada jogo. Enquanto estiver desativado, nada é arquivado. A persistência do perfil depende dele: com ela ativada, antes de cada inicialização o SuperDucky devolve os mods do perfil às versões registradas. Se não conseguir, ele recusa a inicialização, e você escolhe entre “Reparar e iniciar”, “Iniciar mesmo assim” ou “Cancelar”.
 
-- **Mercado de mods**: navegue, pesquise, assine, cancele a assinatura e atualize mods da Oficina do Steam dentro do SuperDucky, com número mínimo de assinantes, autores bloqueados e atualizações automáticas. Veja [Mercado de mods](/pt-BR/user-guide/marketplace).
-- **Verificação de saúde das dependências**: confere se uma dependência está instalada, ativada e antes dos mods que a necessitam, se há um ciclo e se mods com o mesmo nome estão ativados juntos, com botões para ativar ou assinar no próprio lugar. Veja [Mods e grupos](/pt-BR/user-guide/mods-and-groups#verificação-de-saúde-das-dependências).
-- **Verificação de segurança de mods**: antes de instalar ou ativar um mod, veja quais interfaces que merecem atenção os assemblies dele chamam. A verificação roda na sua máquina; um resultado é uma pista, não um veredito, e você decide se ativa o mod. Vale para Escape from Duckov e Probably Stolen. Veja [Verificação de segurança de mods](/pt-BR/user-guide/security-scan).
-- **Sistema de Logs**: lê o log do jogo em tempo real e permite pesquisar pelo nome do mod para ver exatamente onde ele trava. Veja [Log do jogo](/pt-BR/user-guide/logs).
+## Recursos complementares
 
-Também há a página de progresso de lançamento em tela cheia (onde você pode abortar um lançamento), os acordos do primeiro lançamento e a verificação rápida, dez idiomas da interface e temas claro e escuro.
+- **Mercado de mods**: navegue, pesquise, assine, cancele a assinatura e atualize mods do Steam Workshop dentro do SuperDucky. Você pode definir um número mínimo de assinantes, bloquear autores e ativar a atualização automática. Veja [Mercado de mods](/pt-BR/user-guide/marketplace).
+- **Atualização de mods**: ao abrir o SuperDucky, ele verifica se há versões novas dos mods assinados. Você também pode verificar manualmente na página de gerenciamento de mods. As atualizações são feitas uma por uma e podem ser canceladas. A atualização automática do mercado vem desativada por padrão, e ela remove a pasta do mod e assina de novo. Veja [Atualizações e versões dos mods](/pt-BR/user-guide/updates).
+- **Verificação de saúde das dependências**: verifica automaticamente se as dependências estão instaladas, ativadas e posicionadas antes do mod que precisa delas, se há dependências circulares e se dois mods com o mesmo nome estão ativados ao mesmo tempo. Também oferece botões para ativar ou assinar no próprio lugar. Veja [Mods e grupos](/pt-BR/user-guide/mods-and-groups#verificação-de-saúde-das-dependências).
+- **Verificação de segurança de mods**: antes de instalar ou ativar um mod, veja quais interfaces que merecem atenção o assembly dele chama. A verificação é feita no próprio computador, e o resultado é uma pista, não uma conclusão. Quem decide se ativa é você. Vale para Escape from Duckov e Probably Stolen, e só está disponível no Windows x64 e no Linux x64. Antes de usar, é preciso passar na avaliação da “Universidade de Mods”, descrita abaixo. Veja [Verificação de segurança de mods](/pt-BR/user-guide/security-scan).
+- **Logs do jogo**: lê os logs do jogo em tempo real, permite buscar pelo nome do mod e ajuda a descobrir em que ponto o mod está travando. Veja [Logs do jogo](/pt-BR/user-guide/logs).
 
-## No que você pode confiar
+### Universidade de Mods
 
-- **Seus arquivos originais permanecem intactos**: o repositório local apenas copia da pasta do Steam e da pasta local `Mods` e nunca as modifica.
-- **As mudanças são confirmadas antes de valer**: depois de mover um mod ou ativá-lo, a página mostra "Você tem alterações não salvas", e nada entra em vigor até você clicar em "Salvar alterações"; restaurar uma entrada do histórico apenas a carrega primeiro no editor.
-- **Os saves não são tocados**: um perfil pode registrar o nome do save ao qual pertence, mas o SuperDucky não copia, troca nem reescreve saves.
-- **Dados e privacidade**: onde os dados ficam guardados e o que a telemetria coleta estão na [FAQ](/pt-BR/faq).
+As verificações e os relatórios da página “Segurança” ficam bloqueados por padrão. A **Universidade de Mods** explica como a verificação funciona e como ler os resultados, e no fim da página há uma avaliação de 21 questões. Passar uma única vez desbloqueia verificações e relatórios para todos os jogos. Você pode redefinir esse registro de aprovação na Central de segurança das configurações. A configuração dos jogos e o gerenciamento de mods não precisam esperar por ela. Veja [Universidade de Mods](/pt-BR/user-guide/mod-university).
+
+Há ainda a [Visão geral da interface](/pt-BR/user-guide/), [Importar e exportar salvamentos](/pt-BR/user-guide/saves) e [Conquistas e galeria de saves](/pt-BR/user-guide/achievements). Ao iniciar o jogo, aparece uma página de progresso em tela cheia, e nela você pode cancelar a inicialização. A interface está disponível em dez idiomas e tem tema claro e tema escuro.
+
+## Pontos tranquilizadores
+
+- **Saber quando os arquivos dos mods são alterados**: ativar, desativar e ordenar não alteram o conteúdo dos mods (no The Binding of Isaac, só são criados ou removidos os marcadores `disable.it`). Cancelar a assinatura de mods do Steam Workshop, desinstalar mods NuGet, instalar um ZIP por cima, a persistência do perfil e a atualização automática do mercado, quando ativada, removem ou substituem as pastas dos mods. Os detalhes estão em [Perguntas frequentes](/pt-BR/faq) e em [Atualizações e versões dos mods](/pt-BR/user-guide/updates).
+- **Alterações só valem depois de confirmadas**: depois de mover ou ativar mods, a página mostra “Você tem alterações não salvas”. Elas só passam a valer quando você clica em “Salvar alterações”. Restaurar um registro do histórico também só carrega o registro no editor.
+- **Salvamentos**: um perfil pode guardar o nome do salvamento correspondente. O SuperDucky não copia nem troca os seus salvamentos automaticamente. Mas, ao salvar as configurações, trocar de perfil ou iniciar o jogo, ele grava a configuração ou o registro de salvamento nos dados do jogo, conforme as regras de cada jogo. Os momentos exatos estão nas [Perguntas frequentes](/pt-BR/faq). Para exportar, importar ou copiar salvamentos, veja [Importar e exportar salvamentos](/pt-BR/user-guide/saves).
+- **Dados e privacidade**: onde os dados ficam, o que a telemetria coleta e como desativá-la estão em [Perguntas frequentes](/pt-BR/faq).
 
 :::note
-As capturas de tela desta documentação usam mods de demonstração fictícios (autor `DuckModder`). Elas não mostram a biblioteca de mods real de ninguém.
+As capturas de tela da documentação usam mods de demonstração fictícios (autor `DuckModder`) e não representam nenhuma biblioteca real de mods.
 :::
 
 ## Por onde começar
 
 <CardGrid>
-  <LinkCard title="Baixar e instalar" href="/pt-BR/installation" description="Obtenha o SuperDucky (超级丫丫) pela Microsoft Store ou pelo GitHub Releases, incluindo versões anteriores." />
-  <LinkCard title="Primeiro lançamento" href="/pt-BR/quick-start/first-launch" description="Escolha um idioma e um jogo, depois defina os caminhos das pastas de mods." />
-  <LinkCard title="Gerencie seus primeiros mods" href="/pt-BR/quick-start/first-mods" description="Agrupe, ative, visualize a ordem e depois inicie o jogo." />
-  <LinkCard title="FAQ" href="/pt-BR/faq" description="Mods que não carregam, onde os dados são guardados, telemetria e privacidade." />
+  <LinkCard title="Baixar e instalar" href="/pt-BR/installation" description="Obtenha o SuperDucky (超级丫丫) pela Microsoft Store ou pelo GitHub Releases, incluindo versões anteriores e a versão para Linux." />
+  <LinkCard title="Primeira inicialização" href="/pt-BR/quick-start/first-launch" description="Aceite os acordos, escolha o idioma e o jogo e configure o caminho da pasta de mods." />
+  <LinkCard title="Gerencie seus primeiros mods" href="/pt-BR/quick-start/first-mods" description="Grupos, ativação, prévia da ordem e, em seguida, iniciar o jogo." />
+  <LinkCard title="Cenários de uso e limitações" href="/pt-BR/scenarios" description="Encontre, por necessidade, se dá para resolver, como fazer e quais são as limitações, com a lista do que não é possível." />
+  <LinkCard title="Perguntas frequentes" href="/pt-BR/faq" description="Plataformas, mods que não carregam, onde ficam os dados, telemetria e privacidade." />
 </CardGrid>

@@ -1,0 +1,119 @@
+---
+title: Conquistas e galeria de saves
+description: Veja e altere as conquistas Steam no SuperDucky. Desbloquear e rebloquear grava a alteração na sua conta Steam real. Explica os pré-requisitos de uso, a caixa de confirmação, os filtros e a ordenação, a raridade, os erros comuns, e a galeria de saves, disponível apenas em Escape from Duckov, com a origem dos dados, os pré-requisitos e a chave de recurso.
+sidebar:
+  order: 13
+---
+
+Esta página tem duas partes. A página "Conquistas" vale para Escape from Duckov, Deep Space Pawnshop e The Binding of Isaac. A "Galeria de saves" só está disponível em Escape from Duckov.
+
+:::caution[As alterações são gravadas na sua conta Steam real]
+Os botões **Desbloquear** e **Rebloquear** da página de conquistas alteram diretamente o estado das conquistas na sua conta Steam, e não apenas a exibição dentro do SuperDucky. Depois da gravação, a conquista na Steam já mudou. Para voltar ao estado anterior, é preciso clicar de novo no botão correspondente, e essa alteração também é gravada na conta.
+
+Antes de cada alteração, aparece uma caixa de confirmação. Confirme somente depois de decidir que realmente quer fazer a mudança.
+:::
+
+## Página de conquistas
+
+### Escopo
+
+A página de conquistas vale para três jogos. O item "Conquistas" da barra de navegação só pode ser aberto depois que o jogo atual for configurado. Veja [Visão geral da interface](/pt-BR/user-guide/).
+
+### Condições para usar
+
+- **O cliente Steam está em execução.** Quando o Steam não é detectado, a página mostra "O cliente Steam não está em execução." e "Inicie o cliente Steam e tente novamente.". Depois de iniciar o Steam, clique em **Tentar novamente**.
+- **O SuperDucky não está no modo offline.** No modo offline, a página mostra "O modo offline da Steam está ativado." e "Fique online para ler e alterar as conquistas.", com o botão **Ficar online**. A explicação do modo offline está em [Modo offline da Steam](/pt-BR/user-guide/steam-offline-mode).
+
+### Desbloquear e rebloquear
+
+1. Na lista de conquistas, encontre a que você quer alterar e clique em **Desbloquear** ou **Rebloquear**.
+2. Na caixa de confirmação, confira o nome da conquista e a ação. A caixa mostra "Isso marca a conquista como desbloqueada na sua conta Steam." ou "Isso marca a conquista como bloqueada na sua conta Steam.".
+3. Só depois de clicar no botão de confirmação (**Desbloquear** ou **Rebloquear**) o SuperDucky grava a alteração na Steam. Enquanto isso, a linha mostra "Salvando...", e o estado é atualizado quando a gravação termina.
+
+Pontos importantes:
+
+- Clicar em **Cancelar**, pressionar Esc ou clicar fora da caixa não grava nada.
+- Não há opção para deixar de perguntar. Cada alteração precisa ser confirmada.
+- Cada vez, apenas uma conquista é alterada.
+- Se a gravação falhar, a página mostra "Não foi possível alterar «nome da conquista»: motivo".
+
+### Filtros, pesquisa e ordenação
+
+- **Mostrar conquistas**: Todas, Desbloqueadas ou Bloqueadas, cada uma com a quantidade ao lado.
+- **Pesquisar conquistas**: digite o nome, a descrição ou o nome da API da Steam. A busca não diferencia maiúsculas de minúsculas.
+- **Ordenar conquistas**: Ordem do jogo (padrão), Mais raras primeiro ou Desbloqueadas recentemente.
+- **Próxima mais fácil**: entre as conquistas bloqueadas que têm porcentagem global, é a que tem a maior parcela de jogadores que já a possuem. Clicar nela limpa os filtros e leva até a linha correspondente.
+
+O topo da página mostra "N de M desbloqueadas".
+
+### Raridade
+
+A Steam informa a porcentagem global de cada conquista, ou seja, a parcela de jogadores que a obtiveram. Com base nela, o SuperDucky classifica assim:
+
+| Raridade | Condição |
+|--------|------|
+| Lendária | No máximo 5% dos jogadores a possuem |
+| Rara | Mais de 5% e no máximo 15% |
+| Incomum | Mais de 15% e no máximo 40% |
+| Comum | Mais de 40% |
+| Sem classificação | A Steam não informou a porcentagem |
+
+Se os dados de porcentagem não chegarem em cerca de 10 segundos, a página mostra "As porcentagens globais não chegaram a tempo, por isso não são exibidas.". Isso não afeta desbloquear e rebloquear. Clique em **Atualizar** para ler os dados de novo.
+
+### Erros comuns
+
+| Mensagem na página | Significado | O que fazer |
+|----------|------|----------|
+| O cliente Steam não está em execução. | O processo da Steam não foi detectado | Inicie a Steam e clique em **Tentar novamente** |
+| O modo offline da Steam está ativado. | O SuperDucky está no modo offline | Clique em **Ficar online** |
+| A Steam ainda não está pronta. Tente novamente em instantes. | Os dados de conquistas da Steam ainda não foram carregados, ou a Steam não confirmou a alteração depois de gravá-la | Aguarde um pouco e tente novamente |
+| A Steam não respondeu a tempo. | A solicitação expirou | Tente de novo mais tarde |
+| A Steam recusou a alteração. | A Steam não aceitou esta alteração | Tente de novo mais tarde. Se acontecer repetidamente, relate pelo canal de feedback em [Configurações](/pt-BR/user-guide/settings) |
+| Este jogo não define nenhuma conquista Steam. | Este jogo não tem lista de conquistas na Steam | Nenhuma ação necessária |
+| As porcentagens globais não chegaram a tempo, por isso não são exibidas. | A leitura das porcentagens expirou | Não afeta as alterações. Clique em **Atualizar** |
+
+## Galeria de saves (somente Escape from Duckov)
+
+A galeria de saves mostra o progresso da coleção do jogo. Você pode filtrar por tag, qualidade e status de coleta, pesquisar itens e adicioná-los à comparação. Só Escape from Duckov mostra este item na barra de navegação, com o nome "Galeria de saves".
+
+### De onde vêm os dados
+
+Os dados da galeria são gravados pelo **SuperDucky.Connector** dentro do jogo, incluindo as informações dos itens e o histórico de coleta. O SuperDucky lê esses dados no caminho dos dados do jogo e os mostra na página. A lista de saves vem da pasta de saves e é separada da galeria.
+
+### Pré-requisitos
+
+1. **Ative o recurso.** Em "Configurações → Configurações da galeria → Chaves de recursos", ative "Galeria de saves". Esta opção vem desligada por padrão. Quando está desligada, a página mostra "Recurso desativado", com um botão **Ir para** que leva às configurações.
+2. **Instale o SuperDucky.Connector.** Ele é uma dependência obrigatória da galeria. Quando a página detecta que ele não está instalado, mostra "Dependências necessárias". Clique em **Instalar e ativar** para que o SuperDucky faça a instalação. A instalação é feita pelo NuGet, e antes da primeira instalação aparece uma confirmação de risco do NuGet. A instalação só começa depois que você concordar.
+3. **Preencha o caminho dos dados do jogo.** Informe nas configurações o "Caminho dos dados do jogo" de Escape from Duckov. Se o campo estiver vazio, a página não mostra erro, a lista de itens fica vazia e aparece apenas "Nenhum item corresponde".
+
+Se a lista continuar vazia, confirme os três itens acima e clique em **Atualizar**.
+
+### Filtros, pesquisa e comparação
+
+- **Pesquisar itens**: digite o nome ou a descrição do item, sem diferenciar maiúsculas de minúsculas. Quando você digita apenas números, a busca faz correspondência exata pelo número do item e ignora os demais filtros.
+- **Filtro por tag**: você pode escolher "Sem filtro de tags" ou "Filtrar por condições de tags". Nesta última opção, há dois conjuntos de tags: "Deve incluir tags (basta uma delas)" e "Não deve incluir tags (basta excluir uma delas)".
+- **Qualidade**: Todas as qualidades, Comum, Incomum, Rara ou Lendária. A qualidade vem dos dados gravados pelo Connector.
+- **Status de coleta**: Todos, Coletados ou Não coletados.
+- **Por página**: 24, 48, 96, 192 ou 384 itens. O padrão é 48.
+- **Atualizar**: relê os dados da galeria e limpa o cache.
+
+Na comparação:
+
+- Clique em **Adicionar à comparação** em um item para comparar até 6 itens ao mesmo tempo. Ao passar do limite, aparece "Você pode comparar até 6 itens".
+- Na comparação, você pode clicar em **Definir como base** para escolher o item de referência.
+- A ordem de exibição das propriedades pode ser ajustada arrastando em "Configurações → Configurações da galeria", e o ajuste fica salvo.
+
+### Dúvidas comuns
+
+| O que a página mostra | Causa | O que fazer |
+|----------|------|----------|
+| Recurso desativado | A opção "Galeria de saves" está desligada nas configurações | Vá em "Configurações → Configurações da galeria → Chaves de recursos" e ative a opção |
+| Dependências necessárias | O SuperDucky.Connector ainda não está instalado | Clique em **Instalar e ativar** e concorde com a confirmação de risco do NuGet |
+| Nenhum item corresponde | O caminho dos dados do jogo não foi definido, ou os dados do Connector não estão disponíveis | Verifique o caminho e a dependência, depois clique em **Atualizar** |
+| Items directory not found | A pasta de itens da galeria não existe (a página mostra o texto em inglês) | Confirme que o SuperDucky.Connector está instalado e clique em **Atualizar**. Se continuar, relate pelo canal de feedback em [Configurações](/pt-BR/user-guide/settings) |
+
+## Páginas relacionadas
+
+- [Configurações](/pt-BR/user-guide/settings): a chave de recurso da galeria e o caminho dos dados do jogo são definidos aqui.
+- [Salvamentos](/pt-BR/user-guide/saves): exportação, importação e cópia de saves.
+- [Logs do jogo](/pt-BR/user-guide/logs): para investigar problemas relacionados ao jogo.

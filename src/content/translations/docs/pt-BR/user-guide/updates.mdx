@@ -1,0 +1,141 @@
+---
+title: Atualizações e versões de mods
+description: Como o SuperDucky atualiza os mods assinados do Steam Workshop. Explica a verificação ao iniciar e o aviso, a verificação manual, a atualização um a um e o cancelamento, como restaurar o "Não me lembrar novamente", a atualização automática do mercado e o histórico, o comportamento offline e o que fazer quando um mod quebra depois de uma atualização.
+sidebar:
+  order: 7
+---
+
+Aqui, atualização de mod significa uma nova versão de um mod que você assinou no Steam Workshop. O SuperDucky tem duas formas de tratar isso:
+
+- **Verificação ao iniciar** (ativada por padrão): verifica ao iniciar o aplicativo. Se houver atualização, abre um aviso perguntando se você quer baixá-la.
+- **Atualização automática do mercado** (desativada por padrão): verifica periodicamente e atualiza sozinha. O método de atualização remove a pasta do mod e assina de novo. Antes de usar, leia [Atualização automática do mercado e histórico de atualizações](#atualização-automática-do-mercado-e-histórico-de-atualizações).
+
+Mods locais e NuGet não participam desses dois tipos de verificação. As atualizações do próprio aplicativo estão em [Download e instalação](/pt-BR/installation).
+
+## Verificação de atualizações ao iniciar
+
+Sempre que o SuperDucky inicia, ele verifica uma vez se algum mod assinado tem uma atualização que a Steam ainda não instalou. A verificação acontece depois que os serviços da Steam estão prontos e não bloqueia a abertura. Para que ela aconteça, é preciso que:
+
+- o cliente Steam esteja em execução;
+- o SuperDucky não esteja no modo offline;
+- o jogo atual já esteja configurado;
+- em **Configurações → Mercado de mods**, a chave "Verificar atualizações de mods ao iniciar" esteja ativada.
+
+Se o SuperDucky estiver no modo offline ao iniciar, a verificação espera você ficar online. Se a Steam não estiver em execução ou o jogo ainda não estiver configurado, a verificação não é repetida nessa execução. Ela acontece de novo no próximo início, e você também pode verificar manualmente na página de gerenciamento de mods.
+
+Quando há atualização, abre-se o aviso **Atualizações de mods disponíveis**. Ele aparece em qualquer página, lista os mods com atualizações pendentes e informa "Os mods são baixados um por vez. Suas assinaturas permanecem como estão.". Os botões são:
+
+- **Atualizar agora**: começa a atualização um a um, e o progresso aparece no painel de atualização.
+- **Mais tarde**: fecha o aviso. Ele volta no próximo início.
+- **Não me lembrar novamente**: fecha o aviso, e os próximos inícios deixam de fazer a verificação. Veja [Como restaurar “Não me lembrar novamente”](#como-restaurar-não-me-lembrar-novamente).
+
+Pressionar Esc, clicar no botão de fechar ou clicar fora do aviso tem o mesmo efeito de **Mais tarde**.
+
+## Verificação manual
+
+Na página de gerenciamento de mods, clique em **Verificar atualizações de mods** no topo. Durante a verificação, o botão mostra "Verificando atualizações de mods…". O resultado depende da situação:
+
+| Situação | O que a página mostra |
+|------|------|
+| Nenhuma atualização | Todos os mods assinados estão atualizados |
+| Há atualizações | Abre diretamente o aviso de atualização |
+| SuperDucky em modo offline | "O SuperDucky está offline, então não é possível verificar as atualizações dos mods". O botão fica indisponível |
+| Jogo atual não configurado | "O jogo ativo ainda não terminou a configuração, então não é possível verificar as atualizações dos mods" |
+| Cliente Steam não está em execução | "O cliente Steam não está em execução, então não é possível verificar as atualizações dos mods" |
+| Atualização anterior ainda em andamento | "Uma atualização de mod já está em andamento. Tente novamente mais tarde." |
+| Erro na verificação | "Falha ao verificar as atualizações dos mods" |
+
+A verificação manual não é afetada por **Não me lembrar novamente**. Já o **Verificar agora** na página **Repositório local de mods** confere apenas o histórico de versões, e não é a mesma coisa que esta verificação de atualizações.
+
+## Processo de atualização
+
+1. As atualizações seguem a ordem de assinatura devolvida pela Steam, um mod por vez. O próximo só começa depois que o atual termina, falha ou expira.
+2. Para cada mod, se a Steam já estiver baixando, ele é marcado como "Ignorado". Caso contrário, o SuperDucky pede à Steam que o baixe. Esse processo não cancela a assinatura. O painel mostra a porcentagem do download. Se passarem 120 segundos sem nenhum progresso, o mod é marcado como "Falhou".
+3. O painel se chama "Atualizando mods" e mostra "N / M". Cada mod tem um de seis estados: Aguardando, Baixando, Concluído, Falhou, Ignorado ou Cancelado. Falhas e itens ignorados mostram o motivo.
+4. Ao terminar, o painel resume o resultado em "N atualizado(s)", "N com falha" ou "N cancelado(s)". Clique em **Fechar** para recolhê-lo.
+
+### Cancelar
+
+Clique em **Cancelar** no painel e o SuperDucky não inicia mais nenhum mod. Os mods que ainda não começaram e o que está baixando são marcados como "Cancelado". As atualizações já concluídas são mantidas, sem reversão, e as assinaturas não mudam.
+
+O SuperDucky não pede à Steam para interromper o download, então um mod marcado como "Cancelado" pode continuar baixando na Steam. Se necessário, confira a lista de downloads da Steam.
+
+### Falhas e interrupções
+
+Um mod com falha não perde os arquivos originais, e não há reversão nem nova tentativa automática. O motivo fica registrado no histórico de atualizações. No próximo início, se a Steam ainda indicar que ele precisa de atualização, ele volta a aparecer no aviso.
+
+Se o SuperDucky ficar offline durante a atualização, os mods não concluídos são cancelados, e o painel informa: "Interrompido porque o SuperDucky ficou offline. Os mods que não terminaram foram cancelados."
+
+## Como restaurar “Não me lembrar novamente”
+
+Depois de clicar em **Não me lembrar novamente**, o aviso não volta a aparecer ao iniciar. A verificação manual continua disponível.
+
+Para reativar o aviso ao iniciar, abra **Configurações → Mercado de mods** e ative "Verificar atualizações de mods ao iniciar". A mudança não verifica na hora; ela vale a partir do próximo início.
+
+## Atualização automática do mercado e histórico de atualizações
+
+Em **Configurações → Mercado de mods**, a "Atualização automática de mods da Steam" vem desativada. Ela é independente da verificação ao iniciar.
+
+Quando ativada, o SuperDucky faz a primeira verificação cerca de 1 minuto depois e depois uma vez a cada 24 horas. Ao encontrar mods com atualização, processa um por um:
+
+1. cancela a assinatura;
+2. exclui a pasta do mod;
+3. aguarda cerca de 1 segundo;
+4. assina de novo.
+
+Há uma pausa de cerca de 2 segundos entre um mod e o seguinte. Todo o processo não tem etapa de confirmação e não pode ser cancelado. O critério de "há atualização" da atualização automática é a data registrada localmente, diferente do estado de atualização da Steam lido pela verificação ao iniciar e pela verificação manual. Por isso, os resultados podem não coincidir.
+
+:::caution[A atualização automática exclui a pasta do mod]
+Para cada mod com atualização, a atualização automática primeiro cancela a assinatura e exclui a pasta, e só depois assina de novo. Se a nova assinatura falhar (por exemplo, por erro da Steam, falta de conexão ou se o SuperDucky fechar no meio do processo), o mod fica sem assinatura, a pasta já foi excluída, e o SuperDucky não restaura nem tenta de novo. Offline, a nova assinatura é recusada e aparece como falha no histórico.
+
+Se você quer poder voltar a uma versão anterior caso a atualização dê errado, ative a persistência do perfil antes da atualização. Só o Repositório local de mods não basta. Veja [Um mod quebrou depois de uma atualização](#um-mod-quebrou-depois-de-uma-atualização).
+:::
+
+:::note
+Nesta versão, depois de reiniciar o SuperDucky, a atualização automática não volta a rodar sozinha, mas a chave nas configurações pode continuar aparecendo como ativada. Para fazê-la rodar de novo, desligue a chave e ligue novamente.
+:::
+
+### Histórico de atualizações
+
+Com a atualização automática ativada, aparece o botão **Ver histórico** abaixo da chave. Ele abre o diálogo **Histórico de atualizações de mods da Steam**.
+
+- Cada registro mostra sucesso ou falha, o nome do mod, o ID do mod, o horário da atualização, a versão anterior e a nova versão e, em caso de falha, o erro. As colunas "Versão anterior" e "Nova versão" mostram o horário de antes e de depois da atualização, e não o número da versão. As atualizações feitas manualmente pelo painel também ficam registradas aqui.
+- São exibidos no máximo 30 registros. Ao passar desse número, os mais antigos são removidos.
+- Clique em **Limpar histórico** para apagar apenas esses registros. Nenhum mod é afetado.
+
+## Comportamento offline
+
+- Offline, o SuperDucky não faz a verificação ao iniciar nem a automática, e não baixa nada.
+- Offline, o botão de verificação manual fica indisponível e mostra "O SuperDucky está offline, então não é possível verificar as atualizações dos mods".
+- Se você já estiver offline ao começar uma atualização, aparece a mensagem "Os recursos da Steam ficam desativados enquanto o SuperDucky estiver offline. Fique online para usá-los.".
+- Se o SuperDucky ficar offline durante a atualização, os mods não concluídos são cancelados. Veja [Cancelar](#cancelar).
+
+Para mais detalhes sobre o modo offline, veja [Modo offline da Steam](/pt-BR/user-guide/steam-offline-mode).
+
+## Um mod quebrou depois de uma atualização
+
+Primeiro, abra o [Sistema de logs](/pt-BR/user-guide/logs) e descubra qual mod não carregou. Se é possível voltar à versão anterior depende de o perfil atual ter a persistência ativada antes da atualização.
+
+A única coisa no SuperDucky que devolve uma versão anterior à pasta do mod é a **persistência** (o nome do controle é “Perfil persistente”). O [Repositório local de mods](/pt-BR/user-guide/mod-local-repository) lista as versões guardadas, mas não tem botão de restauração.
+
+| Como a atualização aconteceu | Resultado no próximo início, com a persistência do perfil atual ativada |
+|------------------|----------------------------------|
+| A Steam atualizou em segundo plano | Volta à versão registrada |
+| Atualização automática do mercado | Volta à versão registrada |
+| Você clicou em **Atualizar agora** no aviso | Não volta. O registro da persistência passa para a versão atualizada |
+| Você substituiu o mod local por um ZIP | Não volta. O registro passa para a versão instalada agora |
+
+Por isso, para travar uma versão, ative a persistência enquanto ela ainda funciona e não clique em **Atualizar agora** para esse mod. Quando o aviso listar vários mods, clique em **Mais tarde** para não atualizar o que você quer manter.
+
+Se a persistência só foi ativada depois da atualização, o registro guarda a versão atualizada, e a versão anterior não volta. Nesse caso, espere a correção do autor ou desative o mod no perfil atual.
+
+Se a atualização automática excluiu a pasta mas não conseguiu assinar de novo, assine o mod novamente na página do Steam Workshop e depois clique em **Atualizar varredura de mods** na página de gerenciamento de mods.
+
+Se nada disso resolver, informe o problema pelo canal de feedback em [Configurações](/pt-BR/user-guide/settings), com algumas linhas do log do jogo relacionadas, apagando antes os caminhos pessoais.
+
+## Páginas relacionadas
+
+- [Mercado de mods](/pt-BR/user-guide/marketplace): assinatura, cancelamento, segurança de assinatura e configurações do mercado.
+- [Repositório local de mods](/pt-BR/user-guide/mod-local-repository): guarda cada versão dos mods para o perfil persistente.
+- [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles): persistência e restauração pelo histórico.
+- [Configurações](/pt-BR/user-guide/settings): todas as chaves do mercado de mods.

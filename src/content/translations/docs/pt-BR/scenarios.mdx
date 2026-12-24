@@ -1,0 +1,185 @@
+---
+title: Cenários de uso e limitações
+description: Encontre, por necessidade, se o SuperDucky resolve, como fazer e quais são as limitações. Veja o que ele não faz, as diferenças entre os jogos e as operações que apagam arquivos ou alteram a conta Steam.
+---
+
+Esta página está organizada por necessidades comuns. Cada seção informa se é possível, como fazer e quais são as limitações, com links para a explicação detalhada. Comece pela tabela rápida abaixo para encontrar a sua necessidade. Se não encontrar, veja [O que não é possível](#o-que-não-é-possível) e [Comparação de recursos por jogo](#comparação-de-recursos-por-jogo).
+
+| Sua necessidade | É possível? | Detalhes |
+|-----------------|-------------|----------|
+| Mods demais, difíceis de controlar | Sim | [Mods e grupos](/pt-BR/user-guide/mods-and-groups) |
+| Um mod quebrou depois de uma atualização e você quer voltar à versão anterior | Sim, com condições | [Atualizações e versões dos mods](/pt-BR/user-guide/updates) |
+| Quer alternar entre estilos de jogo | Sim | [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles) |
+| Confirmar a ordem de carregamento e as dependências antes de iniciar | Sim | [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles) |
+| Receio de que um mod não seja seguro | Dá para verificar, mas o resultado é só uma referência | [Verificação de segurança de mods](/pt-BR/user-guide/security-scan) |
+| Migrar salvamentos para outro computador | Sim | [Importar e exportar salvamentos](/pt-BR/user-guide/saves) |
+| Steam fechada, ou você não quer se conectar | Sim, no modo offline | [Modo offline da Steam](/pt-BR/user-guide/steam-offline-mode) |
+| Usar no Linux | Sim | [Download e instalação](/pt-BR/installation#executar-no-linux) |
+| Ver quais recursos cada jogo tem | Veja a comparação | [Comparação de recursos por jogo](#comparação-de-recursos-por-jogo) |
+
+## Encontre pela necessidade
+
+### Mods demais, difíceis de controlar
+
+- **É possível?** Sim. Mods locais e do Steam Workshop ficam na mesma lista. Você pode filtrar por origem, estado e nome, agrupar os mods e ativar ou desativar vários de uma vez.
+- **Como fazer:** crie alguns grupos, por exemplo “Combate” e “Interface”, e arraste os mods para dentro deles, ou use as **Ações em lote** para movê-los. Depois de filtrar, use **Ativar filtrados** ou **Desativar filtrados** para processar um lote de uma vez.
+- **Limitações:** grupos e ordenação mudam apenas a lista e a ordem de carregamento dentro do SuperDucky, sem alterar os arquivos dos mods. The Binding of Isaac não tem ordem de carregamento. Nele, você só pode agrupar e ativar ou desativar mods. Durante a varredura, o SuperDucky também limpa as pastas de mods do Steam Workshop cuja assinatura foi cancelada. Veja [Antes de usar](#antes-de-usar).
+- **Detalhes:** [Mods e grupos](/pt-BR/user-guide/mods-and-groups)
+
+### Um mod quebrou depois de uma atualização e você quer a versão anterior
+
+- **É possível?** Sim, com condições. A condição é ter ativado a persistência do perfil antes da atualização. Na interface, essa opção aparece como “Perfil persistente”, e os dois nomes se referem à mesma função. Depois de ativada, antes de iniciar o jogo o SuperDucky devolve os mods do perfil às versões registradas.
+- **Como fazer:** nas configurações, ative o Repositório local de mods para este jogo, que vem desativado por padrão. Depois, na área de explicação do perfil, ative a persistência. Quando houver atualizações, clique em **Mais tarde** no diálogo de atualização para os mods que você quer manter, e não em **Atualizar agora**.
+- **Limitações:**
+  - Se você clicar em **Atualizar agora** no diálogo de atualização, ou substituir um mod local por um ZIP, o registro do perfil passa a apontar para a nova versão, e os próximos inícios não voltam à versão antiga.
+  - Se a persistência for ativada só depois da atualização, o registro guarda a versão atualizada, e não é possível voltar a versões ainda mais antigas.
+  - O Repositório local de mods só lista as versões salvas. Não há botão para “restaurar esta versão”.
+  - Se a volta à versão anterior falhar, a inicialização para, e você escolhe entre **Reparar e iniciar**, **Iniciar mesmo assim** ou **Cancelar**.
+- **Detalhes:** [Atualizações e versões dos mods](/pt-BR/user-guide/updates#um-mod-quebrou-depois-de-uma-atualização), [Repositório local de mods](/pt-BR/user-guide/mod-local-repository)
+
+### Quer alternar entre estilos de jogo
+
+- **É possível?** Sim. Cada estilo de jogo fica salvo como um perfil. Ao trocar de perfil, os mods ativados e a ordem de carregamento são substituídos como um todo, e os arquivos dos mods não são movidos.
+- **Como fazer:** clique no nome ao lado de “Perfil:” no topo de Gerenciamento de mods para abrir o Gerenciamento de perfis. Use **Novo** para salvar uma configuração. Você pode criá-la em branco ou copiar um perfil existente. Quando precisar de um deles, clique em **Trocar para** nele.
+- **Limitações:**
+  - O perfil controla apenas o estado de ativação dos mods e a ordem de carregamento. Ele não copia nem troca os salvamentos.
+  - Os perfis de cada jogo não interferem uns nos outros.
+  - Probably Stolen não grava o salvamento ao trocar de perfil. Isso acontece só ao clicar em **Iniciar jogo**.
+  - The Binding of Isaac não tem ordem de carregamento, então o perfil registra apenas o estado de ativação.
+  - O “Vínculo com o save” está temporariamente desativado. Os vínculos já existentes são mantidos, mas no momento não é possível criar nem alterar um vínculo.
+- **Detalhes:** [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles)
+
+### Confirmar a ordem de carregamento e as dependências antes de iniciar
+
+- **É possível?** Sim. **Prévia dos resultados** junta todos os grupos em uma única lista e mostra a ordem de carregamento final. O banner de saúde das dependências, no topo da página, informa dependências ausentes ou desativadas, ordem errada, dependências circulares e mods com o mesmo nome.
+- **Como fazer:** depois de fazer alterações, clique em **Salvar alterações** e depois em **Prévia dos resultados** para conferir a ordem. Quando o banner mostrar erros ou avisos, clique em **Ver relatório**. Ali você pode ativar as dependências ausentes ou assiná-las pela Steam.
+- **Limitações:**
+  - The Binding of Isaac não tem ordem de carregamento, então a prévia dos resultados não está disponível.
+  - A verificação de dependências considera apenas as dependências que o próprio mod declara. Ela não garante que o jogo vá funcionar. Para confirmar se o mod está mesmo ativo, também é preciso ver os [Logs do jogo](/pt-BR/user-guide/logs).
+  - O relatório recomenda corrigir os erros antes de salvar. Os avisos podem ser salvos diretamente.
+- **Detalhes:** [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles), [Mods e grupos](/pt-BR/user-guide/mods-and-groups#verificação-de-saúde-das-dependências), [Iniciar jogo](/pt-BR/user-guide/launching-the-game)
+
+### Receio de que um mod não seja seguro
+
+- **É possível?** Sim, dá para ver sinais de risco, mas eles são pistas, não conclusões. A verificação é feita no seu computador e funciona sem internet quando os arquivos do mod estão no disco.
+- **Como fazer:** primeiro, passe na avaliação de 21 questões da [Universidade de Mods](/pt-BR/user-guide/mod-university). Depois de aprovado, o resultado vale para todos os jogos. Em seguida, nos detalhes do mod, na aba **Segurança**, clique em **Buscar sinais de risco** e revise cada evidência e os trechos descompilados pelo ILSpy. Por fim, considere a finalidade e a origem do mod antes de decidir se vai ativá-lo.
+- **Limitações:**
+  - Só oferece suporte a Escape from Duckov e Probably Stolen. The Binding of Isaac não tem verificação de segurança.
+  - Exige Windows x64 ou Linux x64.
+  - Uma regra encontrada indica apenas que o código chama um certo tipo de interface, e muitos mods legítimos também fazem isso. Isso não significa que o mod seja malicioso. A ausência de resultados também não significa que o mod seja seguro. O resultado vale apenas para o código analisado e para as regras embutidas no momento.
+  - Depois de atualizar ou alterar os arquivos do mod, o relatório pode ficar desatualizado, e é preciso verificar de novo.
+  - Mods do Steam Workshop precisam ter uma cópia local antes de poder ser verificados.
+- **Detalhes:** [Verificação de segurança de mods](/pt-BR/user-guide/security-scan), [Universidade de Mods](/pt-BR/user-guide/mod-university)
+
+### Migrar salvamentos para outro computador
+
+- **É possível?** Sim. No computador antigo, exporte os salvamentos como pacotes de salvamento (arquivos `.zip`), copie-os para o computador novo e importe-os lá.
+- **Como fazer:** no computador antigo, com o jogo fechado, exporte um por um os salvamentos que quer migrar. Copie os pacotes para o computador novo, instale o SuperDucky, conclua a configuração inicial desse jogo e preencha o caminho do jogo. Com o jogo fechado, clique em **Importar salvamento**, confira a prévia, importe e, por fim, inicie o jogo para confirmar.
+- **Limitações:**
+  - Só os salvamentos são migrados. Mods, perfis, versões do histórico e arquivos de backup não fazem parte do pacote. Se precisar deles, copie-os à parte.
+  - Não há backup automático, backup agendado nem sincronização na nuvem. Guarde bem os pacotes de salvamento.
+  - Uma versão antiga do SuperDucky não consegue importar pacotes gerados por uma versão mais nova. Use, se possível, a mesma versão nos dois computadores.
+  - Probably Stolen e The Binding of Isaac recusam gravações enquanto o jogo está em execução. Escape from Duckov não faz essa verificação, então feche o jogo antes de importar.
+- **Detalhes:** [Importar e exportar salvamentos](/pt-BR/user-guide/saves)
+
+### Steam fechada, ou você não quer se conectar
+
+- **É possível?** Sim. No modo offline, o SuperDucky não envia requisições à Steam. Mods locais, a instalação a partir de uma pasta local e a Galeria de saves continuam funcionando normalmente.
+- **Como fazer:** quando a Steam não estiver em execução, escolha **Usar modo offline** na caixa de diálogo de inicialização. Se quiser ficar offline em todas as inicializações, marque **Lembrar minha escolha**, o que ativa “Permanecer offline permanentemente”. Você também pode ativar essa opção em **Configurações → Mercado de mods → Configurações do mercado Steam → Conexão com a Steam**.
+- **Limitações:**
+  - Pesquisa, assinatura, cancelamento de assinatura e verificação de atualizações do Steam Workshop ficam indisponíveis. Os detalhes de mods já salvos em cache ainda podem ser abertos.
+  - A página de conquistas não consegue ler nem alterar conquistas.
+  - **Iniciar jogo** continua abrindo o jogo pela Steam. O modo offline não muda isso.
+  - Para voltar ao modo online, o cliente Steam precisa estar em execução.
+- **Detalhes:** [Modo offline da Steam](/pt-BR/user-guide/steam-offline-mode)
+
+### Usar no Linux
+
+- **É possível?** Sim. O Linux (x64) tem AppImage e pacote compactado, e a verificação de segurança de mods também está disponível.
+- **Como fazer:** baixe o AppImage ou o pacote compactado, permita a execução como programa e abra o SuperDucky. Se o jogo foi instalado pela Steam, clique em **Detectar caminhos automaticamente**. Os dados de Escape from Duckov e Probably Stolen ficam no prefixo do Proton da Steam, e o SuperDucky os localiza a partir da biblioteca da Steam.
+- **Limitações:**
+  - A versão para Linux não é distribuída pela Microsoft Store, portanto não é atualizada pela loja. É preciso baixar as novas versões na página de releases. A verificação de atualização dentro do aplicativo funciona no Linux.
+  - The Binding of Isaac carrega os mods de forma diferente no Linux. O jogo carrega os mods do Steam Workshop a partir de uma pasta de cópia, e ativar ou desativar um mod afeta também essa cópia. Veja [The Binding of Isaac](/pt-BR/user-guide/isaac).
+  - Não há versão para macOS.
+- **Detalhes:** [Download e instalação](/pt-BR/installation#executar-no-linux), [The Binding of Isaac](/pt-BR/user-guide/isaac)
+
+## O que não é possível
+
+| O que não é possível | O que acontece na prática | Onde ver |
+|----------------------|---------------------------|----------|
+| Voltar a qualquer versão antiga com um clique | O Repositório local de mods só lista as versões salvas. Não há operação para “restaurar esta versão” nem para “trocar para esta versão”. O jogo sempre carrega o conteúdo atual da pasta do mod. A única forma de devolver uma versão antiga é a persistência, e somente na inicialização e somente para registros que já estavam persistidos antes da atualização | [Repositório local de mods](/pt-BR/user-guide/mod-local-repository) |
+| Excluir uma versão salva | Não há operação para excluir versões. Versões salvas também não são apagadas por antiguidade | [Repositório local de mods](/pt-BR/user-guide/mod-local-repository) |
+| Desinstalar um mod local | O aplicativo não tem botão para desinstalar mods locais. É preciso apagar a pasta do mod manualmente | [Mercado de mods](/pt-BR/user-guide/marketplace) |
+| Desfazer uma inicialização já entregue à Steam | Cancelar só tem efeito antes de a inicialização ser entregue à Steam. Depois da entrega, você só pode parar de aguardar, e a Steam ainda pode abrir o jogo | [Iniciar jogo](/pt-BR/user-guide/launching-the-game) |
+| Reverter depois de cancelar uma atualização | Depois de cancelar, as atualizações já concluídas são mantidas e não são revertidas. A Steam pode continuar baixando, em segundo plano, os mods cuja atualização foi cancelada | [Atualizações e versões dos mods](/pt-BR/user-guide/updates) |
+| Backup automático ou sincronização de salvamentos na nuvem | Não há backup automático, backup agendado nem salvamento na nuvem. Backups só são criados ao importar ou copiar sobrescrevendo um salvamento | [Importar e exportar salvamentos](/pt-BR/user-guide/saves) |
+| Importar ou copiar salvamentos com Escape from Duckov em execução | O SuperDucky não verifica se Escape from Duckov está em execução. Importar e copiar não são bloqueados, então feche o jogo antes | [Importar e exportar salvamentos](/pt-BR/user-guide/saves) |
+| Criar ou alterar vínculos com salvamentos | O recurso de vínculo está temporariamente desativado. Os vínculos já existentes são mantidos, mas não podem ser alterados | [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles) |
+| Ver quais mods o jogo carregou de fato (The Binding of Isaac) | O SuperDucky só enxerga os arquivos de estado dentro da pasta do mod e não consegue ler o resultado do carregamento feito pelo jogo | [The Binding of Isaac](/pt-BR/user-guide/isaac) |
+| Definir ordem de carregamento para The Binding of Isaac | O jogo não tem ordem de carregamento, e o SuperDucky também não grava essa ordem | [The Binding of Isaac](/pt-BR/user-guide/isaac) |
+| Pesquisar, assinar ou ler e alterar conquistas offline | Essas operações ficam indisponíveis offline. É preciso ficar online antes | [Modo offline da Steam](/pt-BR/user-guide/steam-offline-mode) |
+| Usar no macOS | Não há versão para macOS | [Download e instalação](/pt-BR/installation) |
+
+## Comparação de recursos por jogo
+
+A tabela abaixo lista os recursos de cada um dos três jogos. Ela é igual às tabelas de comparação das páginas de cada jogo.
+
+| Recurso | Escape from Duckov | Probably Stolen | The Binding of Isaac |
+|---------|--------------------|-----------------|----------------------|
+| Mercado do Steam Workshop | Sim | Sim | Sim |
+| Logs do jogo | Sim | Sim | Sim |
+| Ordem de carregamento e prévia dos resultados | Sim | Sim | Não |
+| Confirmação de capacidades | Não | Sim | Não |
+| Galeria de saves | Sim | Não | Não |
+| Repositório local de mods (histórico de versões) | Sim | Sim | Sim |
+| Conquistas da Steam | Sim | Sim | Sim |
+| Importação BML | Sim | Não | Não |
+| Mercado NuGet | Sim | Não | Não |
+| Verificação de dependências do iniciador | Sim | Não | Não |
+
+A verificação de segurança de mods não aparece na tabela: Escape from Duckov e Probably Stolen oferecem suporte, e The Binding of Isaac não.
+
+O que cada item faz na interface:
+
+- **Ordem de carregamento e prévia dos resultados**: monta a ordem de carregamento a partir da ordem dos grupos, e você pode conferi-la antes de iniciar.
+- **Confirmação de capacidades**: os mods de Probably Stolen declaram capacidades. Ao ativar um mod, ou quando ele passa a declarar novas capacidades, você precisa confirmar cada uma delas. Veja [Probably Stolen](/pt-BR/user-guide/probably-stolen).
+- **Galeria de saves**: mostra e gerencia o progresso das coleções dentro do jogo, com filtros por tag, qualidade e estado de obtenção. Veja [Conquistas e galeria de saves](/pt-BR/user-guide/achievements).
+- **Repositório local de mods (histórico de versões)**: guarda cada versão que um mod já teve. Veja [Repositório local de mods](/pt-BR/user-guide/mod-local-repository).
+- **Importação BML**: no Gerenciamento de perfis, cria um novo perfil a partir da configuração de grupos do BML. Veja [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles).
+- **Mercado NuGet**: obtém mods de fontes NuGet. Na primeira ativação, é preciso ler o aviso de risco e confirmar. Veja [Mercado de mods](/pt-BR/user-guide/marketplace).
+- **Verificação de dependências do iniciador**: antes de iniciar, verifica se os mods ou pacotes exigidos pelo iniciador estão instalados e ativados. Quando faltar algo, você pode instalar, ativar ou atualizar, ou optar por forçar a inicialização. Ela não é a mesma coisa que a verificação de saúde das dependências da página de gerenciamento de mods.
+- **Conquistas da Steam**: veja e altere as conquistas da Steam. As alterações são gravadas na sua conta Steam real. Veja [Conquistas e galeria de saves](/pt-BR/user-guide/achievements).
+
+## Antes de usar
+
+Esta seção é um resumo. Os detalhes de cada item estão na página correspondente, e prevalece o que estiver escrito ali.
+
+### Operações que removem ou substituem pastas de mods
+
+| Operação | Resultado | Detalhes |
+|----------|-----------|----------|
+| Cancelar a assinatura de um mod do Steam Workshop | Apaga a pasta do Steam Workshop desse mod | [Mercado de mods](/pt-BR/user-guide/marketplace) |
+| Limpeza de mods cancelados durante a varredura | Com a Steam conectada, apaga as pastas de mods já cancelados que ainda estão no computador. Não há limpeza quando a lista de assinaturas está vazia ou quando você está offline | [Mods e grupos](/pt-BR/user-guide/mods-and-groups#limpeza-durante-a-varredura) |
+| Desinstalar um mod NuGet | Apaga o pacote NuGet instalado | [Mercado de mods](/pt-BR/user-guide/marketplace) |
+| Instalar por ZIP um mod local com o mesmo nome | O conteúdo do ZIP substitui a pasta original, que não é mantida como cópia | [Mercado de mods](/pt-BR/user-guide/marketplace) |
+| Atualização automática do mercado | Para cada mod com atualização, cancela a assinatura, apaga a pasta e assina de novo. Se a nova assinatura falhar, a pasta não é restaurada | [Atualizações e versões dos mods](/pt-BR/user-guide/updates#atualização-automática-do-mercado-e-histórico-de-atualizações) |
+| Restauração do perfil persistente na inicialização | Substitui os mods que diferem do registro pela versão registrada. Uma pasta completa é arquivada antes no Repositório local de mods. Uma pasta incompleta não é arquivada e é substituída diretamente | [Repositório local de mods](/pt-BR/user-guide/mod-local-repository#restauração-do-perfil-persistente) |
+
+### Operações que alteram a sua conta Steam real
+
+- **Conquistas**: na página de conquistas, **Desbloquear** e **Rebloquear** gravam diretamente na sua conta Steam, e cada alteração precisa de confirmação. Veja [Conquistas e galeria de saves](/pt-BR/user-guide/achievements).
+- **Assinaturas**: assinar e cancelar a assinatura de mods do Steam Workshop muda as suas assinaturas na Steam. O mesmo vale para **Assinar dependências ausentes**, no painel de dependências. A atualização automática do mercado cancela a assinatura e assina de novo. Veja [Mercado de mods](/pt-BR/user-guide/marketplace).
+- **Diálogo de atualização**: clicar em **Atualizar agora** baixa o mod, e as suas assinaturas continuam as mesmas. Veja [Atualizações e versões dos mods](/pt-BR/user-guide/updates).
+
+### O que fazer backup antes
+
+- **Mods**: se você alterou manualmente os arquivos de um mod, faça backup antes de excluir, substituir ou restaurar um perfil persistente.
+- **Salvamentos**: antes de importar ou copiar, exporte um pacote de salvamento ou copie a pasta do salvamento. Quando importar ou copiar sobrescrever um salvamento existente, os arquivos antigos são guardados como backup na mesma pasta, com no máximo 10 cópias de cada arquivo de salvamento. Veja [Importar e exportar salvamentos](/pt-BR/user-guide/saves).
+- **Configurações do jogo**: Escape from Duckov também faz backup antes de sobrescrever `Global.json` e `Mods.ES3`, mantendo as 10 cópias mais recentes de cada arquivo. Veja [Perguntas frequentes](/pt-BR/faq).
+- **Dados do SuperDucky**: perfis, versões do histórico e o cache ficam na pasta mostrada em **Configurações → Básico → Local de configuração e dados**, e você pode fazer backup manual dela quando precisar.
+
+## Páginas relacionadas
+
+- [Visão geral do SuperDucky](/pt-BR/product-overview)
+- [Visão geral da interface](/pt-BR/user-guide/)
+- [Perguntas frequentes](/pt-BR/faq)

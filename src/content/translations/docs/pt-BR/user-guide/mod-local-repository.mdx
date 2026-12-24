@@ -1,66 +1,89 @@
 ---
-title: Repositório Local de Mods
-description: Com o Repositório Local de Mods ativado, o SuperDucky guarda cada versão que cada mod já teve. Esta página cobre o interruptor, Verificar agora, o histórico de versões, a reutilização de versões arquivadas e por que as versões armazenadas nunca são excluídas por idade.
+title: Repositório local de mods
+description: Com o Repositório local de mods ativado, o SuperDucky guarda cada versão de cada mod. Esta página explica a ativação, a verificação imediata, o histórico de versões, a reutilização de versões arquivadas, como o perfil persistente restaura mods ao iniciar e por que as versões salvas não são excluídas com o tempo.
 sidebar:
   order: 5
 ---
 
-O Repositório Local de Mods guarda, neste computador, cada versão que cada mod já teve. Ele cobre os mods da Oficina Steam e a pasta local `Mods` do jogo. Use-o para revisar o que uma atualização mudou e para encontrar uma versão anterior quando uma atualização quebra um mod.
+O Repositório local de mods guarda, neste computador, cada versão que cada mod já teve, incluindo os mods do Steam Workshop e a pasta local `Mods` do jogo. Ele serve para revisar o que uma atualização mudou. Se uma atualização quebrar um mod, um perfil persistente que você tenha ativado antes pode voltar à versão guardada aqui.
 
-Ele apenas armazena e exibe versões. O jogo sempre carrega o que está na pasta de mods agora, e o SuperDucky não troca para uma versão antiga por você. A única coisa que devolve uma versão armazenada à pasta de mods é uma [suíte persistente](/pt-BR/user-guide/load-order-and-profiles), e somente no lançamento.
+Ele apenas guarda e exibe as versões, não troca nada por conta própria. O jogo sempre carrega o conteúdo atual da pasta do mod. A única coisa que coloca uma versão arquivada de volta na pasta do mod é o [perfil persistente](/pt-BR/user-guide/load-order-and-profiles), e isso só acontece ao iniciar o jogo. Veja "Restauração do perfil persistente" abaixo.
 
-![Página do Repositório Local de Mods: mods arquivados, um cartão por mod](../../img/screenshots/user-guide/mod-local-repository-list-en-us/original.avif)
+![Página do Repositório local de mods, listando os mods arquivados, com um cartão por mod](../../img/screenshots/user-guide/mod-local-repository-list-en-us/original.avif)
 
-## Onde encontrá-lo
+## Onde encontrar
 
-- **Repositório Local de Mods** na barra de navegação, depois de **Gerenciamento de Mods**. Todo jogo tem essa entrada. Ela não fica disponível até o jogo terminar a configuração.
-- A página de Configurações do jogo também tem um bloco do Repositório Local de Mods com o interruptor e um link para a página.
+- No menu lateral, **Repositório local de mods**, logo depois de **Gerenciamento de mods**. Cada jogo tem esse item. Ele fica indisponível antes de o jogo ser configurado.
+- Na página de "Configurações" do jogo também há uma seção "Repositório local de mods", com a chave de ativação e um atalho para a página do repositório.
 
 ## Desativado por padrão
 
-O Repositório Local de Mods é definido por jogo e vem desativado por padrão. Enquanto estiver desativado, o SuperDucky não arquiva nada e não executa nenhuma comparação programada.
+O Repositório local de mods é configurado por jogo e vem desativado. Enquanto estiver desativado, o SuperDucky não arquiva nada e não executa comparações agendadas.
 
-Quando está ativado:
+Quando ativado:
 
-- O SuperDucky compara os mods em intervalos e arquiva qualquer nova versão que encontrar. O intervalo padrão é de 60 minutos; você pode definir um número inteiro de minutos de 5 a 1440.
-- **Verificar agora** executa uma comparação imediatamente. Enquanto o interruptor estiver desligado, Verificar agora não está disponível, e a página pede que você ative o interruptor primeiro.
+- O SuperDucky compara os mods em intervalos e arquiva as novas versões que encontrar. O intervalo padrão é de 60 minutos, e pode ser definido como um número inteiro entre 5 e 1440 minutos.
+- Clique em **Verificar agora** para comparar imediatamente. Com a chave desligada, não é possível verificar agora, e a página pede que você ative a chave primeiro.
 
-| Rótulo no app | Onde |
-|---------------|------|
-| Manter histórico das versões dos mods da Oficina e locais | O interruptor em Configurações |
-| Desativado por padrão. Enquanto estiver desativado, o SuperDucky não arquiva nada e não executa nenhuma verificação programada. | Nota abaixo do interruptor |
-| Comparar a cada | Texto antes da caixa de intervalo |
-| minutos (5 a 1440) | Texto depois da caixa de intervalo |
-| Verificar agora | Botão em Configurações e na página do repositório |
+| Texto na interface | Local |
+|----------|----------|
+| Manter o histórico das versões dos mods do Workshop e locais | Chave nas configurações |
+| Desativado por padrão. Enquanto estiver desativado, o SuperDucky não arquiva nada e não executa comparações agendadas. | Texto abaixo da chave |
+| A cada | Texto antes do campo de intervalo |
+| minutos para comparar (5 a 1440) | Texto depois do campo de intervalo |
+| Verificar agora | Botões nas configurações e na página do repositório |
 
 ## Página do repositório
 
-- **Enquanto desativado:** a página explica o que é o Repositório Local de Mods e oferece **Ativar Repositório Local de Mods**. Os mods arquivados anteriormente continuam legíveis abaixo, somente leitura, com a nota de que nada novo é arquivado enquanto estiver desativado.
-- **Enquanto ativado:** a página mostra os totais, **Verificar agora** e uma linha por mod armazenado. Abra uma linha para ver as versões desse mod.
+- **Desativado**: a página explica o que é o repositório e oferece o botão **Ativar o Repositório local de mods**. Os mods já arquivados continuam visíveis, mas somente para leitura, com a mensagem "Mods arquivados anteriormente (N), somente leitura. Nada é arquivado enquanto estiver desativado.".
+- **Ativado**: no topo aparecem o total ("Tamanho do repositório: X · N versões · nada é excluído") e o botão **Verificar agora**. Abaixo, há uma linha por mod salvo. Clique em uma linha para ver o histórico de versões desse mod.
 
-![Histórico de versões de um mod: cada versão arquivada com sua impressão digital e a versão que o mod declara](../../img/screenshots/user-guide/mod-local-repository-versions-en-us/original.avif)
+![Histórico de versões de um mod: lista a impressão digital de cada versão arquivada e a versão declarada pelo mod](../../img/screenshots/user-guide/mod-local-repository-versions-en-us/original.avif)
 
-## Como as versões são diferenciadas
+O mesmo histórico aparece no diálogo de detalhes de um mod instalado.
 
-- **Cada versão é identificada pela impressão digital do seu conteúdo.** Uma comparação que encontra o mesmo conteúdo novamente não adiciona nenhuma versão.
-- **O horário da versão é quando o SuperDucky a arquivou**, na hora local. Não é a data em que o autor publicou o mod. O número de versão escrito pelo autor aparece apenas como texto secundário.
-- **Voltar a uma versão arquivada a reutiliza.** Se uma pasta de mod voltar a uma versão que já está armazenada, o SuperDucky usa a cópia armazenada e não guarda uma segunda.
-- **O conteúdo atual que ainda não foi arquivado aparece primeiro, na própria linha:** "Steam atual, ainda não arquivado" ou "Atual na pasta Mods, ainda não arquivado". Essa linha não tem horário.
+## Como as versões são distinguidas
 
-## Nunca excluídas por idade
+- **Cada versão é identificada pela impressão digital do conteúdo.** Comparações repetidas do mesmo conteúdo não criam nova versão.
+- **A data da versão é o momento em que o SuperDucky a arquivou**, na hora local, e não o momento em que o autor publicou o mod. O número de versão escrito pelo autor aparece apenas como texto secundário.
+- **Ao voltar a uma versão já arquivada, ela é reutilizada.** Se a pasta do mod voltou a ter o mesmo conteúdo de uma versão já guardada, o SuperDucky usa a cópia existente e não guarda outra.
+- **Se o conteúdo atual ainda não foi arquivado, a primeira linha da lista fica marcada** com "Versão atual da Steam, ainda não arquivada" ou "Versão atual na pasta de mods, ainda não arquivada". Essa linha não tem data.
 
-- Uma versão armazenada não é removida por ser antiga, por não ter sido usada há muito tempo ou por não ter sido vista na Steam há algum tempo. Nenhuma tarefa programada exclui versões armazenadas.
-- O SuperDucky não tem nenhuma ação que exclua uma versão arquivada.
-- A página mostra o tamanho do repositório.
+## O histórico de versões é somente leitura
 
-## Limites
+A lista não tem botões como "Restaurar versão", "Exportar" ou "Ver diferenças". Não é possível escolher aqui uma versão antiga para o jogo carregar.
 
-- **Os originais são apenas lidos.** O SuperDucky copia da pasta Steam e da pasta local `Mods` e nunca as altera.
-- **Ele usa o Git incluído.** O arquivamento usa o Git que acompanha o SuperDucky. Se o Git não puder ser executado, o repositório é pausado: nada é arquivado nem lido, e a página informa o motivo.
-- **Um repositório danificado afeta apenas o seu mod.** Se o repositório de um mod não puder ser lido, a página informa o problema apenas para esse mod. Ele é deixado como está e não é reparado, reconstruído nem excluído.
-- **Você não pode escolher uma versão antiga para carregar.** Ainda não existe uma função de "trocar para esta versão".
+## Restauração do perfil persistente
+
+Depois de ativar o perfil persistente de um perfil, o SuperDucky registra a versão atual de cada mod desse perfil. Antes de cada início do jogo, ele compara esses mods:
+
+- Mods idênticos ao registro são apenas lidos, sem gravação.
+- Mods diferentes do registro são trocados pela versão registrada. A versão registrada é copiada para uma pasta temporária ao lado do mod, e cada arquivo é conferido. Depois, a pasta temporária é trocada com a pasta do mod e a comparação é feita de novo. Se qualquer etapa falhar, a pasta original permanece como estava.
+- Se o conteúdo atual está completo, ele é arquivado no Repositório local de mods antes de ser substituído, então nada se perde.
+- Se a pasta atual está incompleta (faltando o manifesto ou arquivos declarados), o conteúdo não tem impressão digital e **não é arquivado antes** de ser substituído. Faça backup das suas alterações importantes antes.
+- Se a pasta do mod não existe, ela não é restaurada e o início não é bloqueado por causa disso.
+- Se a versão registrada não está no repositório, ou a pasta atual não pode ser lida nem comparada, o mod não é substituído, o início é interrompido e aparece "Não é possível restaurar um mod do perfil persistente". Então você pode escolher:
+  - **Reparar e iniciar**: limpa os restos de uma troca interrompida e confere tudo de novo;
+  - **Iniciar mesmo assim**: não restaura o perfil desta vez, e os mods ficam como estão;
+  - **Cancelar**: não inicia o jogo.
+- Na aba de Guia de perfis, o perfil persistente aparece como "Persistência".
+- Se você clicou em **Atualizar agora** na caixa de atualização, ou substituiu um mod local por um ZIP, o registro do perfil para esse mod passa para a nova versão, e o início não volta à versão antiga. Atualizações feitas automaticamente pela Steam em segundo plano e a atualização automática do mercado não alteram o registro.
+- Com o Repositório local de mods desativado, o perfil persistente não faz a comparação. Para usar o perfil persistente, é preciso ativar antes o Repositório local de mods.
+
+## Nunca excluído pelo tempo
+
+- As versões arquivadas não são excluídas por serem antigas, por não serem usadas há muito tempo ou por não aparecerem na Steam há muito tempo. Nenhuma tarefa agendada as exclui.
+- O SuperDucky não tem ação para excluir versões arquivadas.
+- A página mostra em "Tamanho do repositório" o espaço ocupado no momento.
+
+## Limitações
+
+- **A arquivação só lê as pastas originais.** O SuperDucky copia o conteúdo da pasta do Steam e da pasta local `Mods`, e não as altera durante a arquivação. Só a restauração do perfil persistente, ao iniciar, substitui pastas de mods, seguindo as regras acima.
+- **Depende do Git incluído.** A arquivação usa o Git distribuído com o SuperDucky. Se ele não puder ser executado, o repositório é pausado: nada é arquivado nem lido, e a página explica o motivo.
+- **Um repositório danificado afeta só um mod.** Se o repositório de um mod não pode ser lido, a página informa o problema apenas para esse mod. Ele fica como está e não recebe novas gravações.
+- **Não é possível escolher uma versão antiga manualmente.** Ainda não existe a ação "Trocar para esta versão".
 
 ## Páginas relacionadas
 
-- [Ordem de carregamento e suítes](/pt-BR/user-guide/load-order-and-profiles): como uma suíte persistente usa as versões armazenadas no lançamento.
-- [Iniciando o jogo](/pt-BR/user-guide/launching-the-game): as verificações antes do lançamento e como abortar um lançamento.
+- [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles): configuração do perfil persistente e como os perfis gerenciam a ordem de carregamento.
+- [Iniciar jogo](/pt-BR/user-guide/launching-the-game): verificações e interrupção durante o início.

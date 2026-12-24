@@ -1,0 +1,158 @@
+---
+title: Exportar e importar salvamentos
+description: Exporte um salvamento do jogo como pacote e depois importe-o de volta para a pasta de salvamentos do jogo ou copie-o para outro slot do mesmo jogo. Explica quais arquivos contam como salvamento em cada jogo, as verificações antes da importação, o backup ao substituir, os limites com o jogo em execução, as mensagens comuns e como migrar salvamentos para outro computador.
+sidebar:
+  order: 12
+---
+
+A página “Salvamentos” pode empacotar um salvamento de jogo em um arquivo `.zip`, importar esse pacote de volta para o jogo ou copiar um salvamento para outro slot dentro do mesmo jogo. Todas as operações são feitas neste computador. O SuperDucky não envia salvamentos para a nuvem nem os sincroniza automaticamente com outros computadores. Ao trocar de computador, o arquivo do pacote precisa ser copiado por você.
+
+:::caution
+Importar e copiar alteram os arquivos de save do jogo. Antes de operar, feche o jogo e exporte um pacote dos salvamentos que serão alterados, para ter uma cópia de segurança. Probably Stolen e The Binding of Isaac recusam gravações enquanto o jogo está em execução. Escape from Duckov ainda não tem essa verificação; veja [Limitações com o jogo em execução](#limitações-com-o-jogo-em-execução).
+:::
+
+## O que é possível e o que não é
+
+Possível:
+
+- **Exportar**: empacotar um salvamento em um pacote de salvamento.
+- **Importar**: verificar o pacote e depois gravá-lo no local que você escolher.
+- **Copiar**: dentro do mesmo jogo, copiar um salvamento para outro slot disponível.
+
+Não é possível:
+
+- Não há backup automático, backup agendado nem salvamento na nuvem.
+- Não há botão de restauração. Os arquivos de backup deixados ao substituir precisam ser copiados de volta para a pasta de salvamentos por você; veja [Backup ao substituir](#backup-ao-substituir).
+- Não altera as configurações do jogo nem os arquivos de mods, e também não altera o vínculo de salvamento registrado no perfil.
+- Um pacote só pode ser importado para o jogo ao qual pertence.
+
+## Quais arquivos contam como salvamento
+
+A lista de salvamentos lê os arquivos da pasta de salvamentos do jogo que seguem a regra da tabela abaixo. A pasta de cada jogo é configurada em [Configurações](/pt-BR/user-guide/settings), na seção “Opções do jogo”: Escape from Duckov usa “Caminho dos dados do jogo”, Probably Stolen usa “Pasta de saves” e The Binding of Isaac usa “Pasta de dados do jogo”.
+
+| Jogo | Onde ficam os salvamentos | Arquivos contados como salvamento | Não aparecem na lista |
+|------|---------------------------|-----------------------------------|-----------------------|
+| Escape from Duckov | Pasta `Saves` dentro do caminho dos dados do jogo | Arquivos `.sav` ou `.save` que ficam diretamente em `Saves`; o nome do salvamento é o nome do arquivo sem a extensão | `Global.json`, `Mods.ES3`, subpastas, arquivos de backup |
+| Probably Stolen | A própria pasta de saves | Arquivos com `save_` seguido de número e `.es3`, por exemplo `save_1.es3`; o nome do salvamento é `save_1` | `SaveFile.es3`, `saves_index.es3`, cópias diárias, arquivos de backup |
+| The Binding of Isaac | A própria pasta de dados do jogo | `persistentgamedata1.dat` a `persistentgamedata3.dat`, e arquivos de mesmo nome com data ou prefixo (`rep_`, `rep+`, `abp_`). Quando um mesmo slot tem vários arquivos com data, só aparece o de modificação mais recente | O slot 4, `options.ini`, arquivos de backup |
+
+A lista de salvamentos é ordenada pela data de modificação, do mais recente para o mais antigo.
+
+![Página de salvamentos com a lista de três salvamentos ordenados pela data de modificação; cada linha tem os botões Copiar para… e Exportar, e o botão Importar salvamento fica no canto superior direito](../../img/screenshots/user-guide/saves-list-en-us/original.avif)
+
+## Exportar
+
+1. Na lista de salvamentos, encontre o salvamento que quer exportar e clique em **Exportar** nessa linha.
+2. Na janela de salvar do sistema, escolha onde salvar. O nome padrão tem o formato “identificador do jogo-nome do salvamento-data-hora.zip”, com data no formato AAAAMMDD e hora no formato HHMMSS, por exemplo `duckov-Save_1-20261127-201530.zip`. A pasta padrão é a pasta de Downloads do sistema.
+3. Quando a exportação termina, a página mostra a mensagem “Salvamento exportado para” seguida do caminho do arquivo.
+
+O pacote de salvamento é um arquivo ZIP com duas partes:
+
+- Uma descrição com o jogo, o nome do salvamento, o nome do arquivo, o tamanho, o valor de verificação SHA-256, a data de modificação do salvamento, a data da exportação e a versão do SuperDucky. A descrição não inclui caminhos do computador, nome de usuário nem nome da máquina.
+- A pasta `save` com o arquivo de salvamento original. O conteúdo desse arquivo não é alterado.
+
+Na exportação, há dois pontos de atenção:
+
+- A exportação não verifica se o jogo está em execução. Para que o salvamento fique em estado estável, recomenda-se fechar o jogo antes de exportar.
+- Se o local escolhido for a pasta de salvamentos do jogo, a exportação é recusada com a mensagem “A exportação não pode gravar na pasta de salvamentos do jogo. Escolha outra pasta.”. Se o local já tiver um arquivo com o mesmo nome, a substituição é confirmada pela janela de salvar do sistema, e o SuperDucky não faz backup do arquivo antigo.
+
+## Importar
+
+1. Clique em **Importar salvamento** na página e escolha um pacote `.zip`.
+2. O SuperDucky primeiro verifica o pacote neste computador. Se a verificação passar, abre a janela “Importar salvamento”. Se falhar, a página mostra a mensagem de erro correspondente e nenhum arquivo é gravado.
+3. Confira na janela: jogo, salvamento, tamanho, data da exportação, integridade, slot de salvamento e destino. O item “Integridade” mostra “Verificado. O tamanho e o SHA-256 correspondem ao pacote.” quando o conteúdo do salvamento está de acordo com a descrição.
+4. Escolha o slot. A lista suspensa tem três tipos de opção: “nome (em uso)”, “nome (vazio)” e “Novo slot (nome)”. O padrão é o nome de arquivo original do pacote.
+5. Confirme o destino. O padrão é a pasta de salvamentos do jogo. Clique em **Alterar pasta** para escolher outra pasta que já exista. O SuperDucky não cria pastas.
+6. Clique em **Importar**. Quando dá certo, a página mostra a mensagem “Salvamento importado para” seguida do caminho gravado. Clicar em **Cancelar** não grava nada e não cria backup.
+
+![Janela Importar salvamento com jogo, salvamento, tamanho, data da exportação e resultado da verificação de integridade; abaixo ficam o slot e o destino. Para substituir um salvamento com o mesmo nome, marque Substituir o salvamento existente](../../img/screenshots/user-guide/saves-import-en-us/original.avif)
+
+Antes de importar, o SuperDucky verifica os itens abaixo. Se algum deles não passar, nenhum arquivo é gravado:
+
+- O arquivo é um pacote exportado pelo SuperDucky e contém apenas a descrição e um arquivo de salvamento.
+- O pacote pertence ao jogo selecionado.
+- O pacote não foi gerado por uma versão mais recente do SuperDucky.
+- O pacote tem no máximo 256 MiB, e o tamanho e o SHA-256 do salvamento coincidem com a descrição.
+- O slot escolhido é um slot oferecido pelo jogo.
+- O nome do arquivo de salvamento segue as regras do jogo atual (veja a tabela acima).
+
+## Backup ao substituir
+
+Quando já existe um salvamento com o mesmo nome no destino, a importação precisa atender às condições abaixo:
+
+- Se **Substituir o salvamento existente** não estiver marcado, a importação é recusada com a mensagem “Já existe um salvamento com este nome. Marque Substituir para sobrescrevê-lo.”. Nesse caso, marque a opção ou escolha outro slot.
+- Se **Substituir o salvamento existente** estiver marcado, antes da importação o arquivo antigo é copiado para a mesma pasta de salvamentos. O nome do backup é o nome original seguido de `.superducky-bak-` e um carimbo de data e hora, por exemplo `save_11.es3.superducky-bak-20261127T201530-123`. O carimbo usa o horário UTC, com precisão de milissegundos.
+- Cada arquivo de salvamento mantém no máximo 10 backups. Após cada substituição, os backups excedentes são apagados, começando pelos mais antigos.
+- Os backups ficam na mesma pasta do arquivo original, mas não aparecem na lista de salvamentos, e o jogo não os lê.
+
+Para voltar a um salvamento antigo, feche o jogo, copie o arquivo de backup para a pasta de salvamentos e remova do nome `.superducky-bak-` e tudo o que vem depois. Antes de copiar, recomenda-se fazer um backup do salvamento atual também.
+
+## Copiar para outro slot do mesmo jogo
+
+1. Na lista, encontre o salvamento que quer copiar e clique em **Copiar para…** nessa linha.
+2. Na janela “Copiar save”, escolha o slot de destino e clique em **Copiar**.
+
+![Janela Copiar save: o salvamento Save_1 é copiado para “Novo slot (Save_4)”; na parte inferior há os botões Cancelar e Copiar](../../img/screenshots/user-guide/saves-copy-en-us/original.avif)
+
+A cópia é gravada diretamente na pasta de salvamentos do jogo, sem criar pacote, e o salvamento original não é alterado. Os slots disponíveis são definidos pelo jogo e não incluem o slot do próprio salvamento:
+
+- **Escape from Duckov**: slots de salvamento já existentes. Se o nome do salvamento original tiver número, também aparece um novo slot com o número seguinte.
+- **Probably Stolen**: slots de salvamento já existentes, mais um novo slot numerado.
+- **The Binding of Isaac**: slots 1 a 3 com o mesmo prefixo.
+
+Quando o slot de destino já tem um salvamento, a janela mostra a mensagem “Este slot já tem um save. Copiar substitui o save, e um backup do arquivo antigo é mantido.”. Depois da substituição, o arquivo antigo também fica com backup. Copiar para o próprio slot é recusado, e salvamentos maiores que 256 MiB também não podem ser copiados.
+
+## Limitações com o jogo em execução
+
+| Jogo | Importar ou copiar com o jogo em execução | Exportar com o jogo em execução |
+|------|-------------------------------------------|---------------------------------|
+| Probably Stolen e The Binding of Isaac | Recusado, com a mensagem “Feche o jogo antes de gravar na pasta de salvamentos dele.” | Sem restrição |
+| Escape from Duckov | O SuperDucky não verifica; importação e cópia não são recusadas e não mostram aviso | Sem restrição |
+
+Para Probably Stolen e The Binding of Isaac, a cópia sempre verifica se o jogo está em execução. A importação só faz essa verificação ao gravar na pasta de salvamentos do jogo; ao gravar em outra pasta escolhida, não há verificação.
+
+Se o SuperDucky não conseguir ler a lista de processos do sistema, ele considera que o jogo está em execução e também recusa a gravação.
+
+Em qualquer jogo, feche o jogo completamente antes de importar ou copiar. Em Escape from Duckov, o SuperDucky não consegue confirmar se o jogo sobrescreve ou ignora um salvamento gravado enquanto está em execução, por isso feche o jogo antes de operar.
+
+## Mensagens comuns e o que fazer
+
+| Mensagem na página | Causa | O que fazer |
+|--------------------|-------|-------------|
+| Este arquivo não é um pacote de salvamento do SuperDucky. | O `.zip` escolhido não foi exportado por esta página | Escolha um pacote exportado por esta página |
+| Este pacote foi criado por uma versão mais recente do SuperDucky. | A versão do formato do pacote é mais nova que a versão atual | Atualize o SuperDucky e depois importe; veja [Download e instalação](/pt-BR/installation) |
+| O pacote tem entradas que não deveriam estar nele. | O pacote foi alterado | Use outro pacote |
+| O pacote está danificado. O salvamento não corresponde à descrição. | O pacote está danificado ou foi alterado | Use outro pacote |
+| O pacote é maior que o limite de 256 MiB. | O pacote é grande demais | Este pacote não pode ser importado |
+| Este pacote é de outro jogo. | O pacote e o jogo atual não coincidem | Mude para o jogo ao qual o pacote pertence e depois importe |
+| O jogo não reconhece este nome de arquivo de salvamento. | O nome do arquivo não segue as regras do jogo atual | Este salvamento não pode ser importado para o jogo atual |
+| A pasta de destino não existe. Escolha outra pasta. | A pasta escolhida foi apagada ou movida | Clique em **Alterar pasta** e escolha uma pasta existente |
+| Já existe um salvamento com este nome. Marque Substituir para sobrescrevê-lo. | Já existe um arquivo com o mesmo nome no destino | Marque **Substituir o salvamento existente** ou escolha outro slot |
+| Feche o jogo antes de gravar na pasta de salvamentos dele. | Probably Stolen ou The Binding of Isaac está em execução | Feche o jogo e tente de novo |
+| Não foi possível ler o arquivo. | O arquivo não existe ou não há permissão de leitura | Confirme que o arquivo existe e pode ser lido |
+| Não foi possível gravar o salvamento. O arquivo antigo não foi alterado. | Falha durante a gravação | Verifique o espaço em disco e as permissões da pasta, depois tente de novo |
+| O salvamento foi gravado, mas o jogo não o lista com este nome. | O arquivo foi gravado, mas o jogo não o lista; causa comum: o mesmo slot tem outros arquivos com datas diferentes | É um aviso, não uma falha. Confirme no jogo se o salvamento pode ser usado; se necessário, mova os arquivos antigos extras para outro lugar |
+| O jogo não oferece este slot para este save. | O slot de destino da cópia não é mais válido | Escolha o slot novamente |
+| Um save não pode ser copiado para o próprio slot. | Foi escolhido o slot do salvamento original | Escolha outro slot |
+| Conclua primeiro a configuração do jogo. | O caminho de dados deste jogo ainda não foi definido | Em [Configurações](/pt-BR/user-guide/settings), conclua a configuração do jogo |
+| Ocorreu um erro inesperado. | Outro motivo | Tente de novo. Se a mensagem se repetir, informe o problema pelo canal de feedback em [Configurações](/pt-BR/user-guide/settings) |
+
+## Migrar salvamentos para outro computador
+
+1. No computador antigo, feche o jogo, exporte os salvamentos que quer migrar e obtenha os pacotes `.zip`. Cada salvamento precisa ser exportado separadamente.
+2. Copie os pacotes para o computador novo. O meio é livre, como pen drive, nuvem ou compartilhamento na rede local.
+3. No computador novo, instale o SuperDucky, conclua a configuração do jogo e preencha o caminho do jogo nas configurações. Se o caminho ainda não estiver preenchido, a janela Importar salvamento também permite escolher manualmente o destino.
+4. Feche o jogo, clique em **Importar salvamento**, escolha o pacote, confira as informações, escolha o slot e clique em **Importar**.
+5. Abra o jogo e confirme que o salvamento aparece nele.
+
+Pontos a observar na migração:
+
+- O pacote não registra caminhos do computador, por isso não é preciso alterar caminhos.
+- Versões antigas do SuperDucky não importam pacotes gerados por versões mais novas. Os dois computadores devem usar, de preferência, a mesma versão do SuperDucky.
+- Os backups não ficam no pacote e não são migrados junto. Se precisar deles, copie-os separadamente.
+
+## Páginas relacionadas
+
+- [Configurações](/pt-BR/user-guide/settings): configure o caminho de dados de cada jogo.
+- [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles): o perfil pode registrar o nome do salvamento correspondente.
+- [Perguntas frequentes](/pt-BR/faq)

@@ -1,45 +1,76 @@
 ---
 title: Download e instalação
-description: Obtenha o SuperDucky (超级丫丫) pela Microsoft Store ou pelo GitHub Releases - como obter, como baixar versões anteriores, requisitos do sistema, como ele se atualiza e onde seus dados são guardados.
+description: Obtenha o SuperDucky (超级丫丫) pela Microsoft Store ou pelo GitHub Releases. Veja como escolher o pacote para Windows ou Linux, baixar versões anteriores, os requisitos do sistema, a forma de atualização e onde os dados ficam depois da instalação.
 sidebar:
   order: 1
 ---
 
-Você pode obter o SuperDucky pela **Microsoft Store** ou baixar a versão mais recente e as anteriores pelo **GitHub Releases**. O Windows instala e atualiza a versão da Store para você, e você não precisa instalar Node.js nem nenhum outro runtime antes.
+O SuperDucky pode ser obtido pela **Microsoft Store** (somente Windows) ou baixado pelo **GitHub Releases**, que traz a versão mais recente, versões anteriores e os pacotes de instalação para Windows e Linux. A versão instalada pela loja é instalada e atualizada pelo próprio Windows, e não é preciso instalar Node.js nem outro ambiente de execução antes.
 
-## Obter
+## Como obter
 
-| Item | Detalhes |
-|------|----------|
-| Onde | Microsoft Store, ou [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
-| ID na Store | `9NDBTDKQBX30` |
-| Nome na Store | "超级丫丫" em chinês, SuperDucky em inglês |
-| Sistema | Windows 10 / 11 |
+| Item | Informação |
+|------|------------|
+| Forma de obter | Microsoft Store (somente Windows), ou [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
+| Identificador na loja | `9NDBTDKQBX30` |
+| Nome na loja | Em chinês, “超级丫丫”; em inglês, SuperDucky |
+| Sistemas compatíveis | Windows 10 / 11; Linux (x64). Atualmente não há versão para macOS |
 
-1. Abra a Microsoft Store e pesquise por "SuperDucky" (ou "超级丫丫"), ou abra diretamente a página com o ID na Store `9NDBTDKQBX30`.
+1. Abra a Microsoft Store, pesquise “超级丫丫” ou SuperDucky, ou abra diretamente a página com o identificador `9NDBTDKQBX30`.
 2. Clique em **Obter** e aguarde a instalação terminar.
-3. Inicie o SuperDucky pelo menu Iniciar.
+3. Abra o SuperDucky pelo Menu Iniciar.
 
-## Baixar a versão mais recente e as anteriores pelo GitHub
+## Baixar a versão mais recente e versões anteriores pelo GitHub
 
-Além da Microsoft Store, você pode baixar qualquer versão, incluindo a mais recente e as anteriores, pela página de releases do [SuperDucky.Release](https://github.com/HagiCode-org/SuperDucky.Release/releases).
+Além da Microsoft Store, você também pode baixar qualquer versão na página de releases do [SuperDucky.Release](https://github.com/HagiCode-org/SuperDucky.Release/releases), incluindo a versão mais recente e as anteriores.
 
 1. Abra [https://github.com/HagiCode-org/SuperDucky.Release/releases](https://github.com/HagiCode-org/SuperDucky.Release/releases).
-2. Escolha a versão que deseja. A primeira entrada é a mais recente; as entradas mais antigas formam o histórico.
-3. Baixe o instalador em **Assets** da versão e execute-o.
+2. Escolha a versão desejada. A mais recente fica no topo da lista, e as anteriores vêm abaixo.
+3. Na seção **Assets** dessa versão, escolha o arquivo adequado ao seu sistema e, depois de baixá-lo, siga a tabela abaixo.
 
-Uma versão baixada pelo GitHub não é atualizada pela Microsoft Store. Quando quiser uma versão mais nova, volte à página de releases. As mudanças de cada versão estão nas [notas de versão](/pt-BR/release-notes).
+| Arquivo | Sistema | Descrição |
+|---------|---------|-----------|
+| `SuperDucky.Setup.<versão>.exe` | Windows | Instalador. Depois de instalado, abra o SuperDucky pelo Menu Iniciar. A maioria dos usuários de Windows escolhe este |
+| `SuperDucky.<versão>.exe` | Windows | Versão portátil. Não precisa de instalação, basta executar |
+| `SuperDucky.<versão>.msix` | Windows | Pacote de aplicativo MSIX. Se ele pode ser instalado diretamente depende de o sistema confiar na assinatura do pacote |
+| `SuperDucky-<versão>-x64.AppImage` | Linux | Imagem de aplicativo. Depois de dar permissão de execução, execute-a diretamente |
+| `SuperDucky-<versão>-linux-x64.tar.gz`, `SuperDucky-linux-x64-<versão>.zip` | Linux | Pacote compactado. Depois de extrair, execute o `superducky` que está dentro dele |
 
-## Atualizações
+As versões baixadas pelo GitHub não são atualizadas pela Microsoft Store. Quando precisar de uma versão nova, volte à página de releases para baixá-la. As mudanças de cada versão estão em [Notas de versão](/pt-BR/release-notes).
 
-A versão da Store é atualizada automaticamente. Você também pode verificar manualmente em "Biblioteca" na Microsoft Store. Uma versão baixada pelo GitHub precisa ser atualizada obtendo a nova versão na [página de releases](https://github.com/HagiCode-org/SuperDucky.Release/releases). As mudanças de cada versão estão nas [notas de versão](/pt-BR/release-notes).
+### Executar no Linux
+
+- **AppImage**: nas propriedades do arquivo, permita a execução como programa, ou no terminal execute `chmod +x SuperDucky-<versão>-x64.AppImage` e depois abra-o.
+- **Pacote compactado**: extraia em qualquer pasta, entre na pasta extraída e execute `superducky`.
+
+A versão para Linux é oferecida apenas na arquitetura x64.
+
+### Diferenças entre plataformas
+
+| Recurso | Windows | Linux |
+|---------|---------|-------|
+| Instalação e atualização pela Microsoft Store | Compatível | Não compatível |
+| Verificação de segurança de mods | Compatível (requer x64) | Compatível (requer x64) |
+| Verificação de atualização dentro do aplicativo | Compatível (exceto a versão MSIX, veja abaixo) | Compatível |
+
+As limitações de The Binding of Isaac no Linux estão em [The Binding of Isaac](/pt-BR/user-guide/isaac).
+
+## Atualização
+
+A versão instalada pela Microsoft Store é atualizada automaticamente pela loja. Você também pode verificar atualizações manualmente em “Biblioteca”, na Microsoft Store.
+
+Todas as outras formas de instalação, exceto a versão da Microsoft Store e os pacotes MSIX, verificam atualizações dentro do aplicativo: uma vez depois que a janela principal abre e, depois, a cada 6 horas. Quando há uma versão nova, aparece “Atualização disponível: x.y.z” acima do número da versão na barra lateral, e clicar nela abre a página de lançamento da nova versão. A verificação lê apenas as informações de lançamento e não envia nenhum dado do usuário.
+
+As versões executadas como MSIX (incluindo a versão da loja) não fazem verificação dentro do aplicativo. Arquivos `.msix` baixados pelo GitHub também não avisam sobre atualizações, então é preciso conferir a [página de releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) por conta própria.
+
+As mudanças de cada versão estão em [Notas de versão](/pt-BR/release-notes).
 
 ## Depois da instalação
 
-- O primeiro lançamento abre o assistente de configuração; veja [Primeiro lançamento](/pt-BR/quick-start/first-launch).
-- Configurações, perfis e caches são mantidos na pasta de dados do app. O local exato aparece em "Configurações → Básico → Local de configuração e dados"; veja também [Telemetria e privacidade](/pt-BR/faq/data-and-privacy). Os dados de cada jogo ficam em `games/<jogo>/` dentro dessa pasta, separados dos outros.
+- Na primeira vez, o SuperDucky abre o processo de configuração inicial. Veja [Primeira inicialização](/pt-BR/quick-start/first-launch).
+- As configurações, os perfis e o cache do aplicativo ficam na pasta de dados dele. O local exato aparece em “Configurações → Básico → Local de configuração e dados”. Mais detalhes estão em [Telemetria e privacidade](/pt-BR/faq/data-and-privacy). Os dados de cada jogo ficam em `games/<jogo>/` dentro dessa pasta, sem interferir uns nos outros.
 
-## Requisitos
+## Pré-requisitos
 
-- O jogo que você quer gerenciar (Escape from Duckov, Probably Stolen ou The Binding of Isaac) instalado pelo Steam.
-- O cliente Steam em execução, se você quiser assinar mods da Oficina pelo mercado.
+- Ter instalado pela Steam o jogo que você quer gerenciar (Escape from Duckov, Probably Stolen ou The Binding of Isaac).
+- Para assinar mods do Steam Workshop pelo mercado de mods, o cliente Steam precisa estar em execução.

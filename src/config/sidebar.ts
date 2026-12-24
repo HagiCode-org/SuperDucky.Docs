@@ -140,7 +140,6 @@ const SIDEBAR_SECTION_TRANSLATIONS: Record<Exclude<DocsLocale, "root">, Partial<
     releaseNotes: "Notas de la versión",
     dlc: "DLC",
     bundles: "Paquetes",
-    scenarios: "Casos de uso y limitaciones",
   },
   "ja-JP": {
     productOverview: "製品概要",
@@ -188,6 +187,7 @@ const SIDEBAR_SECTION_TRANSLATIONS: Record<Exclude<DocsLocale, "root">, Partial<
     releaseNotes: "Notas de versão",
     dlc: "DLC",
     bundles: "Pacotes",
+    scenarios: "Cenários de uso e limitações",
   },
   "ru-RU": {
     productOverview: "Обзор продукта",
