@@ -193,54 +193,6 @@
       "analysisStatus": "skipped"
     },
     {
-      "id": "user-guide/first-run-quiz-en-us",
-      "slug": "first-run-quiz-en-us",
-      "category": "user-guide",
-      "categorySegments": [
-        "user-guide"
-      ],
-      "title": "First launch: one quick check question",
-      "alt": "SuperDucky quick check, question 4 of 10: four options, with the current question number and progress at the top.",
-      "description": "SuperDucky quick check, question 4 of 10: four options, with the current question number and progress at the top.",
-      "tags": [
-        "superducky",
-        "demo-data",
-        "first-run",
-        "quiz",
-        "en-US"
-      ],
-      "relativeImagePath": "img/screenshots/user-guide/first-run-quiz-en-us/original.avif",
-      "assetDir": "src/content/docs/img/screenshots/user-guide/first-run-quiz-en-us",
-      "metadataPath": "src/content/docs/img/screenshots/user-guide/first-run-quiz-en-us/metadata.json",
-      "originalPath": "src/content/docs/img/screenshots/user-guide/first-run-quiz-en-us/original.avif",
-      "updatedAt": "2026-11-27T00:25:28.615Z",
-      "analysisStatus": "skipped"
-    },
-    {
-      "id": "user-guide/first-run-quiz-zh-cn",
-      "slug": "first-run-quiz-zh-cn",
-      "category": "user-guide",
-      "categorySegments": [
-        "user-guide"
-      ],
-      "title": "首次启动:快速检查的一道题",
-      "alt": "超级丫丫快速检查的一道题(第 4 题,共 10 题):四个选项,顶部显示当前题号和进度。",
-      "description": "超级丫丫快速检查的一道题(第 4 题,共 10 题):四个选项,顶部显示当前题号和进度。",
-      "tags": [
-        "superducky",
-        "demo-data",
-        "first-run",
-        "quiz",
-        "zh-CN"
-      ],
-      "relativeImagePath": "img/screenshots/user-guide/first-run-quiz-zh-cn/original.avif",
-      "assetDir": "src/content/docs/img/screenshots/user-guide/first-run-quiz-zh-cn",
-      "metadataPath": "src/content/docs/img/screenshots/user-guide/first-run-quiz-zh-cn/metadata.json",
-      "originalPath": "src/content/docs/img/screenshots/user-guide/first-run-quiz-zh-cn/original.avif",
-      "updatedAt": "2026-11-27T00:25:29.888Z",
-      "analysisStatus": "skipped"
-    },
-    {
       "id": "user-guide/game-log-en-us",
       "slug": "game-log-en-us",
       "category": "user-guide",
