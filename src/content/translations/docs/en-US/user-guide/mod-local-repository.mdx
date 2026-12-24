@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-The Mod Local Repository keeps, on this computer, every version each mod has had. It covers Steam Workshop mods and the local `Mods` folder of the game. Use it to look back at what an update changed. When an update breaks a mod, you can also find an earlier version.
+The Mod Local Repository keeps, on this computer, every version each mod has had. It covers Steam Workshop mods and the local `Mods` folder of the game. Use it to look back at what an update changed. When an update breaks a mod, a suite that was made persistent beforehand can put a version saved here back.
 
 It only stores and shows versions, and it does not switch versions for you. The game always loads what is in the mod folder now. The only thing that puts a stored version back into the mod folder is a [persistent suite](/en-US/user-guide/load-order-and-profiles), and only at launch. See "Restoring with a persistent suite" below.
 
@@ -66,6 +66,7 @@ After you turn on **Persistent suite** for a suite, SuperDucky records the curre
   - **Repair and launch**: clean up leftovers from an interrupted replacement, then check again;
   - **Launch anyway**: skip the suite check for this launch and leave the mods as they are;
   - **Cancel**: do not start the game.
+- After you click **Update now** in the update dialog, or replace a local mod from a ZIP, the active suite's record of that mod moves to the new version, so the old one is not put back at launch. Background updates by Steam and marketplace auto-update do not change the record.
 - When the Mod Local Repository is off, the persistent suite does not check anything. Turning on a persistent suite also requires the Mod Local Repository to be on.
 
 ## Never deleted for their age

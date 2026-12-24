@@ -88,7 +88,7 @@ There is a pause of about two seconds between mods. The process has no confirmat
 :::caution[Auto-update deletes mod folders]
 For each mod with an update, auto-update unsubscribes, deletes the folder and then subscribes again. If the subscribe step fails, for example because Steam returned an error, you are offline, or SuperDucky quit partway through, the mod stays unsubscribed and its folder is already gone. SuperDucky does not restore or retry it. While offline, the subscribe step is refused, and the history records the failure.
 
-If you want to be able to go back to an older version after a bad update, turn on the [Mod Local Repository](/en-US/user-guide/mod-local-repository) before you use auto-update, and check that it has saved an older version of that mod.
+If you want to be able to go back after a bad update, turn on **Persistent suite** before the update happens. The Mod Local Repository alone is not enough; see [When an update breaks a mod](#when-an-update-breaks-a-mod).
 :::
 
 :::note
@@ -114,17 +114,28 @@ For the full offline behaviour, see [Steam Offline Mode](/en-US/user-guide/steam
 
 ## When an update breaks a mod
 
-Work through these steps in order:
+Open the [Game Log](/en-US/user-guide/logs) first and find which mod fails to load. Whether you can go back depends on whether **Persistent suite** was turned on before the update.
 
-1. **Find the problem.** Open the [Game Log](/en-US/user-guide/logs) and check whether the mod failed to load, and which mod the error comes from.
-2. **Go back to an older version.** If the [Mod Local Repository](/en-US/user-guide/mod-local-repository) is on, find the version of the mod saved before the update, and restore it there.
-3. **Pin the version with a suite.** If the mod is in a suite that has **Persistent suite** turned on, SuperDucky restores the recorded version of the mod before every launch. For the rules, see [Load Order and Profiles](/en-US/user-guide/load-order-and-profiles). Persistent suite also needs the Mod Local Repository to be on.
-4. **Subscribe again.** If auto-update deleted the folder and the subscribe step did not finish, subscribe to the mod again on the Steam Workshop page. Then click **Refresh** on the **Mod Management** page.
-5. **Report the problem.** If it still does not work, report it through the feedback channel in [Settings](/en-US/user-guide/settings). Attach the relevant lines from the game log, and remove any personal paths from them before you send it.
+A persistent suite is the only thing in SuperDucky that puts an older version back into the mod folder. The [Mod Local Repository](/en-US/user-guide/mod-local-repository) lists the saved versions but has no restore button.
+
+| How the update happened | At the next launch, if the active suite is persistent |
+|-------------------------|--------------------------------------------------------|
+| Steam updated the mod in the background | The recorded version is put back |
+| Marketplace auto-update | The recorded version is put back |
+| You clicked **Update now** in the update dialog | Not put back. The suite's record moves to the updated version |
+| You replaced a local mod from a ZIP | Not put back. The suite's record moves to the installed version |
+
+So to keep a version, turn on **Persistent suite** while that version still works, and do not click **Update now** for it. The update dialog updates every mod it lists, so click **Later** when the list holds a mod you want to keep.
+
+Turning on a persistent suite after the update records the updated version and cannot bring the old one back. In that case, wait for the author to fix the mod, or disable it in the current suite.
+
+If auto-update deleted the folder and the subscribe step did not finish, subscribe to the mod again on the Steam Workshop page, then click **Refresh** on the **Mod Management** page.
+
+If it still does not work, report it through the feedback channel in [Settings](/en-US/user-guide/settings). Attach the relevant lines from the game log, and remove personal paths from them first.
 
 ## Related pages
 
 - [Mod Marketplace](/en-US/user-guide/marketplace): subscribing, unsubscribing, subscription safety and market settings.
-- [Mod Local Repository](/en-US/user-guide/mod-local-repository): keeps each version of a mod, for restoring an older one.
+- [Mod Local Repository](/en-US/user-guide/mod-local-repository): keeps each version of a mod, which persistent suites use.
 - [Load Order and Profiles](/en-US/user-guide/load-order-and-profiles): pinning a profile and restoring history.
 - [Settings](/en-US/user-guide/settings): every switch in the mod market.
