@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "assetId": "save-gallery-page-en-us",
+  "slug": "save-gallery-page-en-us",
+  "title": "Save Gallery Page En Us",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "save gallery",
+    "en-US"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/save-gallery-page-en-us.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/save-gallery-page-en-us",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T17:10:33.586Z",
+    "updatedAt": "2026-12-24T17:10:37.240Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/save-gallery-page-en-us.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "Save Gallery page",
+    "description": "Save Gallery page. The top bar shows collection progress of 8/12 (67%), with a grid of items below. Each item has a name and tags, and items not yet collected appear greyed out."
+  }
+}

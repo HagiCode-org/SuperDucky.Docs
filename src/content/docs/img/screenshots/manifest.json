@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T16:58:05.893Z",
+  "generatedAt": "2026-12-24T17:10:52.261Z",
   "libraryRoot": "src/content/docs/img/screenshots",
   "items": [
     {
@@ -660,6 +660,52 @@
       "metadataPath": "src/content/docs/img/screenshots/user-guide/probably-stolen-mods-zh-cn/metadata.json",
       "originalPath": "src/content/docs/img/screenshots/user-guide/probably-stolen-mods-zh-cn/original.avif",
       "updatedAt": "2026-11-23T17:48:18.572Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/save-gallery-page-en-us",
+      "slug": "save-gallery-page-en-us",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "Save Gallery page",
+      "alt": "Save Gallery page. The top bar shows collection progress of 8/12 (67%), with a grid of items below. Each item has a name and tags, and items not yet collected appear greyed out.",
+      "description": "Save Gallery page. The top bar shows collection progress of 8/12 (67%), with a grid of items below. Each item has a name and tags, and items not yet collected appear greyed out.",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "save gallery",
+        "en-US"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/save-gallery-page-en-us/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/save-gallery-page-en-us",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/save-gallery-page-en-us/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/save-gallery-page-en-us/original.avif",
+      "updatedAt": "2026-12-24T17:10:37.240Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/save-gallery-page-zh-cn",
+      "slug": "save-gallery-page-zh-cn",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "存档图鉴页面",
+      "alt": "存档图鉴页面，顶部显示收集进度 8/12（67%），下方是物品网格。每件物品带名称和标签，尚未获取的物品显示为灰色。",
+      "description": "存档图鉴页面，顶部显示收集进度 8/12（67%），下方是物品网格。每件物品带名称和标签，尚未获取的物品显示为灰色。",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "存档图鉴",
+        "zh-CN"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/save-gallery-page-zh-cn/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/save-gallery-page-zh-cn",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/save-gallery-page-zh-cn/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/save-gallery-page-zh-cn/original.avif",
+      "updatedAt": "2026-12-24T17:10:40.730Z",
       "analysisStatus": "skipped"
     },
     {

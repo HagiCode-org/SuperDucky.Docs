@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "assetId": "save-gallery-page-zh-cn",
+  "slug": "save-gallery-page-zh-cn",
+  "title": "Save Gallery Page Zh Cn",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "存档图鉴",
+    "zh-CN"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/save-gallery-page-zh-cn.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/save-gallery-page-zh-cn",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T17:10:37.241Z",
+    "updatedAt": "2026-12-24T17:10:40.730Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/save-gallery-page-zh-cn.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "存档图鉴页面",
+    "description": "存档图鉴页面，顶部显示收集进度 8/12（67%），下方是物品网格。每件物品带名称和标签，尚未获取的物品显示为灰色。"
+  }
+}
