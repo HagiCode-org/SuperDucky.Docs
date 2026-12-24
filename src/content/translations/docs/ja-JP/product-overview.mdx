@@ -1,79 +1,87 @@
 ---
-title: SuperDucky 製品概要
-description: SuperDucky は PC ゲーム向けのデスクトップ Mod マネージャーです。数十個の Mod を整理して管理し、更新で壊れたときは古いバージョンに戻し、起動前に読み込み順を確認し、構成全体をワンクリックで切り替えられます。Escape from Duckov、Probably Stolen、The Binding of Isaac に対応し、Microsoft Store または GitHub Releases から入手できます。
+title: 'SuperDucky 製品概要'
+description: 'SuperDucky（超级丫丫）は PC ゲーム向けのデスクトップ Mod マネージャーです。Mod を数十個入れても乱れず、更新前に永続化したプロファイルは、起動時に記録済みの Mod バージョンへ戻せます。起動前に読み込み順を確認でき、遊び方の切り替えもプロファイルを 1 つ切り替えるだけで行えます。Escape from Duckov、Probably Stolen、The Binding of Isaac に対応し、Windows と Linux で動作します。'
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductOverviewLead from '@/components/ProductOverviewLead.astro';
 
-SuperDucky（中国語名「超级丫丫」）は、PC ゲーム向けのデスクトップ Mod マネージャーです。**数十個の Mod を整理して管理し、更新で壊れたら元のバージョンに戻し、起動前に読み込み順を確認し、プロファイルをひとつ切り替えるだけでプレイスタイルを変えられます。**
+SuperDucky（中国語名「超级丫丫」）は、PC ゲーム向けのデスクトップ Mod マネージャーです。**Mod が数十個あっても乱れず、更新前に永続化（スイッチ名「永続化スイート」）したプロファイルは、起動時に記録済みの Mod バージョンへ戻せます。起動前に読み込み順を確認でき、遊び方を変えるのもプロファイルを 1 つ切り替えるだけで済みます。**
 
 <ProductOverviewLead
   primaryLabel="ダウンロードとインストール"
-  primaryHref="/ja-JP/installation"
+  primaryHref="/installation"
   secondaryLabel="最初の Mod を管理する"
-  secondaryHref="/ja-JP/quick-start/first-mods"
+  secondaryHref="/quick-start/first-mods"
   facts={[
-    "Escape from Duckov、Probably Stolen、The Binding of Isaac に対応",
-    "Windows 10 / 11。Microsoft Store または GitHub Releases から入手",
-    "Steam とローカルの Mods フォルダーからコピーするだけで、元のファイルは変更しません",
+    'Escape from Duckov（逃离鸭科夫）、Probably Stolen（深空当铺）、The Binding of Isaac（以撒的结合）に対応',
+    'Windows 10 / 11 と Linux（x64）。Windows 版は Microsoft Store または GitHub Releases から入手できます',
+    '有効にする・並べ替えでは Mod の内容は変わりません。購読解除、アンインストール、ZIP での上書きインストール、プロファイルの「永続化」、オンにしたマーケットの自動アップデートは Mod フォルダーを削除または置き換えます',
   ]}
 />
 
-![左側にグループ一覧、右側に有効な Mod カードを表示した SuperDucky の Mod 管理ページ](../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
+![SuperDucky の Mod管理ページ：左側はグループ一覧、右側は有効な Mod カード](../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
 
 ## 対応ゲーム
 
-各ゲームには、独自の Mod、プロファイル、設定があります。
+各ゲームには、それぞれ独立した Mod、プロファイル、設定があります。
 
-| ゲーム | Steam アプリ ID | Mod マニフェスト | 備考 |
-|--------|----------------|------------------|------|
-| Escape from Duckov | 3167020 | `info.ini` | 既定のゲームで、全機能に対応 |
-| Probably Stolen（深空当铺） | 4348910 | `manifest.xml` | Mod を有効にすると、宣言された機能の承認を求められます。NuGet マーケットとセーブギャラリーはありません |
-| The Binding of Isaac（以撒的结合） | 250900 | `metadata.xml` | 読み込み順と機能の承認はありません。セーブギャラリーと NuGet マーケットもありません。Mod の有効・無効は `disable.it` ファイルで切り替えます |
+| ゲーム | Steam アプリ ID | Mod マニフェスト | 説明 |
+|------|--------------|----------|------|
+| Escape from Duckov（逃离鸭科夫） | 3167020 | `info.ini` | 既定のゲームで、機能が最も充実しています |
+| Probably Stolen（深空当铺） | 4348910 | `manifest.xml` | Mod を有効にするときは、Mod が宣言した能力の確認が必要です。NuGetマーケットとセーブギャラリーはありません |
+| The Binding of Isaac（以撒的结合） | 250900 | `metadata.xml` | 読み込み順と能力の確認はありません。セーブギャラリーと NuGetマーケットもありません。有効化と無効化は Mod フォルダー内の `disable.it` で行います |
 
-違いは [Probably Stolen](/ja-JP/user-guide/probably-stolen) と [The Binding of Isaac](/ja-JP/user-guide/isaac) にまとめています。
+ゲーム間の違いは [Probably Stolen](/ja-JP/user-guide/probably-stolen) と [The Binding of Isaac](/ja-JP/user-guide/isaac) で説明しています。
 
-## 解決できること
+## 解決できる課題
 
-Mod が 1〜2 個であれば手作業でのインストールも簡単ですが、数十個になると見つけにくくなり、読み込み順が狂い、更新で何かが壊れ、別のプレイスタイルに切り替えると収拾がつかなくなりがちです。次の 4 つの機能が SuperDucky の中核です。
+Mod を 1、2 個入れるのは簡単です。数十個になると、Mod が見つからなくなったり、読み込み順が狂ったり、更新後に壊れたりすることがあります。別の遊び方に切り替えたいときも、設定が崩れないか不安になりがちです。以下の 4 つが SuperDucky の中核機能です。
 
-| 困りごと | SuperDucky の対応 | 詳細 |
-|----------|-------------------|------|
-| Mod が多すぎて見つからず、管理しきれない | ローカルと Workshop の Mod を 1 つの一覧にまとめ、グループ・フィルター・検索で整理し、一括で有効化・無効化できます | [Mod とグループ](/ja-JP/user-guide/mods-and-groups) |
-| 更新で Mod が壊れた | 各 Mod のすべてのバージョンを保存します。内容で区別し、古いからという理由では削除しません | [Mod ローカルリポジトリ](/ja-JP/user-guide/mod-local-repository) |
-| 読み込み順が合っているか不安 | ドラッグで並べ替え、「結果をプレビュー」で統合された最終的な順序を起動前に確認できます | [プロファイルと読み込み順](/ja-JP/user-guide/load-order-and-profiles) |
-| プレイスタイルを切り替えたい | プレイスタイルごとにプロファイルとして保存し、ワンクリックで切り替えます。保存のたびに履歴が残り、復元できます | [プロファイルと読み込み順](/ja-JP/user-guide/load-order-and-profiles) |
+| お困りのこと | SuperDucky での解決方法 | 詳細 |
+|--------------|---------------------|----------|
+| Mod が多すぎて、探すことも管理することもできない | ローカルと Steam Workshop の Mod を 1 つの一覧にまとめ、グループ、絞り込み、検索で整理できます。一括で有効化・無効化もできます | [Mod とグループ](/ja-JP/user-guide/mods-and-groups) |
+| Mod を更新したら壊れた | 各 Mod が過去に持っていたバージョンを保存します。更新前に永続化したプロファイルは、起動時に記録済みのバージョンへ戻します。例外は、リンク先をご覧ください | [Mod の更新とバージョン](/ja-JP/user-guide/updates#modを更新したら壊れた場合の対処) |
+| 読み込み順が正しいか分からない | ドラッグして並べ替えられます。起動前に「結果をプレビュー」を使うと、統合後の最終順序を確認できます | [読み込み順とプロファイル](/ja-JP/user-guide/load-order-and-profiles) |
+| 遊び方を切り替えたい | 遊び方ごとにプロファイルとして保存し、ワンクリックで切り替えられます。保存のたびに履歴が残り、復元できます | [読み込み順とプロファイル](/ja-JP/user-guide/load-order-and-profiles) |
 
-![結果をプレビュー: すべてのグループを統合し、各カードをグループの色で表示した画面](../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
+![結果をプレビュー：すべてのグループを統合して表示し、カードはグループごとに色分けされています](../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
 
-Mod ローカルリポジトリは既定でオフで、ゲームごとにオンにします。オフの間は何もアーカイブされません。プロファイルの永続化はこれに依存しています。オンにすると、起動のたびに SuperDucky がプロファイル内の Mod を記録されたバージョンに戻します。戻せない Mod があると起動は中止され、「修復して起動」「そのまま起動」「キャンセル」から選べます。
+ご自身の具体的なニーズで解決できるか先に確認したい場合（パソコンを替えてセーブを移す、Steam が起動していない、Linux で使うなど）は、[利用シーンと制限](/ja-JP/scenarios)をご覧ください。できないことやゲームごとの機能の違いも掲載しています。
+
+Modローカルリポジトリは既定でオフになっており、ゲームごとに個別にオンにする必要があります。オフの間は何もアーカイブされません。プロファイルの「永続化」機能はこれに依存しています。オンにすると、起動前に SuperDucky がプロファイル内の Mod を記録済みのバージョンへ戻します。戻せない場合は起動を拒否し、「修復して起動」「そのまま起動」「キャンセル」から選べます。
 
 ## 中核を支える機能
 
-- **Mod マーケットプレイス**: SuperDucky の中で Steam Workshop の Mod を閲覧・検索・購読・購読解除・更新できます。最低購読者数の設定、作者のブロック、自動更新にも対応します。[Mod マーケットプレイス](/ja-JP/user-guide/marketplace)を参照してください。
-- **依存関係ヘルスチェック**: 依存 Mod がインストールされ、有効で、依存元より前に配置されているか、循環がないか、同名の Mod が同時に有効になっていないかを確認し、その場で有効化や購読を行うボタンを備えています。[Mod とグループ](/ja-JP/user-guide/mods-and-groups#依存関係ヘルスチェック)を参照してください。
-- **Mod セキュリティスキャン**: Mod をインストールまたは有効にする前に、そのアセンブリが呼び出す注意すべきインターフェースを確認できます。スキャンはお使いのマシン上で実行され、結果は手がかりであり結論ではありません。有効にするかどうかはあなたが決めます。Escape from Duckov と Probably Stolen が対象です。[Mod セキュリティスキャン](/ja-JP/user-guide/security-scan)を参照してください。
-- **ログシステム**: ゲームのログをリアルタイムで読み取り、Mod 名で検索して、Mod がどこで止まっているかを確認できます。[ゲームログ](/ja-JP/user-guide/logs)を参照してください。
+- **Modマーケット**：SuperDucky 内で Steam Workshop の Mod を閲覧、検索、購読、購読解除、更新できます。最低購読者数の設定、「ブロックする作者」の指定、自動アップデートの有効化も可能です。詳しくは[Modマーケット](/ja-JP/user-guide/marketplace)をご覧ください。
+- **Modの更新**：起動時に購読中の Mod に新しいバージョンがあるかを確認します。Mod管理ページから手動で確認することもできます。更新は 1 件ずつ行われ、キャンセルできます。マーケットの自動アップデートは既定でオフです。オンにすると、Mod フォルダーを削除してから再購読します。詳しくは[Mod の更新とバージョン](/ja-JP/user-guide/updates)をご覧ください。
+- **依存関係のヘルスチェック**：依存関係がインストール済みか、有効か、依存元より前に並んでいるかを自動で確認します。循環依存や、同名の Mod を同時に有効にしていないかも確認し、その場で有効化や購読を行えるボタンを表示します。詳しくは[Modとグループ](/ja-JP/user-guide/mods-and-groups#依存関係のヘルスチェック)をご覧ください。
+- **Modセキュリティスキャン**：Mod をインストールまたは有効にする前に、そのアセンブリがどの注意が必要なインターフェースを呼び出しているかを確認できます。スキャンはお使いのパソコン内で完了します。結果は判断材料であって結論ではなく、Mod を有効にするかどうかはご自身で決めてください。Escape from Duckov と Probably Stolen が対象で、Windows x64 と Linux x64 でのみ利用できます。使用前に、下記の「Mod大学」の評価に合格する必要があります。詳しくは[Modセキュリティスキャン](/ja-JP/user-guide/security-scan)をご覧ください。
+- **ログシステム**：ゲームのログをリアルタイムで読み込み、Mod 名で検索して、Mod がどこで止まっているかを把握できます。詳しくは[ゲームログ](/ja-JP/user-guide/logs)をご覧ください。
 
-ほかにも、全画面の起動進行画面（起動を中止できます）、初回起動時の同意と簡単なチェック、10 言語のインターフェース、ライトテーマとダークテーマがあります。
+### Mod大学
 
-## 安心して使える理由
+「セキュリティ」ページのスキャンとレポートは、初期状態ではロックされています。**Mod大学**では、スキャンの仕組みとその結果の読み方を説明しており、ページ下部には 21 問の評価があります。一度合格すると、すべてのゲームでスキャンとレポートのロックが解除されます。設定の「セキュリティセンター」で、この合格記録をリセットできます。ゲーム設定と Mod 管理は、この合格を待つ必要はありません。詳しくは[Mod大学](/ja-JP/user-guide/mod-university)をご覧ください。
 
-- **元のファイルは変更しません**: ローカルリポジトリは Steam フォルダーとローカルの `Mods` フォルダーからコピーするだけで、それらを変更することはありません。
-- **変更は確認してから反映されます**: 移動や有効化の後、ページには「未保存の変更があります」と表示され、「変更を保存」をクリックするまで反映されません。履歴の復元も、まずエディターに読み込まれるだけです。
-- **セーブには触れません**: プロファイルには対応するセーブ名を記録できますが、SuperDucky がセーブをコピー、切り替え、書き換えることはありません。
-- **データとプライバシー**: データの保存場所とテレメトリの収集内容は [FAQ](/ja-JP/faq) をご覧ください。
+このほか、[インターフェースの概要](/ja-JP/user-guide/)、[セーブの読み込み・書き出し](/ja-JP/user-guide/saves)、[実績とセーブギャラリー](/ja-JP/user-guide/achievements)もあります。ゲームの起動時にはゲーム起動の進捗を示す全画面ページが表示され、そこから起動を中止できます。インターフェースは 10 言語に対応しており、ライトテーマとダークテーマがあります。
+
+## 安心してお使いいただける点
+
+- **Mod ファイルに触れるタイミングを把握できます**：有効化、無効化、並べ替えでは Mod の内容は変わりません（The Binding of Isaac の場合は `disable.it` マーカーを追加・削除するだけです）。Steam Workshop の Mod の購読解除、NuGet Mod のアンインストール、ZIP での上書きインストール、プロファイルの「永続化」、オンにしたマーケットの自動アップデートは、Mod フォルダーを削除または置き換えます。詳細は[よくある質問](/ja-JP/faq)と[Mod の更新とバージョン](/ja-JP/user-guide/updates)をご覧ください。
+- **変更は確認してから反映されます**：Mod を移動または有効にすると、ページに「保存されていない変更があります」と表示されます。「変更を保存」を押すまで反映されません。「復元履歴」からの復元も、まずエディターに読み込まれるだけです。
+- **セーブ**：プロファイルには、対応するセーブ名を記録できます。SuperDucky がセーブを自動でコピーしたり切り替えたりすることはありませんが、設定の保存、プロファイルの切り替え、ゲームの起動時には、ゲームごとのルールに従ってゲームデータ内の設定やセーブの記録を書き込みます。タイミングの詳細は[よくある質問](/ja-JP/faq)をご覧ください。セーブを書き出し、読み込み、またはコピーする場合は、[セーブの読み込み・書き出し](/ja-JP/user-guide/saves)をご覧ください。
+- **データとプライバシー**：データの保存場所、テレメトリで収集される内容、オフにする方法は、[よくある質問](/ja-JP/faq)をご覧ください。
 
 :::note
-このドキュメントのスクリーンショットは、架空のデモ Mod（作者 `DuckModder`）を使用しています。実在する誰かの Mod ライブラリを示すものではありません。
+ドキュメント内のスクリーンショットは、架空のデモ用 Mod（作者は `DuckModder`）を使っています。実在する Mod ライブラリを表すものではありません。
 :::
 
 ## どこから始めるか
 
 <CardGrid>
-  <LinkCard title="ダウンロードとインストール" href="/ja-JP/installation" description="Microsoft Store または GitHub Releases から SuperDucky（超級丫丫）を入手します。過去のバージョンも含みます。" />
-  <LinkCard title="初回起動" href="/ja-JP/quick-start/first-launch" description="言語とゲームを選択し、Mod フォルダーのパスを設定します。" />
-  <LinkCard title="最初の Mod を管理する" href="/ja-JP/quick-start/first-mods" description="グループ分け、有効化、順序のプレビューを行ってからゲームを起動します。" />
-  <LinkCard title="FAQ" href="/ja-JP/faq" description="Mod が読み込まれない場合、データの保存場所、テレメトリとプライバシー。" />
+  <LinkCard title="ダウンロードとインストール" href="/ja-JP/installation" description="Microsoft Store または GitHub Releases から SuperDucky（超级丫丫）を入手できます。以前のバージョンや Linux 版も含みます。" />
+  <LinkCard title="初回起動" href="/ja-JP/quick-start/first-launch" description="利用規約に同意し、言語とゲームを選択して、Mod フォルダーのパスを設定します。" />
+  <LinkCard title="最初の Mod を管理する" href="/ja-JP/quick-start/first-mods" description="グループ分け、有効化、順序のプレビューを行ってから、ゲームを起動します。" />
+  <LinkCard title="利用シーンと制限" href="/ja-JP/scenarios" description="やりたいことが解決できるか、その方法、制限、できないことを確認できます。" />
+  <LinkCard title="よくある質問" href="/ja-JP/faq" description="対応プラットフォーム、Mod が読み込まれない場合、データの保存場所、テレメトリとプライバシー。" />
 </CardGrid>

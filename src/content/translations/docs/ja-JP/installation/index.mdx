@@ -1,45 +1,76 @@
 ---
 title: ダウンロードとインストール
-description: Microsoft Store または GitHub Releases から SuperDucky（超級丫丫）を入手する方法。過去のバージョンのダウンロード、動作要件、更新の仕組み、データの保存場所を説明します。
+description: Microsoft Store または GitHub Releases から SuperDucky を入手します。Windows と Linux のインストールパッケージの選び方、過去バージョンのダウンロード、システム要件、アップデート方法、インストール後のデータの保存場所を説明します。
 sidebar:
   order: 1
 ---
 
-SuperDucky は **Microsoft Store** から入手できるほか、**GitHub Releases** から最新版と過去のバージョンをダウンロードすることもできます。Windows は Store 版のインストールと更新を自動で行います。事前に Node.js やその他のランタイムをインストールする必要はありません。
+SuperDucky は **Microsoft Store**（Windows のみ）から入手できるほか、**GitHub Releases** から最新版と過去のバージョンをダウンロードできます。GitHub Releases には Windows と Linux のインストールパッケージが含まれています。ストア経由でインストールしたバージョンは Windows がインストールとアップデートを行うため、事前に Node.js などの実行環境をインストールする必要はありません。
 
 ## 入手方法
 
-| 項目 | 詳細 |
+| 項目 | 内容 |
 |------|------|
-| 入手先 | Microsoft Store、または [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
-| Store ID | `9NDBTDKQBX30` |
-| Store での名称 | 中国語では「超级丫丫」、英語では SuperDucky |
-| 対応 OS | Windows 10 / 11 |
+| 入手方法 | Microsoft Store（Windows のみ）、または [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
+| ストア ID | `9NDBTDKQBX30` |
+| ストアでの名称 | 中国語名「SuperDucky」、英語名 SuperDucky |
+| 対応システム | Windows 10 / 11、Linux（x64）。現在 macOS 版はありません |
 
-1. Microsoft Store を開き、「SuperDucky」（または「超级丫丫」）を検索するか、Store ID `9NDBTDKQBX30` のページを直接開きます。
-2. **入手** をクリックし、インストールが完了するまで待ちます。
-3. スタートメニューから SuperDucky を起動します。
+1. Microsoft Store を開き、「SuperDucky」または SuperDucky と検索するか、ストア ID が `9NDBTDKQBX30` のページを直接開いてください。
+2. **入手**をクリックし、インストールが完了するまで待ちます。
+3. スタートメニューから SuperDucky を起動してください。
 
-## GitHub から最新版と過去のバージョンをダウンロードする
+## GitHub から最新版と過去のバージョンをダウンロード
 
-Microsoft Store のほかに、[SuperDucky.Release](https://github.com/HagiCode-org/SuperDucky.Release/releases) のリリースページから、最新版を含む任意のバージョンをダウンロードできます。
+Microsoft Store のほか、[SuperDucky.Release](https://github.com/HagiCode-org/SuperDucky.Release/releases) のリリースページからも、最新版と以前の履歴版を含む任意のバージョンをダウンロードできます。
 
 1. [https://github.com/HagiCode-org/SuperDucky.Release/releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) を開きます。
-2. 使いたいバージョンを選びます。一番上が最新版で、それより下は過去の履歴です。
-3. そのバージョンの **Assets** からインストーラーをダウンロードして実行します。
+2. 必要なバージョンを選択してください。一覧の一番上が最新版で、下へ行くほど古い履歴版になります。
+3. そのバージョンの **Assets** から、お使いのシステムに合ったファイルを選び、ダウンロード後は下の表に従って操作してください。
 
-GitHub からダウンロードしたバージョンは、Microsoft Store では更新されません。新しいバージョンが必要になったら、リリースページに戻ってください。各バージョンの変更内容は[リリースノート](/ja-JP/release-notes)にあります。
+| ファイル | システム | 説明 |
+|------|------|------|
+| `SuperDucky.Setup.<版本>.exe` | Windows | インストーラーです。インストール後はスタートメニューから起動します。ほとんどの Windows ユーザーはこちらを選んでください |
+| `SuperDucky.<版本>.exe` | Windows | ポータブル版です。インストールは不要で、そのまま実行できます |
+| `SuperDucky.<版本>.msix` | Windows | MSIX アプリパッケージです。直接インストールできるかどうかは、システムがその署名を信頼しているかどうかによります |
+| `SuperDucky-<版本>-x64.AppImage` | Linux | AppImage 形式のアプリです。実行権限を付与すると、そのまま実行できます |
+| `SuperDucky-<版本>-linux-x64.tar.gz`、`SuperDucky-linux-x64-<版本>.zip` | Linux | 圧縮ファイルです。解凍後、中の `superducky` を実行してください |
 
-## 更新
+GitHub からダウンロードしたバージョンは、Microsoft Store では更新されません。新しいバージョンが必要な場合は、リリースページに戻ってダウンロードしてください。各バージョンの変更内容は[リリースノート](/ja-JP/release-notes)をご覧ください。
 
-Store 版は自動で更新されます。Microsoft Store の「ライブラリ」から手動で確認することもできます。GitHub からダウンロードしたバージョンは、[リリースページ](https://github.com/HagiCode-org/SuperDucky.Release/releases)から新しいバージョンを取得して更新してください。各バージョンの変更内容は[リリースノート](/ja-JP/release-notes)にあります。
+### Linux での実行
+
+- **AppImage**：ファイルのプロパティでプログラムとして実行することを許可するか、ターミナルで `chmod +x SuperDucky-<版本>-x64.AppImage` を実行してから、起動してください。
+- **圧縮ファイル**：任意のフォルダーに解凍し、解凍されたフォルダーに移動して、`superducky` を実行してください。
+
+Linux 版は x64 アーキテクチャのみ提供しています。
+
+### プラットフォームの違い
+
+| 機能 | Windows | Linux |
+|------|---------|-------|
+| Microsoft Store でのインストールとアップデート | 対応 | 非対応 |
+| Mod のセキュリティスキャン | 対応（x64 が必要） | 対応（x64 が必要） |
+| アプリ内でのアップデート確認 | 対応（MSIX 版を除く。下記参照） | 対応 |
+
+Linux での The Binding of Isaac の制限については、[The Binding of Isaac](/ja-JP/user-guide/isaac)をご覧ください。
+
+## アップデート
+
+Microsoft Store からインストールしたバージョンはストアが自動でアップデートします。Microsoft Store の「ライブラリ」から手動で確認することもできます。
+
+Microsoft Store 版と MSIX パッケージ以外のインストール方法では、アプリ内でアップデートを確認します。メインウィンドウを開いたときに一度確認し、その後は 6 時間ごとに確認します。新しいバージョンが見つかると、サイドバーのバージョン番号の上に「アップデートあり」と表示されます。クリックすると、新しいバージョンのリリースページが開きます。確認はリリース情報を読み取るだけで、ユーザーデータは一切送信しません。
+
+MSIX 形式で実行されるバージョン（ストア版を含む）では、アプリ内での確認は行われません。GitHub からダウンロードした `.msix` ファイルも同様にアップデートの通知は表示されないため、[リリースページ](https://github.com/HagiCode-org/SuperDucky.Release/releases)で自分で確認してください。
+
+各バージョンの変更内容は[リリースノート](/ja-JP/release-notes)をご覧ください。
 
 ## インストール後
 
-- 初回起動時にはセットアップウィザードが開きます。[初回起動](/ja-JP/quick-start/first-launch)を参照してください。
-- 設定、プロファイル、キャッシュはアプリのデータフォルダーに保存されます。正確な場所は「設定 → 基本 → 設定とデータの場所」に表示されます。[テレメトリとプライバシー](/ja-JP/faq/data-and-privacy)も参照してください。各ゲームのデータは、そこにある `games/<game>/` の下に、他のゲームとは分けて保存されます。
+- 初めて起動すると初期設定の流れに進みます。詳しくは[初回起動](/ja-JP/quick-start/first-launch)をご覧ください。
+- アプリの設定、プロファイル、キャッシュは、アプリのデータフォルダーに保存されます。具体的な場所は「設定 → 基本設定 → 設定とデータの場所」に表示されます。詳しくは[テレメトリとプライバシー](/ja-JP/faq/data-and-privacy)をご覧ください。各ゲームのデータは、そのフォルダー内の `games/<游戏>/` の下に保存され、互いに干渉しません。
 
-## 動作要件
+## 前提条件
 
-- Steam でインストールされた、管理したいゲーム（Escape from Duckov、Probably Stolen、The Binding of Isaac のいずれか）。
-- Mod を Steam Workshop で購読したい場合は、マーケットプレイスを使うために Steam クライアントが起動していること。
+- Steam からインストールした、管理したいゲーム（Escape from Duckov、Probably Stolen、The Binding of Isaac のいずれか）。
+- Mod マーケットで Steam Workshop の Mod を購読する場合は、Steam クライアントが起動している必要があります。

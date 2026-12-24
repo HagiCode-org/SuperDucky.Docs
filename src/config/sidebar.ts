@@ -155,6 +155,7 @@ const SIDEBAR_SECTION_TRANSLATIONS: Record<Exclude<DocsLocale, "root">, Partial<
     releaseNotes: "リリースノート",
     dlc: "DLC",
     bundles: "バンドル",
+    scenarios: "利用シーンと制限",
   },
   "ko-KR": {
     productOverview: "제품 개요",
