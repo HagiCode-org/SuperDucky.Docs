@@ -1,12 +1,12 @@
 ---
 title: SuperDucky 产品概览
-description: SuperDucky（超级丫丫）是 PC 游戏的桌面模组管理器：装了几十个模组也不乱，固化过的套件能在启动时换回记录的模组版本，启动前先看加载顺序，一键切换整套玩法。支持逃离鸭科夫、深空当铺和以撒的结合，适用于 Windows 和 Linux。
+description: SuperDucky（超级丫丫）是 PC 游戏的桌面模组管理器：装了几十个模组也不乱，更新前固化过的套件能在启动时换回记录的模组版本，启动前先看加载顺序，一键切换整套玩法。支持逃离鸭科夫、深空当铺和以撒的结合，适用于 Windows 和 Linux。
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductOverviewLead from '@/components/ProductOverviewLead.astro';
 
-SuperDucky（中文名“超级丫丫”）是一款面向 PC 游戏的桌面模组管理器。**装了几十个模组也不乱，固化过的套件能在启动时换回记录的模组版本，启动前先确认加载顺序，换一种玩法只需切换一个套件。**
+SuperDucky（中文名“超级丫丫”）是一款面向 PC 游戏的桌面模组管理器。**装了几十个模组也不乱，更新前固化（开关名“持久化套件”）过的套件能在启动时换回记录的模组版本，启动前先确认加载顺序，换一种玩法只需切换一个套件。**
 
 <ProductOverviewLead
   primaryLabel="下载与安装"
@@ -47,6 +47,8 @@ SuperDucky（中文名“超级丫丫”）是一款面向 PC 游戏的桌面模
 
 ![预览结果：所有分组合并显示，卡片按分组着色](./img/screenshots/user-guide/duckov-load-order-zh-cn/original.avif)
 
+想先确认自己的具体需求能不能解决，比如换电脑迁移存档、Steam 没开、在 Linux 上使用，可以看[适用场景与限制](/scenarios)。它还列出了做不到的事和各游戏的功能差异。
+
 模组本地仓库默认关闭，需要按游戏单独开启。关闭期间不归档任何内容。套件的“固化”功能依赖它：打开后，每次启动前 SuperDucky 会把套件里的模组恢复到记录的版本，换不回时会拒绝启动，由你选择“修复并启动”“仍然启动”或“取消”。
 
 ## 围绕核心的配套能力
@@ -61,7 +63,7 @@ SuperDucky（中文名“超级丫丫”）是一款面向 PC 游戏的桌面模
 
 “安全”页面里的扫描与报告默认锁定。**模组大学**讲解扫描的工作方式和如何读懂结果，页面下方是一份 21 题的评估。通过一次即可为所有游戏解锁扫描与报告。在设置的安全中心可以重置这项通过记录。游戏设置和模组管理不需要等待它。详见[模组大学](/user-guide/mod-university)。
 
-另外还有[首页](/user-guide/)、[存档导入导出](/user-guide/saves)和[成就与存档图鉴](/user-guide/achievements)。启动游戏时会显示全屏的进度页面，可以在那里中止启动。界面提供十种语言，并有亮色和暗色主题。
+另外还有[界面总览](/user-guide/)、[存档导入导出](/user-guide/saves)和[成就与存档图鉴](/user-guide/achievements)。启动游戏时会显示全屏的进度页面，可以在那里中止启动。界面提供十种语言，并有亮色和暗色主题。
 
 ## 可以放心的几件事
 
@@ -80,5 +82,6 @@ SuperDucky（中文名“超级丫丫”）是一款面向 PC 游戏的桌面模
   <LinkCard title="下载与安装" href="/installation" description="从 Microsoft Store 或 GitHub Releases 获取 SuperDucky（超级丫丫），包括历史版本和 Linux 版本。" />
   <LinkCard title="首次启动" href="/quick-start/first-launch" description="同意协议，选择语言和游戏，配置模组文件夹路径。" />
   <LinkCard title="管理第一批模组" href="/quick-start/first-mods" description="分组、启用、预览顺序，然后启动游戏。" />
+  <LinkCard title="适用场景与限制" href="/scenarios" description="按需求查找能不能解决、怎么做、有什么限制，并列出做不到的事。" />
   <LinkCard title="常见问题" href="/faq" description="平台、模组没有加载、数据放在哪里、遥测与隐私。" />
 </CardGrid>

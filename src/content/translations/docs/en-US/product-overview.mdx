@@ -1,12 +1,12 @@
 ---
 title: SuperDucky Product Overview
-description: SuperDucky is a desktop mod manager for PC games. Keep dozens of mods in order, let a persistent suite put recorded mod versions back at launch, check the load order before launch, and switch a whole setup in one click. It supports Escape from Duckov, Probably Stolen and The Binding of Isaac, and runs on Windows and Linux.
+description: SuperDucky is a desktop mod manager for PC games. Keep dozens of mods in order, let a suite made persistent before an update put recorded mod versions back at launch, check the load order before launch, and switch a whole setup in one click. It supports Escape from Duckov, Probably Stolen and The Binding of Isaac, and runs on Windows and Linux.
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductOverviewLead from '@/components/ProductOverviewLead.astro';
 
-SuperDucky (中文名“超级丫丫”) is a desktop mod manager for PC games. **Keep dozens of mods in order, let a persistent suite put recorded mod versions back at launch, check the load order before you launch, and change playstyle by switching one profile.**
+SuperDucky (中文名“超级丫丫”) is a desktop mod manager for PC games. **Keep dozens of mods in order, let a suite made persistent (the "Persistent suite" switch) before an update put recorded mod versions back at launch, check the load order before you launch, and change playstyle by switching one profile.**
 
 <ProductOverviewLead
   primaryLabel="Download and install"
@@ -49,6 +49,8 @@ One or two mods are easy to install by hand. With dozens, they become hard to fi
 
 The Mod Local Repository is off by default and is turned on per game; while it is off, nothing is archived. A profile's "Persistent suite" option relies on it: when on, SuperDucky restores the mods in the profile to the recorded versions before every launch, and if one cannot be restored the launch is refused and you choose "Repair and launch", "Launch anyway" or "Cancel".
 
+Not sure whether your need can be solved? For example, moving saves to another computer, using SuperDucky when Steam is closed, or using it on Linux? See [Use cases and limits](/en-US/scenarios). It also lists what SuperDucky cannot do and the differences between games.
+
 ## Features around the core
 
 - **Mod marketplace**: browse, search, subscribe to, unsubscribe from and update Steam Workshop mods inside SuperDucky, with a minimum subscriber count, blocked authors and automatic updates. See [Mod marketplace](/en-US/user-guide/marketplace).
@@ -61,7 +63,7 @@ The Mod Local Repository is off by default and is turned on per game; while it i
 
 Scans and reports on the Security page stay locked by default. **Mod University** explains how the scans work and how to read their results, and ends with a 21-question assessment on the same page. Passing it once unlocks scans and reports for every game; the Security Center in Settings can reset that pass. Game setup and mod management do not wait for it. See [Mod University](/en-US/user-guide/mod-university) for details.
 
-There are also the [home page](/en-US/user-guide/), [save import and export](/en-US/user-guide/saves) and [achievements and the Save Gallery](/en-US/user-guide/achievements), the full-screen launch progress page (where you can abort a launch), ten interface languages and light and dark themes.
+There are also the [interface overview](/en-US/user-guide/), [save import and export](/en-US/user-guide/saves) and [achievements and the Save Gallery](/en-US/user-guide/achievements), the full-screen launch progress page (where you can abort a launch), ten interface languages and light and dark themes.
 
 ## What you can rely on
 
@@ -80,5 +82,6 @@ Screenshots in this documentation use fictional demo mods (author `DuckModder`).
   <LinkCard title="Download and install" href="/en-US/installation" description="Get SuperDucky (超级丫丫) from the Microsoft Store or GitHub Releases, including earlier versions and the Linux builds." />
   <LinkCard title="First launch" href="/en-US/quick-start/first-launch" description="Accept the agreements, choose a language and a game, then set the mod folder paths." />
   <LinkCard title="Manage your first mods" href="/en-US/quick-start/first-mods" description="Group, enable, preview the order, then launch the game." />
+  <LinkCard title="Use cases and limits" href="/en-US/scenarios" description="Find out what each need requires, how to do it, what it cannot do, and where the games differ." />
   <LinkCard title="FAQ" href="/en-US/faq" description="Platforms, mods not loading, where data is stored, telemetry and privacy." />
 </CardGrid>

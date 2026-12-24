@@ -1,0 +1,185 @@
+---
+title: Use Cases and Limits
+description: Find out whether SuperDucky can solve your need, how to do it and what limits apply. Lists what it cannot do, the feature differences between games, and the operations that delete files or change your Steam account.
+---
+
+This page is organized by what you need to do. Each section says whether it can be done, how to do it and what the limits are, and links to the detailed page. Start with the table below to find your need. If nothing matches, check [What it cannot do](#what-it-cannot-do) and [Game feature comparison](#game-feature-comparison).
+
+| Your need | Can it? | Details |
+|-----------|---------|---------|
+| Too many mods to manage | Yes | [Mods and groups](/en-US/user-guide/mods-and-groups) |
+| A mod update broke the game, and you want the old version back | Yes, under conditions | [Mod updates and versions](/en-US/user-guide/updates) |
+| Switch between several playstyles | Yes | [Load order and profiles](/en-US/user-guide/load-order-and-profiles) |
+| Check the load order and dependencies before launch | Yes | [Load order and profiles](/en-US/user-guide/load-order-and-profiles) |
+| Worried a mod is unsafe | Scan for signals; the result is only a reference | [Security scan](/en-US/user-guide/security-scan) |
+| Move saves to another computer | Yes | [Save import and export](/en-US/user-guide/saves) |
+| Steam is closed, or you do not want to go online | Yes, use offline mode | [Steam offline mode](/en-US/user-guide/steam-offline-mode) |
+| Use it on Linux | Yes | [Installation](/en-US/installation#running-on-linux) |
+| Check which features a game has | See the table | [Game feature comparison](#game-feature-comparison) |
+
+## By need
+
+### Too many mods to manage
+
+- **Can it?** Yes. Local mods and Workshop mods appear in one list. You can filter by source, status and name, gather them into groups, and enable or disable them in batches.
+- **How?** First create a few groups, such as "Combat" or "UI", then drag mods into them or move them with the batch toolbar. After filtering, use **Enable filtered** or **Disable filtered** to act on the whole result at once.
+- **Limits:** Groups and sorting only change the list in SuperDucky and the load order. They do not change mod files. The Binding of Isaac has no load order, so you can only group mods and enable or disable them. A scan also removes the folders of Workshop mods you have unsubscribed. See [Before you act](#before-you-act).
+- **Details:** [Mods and groups](/en-US/user-guide/mods-and-groups)
+
+### A mod update broke the game, and you want the old version back
+
+- **Can it?** Yes, under conditions. The condition is that you turned on persistence for the suite before the update. The switch is called **Persistent suite** in the interface, and the two names refer to the same feature. Once it is on, SuperDucky puts the mods in the suite back to their recorded versions before the game starts.
+- **How?** In Settings, turn on the Mod Local Repository for this game. It is off by default. Then turn on persistence in the suite's description. When an update is available, click **Later** in the update dialog for any mod you want to keep. Do not click **Update now**.
+- **Limits:**
+  - If you click **Update now** in the update dialog, or replace a local mod from a ZIP file, the suite's record moves to the new version. After that, the next launch does not bring back the old version.
+  - If you turn on persistence after the update, the record holds the updated version, so an older version cannot be restored.
+  - The Mod Local Repository lists saved versions only. It has no "restore this version" button.
+  - If the restore fails, launch stops and asks you to choose **Repair and launch**, **Launch anyway** or **Cancel**.
+- **Details:** [Mod updates and versions](/en-US/user-guide/updates#when-an-update-breaks-a-mod), [Mod Local Repository](/en-US/user-guide/mod-local-repository)
+
+### Switch between several playstyles
+
+- **Can it?** Yes. Each playstyle is saved as one suite. Switching a suite replaces the enabled mods and their load order as a whole. The mod files themselves do not move.
+- **How?** Click the name after "Profile:" at the top of Mod Management to open the suite manager. Use **New** to save a setup, either starting from empty or copying an existing suite. For the one you need, click **Switch to**.
+- **Limits:**
+  - A suite controls only the enabled state and load order of mods. It does not copy or switch saves.
+  - Each game has its own suites, and they do not affect each other.
+  - Probably Stolen does not write the save when you switch suites. It writes only when you click **Launch game**.
+  - The Binding of Isaac has no load order, so its suites record only the enabled state.
+  - Save binding is paused. Existing bindings are kept, but you cannot create or change them for now.
+- **Details:** [Load order and profiles](/en-US/user-guide/load-order-and-profiles)
+
+### Check the load order and dependencies before launch
+
+- **Can it?** Yes. **Preview results** merges all groups into one list that shows the final load order. The dependency health banner at the top of the page reports missing or disabled dependencies, wrong order, circular dependencies and duplicate mods.
+- **How?** After you change the order, click **Save changes**, then click **Preview results** to check it. If the banner shows an error or a warning, click **View report**. From there you can enable a missing dependency, or subscribe to it through Steam.
+- **Limits:**
+  - The Binding of Isaac has no load order, so Preview results is not available.
+  - The dependency check looks only at the dependencies that mods declare. It does not guarantee that the game works. To confirm that a mod is active, read the [Game log](/en-US/user-guide/logs).
+  - Fix the errors in the report before you save. Warnings can be saved as they are.
+- **Details:** [Load order and profiles](/en-US/user-guide/load-order-and-profiles), [Mods and groups](/en-US/user-guide/mods-and-groups#dependency-health-check), [Launching the game](/en-US/user-guide/launching-the-game)
+
+### Worried a mod is unsafe
+
+- **Can it?** You can check security signals, but they are clues, not verdicts. The scan runs on your computer and still works offline when the local files are present.
+- **How?** Pass the 21-question assessment in [Mod University](/en-US/user-guide/mod-university) once. After that it applies to every game. Then, on a mod's details page, open the **Security** tab and click **Scan for security signals**. Read each finding with its evidence and ILSpy decompiled snippet, then decide whether to enable the mod based on what it does and where it came from.
+- **Limits:**
+  - Only Escape from Duckov and Probably Stolen are supported. The Binding of Isaac has no security scan.
+  - It needs Windows x64 or Linux x64.
+  - A matched rule only means the code calls a certain kind of API. Many ordinary mods do the same, so a match does not mean the mod is malicious. No match does not mean the mod is safe either. The result covers only the code that was analyzed and the rules built into SuperDucky at the time.
+  - After you update or change the mod files, the report may be out of date. Scan again.
+  - A Workshop mod needs a local copy before it can be scanned.
+- **Details:** [Security scan](/en-US/user-guide/security-scan), [Mod University](/en-US/user-guide/mod-university)
+
+### Move saves to another computer
+
+- **Can it?** Yes. On the old computer, export the saves as a save package (a `.zip` file). Copy the package to the new computer and import it there.
+- **How?** On the old computer, close the game, then export each save you want to move. Copy the package to the new computer, install SuperDucky, finish the first launch for that game and set the game path. With the game closed, click **Import save**, check the preview, import, and then start the game to confirm.
+- **Limits:**
+  - Only saves move. Mods, suites, version history and backup files are not in the package, so copy them separately if you need them.
+  - There is no automatic backup, scheduled backup or cloud sync. Keep your save packages safe yourself.
+  - An older SuperDucky cannot import a package made by a newer version, so use the same version on both computers where you can.
+  - Probably Stolen and The Binding of Isaac refuse to write while the game is running. Escape from Duckov does not run this check, so close the game before you import.
+- **Details:** [Save import and export](/en-US/user-guide/saves)
+
+### Steam is closed, or you do not want to go online
+
+- **Can it?** Yes. In offline mode, SuperDucky sends no requests to Steam. Local mods, installing from a local folder and the save gallery keep working.
+- **How?** When Steam is not running, choose **Use offline mode** in the launch dialog. To stay offline every time, tick **Remember my choice**, which turns on "Stay offline permanently". You can also turn it on directly in **Settings → Mod market → Steam market settings → Steam connection**.
+- **Limits:**
+  - Workshop search, subscribe, unsubscribe and update checks are not available. Mod details already cached can still be opened.
+  - The achievements page cannot read or change achievements.
+  - **Launch game** still starts the game through Steam. Offline mode does not change that.
+  - To go back online, the Steam client must be running.
+- **Details:** [Steam offline mode](/en-US/user-guide/steam-offline-mode)
+
+### Use it on Linux
+
+- **Can it?** Yes. Linux (x64) has an AppImage and archives. The security scan works here too.
+- **How?** Download the AppImage or archive, allow it to run as a program, and start it. If the game was installed through Steam, click **Auto-detect paths**. The game data of Escape from Duckov and Probably Stolen is in the Steam Proton prefix, and SuperDucky finds it from your Steam libraries.
+- **Limits:**
+  - There is no Microsoft Store version on Linux, so updates do not come from a store. Download new versions from the release page. The in-app update check works on Linux.
+  - The Binding of Isaac loads mods differently on Linux. The game loads Workshop mods from the copy folder, and enabling or disabling a mod applies to that copy. See [The Binding of Isaac](/en-US/user-guide/isaac).
+  - There is no macOS version.
+- **Details:** [Installation](/en-US/installation#running-on-linux), [The Binding of Isaac](/en-US/user-guide/isaac)
+
+## What it cannot do
+
+| What you want to do | What actually happens | Where to look |
+|---------------------|-----------------------|---------------|
+| Restore any old version with one click | The Mod Local Repository lists saved versions only. There is no "restore this version" or "switch to this version" action. The game always loads whatever is in the mod folder now. The only way to put an old version back is persistence, which applies at launch and only to records made before the update while persistence was on. | [Mod Local Repository](/en-US/user-guide/mod-local-repository) |
+| Delete saved versions | There is no delete action for versions. Saved versions are not removed because they are old. | [Mod Local Repository](/en-US/user-guide/mod-local-repository) |
+| Uninstall a local mod | The app has no button to uninstall a local mod. Delete its folder by hand. | [Mod marketplace](/en-US/user-guide/marketplace) |
+| Cancel a launch that Steam has already received | Aborting works only before the launch is handed to Steam. After that you can only stop waiting, and Steam may still open the game. | [Launching the game](/en-US/user-guide/launching-the-game) |
+| Roll back after cancelling an update | Once cancelled, the updates that already finished are kept, and nothing is rolled back. Steam may still be downloading the cancelled mods in the background. | [Mod updates and versions](/en-US/user-guide/updates) |
+| Back up or sync saves automatically to the cloud | There is no automatic backup, scheduled backup or cloud save. Backups are made only when an import or copy overwrites a save. | [Save import and export](/en-US/user-guide/saves) |
+| Import or copy saves while Escape from Duckov is running | SuperDucky does not check whether Escape from Duckov is running, so import and copy are not refused. Close the game yourself first. | [Save import and export](/en-US/user-guide/saves) |
+| Create or change save bindings | Binding is paused. Existing bindings are kept but cannot be changed. | [Load order and profiles](/en-US/user-guide/load-order-and-profiles) |
+| See which mods the game actually loaded (The Binding of Isaac) | SuperDucky can read only the status files in the mod folder. It cannot read the game's loading result. | [The Binding of Isaac](/en-US/user-guide/isaac) |
+| Set a load order for The Binding of Isaac | The game has no load order, and SuperDucky does not write one. | [The Binding of Isaac](/en-US/user-guide/isaac) |
+| Search, subscribe to, or read and write achievements offline | These actions are unavailable offline. Switch to online first. | [Steam offline mode](/en-US/user-guide/steam-offline-mode) |
+| Use it on macOS | There is no macOS version. | [Installation](/en-US/installation) |
+
+## Game feature comparison
+
+The table below lists the features of each of the three games. It matches the comparison tables on each game's page.
+
+| Feature | Escape from Duckov | Probably Stolen | The Binding of Isaac |
+|---------|--------------------|-----------------|----------------------|
+| Workshop market | Yes | Yes | Yes |
+| Game log | Yes | Yes | Yes |
+| Load order and preview results | Yes | Yes | No |
+| Capability approval | No | Yes | No |
+| Save gallery | Yes | No | No |
+| Mod Local Repository (version history) | Yes | Yes | Yes |
+| Steam achievements | Yes | Yes | Yes |
+| BML import | Yes | No | No |
+| NuGet market | Yes | No | No |
+| Launcher dependency check | Yes | No | No |
+
+The security scan is not in the table. Escape from Duckov and Probably Stolen support it, and The Binding of Isaac does not.
+
+What each feature does in the interface:
+
+- **Load order and preview results**: merges the groups into a load order and lets you check it before launch.
+- **Capability approval**: Probably Stolen mods declare capabilities. When you enable a mod or it adds a capability, you confirm each one. See [Probably Stolen](/en-US/user-guide/probably-stolen).
+- **Save gallery**: shows your progress in the in-game collection by tag, quality and acquisition status. See [Achievements and save gallery](/en-US/user-guide/achievements).
+- **Mod Local Repository (version history)**: keeps each version a mod has had. See [Mod Local Repository](/en-US/user-guide/mod-local-repository).
+- **BML import**: in the suite manager, creates a new suite from a BML group configuration. See [Load order and profiles](/en-US/user-guide/load-order-and-profiles).
+- **NuGet market**: gets mods from a NuGet source. The first time you enable it, read the risk notice and confirm. See [Mod marketplace](/en-US/user-guide/marketplace).
+- **Launcher dependency check**: before launch, checks whether the mods or packages the launcher requires are installed and enabled. If any are missing, you can install, enable or update them, or choose to launch anyway. This is different from the dependency health check on the Mod Management page.
+- **Steam achievements**: view and change Steam achievements. Changes are written to your Steam account. See [Achievements and save gallery](/en-US/user-guide/achievements).
+
+## Before you act
+
+This section is a summary. The details are on each linked page, and those pages take precedence.
+
+### Operations that delete or replace mod folders
+
+| Operation | Result | Details |
+|-----------|--------|---------|
+| Unsubscribe from a Workshop mod | Deletes the Workshop folder of that mod | [Mod marketplace](/en-US/user-guide/marketplace) |
+| Cleanup during a scan | While connected to Steam, a scan deletes the folders of unsubscribed mods that are still on your computer. The cleanup does not run when the subscription list is empty or when you are offline. | [Mods and groups](/en-US/user-guide/mods-and-groups#cleanup-during-a-scan) |
+| Uninstall a NuGet mod | Deletes the installed NuGet package | [Mod marketplace](/en-US/user-guide/marketplace) |
+| Install a local mod with the same name from a ZIP file | The contents of the archive replace the original folder. No copy of the original folder is kept. | [Mod marketplace](/en-US/user-guide/marketplace) |
+| Marketplace auto-update | For each mod with an update, unsubscribes, deletes the folder and subscribes again. If the new subscription fails, the folder is not restored. | [Mod updates and versions](/en-US/user-guide/updates#marketplace-auto-update-and-update-history) |
+| Restore a persistent suite at launch | Replaces mods that differ from the record with the recorded version. A complete folder is first archived to the Mod Local Repository. An incomplete folder is not archived and is replaced directly. | [Mod Local Repository](/en-US/user-guide/mod-local-repository#restoring-with-a-persistent-suite) |
+
+### Operations that change your real Steam account
+
+- **Achievements**: **Unlock** and **Lock** on the achievements page write to your Steam account directly. You confirm each change. See [Achievements and save gallery](/en-US/user-guide/achievements).
+- **Subscriptions**: subscribing to and unsubscribing from Workshop mods changes your subscriptions on Steam. **Subscribe missing** in the dependency panel does the same. Marketplace auto-update unsubscribes first and then subscribes again. See [Mod marketplace](/en-US/user-guide/marketplace).
+- **Update dialog**: **Update now** downloads the mods, and your subscriptions stay the same. See [Mod updates and versions](/en-US/user-guide/updates).
+
+### What to back up first
+
+- **Mods**: if you have edited mod files by hand, back them up before you delete, replace or restore them from a persistent suite.
+- **Saves**: before an import or copy, export a save package or copy the save folder. When an import or copy overwrites an existing save, the old files are first backed up to the same folder, keeping up to 10 copies of each save file. See [Save import and export](/en-US/user-guide/saves).
+- **Game configuration**: Escape from Duckov also backs up `Global.json` and `Mods.ES3` before it overwrites them, keeping the 10 most recent copies of each file. See [FAQ](/en-US/faq).
+- **SuperDucky data**: suites, version history and caches are stored in the folder shown under **Settings → Basic → Configuration and data location**. Back it up by hand when you need to.
+
+## Related pages
+
+- [Product overview](/en-US/product-overview)
+- [Interface overview](/en-US/user-guide/)
+- [FAQ](/en-US/faq)

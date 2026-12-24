@@ -21,6 +21,7 @@ type SidebarSectionKey =
   | "releaseNotes"
   | "dlc"
   | "bundles"
+  | "scenarios"
 
 type SidebarLinkItem = {
   slug: string
@@ -61,7 +62,8 @@ function createTranslations(translations: SidebarTranslations): SidebarTranslati
   return translations
 }
 
-const SIDEBAR_SECTION_TRANSLATIONS: Record<Exclude<DocsLocale, "root">, Record<SidebarSectionKey, string>> = {
+// Sections added after the other locales were set up may have no label in a locale yet; such a section keeps the zh-CN label.
+const SIDEBAR_SECTION_TRANSLATIONS: Record<Exclude<DocsLocale, "root">, Partial<Record<SidebarSectionKey, string>>> = {
   "en-US": {
     productOverview: "Product Overview",
     quickStart: "Quick Start",
@@ -76,6 +78,7 @@ const SIDEBAR_SECTION_TRANSLATIONS: Record<Exclude<DocsLocale, "root">, Record<S
     releaseNotes: "Release Notes",
     dlc: "DLC",
     bundles: "Bundles",
+    scenarios: "Use Cases and Limits",
   },
   "zh-Hant": {
     productOverview: "產品概覽",
@@ -200,7 +203,7 @@ const SIDEBAR_SECTION_TRANSLATIONS: Record<Exclude<DocsLocale, "root">, Record<S
 }
 
 function createSectionTranslations(section: SidebarSectionKey): SidebarTranslations {
-  return createTranslations(Object.fromEntries(Object.entries(SIDEBAR_SECTION_TRANSLATIONS).map(([locale, translations]) => [locale, translations[section]])) as SidebarTranslations)
+  return createTranslations(Object.fromEntries(Object.entries(SIDEBAR_SECTION_TRANSLATIONS).flatMap(([locale, translations]) => (translations[section] === undefined ? [] : [[locale, translations[section]]]))) as SidebarTranslations)
 }
 
 function readFrontmatter(source: string): string | null {
@@ -462,6 +465,11 @@ const DOCS_SIDEBAR_SECTIONS = [
     label: "产品概述",
     translations: createSectionTranslations("productOverview"),
     link: "/product-overview",
+  },
+  {
+    label: "适用场景与限制",
+    translations: createSectionTranslations("scenarios"),
+    link: "/scenarios",
   },
   {
     label: "快速开始",
