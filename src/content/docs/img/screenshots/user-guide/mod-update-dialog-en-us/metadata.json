@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "assetId": "mod-update-dialog-en-us",
+  "slug": "mod-update-dialog-en-us",
+  "title": "Mod update dialog",
+  "description": "Mod update dialog shown at startup, listing three subscribed mods with pending updates, with Do not remind me again, Later and Update now buttons.",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "updates",
+    "en-US"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/mod-update-dialog-en-us.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/mod-update-dialog-en-us",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T16:55:15.047Z",
+    "updatedAt": "2026-12-24T16:58:05.408Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/mod-update-dialog-en-us.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "Mod update dialog",
+    "description": "Mod update dialog shown at startup, listing three subscribed mods with pending updates, with Do not remind me again, Later and Update now buttons."
+  }
+}

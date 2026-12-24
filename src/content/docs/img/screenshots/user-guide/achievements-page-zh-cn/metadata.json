@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "assetId": "achievements-page-zh-cn",
+  "slug": "achievements-page-zh-cn",
+  "title": "Achievements Page Zh Cn",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "成就",
+    "zh-CN"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/achievements-page-zh-cn.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/achievements-page-zh-cn",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T16:55:10.811Z",
+    "updatedAt": "2026-12-24T16:55:15.046Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/achievements-page-zh-cn.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "成就页",
+    "description": "成就页顶部显示游戏名、已解锁数量和各稀有度的数量，下方是成就卡片，每张卡片带有解锁或重新锁定按钮。"
+  }
+}

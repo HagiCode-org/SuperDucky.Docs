@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:34:31.412Z",
+  "generatedAt": "2026-12-24T16:58:05.893Z",
   "libraryRoot": "src/content/docs/img/screenshots",
   "items": [
     {
@@ -48,6 +48,52 @@
       "metadataPath": "src/content/docs/img/screenshots/product/dark-theme-zh-cn/metadata.json",
       "originalPath": "src/content/docs/img/screenshots/product/dark-theme-zh-cn/original.avif",
       "updatedAt": "2026-11-23T17:48:18.563Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/achievements-page-en-us",
+      "slug": "achievements-page-en-us",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "Achievements page",
+      "alt": "Achievements page for Escape from Duckov: unlock count and rarity totals at the top, filter tabs and search above the achievement cards, each card with a Lock or Unlock button.",
+      "description": "Achievements page for Escape from Duckov: unlock count and rarity totals at the top, filter tabs and search above the achievement cards, each card with a Lock or Unlock button.",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "achievements",
+        "en-US"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/achievements-page-en-us/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/achievements-page-en-us",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/achievements-page-en-us/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/achievements-page-en-us/original.avif",
+      "updatedAt": "2026-12-24T16:55:10.810Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/achievements-page-zh-cn",
+      "slug": "achievements-page-zh-cn",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "成就页",
+      "alt": "成就页顶部显示游戏名、已解锁数量和各稀有度的数量，下方是成就卡片，每张卡片带有解锁或重新锁定按钮。",
+      "description": "成就页顶部显示游戏名、已解锁数量和各稀有度的数量，下方是成就卡片，每张卡片带有解锁或重新锁定按钮。",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "成就",
+        "zh-CN"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/achievements-page-zh-cn/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/achievements-page-zh-cn",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/achievements-page-zh-cn/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/achievements-page-zh-cn/original.avif",
+      "updatedAt": "2026-12-24T16:55:15.046Z",
       "analysisStatus": "skipped"
     },
     {
@@ -476,6 +522,52 @@
       "metadataPath": "src/content/docs/img/screenshots/user-guide/mod-university-quiz-zh-cn/metadata.json",
       "originalPath": "src/content/docs/img/screenshots/user-guide/mod-university-quiz-zh-cn/original.avif",
       "updatedAt": "2026-12-24T11:33:18.237Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/mod-update-dialog-en-us",
+      "slug": "mod-update-dialog-en-us",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "Mod update dialog",
+      "alt": "Mod update dialog shown at startup, listing three subscribed mods with pending updates, with Do not remind me again, Later and Update now buttons.",
+      "description": "Mod update dialog shown at startup, listing three subscribed mods with pending updates, with Do not remind me again, Later and Update now buttons.",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "updates",
+        "en-US"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/mod-update-dialog-en-us/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/mod-update-dialog-en-us",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/mod-update-dialog-en-us/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/mod-update-dialog-en-us/original.avif",
+      "updatedAt": "2026-12-24T16:58:05.408Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/mod-update-dialog-zh-cn",
+      "slug": "mod-update-dialog-zh-cn",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "模组更新对话框",
+      "alt": "启动时发现订阅模组有更新后弹出的对话框，列出三个有更新的模组，底部有“不再提醒”“稍后”和“立即更新”按钮。",
+      "description": "启动时发现订阅模组有更新后弹出的对话框，列出三个有更新的模组，底部有“不再提醒”“稍后”和“立即更新”按钮。",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "更新",
+        "zh-CN"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/mod-update-dialog-zh-cn/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/mod-update-dialog-zh-cn",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/mod-update-dialog-zh-cn/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/mod-update-dialog-zh-cn/original.avif",
+      "updatedAt": "2026-12-24T16:58:05.802Z",
       "analysisStatus": "skipped"
     },
     {

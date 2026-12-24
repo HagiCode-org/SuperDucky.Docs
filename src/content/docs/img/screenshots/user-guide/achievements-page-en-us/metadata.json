@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "assetId": "achievements-page-en-us",
+  "slug": "achievements-page-en-us",
+  "title": "Achievements Page En Us",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "achievements",
+    "en-US"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/achievements-page-en-us.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/achievements-page-en-us",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T16:55:06.303Z",
+    "updatedAt": "2026-12-24T16:55:10.810Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/achievements-page-en-us.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "Achievements page",
+    "description": "Achievements page for Escape from Duckov: unlock count and rarity totals at the top, filter tabs and search above the achievement cards, each card with a Lock or Unlock button."
+  }
+}

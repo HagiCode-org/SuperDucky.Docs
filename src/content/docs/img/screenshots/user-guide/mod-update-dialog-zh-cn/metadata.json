@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "assetId": "mod-update-dialog-zh-cn",
+  "slug": "mod-update-dialog-zh-cn",
+  "title": "模组更新对话框",
+  "description": "启动时发现订阅模组有更新后弹出的对话框，列出三个有更新的模组，底部有“不再提醒”“稍后”和“立即更新”按钮。",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "更新",
+    "zh-CN"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/mod-update-dialog-zh-cn.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/mod-update-dialog-zh-cn",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T16:55:18.639Z",
+    "updatedAt": "2026-12-24T16:58:05.802Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/mod-update-dialog-zh-cn.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "模组更新对话框",
+    "description": "启动时发现订阅模组有更新后弹出的对话框，列出三个有更新的模组，底部有“不再提醒”“稍后”和“立即更新”按钮。"
+  }
+}
