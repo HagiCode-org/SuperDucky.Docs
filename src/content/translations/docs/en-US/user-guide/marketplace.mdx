@@ -28,9 +28,9 @@ The page opens on **Trending mods**. Type a keyword, tag or author and click **S
 ### Subscribing and dependencies
 
 - Click **Subscribe** and Steam downloads the mod. A subscribed mod shows "Subscribed"; when a new version exists it shows "Update available" and an **Update** button.
-- Click **Unsubscribe** to remove the subscription.
+- Click **Unsubscribe** to remove the subscription. Unsubscribing deletes the mod's Workshop folder; see "Actions that delete or replace mod folders" below.
 - The **Dependencies** panel in the details lists each dependency as installed, missing or unknown, and can **subscribe to all missing dependencies** at once. Circular dependencies are flagged.
-- If a mod has very few subscribers or its author is on your block list, the "Subscription safety" settings below apply.
+- Before you subscribe, SuperDucky checks the community data and reminds you according to the "Subscription safety" settings below.
 
 Subscribed mods download into the Workshop folder. Go back to Mod Management and click **Refresh**, and they appear in "Ungrouped".
 
@@ -38,10 +38,29 @@ Subscribed mods download into the Workshop folder. Go back to Mod Management and
 
 Under "Settings → Mod market → Steam market settings":
 
-- **Minimum subscribers**: mods below this number disappear from lists, search and trending; `0` turns it off. Mods you already subscribed to always stay visible.
-- **Blocked authors**: enter a 17-digit Steam ID or a `steamcommunity.com/profiles/` link, and that author's mods stop appearing. Custom profile links (`/id/...`) are not accepted.
-- **Confirm before subscribing**: shows the subscriber count and the author's history before a Steam subscription starts; you can still continue.
-- **Steam mod auto-update**: detects updates to your subscribed mods and starts the download; "Update history" shows the record.
+- **Minimum subscribers**: off by default (`0`). Mods below this number disappear from lists, search and trending. Mods you already subscribed to always stay visible.
+- **Blocked authors**: empty by default. Enter a 17-digit Steam ID or a `steamcommunity.com/profiles/` link, and that author's mods still show, but they are rated "avoid" and a prompt lists the reasons before you subscribe. Custom profile links (`/id/...`) are not accepted.
+- **Confirm before subscribing**: off by default. When it is on, a confirmation shows the subscriber count and the author's history before every subscription, and you can block the author from that dialog. You can still continue when a warning appears.
+- **Steam mod auto-update**: off by default. When it is on, SuperDucky detects updates to your subscribed mods and starts the download; "Update history" shows the record, up to 30 entries.
+
+When "Confirm before subscribing" is off, only mods rated "avoid" open the confirmation. If you cancel it, none of the subscriptions in that batch go ahead. If the safety check cannot run, the confirmation still opens when the setting is on, marked "The safety check could not run. You can still subscribe."; when the setting is off, the subscription goes ahead.
+
+When SuperDucky starts, it also checks your subscribed mods for Steam updates that are not installed yet, and asks you before it downloads them. This check is separate from the automatic update above.
+
+### Community data reminders
+
+SuperDucky uses the Steam community data in its local cache to point out mods that may be risky. These reminders are hints; they do not mean a mod is definitely a problem.
+
+- **Before you subscribe**: a mod rated "avoid" shows "Not recommended" on its card, and the confirmation lists the reasons.
+- **When you enable a mod**: after you enable a Workshop mod, a reminder appears if its first upload is less than 14 days old, it has fewer than 50 ratings, or there is no community data for it locally. The reminder does not stop the mod from being enabled. Local and NuGet mods are skipped by default.
+
+### Actions that delete or replace mod folders
+
+These actions delete or replace mod folders. Make sure you need them before you use them:
+
+- **Unsubscribe**: deletes the mod's Workshop folder. You cannot unsubscribe while SuperDucky is offline. The folder is deleted only after Steam confirms the unsubscribe; if the deletion fails, the folder stays where it is.
+- **Cleanup during a scan**: while SuperDucky is connected to Steam, every scan (including **Refresh**) checks the Workshop folders. A Workshop mod that you have unsubscribed from, but whose folder is still there, has its folder deleted. The cleanup does not run when SuperDucky is offline, when reading the subscription list fails, or when the subscription list is empty. It only touches Workshop mods; local mods are not affected.
+- **Replacing with a local ZIP**: when the mod ID in an archive matches a local mod that is already installed, the archive's contents replace the original folder, and the original is not kept as a copy. If a mod with the same ID comes from another source, the result shows "Conflicts with …" and nothing is replaced.
 
 ## Local folder
 
@@ -54,7 +73,9 @@ When mods come as ZIP archives, use this provider to install them in bulk:
 
 The archive's mod identity is read first (`info.ini` for Escape from Duckov, `manifest.xml` for Probably Stolen, `metadata.xml` for The Binding of Isaac) and checked again before the mod is placed; the mod ends up in a folder named after its ID. Installs are refused while Probably Stolen or The Binding of Isaac is running.
 
+The app has no button to uninstall a local mod. To remove one, delete its folder by hand.
+
 ## Escape from Duckov only: NuGet and BML
 
-- **NuGet feed**: can be enabled or disabled in "Settings → Mod market".
-- **BML import**: import a BML setup from profile management; see [Load order and profiles](/en-US/user-guide/load-order-and-profiles).
+- **NuGet feed**: off by default. It can be enabled or disabled in "Settings → Mod market".
+- **BML import**: in **Profile Management**, click **BML Import** to turn a BML setup into a new profile; see [Load order and profiles](/en-US/user-guide/load-order-and-profiles).

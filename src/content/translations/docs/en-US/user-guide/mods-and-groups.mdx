@@ -16,13 +16,28 @@ SuperDucky scans two places:
 - **Local**: mods you placed in the local mod folder by hand, or installed from a ZIP through the marketplace.
 - **Steam Workshop**: mods you subscribed to, downloaded by Steam into the Workshop folder.
 
-A badge on each card shows the source. Newly scanned mods go into the default group "Ungrouped". Click **Refresh** at the top right to scan again.
+A badge on each card shows the source. Newly scanned mods go into the default group "Ungrouped". Click **Refresh** at the top right to scan again. The **Scan all mods** button beside it opens the [Mod security scan](/en-US/user-guide/security-scan) page and starts scanning every scannable mod.
 
 If the list is empty, the paths are usually not set yet. Click "Open settings" on the page and check the mod folders in [Settings](/en-US/user-guide/settings).
 
+## Cleanup during a scan
+
+If you have unsubscribed from a Workshop mod but its folder is still on this computer, SuperDucky removes the folder during a scan:
+
+- Cleanup runs only while SuperDucky is connected to Steam and the subscription list is not empty. When SuperDucky is offline, reading the subscription list fails, or the list is empty, no files are deleted.
+- Cleanup only touches Workshop mods. The folder of a mod you unsubscribed from is deleted, and the mod is hidden from the list. Local mods are not affected.
+- If a deletion fails, the folder stays where it is, and the mod is still hidden.
+
+If you have unsubscribed from every Workshop mod, the subscription list is empty and no cleanup runs, so leftover folders still show in the list. For the other rules on unsubscribing and replacing files, see [Mod marketplace](/en-US/user-guide/marketplace).
+
 ## Scan progress
 
-While SuperDucky scans, the page shows "Scanning mods..." and four steps: Reading settings, Scanning installed mods, Matching mods to groups and Preparing your list. The current step is highlighted, and the page shows "Step N of 4".
+While SuperDucky scans, the page shows "Scanning mods..." and the four steps below. The current step is highlighted, and the page shows "Step N of 4":
+
+1. Reading settings
+2. Scanning installed mods
+3. Matching mods to groups
+4. Preparing your list
 
 The scan does not report a percentage, so the progress follows the real steps rather than a percentage. After 3 seconds the page shows the time elapsed. If the scan is still running after 10 seconds, it says "Large mod libraries take longer. Nothing is wrong; the list appears when the scan finishes."
 

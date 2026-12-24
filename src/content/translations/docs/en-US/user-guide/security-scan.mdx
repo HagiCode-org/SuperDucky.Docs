@@ -5,7 +5,13 @@ sidebar:
   order: 10
 ---
 
-Before you install or keep a mod, the security scan shows which sensitive APIs its assemblies call. The scan runs on your machine and still works offline when the mod files are local. It covers Escape from Duckov and Probably Stolen on Windows x64 and Linux x64; the app ships the scanner, the .NET runtime and ILSpy it needs.
+Before you install or keep a mod, the security scan shows which sensitive APIs its assemblies call. The scan runs on your machine and still works offline when the mod files are local. It covers Escape from Duckov and Probably Stolen on Windows x64 and Linux x64; the app ships the scanner, the .NET runtime and ILSpy it needs. The Binding of Isaac has no security scan.
+
+:::note
+Before you can scan or read reports, pass the assessment in **Mod University** once. It has 21 questions, and every one must be answered correctly to unlock the scan. The unlock applies to all games. Game settings and mod management do not wait for the assessment.
+
+Until then, the **Security** page shows only the locked notice and a **Go to Mod University** button. The **Security** tab of a mod's details and **Scan all mods** show the same notice.
+:::
 
 A scan result is a clue, not a verdict. A rule hit only means the mod's code contains a call to an API a rule watches. Whether to enable the mod is your decision.
 
@@ -15,7 +21,13 @@ A scan result is a clue, not a verdict. A rule hit only means the mod's code con
 2. Open the **Security** tab of the mod details and click **Scan security signals**. A Workshop entry needs a local copy before it can be scanned.
 3. While a scan runs you can click **Cancel scan**. If a scan fails, click **Retry scan**.
 
-The Security tab shows the mod's status text at the top. It has three parts: the status (text and colour), the Steam community data (first upload time, rating count, subscriptions, views, likes and risk reasons) and the local scan (the report and the **Scan security signals** button). A local mod has no Steam community data, and a Workshop entry that is not installed needs a local copy before it can be scanned.
+The Security tab shows the mod's status text at the top. It has three parts:
+
+- **Status**: text and colour.
+- **Steam community data**: first upload time, rating count, subscriptions, and risk level and reasons.
+- **Local scan**: the report and the **Scan security signals** button.
+
+A local mod has no Steam community data. A Workshop entry that is not installed needs a local copy before it can be scanned.
 
 The **Dependencies** and **Local** tabs show no scan or risk data, so a dependency's security information is never mistaken for the current mod's.
 
@@ -23,7 +35,7 @@ The **Dependencies** and **Local** tabs show no scan or risk data, so a dependen
 
 ### Static evidence and ILSpy snippets
 
-The report starts with the evidence extracted from the assemblies. Each rule hit shows:
+The report starts with the evidence extracted from the assemblies, grouped by category. Each rule hit shows:
 
 - the assembly and the method
 - the matching API
@@ -59,15 +71,16 @@ To check which files a scan covered, expand **Scan details and SHA-256 fingerpri
 
 ## Scan all mods
 
-The header of the Mod Management page has a **Scan all mods** button, on the same line as **Refresh**. Clicking it opens the **Security** page and starts scanning, in list order, every scannable installed mod: local mods, and Workshop mods that have a Workshop ID. NuGet mods and Workshop entries without an ID are not included. Progress and the summary are shown on the **Security** page.
+The header of the Mod Management page has a **Scan all mods** button, on the same line as **Refresh**. Clicking it opens the **Security** page and starts scanning, one mod after another, every scannable installed mod: local mods, and Workshop mods that have a Workshop ID. NuGet mods and Workshop entries without an ID are not included. Progress and the summary are shown on the **Security** page.
 
 - **Skipped mods**: a mod is skipped only when its saved report is completed and current, meaning it still matches the current files and scanner rules. Mods with no report, an expired or unverifiable report, a failed scan or a cancelled scan are scanned again.
+- **Order**: the run follows the sort of the **Security** page. Mods with rule hits come first, then the mods that are not scanned, need attention or have no hits, and mods within each group are sorted by name.
 - **Progress**: during a run, the top of the **Security** page shows a progress bar, the current mod's name, and the counts of scanned, skipped and failed mods.
 - **Stop**: cancels the running scan and does not start the queued mods. The summary says where it stopped.
 - **Leaving the page**: switching to another page does not stop the scan; returning to the **Security** page shows the same progress.
 - **Switching games**: changing the active game cancels the run and does not scan the new game's mods.
 - **A single failure**: a failed mod is only counted as failed, and the run continues with the next mod. If the scanner itself cannot run (for example, the platform is not supported), the whole run ends early and the summary states the reason.
-- **Disabled button**: the button is disabled when the scanner is not available, when the current game has no scanner support, or when no mod can be scanned; hover over it to see the reason. The button stays clickable while a scan runs, and clicking it only opens the **Security** page to show the running scan.
+- **Disabled button**: the button is disabled when the scanner is not available, when the current game has no scanner support (The Binding of Isaac), or when no mod can be scanned; hover over it to see the reason. The button stays clickable while a scan runs, and clicking it only opens the **Security** page to show the running scan.
 
 While a full scan runs, the **Security** tab of a mod's details shows only a notice. It does not start a single scan and does not cancel the full scan. When the run ends, the tab works normally again.
 
@@ -78,7 +91,7 @@ The **Security** page in the sidebar puts two kinds of information for each inst
 - Left: the community data from the local Steam cache (first upload time, rating count, subscriptions and risk level).
 - Right: a summary of your own scan report (rule hit count, severity, coverage and scan date).
 
-The status bar at the top counts mods in four groups: **with rule hits**, **not scanned**, **needs attention** and **no hits**. Click a legend item to filter. **Scan all unscanned mods** scans, one by one, the mods that have no report, and you can stop it at any time.
+The status bar at the top counts mods in four groups: **with rule hits**, **not scanned**, **needs attention** and **no hits**. Click a legend item to filter. The button at the top of the page that scans the mods without a report goes through them one by one, and you can use **Stop** to end the run at any time.
 
 Saved reports can still be viewed on a platform where the scanner is not available.
 

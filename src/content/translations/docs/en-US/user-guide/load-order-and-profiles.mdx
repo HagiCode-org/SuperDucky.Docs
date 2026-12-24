@@ -31,7 +31,7 @@ Enable all, Disable all and drag sorting are unavailable in preview; click **Pre
 
 A **profile** is a complete mod setup: which groups exist, which mods are enabled, and in what order. Keep different profiles for different playstyles, for example "Daily" and "Testing", and switch whenever you like.
 
-The "Profile:" drop-down at the top shows the current profile. Click it to open **Profile Management**:
+At the top of Mod Management, the "Profile:" button shows the current profile's name. Click it to open **Profile Management**:
 
 | Action | What it does |
 |--------|--------------|
@@ -45,13 +45,13 @@ Each game has its own profiles, so they never affect each other.
 
 ## Suite guide
 
-In **Profile Management**, pick a suite and the main area shows the **Suite guide**. It has three tabs. Each tab is a short animation you can play and pause, drawn from the selected suite's own data (it includes sample names). Under each tab sits the real control for that setting.
+In **Profile Management**, pick a profile and the main area shows the **Suite guide**. It has three tabs. Each tab is a short animation you can play and pause, drawn from the selected profile's own data (it includes sample names). Under each tab sits the real control for that setting. The Binding of Isaac has no load order, so its Suite guide has no "What a suite is" tab.
 
 | Tab | What it explains |
 |-----|------------------|
 | What a suite is | A suite remembers which mods are enabled and their load order. Switching suites replaces the whole list; the mod files themselves never move. |
 | Persistence | With it on, before each launch SuperDucky compares the suite's mods and puts back any that differ from their recorded versions. It needs the [Mod Local Repository](/en-US/user-guide/mod-local-repository) turned on first. |
-| Save binding | A suite can note which save it belongs to. The binding is only a note; SuperDucky never copies, switches or rewrites a save. |
+| Save binding | **Paused.** Existing bindings are kept, but they cannot be created or changed for now, and the selector is disabled. The binding is only a note; SuperDucky never copies, switches or rewrites a save. |
 
 !["What a suite is" tab of the suite guide: a suite is a list of mods and a load order](../../img/screenshots/user-guide/suite-guide-en-us/original.avif)
 
@@ -63,16 +63,16 @@ How persistence works:
 
 ## Restore history
 
-Every time you save a profile, SuperDucky keeps a history version. Click **Restore history** at the top to see each version's time, group count, mod count and enabled count.
+Every time you save a profile, SuperDucky keeps a history version. At the top of Mod Management, next to the profile name, click **Restore history** to see each version's time and its group, mod and enabled-mod counts.
 
 Pick a version and click **Restore**. It is only loaded into the editor, so you can check it first and then click **Save changes**. If you do not like it, do not save; the saved setup stays untouched.
 
 ## What happens on save
 
-"Save changes" writes the current profile to SuperDucky's own data. How it reaches the game depends on the game:
+"Save changes" writes the current profile to SuperDucky's own data. Whether the change also reaches the game depends on the game:
 
-- **Escape from Duckov**: saving also syncs the mod setup to the game's data folder.
+- **Escape from Duckov**: saving or switching profiles syncs the mod setup to the game's data folder. Existing game files are backed up before they are overwritten.
 - **Probably Stolen**: saving groups and switching profiles do **not** write the game save. The write happens when you **launch the game**; see [Probably Stolen](/en-US/user-guide/probably-stolen).
-- **The Binding of Isaac**: it has no load order. Saving groups and switching profiles writes the mod enable state (`disable.it`); see [The Binding of Isaac](/en-US/user-guide/isaac).
+- **The Binding of Isaac**: it has no load order. Saving groups and switching profiles writes the mod enable state (`disable.it`), and the write is refused while the game is running; see [The Binding of Isaac](/en-US/user-guide/isaac).
 
-In both cases, **Launch game** at the bottom left syncs first and then starts the game through Steam. The progress page shown during a launch, and how to abort one, are described in [Launching the game](/en-US/user-guide/launching-the-game).
+Every game syncs first when you click **Launch game** at the bottom left, and then starts the game through Steam. The progress page shown during a launch, and how to abort one, are described in [Launching the game](/en-US/user-guide/launching-the-game).
