@@ -29,6 +29,7 @@ The following actions delete or replace mod folders:
 - **Cleaning up unsubscribed mods during a scan**: if you unsubscribe in the game or in Steam and the folder stays behind, SuperDucky deletes it when it scans mods while connected to Steam.
 - **Uninstalling a NuGet mod**: the installed package is deleted. The app has no button to uninstall a local mod; to remove one, delete its folder yourself.
 - **Installing from a ZIP**: if a mod with the same ID is installed, its folder is replaced with the archive's content.
+- **Marketplace auto-update**: when it is on, a Workshop mod that has an update is unsubscribed, its folder is deleted, and it is subscribed again. If the subscribe step fails, the folder is not restored; see [Mod updates and versions](/en-US/user-guide/updates).
 - **Persistent suites**: before launch, a mod that differs from its recorded version is replaced with that version. A complete mod is archived to the [Mod Local Repository](/en-US/user-guide/mod-local-repository) first; an incomplete folder (missing its manifest or a declared file) cannot be archived and is replaced without a copy.
 
 If you edited something inside a mod folder by hand, back it up yourself before any of these.
@@ -68,9 +69,21 @@ Click **Refresh** to rescan, and check that the Steam Workshop folder path in "S
 
 ## Why won't the security scan start?
 
-The security scan and its reports need a one-time assessment in the "Mod University" page first. It has 21 questions and applies to every game once passed. Until then, the Security page shows a locked message and a "Go to Mod University" button.
+The security scan and its reports need a one-time assessment in the [Mod University](/en-US/user-guide/mod-university) page first. It has 21 questions and applies to every game once passed. Until then, the Security page shows a locked message and a "Go to Mod University" button.
 
 The scan has two more conditions. It covers Escape from Duckov and Probably Stolen only, since The Binding of Isaac has no security scan. It also needs Windows x64 or Linux x64. If you have passed the assessment and the scan still does not start, check that your system and the game meet these two conditions.
+
+## Save import failed, or it says to close the game first?
+
+Import and copy rewrite the game's save files. Probably Stolen and The Binding of Isaac refuse to write while the game is running, so close the game and try again. SuperDucky does not check whether Escape from Duckov is running, so close the game before you work with its saves. For what each message means and how to deal with it, see [Save Import and Export](/en-US/user-guide/saves).
+
+## I clicked "Do not remind me again". How do I bring the update prompt back?
+
+Open **Settings → Mod market** and turn on **Check for mod updates at startup**. The switch takes effect at the next startup. The manual check on the Mod Management page always works; see [Mod updates and versions](/en-US/user-guide/updates).
+
+## An update broke a mod. What now?
+
+First check the [game log](/en-US/user-guide/logs) to see which mod the error comes from. Then go back to an older version in the [Mod Local Repository](/en-US/user-guide/mod-local-repository), or use **Persistent suite** to restore the recorded version. The full troubleshooting order is in [Mod updates and versions](/en-US/user-guide/updates).
 
 ## Where is my data, and is it uploaded?
 

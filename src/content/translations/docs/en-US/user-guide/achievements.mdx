@@ -1,0 +1,119 @@
+---
+title: Achievements and Save Gallery
+description: View and change Steam achievements in SuperDucky. Unlocking and locking write to your real Steam account. Covers what you need before you start, the confirmation dialog, filters and sorting, rarity tiers, common messages, and the Save Gallery, which is available only for Escape from Duckov, including where its data comes from, what it needs, and its feature switch.
+sidebar:
+  order: 13
+---
+
+This page covers two features. **Achievements** works for Escape from Duckov, Probably Stolen and The Binding of Isaac. **Save Gallery** is available only for Escape from Duckov.
+
+:::caution[Changes are written to your real Steam account]
+**Unlock** and **Lock** on the Achievements page change the achievement state on your Steam account. They do not only change what SuperDucky shows. Once a change is written, Steam shows the new state. To go back, click the opposite button, which writes to your account again.
+
+Every change asks you to confirm first. Decide before you confirm.
+:::
+
+## Achievements
+
+### Where it works
+
+The Achievements page works for all three games. The **Achievements** entry in the navigation bar opens only after the current game has been set up. See the [interface overview](/en-US/user-guide/).
+
+### What you need first
+
+- **The Steam client is running.** When SuperDucky cannot find Steam, the page shows "The Steam client is not running." and "Start the Steam client, then retry." Start Steam, then click **Retry**.
+- **SuperDucky is not in offline mode.** In offline mode the page shows "Steam offline mode is on." and "Go online to read and change achievements." Click **Go online** to switch. For what offline mode turns off, see [Steam Offline Mode](/en-US/user-guide/steam-offline-mode).
+
+### Unlock and lock
+
+1. Find the achievement in the list and click **Unlock** or **Lock**.
+2. In the confirmation dialog, check the achievement name and the action. The dialog says "This marks the achievement as unlocked on your Steam account." or "This marks the achievement as locked on your Steam account."
+3. Click the confirm button (**Unlock** or **Lock**). Only then does SuperDucky write to Steam. While the change is being written, the row shows "Saving...". When it finishes, the row's state updates.
+
+Keep these points in mind:
+
+- Clicking **Cancel**, pressing Esc, or clicking outside the dialog writes nothing.
+- There is no "do not ask again" option. Every change asks you to confirm.
+- Each change applies to one achievement at a time.
+- If a change fails, the page shows "Could not change {name}: reason".
+
+### Filters, search and sorting
+
+- **Show achievements**: All, Unlocked or Locked, with a count after each.
+- **Search**: matches the name, the description or the Steam API name. It is not case sensitive.
+- **Sort achievements**: Game order (the default), Rarest first, or Recently unlocked.
+- **Easiest next**: among achievements that are still locked and have a global percentage, the one most players already have. Clicking it clears the filters and scrolls to that row.
+
+The header shows "N of M unlocked".
+
+### Rarity
+
+Steam gives each achievement a global percentage, which is the share of players who have it. SuperDucky groups the achievements into these tiers:
+
+| Rarity | Condition |
+|--------|-----------|
+| Legendary | Held by up to 5% of players |
+| Rare | Held by more than 5%, up to 15% |
+| Uncommon | Held by more than 15%, up to 40% |
+| Common | Held by more than 40% |
+| Unranked | Steam gave no percentage |
+
+If the percentage data does not arrive within about 10 seconds, the page shows "Global percentages were not received in time, so they are not shown." This does not affect unlocking or locking. Click **Refresh** to load it again.
+
+### Common messages
+
+| Message on the page | Meaning | What to do |
+|---------------------|---------|------------|
+| The Steam client is not running. | SuperDucky cannot find the Steam process | Start Steam, then click **Retry** |
+| Steam offline mode is on. | SuperDucky is in offline mode | Click **Go online** |
+| Steam is not ready yet. Try again in a moment. | Steam has not finished loading the achievement data, or it did not confirm the change | Wait a moment and try again |
+| Steam did not answer in time. | The request timed out | Try again later |
+| Steam refused the change. | Steam did not accept this change | Try again later. If it keeps happening, report it through the feedback channel in [Settings](/en-US/user-guide/settings) |
+| This game does not define any Steam achievements. | The game has no achievement list on Steam | Nothing to do |
+| Global percentages were not received in time, so they are not shown. | The percentage data timed out | Your change is not affected. Click **Refresh** |
+
+## Save Gallery (Escape from Duckov only)
+
+The Save Gallery shows your progress through the in-game collection. You can filter by tag, quality and collection status, search items, and add items to a comparison. The **Save Gallery** entry in the navigation bar appears only for Escape from Duckov.
+
+### Where the data comes from
+
+The gallery data is written by **SuperDucky.Connector**, a mod inside the game. It includes item information and collection history. SuperDucky reads these files from the game data path and shows them on the page. The save list comes from the save folder and is separate from the gallery.
+
+### What you need
+
+1. **Turn on the feature switch.** Go to **Settings → Gallery settings → Feature switches** and turn on **Save gallery**. It is off by default. When it is off, the page shows "Feature disabled" with a button that takes you to Settings.
+2. **Install SuperDucky.Connector.** The gallery requires it. When the page finds it missing, it shows "Dependencies required". Click **Install and enable** and SuperDucky installs it. It comes from NuGet. The first install shows a NuGet risk confirmation, and the install goes ahead only after you agree.
+3. **Set the game data path.** Fill in **Game data path** for Escape from Duckov in Settings. If it is empty, the page does not show an error. The item list stays empty and shows "No matching items".
+
+If the list is still empty, check these three items and click **Refresh**.
+
+### Filters, search and comparison
+
+- **Search**: matches the item name or description. It is not case sensitive. If you type only digits, the search matches the item number exactly and ignores the other filters.
+- **Filter by tag**: choose "Do not filter by tag" or "Filter by tag conditions". The second option has two groups: tags an item must have (any one is enough), and tags an item must not have (excluding any one is enough).
+- **Quality**: All qualities, Common, Uncommon, Rare or Legendary. The quality comes from the data Connector writes.
+- **Collection status**: All, Collected or Uncollected.
+- **Items per page**: 24, 48, 96, 192 or 384. The default is 48.
+- **Refresh**: reads the gallery data again and clears the cache.
+
+For comparison:
+
+- Click **Add to comparison** on an item. You can compare up to 6 items at once. Trying to add more shows "You can compare up to 6 items."
+- You can set a baseline item in the comparison.
+- The order of properties can be changed by dragging in **Settings → Gallery settings**. The new order is saved.
+
+### Common problems
+
+| Message on the page | Cause | What to do |
+|---------------------|-------|------------|
+| Feature disabled | The **Save gallery** switch in Settings is off | Go to **Settings → Gallery settings → Feature switches** and turn it on |
+| Dependencies required | SuperDucky.Connector is not installed | Click **Install and enable** and accept the NuGet risk confirmation |
+| No matching items | The game data path is not set, or the Connector data is not available | Check the path and the dependency, then click **Refresh** |
+| Items directory not found | The gallery's items folder does not exist. The page shows this English text as it is | Check that SuperDucky.Connector is installed, then click **Refresh**. If it still appears, report it through the feedback channel in [Settings](/en-US/user-guide/settings) |
+
+## Related pages
+
+- [Settings](/en-US/user-guide/settings): the gallery feature switch and the game data path are set here.
+- [Save Import and Export](/en-US/user-guide/saves): export, import and copy saves.
+- [Game Log](/en-US/user-guide/logs): for troubleshooting game-related problems.

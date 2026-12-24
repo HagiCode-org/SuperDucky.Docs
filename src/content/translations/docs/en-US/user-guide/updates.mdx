@@ -1,0 +1,130 @@
+---
+title: Mod Updates and Versions
+description: How SuperDucky updates the Steam Workshop mods you subscribe to. Covers the update check and dialog at startup, where to start a manual check, updating one mod at a time and cancelling, how to restore the reminder after Do not remind me again, the automatic update in the marketplace and its update history, how offline mode behaves, and what to do when an update breaks a mod.
+sidebar:
+  order: 7
+---
+
+A mod update here means a new version of a Steam Workshop mod you have subscribed to. SuperDucky handles updates in two ways:
+
+- **Startup check** (on by default): checks when SuperDucky starts. When it finds updates, it asks you in a dialog whether to download them.
+- **Marketplace auto-update** (off by default): checks on a timer and acts on what it finds. It removes a mod's folder and subscribes again, so read [Marketplace auto-update and update history](#marketplace-auto-update-and-update-history) before you turn it on.
+
+Local mods and NuGet mods are not part of either check. For updates to SuperDucky itself, see [Download and Install](/en-US/installation).
+
+## The startup check
+
+Each time SuperDucky starts, it checks once whether any mod you have subscribed to has an update that Steam has not finished installing. The check runs after the Steam service is ready and does not hold up startup. It needs these conditions:
+
+- The Steam client is running.
+- SuperDucky is not in offline mode.
+- The current game has been set up.
+- In **Settings → Mod market**, the **Check for mod updates at startup** switch is on.
+
+If SuperDucky starts in offline mode, the check waits until you switch to online. If the Steam client is not running at startup, or the game has not been set up, the check does not run again in that session. It runs at the next startup. You can also check by hand from the Mod Management page.
+
+When updates are found, the dialog **Mod updates available** opens. It appears on any page. It lists the mods with pending updates and says "Mods are downloaded one at a time. Your subscriptions stay as they are." The dialog has three buttons:
+
+- **Update now**: starts updating the mods one at a time. Progress appears in the update panel.
+- **Later**: closes the dialog. The reminder comes back at the next startup.
+- **Do not remind me again**: closes the dialog. Later startups do not check. For how to turn the reminder back on, see [Restoring the reminder](#restoring-the-reminder).
+
+Pressing Esc, clicking the close button or clicking outside the dialog has the same effect as **Later**.
+
+## Manual check
+
+On the **Mod Management** page, click **Check mod updates** at the top. While the check runs, the button reads "Checking mod updates…". The results:
+
+| Situation | What the page shows |
+|-----------|---------------------|
+| No updates | All subscribed mods are up to date |
+| Updates found | The update dialog opens |
+| SuperDucky is offline | SuperDucky is offline, so mod updates cannot be checked. The button is disabled |
+| The current game has not been set up | The active game has not finished setup, so mod updates cannot be checked |
+| The Steam client is not running | The Steam client is not running, so mod updates cannot be checked |
+| An update is still running | A mod update is already in progress. Try again later |
+| The check failed | Failed to check mod updates |
+
+A manual check ignores **Do not remind me again**. The **Check now** button on the Mod Local Repository page checks the mod version history, not updates, so it is a different check.
+
+## How updating works
+
+1. Updates run one mod at a time, in the order Steam returns your subscriptions. The next mod starts only after the current one finishes, fails or times out.
+2. For each mod, if Steam is already downloading it, the mod is marked **Skipped**. Otherwise SuperDucky asks Steam to download it. This does not unsubscribe the mod. The panel shows the download percentage. If there is no download progress for 120 seconds, the mod is marked **Failed**.
+3. The panel is titled **Updating mods** and shows "N / M". Each mod has one of these statuses: **Waiting**, **Downloading**, **Done**, **Failed**, **Skipped** or **Cancelled**. Failed and skipped mods show the reason.
+4. When everything has finished, the panel summarizes the run: "N updated", "N failed" or "N cancelled". Click **Close** to close the panel.
+
+### Cancelling
+
+Click **Cancel** in the panel. SuperDucky then starts no new mods. Mods that have not started and the mod being downloaded are marked **Cancelled**. Updates that already finished are kept. They are not rolled back, and your subscriptions do not change.
+
+SuperDucky does not tell Steam to stop a download. A mod marked **Cancelled** may still be downloading in Steam. If you need to, check Steam's download list.
+
+### Failures and interruptions
+
+A failed mod keeps its existing files. It is not rolled back, and it is not retried automatically. The reason is recorded in the update history. At the next startup, if Steam still marks the mod as needing an update, it appears in the dialog again.
+
+If SuperDucky goes offline during an update, the mods that have not finished are marked **Cancelled**, and the panel shows "SuperDucky went offline. Mods that had not finished were cancelled."
+
+## Restoring the reminder
+
+After you click **Do not remind me again**, the update dialog no longer opens at startup. Manual checks still work.
+
+To turn the startup reminder back on, open **Settings → Mod market** and switch on **Check for mod updates at startup**. The switch does not check straight away. It takes effect at the next startup.
+
+## Marketplace auto-update and update history
+
+**Steam mod auto-update** is in **Settings → Mod market**. It is off by default. It is separate from **Check for mod updates at startup**.
+
+When it is on, SuperDucky runs the first check about a minute after it is turned on, and then checks every 24 hours. When it finds a mod with an update, it handles each mod in turn:
+
+1. unsubscribes from the mod;
+2. deletes the mod's folder;
+3. waits about one second;
+4. subscribes to the mod again.
+
+There is a pause of about two seconds between mods. The process has no confirmation step and cannot be cancelled. Auto-update decides whether a mod has an update from a time recorded locally. The startup and manual checks read Steam's update state instead, so the two can disagree.
+
+:::caution[Auto-update deletes mod folders]
+For each mod with an update, auto-update unsubscribes, deletes the folder and then subscribes again. If the subscribe step fails, for example because Steam returned an error, you are offline, or SuperDucky quit partway through, the mod stays unsubscribed and its folder is already gone. SuperDucky does not restore or retry it. While offline, the subscribe step is refused, and the history records the failure.
+
+If you want to be able to go back to an older version after a bad update, turn on the [Mod Local Repository](/en-US/user-guide/mod-local-repository) before you use auto-update, and check that it has saved an older version of that mod.
+:::
+
+:::note
+In the current version, after SuperDucky restarts, auto-update does not start again on its own. The switch can still show as on. To get it running again, turn the switch off and then on once.
+:::
+
+### Update history
+
+After you turn on automatic updates, a **View history** button appears below the switch. It opens the **Steam mod update history** dialog.
+
+- Each record shows success or failure, the mod name, the mod ID, the update time, the old version and the new version. Failed records also show the error. The "Old version" and "New version" lines show the times before and after the update, not version numbers. Updates you run by hand from the update panel are recorded here too.
+- Up to 30 records are shown. When there are more, the oldest are removed.
+- **Clear history** removes these records only. It does not affect any mod.
+
+## Offline behavior
+
+- While offline, SuperDucky does not run the startup check or the automatic check, and it downloads nothing.
+- While offline, the manual check button is disabled and shows "SuperDucky is offline, so mod updates cannot be checked."
+- If you are offline when an update starts, the update is refused with "Steam features are off while SuperDucky is offline. Go online to use them."
+- If you go offline during an update, the unfinished mods are cancelled. See [Cancelling](#cancelling).
+
+For the full offline behaviour, see [Steam Offline Mode](/en-US/user-guide/steam-offline-mode).
+
+## When an update breaks a mod
+
+Work through these steps in order:
+
+1. **Find the problem.** Open the [Game Log](/en-US/user-guide/logs) and check whether the mod failed to load, and which mod the error comes from.
+2. **Go back to an older version.** If the [Mod Local Repository](/en-US/user-guide/mod-local-repository) is on, find the version of the mod saved before the update, and restore it there.
+3. **Pin the version with a suite.** If the mod is in a suite that has **Persistent suite** turned on, SuperDucky restores the recorded version of the mod before every launch. For the rules, see [Load Order and Profiles](/en-US/user-guide/load-order-and-profiles). Persistent suite also needs the Mod Local Repository to be on.
+4. **Subscribe again.** If auto-update deleted the folder and the subscribe step did not finish, subscribe to the mod again on the Steam Workshop page. Then click **Refresh** on the **Mod Management** page.
+5. **Report the problem.** If it still does not work, report it through the feedback channel in [Settings](/en-US/user-guide/settings). Attach the relevant lines from the game log, and remove any personal paths from them before you send it.
+
+## Related pages
+
+- [Mod Marketplace](/en-US/user-guide/marketplace): subscribing, unsubscribing, subscription safety and market settings.
+- [Mod Local Repository](/en-US/user-guide/mod-local-repository): keeps each version of a mod, for restoring an older one.
+- [Load Order and Profiles](/en-US/user-guide/load-order-and-profiles): pinning a profile and restoring history.
+- [Settings](/en-US/user-guide/settings): every switch in the mod market.

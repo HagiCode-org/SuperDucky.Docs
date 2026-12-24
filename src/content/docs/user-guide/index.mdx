@@ -7,7 +7,7 @@ sidebar:
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-SuperDucky 的界面由左侧的导航栏和右侧的页面内容组成。本节按页面逐一说明，你可以直接跳到正在使用的功能。
+SuperDucky 的界面左侧是导航栏，右侧是页面内容。本节按页面逐一说明，你可以直接跳到正在使用的功能。
 
 ![暗色主题下的模组管理页面：左侧是导航栏，中间是分组列表，右侧是模组卡片](../img/screenshots/product/dark-theme-zh-cn/original.avif)
 
@@ -23,14 +23,18 @@ SuperDucky 的界面由左侧的导航栏和右侧的页面内容组成。本节
 | **模组管理** | 分组、启用、排序和预览模组，见[模组与分组](/user-guide/mods-and-groups) |
 | **模组本地仓库** | 保留每个模组的版本历史，用来查看更新改了什么，见[模组本地仓库](/user-guide/mod-local-repository) |
 | **安全** | 扫描模组的安全信号并查看报告，见[模组安全扫描](/user-guide/security-scan)。使用前需要先通过模组大学的评估 |
-| **模组大学** | 21 道题的评估。通过后解锁安全扫描；游戏设置和模组管理不需要等待评估 |
+| **模组大学** | 21 道题的评估。通过后解锁安全扫描；游戏设置和模组管理不需要等待评估，见[模组大学](/user-guide/mod-university) |
 | **模组市场** | 浏览和订阅创意工坊模组、从文件夹安装 ZIP，见[模组市场](/user-guide/marketplace) |
-| **存档图鉴** | 查看游戏内收集图鉴的进度，仅逃离鸭科夫 |
-| **存档导入导出** | 把一个存档导出为存档包，也可以把存档包导入回游戏 |
+| **存档图鉴** | 查看游戏内收集图鉴的进度，仅逃离鸭科夫，见[成就与存档图鉴](/user-guide/achievements) |
+| **存档导入导出** | 把一个存档导出为存档包，也可以把存档包导入回游戏，见[存档导入导出](/user-guide/saves) |
 | **日志系统** | 实时查看游戏日志，见[游戏日志](/user-guide/logs) |
-| **成就** | 查看当前游戏的成就 |
+| **成就** | 查看并修改当前游戏的 Steam 成就。修改会写入真实账号，见[成就与存档图鉴](/user-guide/achievements) |
 | **借一步说话** | 感谢与支持页面，也有反馈和交流群的入口 |
 | **设置** | 路径、语言、市场、调试和隐私，见[设置](/user-guide/settings) |
+
+**首页**的游戏卡片上可以初始化游戏、切换游戏，并启动当前游戏。页面下方还有一段介绍 Hagicode 的内容，附有官网和 QQ 群的链接，与管理模组无关。
+
+侧边栏的**分享 SuperDucky**按钮会打开分享窗口。你可以复制 QQ 群号、加入群聊，或复制一段带下载地址的文字。内容只在你点击后复制到剪贴板，文字渠道不会打开短信或邮件。
 
 导航栏底部显示应用版本和**启动游戏**按钮。点击按钮后的启动过程见[启动游戏](/user-guide/launching-the-game)。点击导航栏边缘的小箭头可以折叠成只显示图标的窄栏。
 
@@ -40,7 +44,7 @@ SuperDucky 的界面由左侧的导航栏和右侧的页面内容组成。本节
 
 ## 存档图鉴
 
-存档图鉴（仅逃离鸭科夫）展示游戏内的收集进度，可以按标签、品质筛选和搜索，也可以把物品加入对比。图鉴数据来自游戏侧的 SuperDucky.Connector 模组导出的物品信息。如果页面提示“功能已禁用”，到“设置 → 图鉴设置 → 功能开关”启用即可。
+存档图鉴（仅逃离鸭科夫）展示游戏内的收集进度，可以按标签、品质筛选和搜索，也可以把物品加入对比。图鉴数据来自游戏侧的 SuperDucky.Connector 模组导出的物品信息。如果页面提示“功能已禁用”，到“设置 → 图鉴设置 → 功能开关”启用即可。使用前提和常见问题见[成就与存档图鉴](/user-guide/achievements)。
 
 ## 各页面指南
 
@@ -54,5 +58,9 @@ SuperDucky 的界面由左侧的导航栏和右侧的页面内容组成。本节
   <LinkCard title="模组市场" href="/user-guide/marketplace" description="创意工坊订阅与本地 ZIP 安装。" />
   <LinkCard title="模组安全扫描" href="/user-guide/security-scan" description="扫描模组的安全信号并查看报告，扫描前需先通过模组大学的评估。" />
   <LinkCard title="游戏日志" href="/user-guide/logs" description="用日志排查模组为什么没有加载。" />
+  <LinkCard title="模组更新与版本" href="/user-guide/updates" description="启动时的更新检查、手动检查、逐个更新与取消、市场自动更新，以及更新后模组坏了怎么办。" />
+  <LinkCard title="模组大学" href="/user-guide/mod-university" description="安全扫描的前提：21 题评估、答错与进度、通过后解锁什么，以及重置。" />
+  <LinkCard title="存档导入导出" href="/user-guide/saves" description="导出存档包、导入前的校验与备份、同游戏复制到其他槽位，以及换电脑迁移。" />
+  <LinkCard title="成就与存档图鉴" href="/user-guide/achievements" description="修改 Steam 成就（会写入真实账号），以及逃离鸭科夫的存档图鉴。" />
   <LinkCard title="设置" href="/user-guide/settings" description="路径、启动等待时间、语言和隐私。" />
 </CardGrid>

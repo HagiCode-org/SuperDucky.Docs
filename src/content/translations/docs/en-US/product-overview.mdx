@@ -16,7 +16,7 @@ SuperDucky (中文名“超级丫丫”) is a desktop mod manager for PC games. 
   facts={[
     'Supports Escape from Duckov, Probably Stolen and The Binding of Isaac',
     'Windows 10 / 11 and Linux (x64); the Windows version is also on the Microsoft Store and GitHub Releases',
-    'Enabling and reordering leave mod content alone; unsubscribing, uninstalling, ZIP replacement and "Persistent suite" delete or replace mod folders',
+    'Enabling and reordering leave mod content alone; unsubscribing, uninstalling, ZIP replacement, "Persistent suite" and marketplace auto-update (when on) delete or replace mod folders',
   ]}
 />
 
@@ -52,21 +52,22 @@ The Mod Local Repository is off by default and is turned on per game; while it i
 ## Features around the core
 
 - **Mod marketplace**: browse, search, subscribe to, unsubscribe from and update Steam Workshop mods inside SuperDucky, with a minimum subscriber count, blocked authors and automatic updates. See [Mod marketplace](/en-US/user-guide/marketplace).
+- **Mod updates**: checks subscribed mods for updates at startup, and you can check by hand from Mod Management. Updates run one mod at a time and can be cancelled. Marketplace auto-update is off by default, and it removes a mod's folder before subscribing to it again. See [Mod updates and versions](/en-US/user-guide/updates).
 - **Dependency health check**: checks whether a dependency is installed, enabled and ordered before the mods that need it, whether there is a cycle, and whether same-name mods are enabled together, with buttons to enable or subscribe in place. See [Mods and groups](/en-US/user-guide/mods-and-groups#dependency-health-check).
-- **Mod security scan**: before you install or enable a mod, see which interfaces its assemblies call that deserve attention. The scan runs on your machine; a result is a lead, not a verdict, and you decide whether to enable the mod. It applies to Escape from Duckov and Probably Stolen, runs only on Windows x64 and Linux x64, and needs the Mod University assessment to be passed first (see below). See [Mod security scan](/en-US/user-guide/security-scan).
+- **Mod security scan**: before you install or enable a mod, see which interfaces its assemblies call that deserve attention. The scan runs on your machine; a result is a lead, not a verdict, and you decide whether to enable the mod. It applies to Escape from Duckov and Probably Stolen, runs only on Windows x64 and Linux x64, and needs the Mod University assessment to be passed first (see [Mod University](/en-US/user-guide/mod-university) below). See [Mod security scan](/en-US/user-guide/security-scan).
 - **Log System**: reads the game log live and lets you search by mod name to see exactly where a mod gets stuck. See [Game log](/en-US/user-guide/logs).
 
 ### Mod University
 
-Scans and reports on the Security page stay locked by default. **Mod University** explains how the scans work and how to read their results, and ends with a 21-question assessment on the same page. Passing it once unlocks scans and reports for every game; the Security Center in Settings can reset that pass. Game setup and mod management do not wait for it.
+Scans and reports on the Security page stay locked by default. **Mod University** explains how the scans work and how to read their results, and ends with a 21-question assessment on the same page. Passing it once unlocks scans and reports for every game; the Security Center in Settings can reset that pass. Game setup and mod management do not wait for it. See [Mod University](/en-US/user-guide/mod-university) for details.
 
-There are also the home page, save import and export, achievements, the full-screen launch progress page (where you can abort a launch), ten interface languages and light and dark themes.
+There are also the [home page](/en-US/user-guide/), [save import and export](/en-US/user-guide/saves) and [achievements and the Save Gallery](/en-US/user-guide/achievements), the full-screen launch progress page (where you can abort a launch), ten interface languages and light and dark themes.
 
 ## What you can rely on
 
-- **You know when mod files are touched**: enabling, disabling and reordering do not change mod content (The Binding of Isaac only adds or removes its `disable.it` marker). Unsubscribing a Workshop mod, uninstalling a NuGet mod, replacing a mod from a ZIP and "Persistent suite" delete or replace mod folders; details are in the [FAQ](/en-US/faq).
+- **You know when mod files are touched**: enabling, disabling and reordering do not change mod content (The Binding of Isaac only adds or removes its `disable.it` marker). Unsubscribing a Workshop mod, uninstalling a NuGet mod, replacing a mod from a ZIP, "Persistent suite" and marketplace auto-update (when it is on) delete or replace mod folders; details are in the [FAQ](/en-US/faq) and [Mod updates and versions](/en-US/user-guide/updates).
 - **Changes are confirmed before they apply**: after a move or an enable the page says "You have unsaved changes", and nothing takes effect until you click "Save changes"; restoring a history entry only loads it into the editor first.
-- **Saves**: a profile can record the save name it belongs to. SuperDucky does not copy or switch your saves on its own, but when you save settings, switch profiles or launch the game it writes the configuration or save records in the game's data, at times that depend on the game. See the [FAQ](/en-US/faq).
+- **Saves**: a profile can record the save name it belongs to. SuperDucky does not copy or switch your saves on its own, but when you save settings, switch profiles or launch the game it writes the configuration or save records in the game's data, at times that depend on the game. See the [FAQ](/en-US/faq). To export, import or copy a save, see [Save Import and Export](/en-US/user-guide/saves).
 - **Data and privacy**: where data is stored, what telemetry collects and how to turn it off are in the [FAQ](/en-US/faq).
 
 :::note

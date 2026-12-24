@@ -1,0 +1,150 @@
+---
+title: Save Import and Export
+description: Export a game save as a package file, then import it into the game's save location or copy it to another slot in the same game. Covers which files count as saves in each game, the checks before import, backups when you overwrite, the limits while a game is running, what common messages mean, and how to move saves to another computer.
+sidebar:
+  order: 12
+---
+
+The **Saves** page packs one game save into a `.zip` file. It can also import that package back into the game, or copy a save to another slot in the same game. Everything runs on your machine. SuperDucky does not upload saves or sync them to other computers. To move a package to another computer, copy the file yourself.
+
+:::caution
+Import and copy change the game's save files. Close the game before you run them, and export a package of any save you are about to change so you have a backup. Probably Stolen and The Binding of Isaac refuse writes while the game is running. Escape from Duckov has no such check yet. See [Limits while the game is running](#limits-while-the-game-is-running).
+:::
+
+## What it can and cannot do
+
+What it does:
+
+- **Export**: packs one save into a save package.
+- **Import**: checks a save package, then writes it to the location you choose.
+- **Copy**: copies one save to another available slot in the same game.
+
+What it does not do:
+
+- It makes no automatic or scheduled backups, and there is no cloud save.
+- There is no restore button. To go back to an older save, copy the backup file back yourself. See [Backups when you overwrite](#backups-when-you-overwrite).
+- It does not change game settings or mod files, and it does not change the save link stored in a profile.
+- A package only imports into the game it belongs to.
+
+## Which files count as saves
+
+The save list reads the files in the game's save location that match the rules below. Set each game's save location under **Game options** in [Settings](/en-US/user-guide/settings). For Escape from Duckov, the field is **Game data path**. For Probably Stolen, it is **Save folder**. For The Binding of Isaac, it is **Game data folder**.
+
+| Game | Where the saves are | Files that count as saves | Files that are not listed |
+|------|---------------------|---------------------------|---------------------------|
+| Escape from Duckov | The `Saves` folder inside the game data path | `.sav` or `.save` files directly in `Saves`. The save name is the file name without its extension | `Global.json`, `Mods.ES3`, subfolders, backup files |
+| Probably Stolen | The save folder itself | Files named `save_` followed by a number and `.es3`, such as `save_1.es3`. The save name is `save_1` | `SaveFile.es3`, `saves_index.es3`, daily copies, backup files |
+| The Binding of Isaac | The game data folder itself | `persistentgamedata1.dat` to `persistentgamedata3.dat`, and same-named files with a date or a prefix (`rep_`, `rep+`, `abp_`). If one slot has several dated files, only the one with the newest modified time is listed | Slot 4, `options.ini`, backup files |
+
+The save list is sorted by modified time, newest first.
+
+## Export
+
+1. Find the save in the list and click **Export** on its row.
+2. In the system save dialog, choose where to save the file. The default name follows the pattern `game-save name-year month day-hour minute second.zip`, for example `duckov-Save_1-20261127-201530.zip`. The default folder is your system downloads folder.
+3. After a successful export, the page shows "Save exported to" followed by the path.
+
+A save package is a ZIP file with two parts:
+
+- A description that records the game, the save name, the file name, the size, the SHA-256 checksum, the save's modified time, the export time and the SuperDucky version. The description does not contain paths on your computer, user names or machine names.
+- The original save file, inside a `save` folder. Its contents are not changed.
+
+Two things to know about export:
+
+- Export does not check whether the game is running. To keep the save in a stable state, close the game before you export.
+- If you pick a destination inside the game's save folder, the export is refused with "Export cannot write into the game's save folder. Choose another folder." If the destination already has a file with the same name, the system save dialog handles the replacement. SuperDucky does not back up the old file.
+
+## Import
+
+1. Click **Import save** and choose a `.zip` package.
+2. SuperDucky checks the package on your machine first. If the check passes, the **Import save** dialog opens. If it fails, the page shows the matching message and writes nothing.
+3. In the dialog, check the game, save, size, export time, integrity, slot and destination. The integrity line reads "Verified. The size and SHA-256 match the package." when the save matches its description.
+4. Choose a slot. The list has three kinds of entry: "name (in use)", "name (empty)" and "New slot (name)". The default is the file name the package came with.
+5. Check the destination. It defaults to the game's save location. Click **Change folder** to pick another folder that already exists. SuperDucky does not create folders for you.
+6. Click **Import**. On success, the page shows "Save imported to" followed by the path. Clicking **Cancel** writes nothing and makes no backup.
+
+Before anything is written, SuperDucky checks the following. If one check fails, nothing is written:
+
+- The file is a SuperDucky save package and contains only the description and one save file.
+- The package belongs to the game you have selected.
+- The package was not made by a newer version of SuperDucky.
+- The package is no larger than 256 MiB, and the save's size and SHA-256 match the description.
+- The chosen slot is one the game offers.
+- The save file name follows the rules for the current game (see the table above).
+
+## Backups when you overwrite
+
+If a save with the same name already exists at the destination:
+
+- If **Replace the existing save** is not checked, the import is refused with "A save with this name already exists. Check Replace to overwrite it." You can check the box, or choose another slot.
+- Once the box is checked, the old file is copied into the same save location before the import. The backup name is the original file name followed by `.superducky-bak-` and a timestamp, for example `save_11.es3.superducky-bak-20261127T201530-123`. The timestamp is in UTC and goes down to the millisecond.
+- SuperDucky keeps up to 10 backups for each save file. After each replacement, the oldest backups beyond 10 are deleted.
+- Backups sit in the same folder as the save. They are not listed in the save list, and the game does not read them.
+
+To go back to an older save, close the game, copy the backup file into the save location, and remove `.superducky-bak-` and everything after it from the file name. Before you do this, back up the current save too.
+
+## Copy to another slot in the same game
+
+1. Find the save in the list and click **Copy to…** on its row.
+2. In the **Copy save** dialog, choose a target slot and click **Copy**.
+
+The copy is written straight into the game's save location. No package is made, and the original save is not changed. The slots you can choose are the ones the game offers. The save's own slot is not included:
+
+- **Escape from Duckov**: the existing save slots. If the original save has a numbered name, one new slot with the next number is also offered.
+- **Probably Stolen**: the existing save slots, plus one new numbered slot.
+- **The Binding of Isaac**: slots 1 to 3 with the same prefix.
+
+If the target slot already has a save, the dialog warns "This slot already has a save. Copying replaces it, and a backup of the old file is kept." The old file gets a backup as well. You cannot copy a save onto its own slot, and saves larger than 256 MiB cannot be copied.
+
+## Limits while the game is running
+
+| Game | Import or copy while the game runs | Export while the game runs |
+|------|------------------------------------|----------------------------|
+| Probably Stolen, The Binding of Isaac | Refused with "Close the game before writing into its save folder." | Not limited |
+| Escape from Duckov | Not checked. Import and copy are not refused and show no warning | Not limited |
+
+If SuperDucky cannot read the list of running processes, it treats the game as running and refuses the write in the same way.
+
+Whichever game you use, close it completely before you import or copy. SuperDucky cannot tell whether a running Escape from Duckov will overwrite or ignore a save written while it runs, so close the game first.
+
+## Common messages and what to do
+
+| Message on the page | Cause | What to do |
+|---------------------|-------|------------|
+| This file is not a SuperDucky save package. | The `.zip` was not exported from this page | Choose a package exported from this page |
+| This package was made by a newer version of SuperDucky. | The package format is newer than your version | Update SuperDucky, then import again. See [Install](/en-US/installation) |
+| The package has entries it should not have. | The package was changed | Use another copy of the package |
+| The package is damaged. Its save does not match its description. | The package is damaged or was changed | Use another copy of the package |
+| The package is larger than the 256 MiB limit. | The package is too large | This package cannot be imported |
+| This package is for another game. | The package and the current game do not match | Switch to the game the package belongs to, then import |
+| The game does not recognize this save file name. | The file name does not follow the rules for the current game | This save cannot be imported into the current game |
+| The destination folder is missing. Choose another folder. | The folder you chose was deleted or moved | Click **Change folder** and choose a folder that exists |
+| A save with this name already exists. Check Replace to overwrite it. | A file with the same name is already at the destination | Check **Replace the existing save**, or choose another slot |
+| Close the game before writing into its save folder. | Probably Stolen or The Binding of Isaac is running | Close the game and try again |
+| The file could not be read. | The file is missing or cannot be read | Check that the file exists and can be read |
+| The save could not be written. The old file is unchanged. | The write failed | Check disk space and folder permissions, then try again |
+| The save was written, but the game does not list it under this name. | The file was written, but the game does not show it. A common cause is another dated file in the same slot | This is a warning, not a failure. Check the save in the game. If needed, move extra old files somewhere else |
+| The game does not offer this slot for the save. | The target slot is no longer available | Choose a slot again |
+| A save cannot be copied onto its own slot. | You picked the save's own slot | Choose another slot |
+| Finish the game setup first. | The game's data path is not set | Finish the setup for this game in [Settings](/en-US/user-guide/settings) |
+| An unexpected error happened. | Anything else | Try again. If it keeps happening, report it through the feedback channel in [Settings](/en-US/user-guide/settings) |
+
+## Move saves to another computer
+
+1. On the old computer, close the game and export the saves you want to move. Each save needs its own export.
+2. Copy the package to the new computer. Any method works, such as a USB drive, a cloud drive or a network share.
+3. Install SuperDucky on the new computer, finish the setup for that game, and fill in the game's paths in Settings. If the path is not set yet, you can still choose the destination in the import dialog.
+4. Close the game, click **Import save**, choose the package, check the preview, choose a slot and click **Import**.
+5. Start the game and check that the save appears.
+
+Keep these points in mind:
+
+- A save package does not record paths from your computer, so you do not need to change any paths.
+- An older SuperDucky cannot import a package made by a newer version. Use the same SuperDucky version on both computers where you can.
+- Backup files are not in the package and do not move with it. Copy them separately if you need them.
+
+## Related pages
+
+- [Settings](/en-US/user-guide/settings): sets the data path for each game.
+- [Load Order and Profiles](/en-US/user-guide/load-order-and-profiles): a profile can record the save it goes with.
+- [FAQ](/en-US/faq)

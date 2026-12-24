@@ -2,7 +2,7 @@
 title: Mod Marketplace
 description: Browse, search and subscribe to Steam Workshop mods in SuperDucky, check dependencies, and install local mods from ZIP archives in a folder.
 sidebar:
-  order: 7
+  order: 6
 ---
 
 The marketplace is where you find and install new mods. It has several sources, each one a **provider** that you switch between at the top of the page.
@@ -41,11 +41,11 @@ Under "Settings → Mod market → Steam market settings":
 - **Minimum subscribers**: off by default (`0`). Mods below this number disappear from lists, search and trending. Mods you already subscribed to always stay visible.
 - **Blocked authors**: empty by default. Enter a 17-digit Steam ID or a `steamcommunity.com/profiles/` link, and that author's mods still show, but they are rated "avoid" and a prompt lists the reasons before you subscribe. Custom profile links (`/id/...`) are not accepted.
 - **Confirm before subscribing**: off by default. When it is on, a confirmation shows the subscriber count and the author's history before every subscription, and you can block the author from that dialog. You can still continue when a warning appears.
-- **Steam mod auto-update**: off by default. When it is on, SuperDucky detects updates to your subscribed mods and starts the download; "Update history" shows the record, up to 30 entries.
+- **Steam mod auto-update**: off by default. When it is on, SuperDucky checks your subscribed mods for updates on a timer and, for each mod with an update, unsubscribes, deletes the mod's folder and subscribes again. There is no confirmation step. See [Mod updates and versions](/en-US/user-guide/updates). "Update history" shows the record, up to 30 entries.
 
 When "Confirm before subscribing" is off, only mods rated "avoid" open the confirmation. If you cancel it, none of the subscriptions in that batch go ahead. If the safety check cannot run, the confirmation still opens when the setting is on, marked "The safety check could not run. You can still subscribe."; when the setting is off, the subscription goes ahead.
 
-When SuperDucky starts, it also checks your subscribed mods for Steam updates that are not installed yet, and asks you before it downloads them. This check is separate from the automatic update above.
+When SuperDucky starts, it also checks your subscribed mods for Steam updates that are not installed yet, and asks you before it downloads them. This check is separate from the automatic update above. For the startup and manual checks in full, see [Mod updates and versions](/en-US/user-guide/updates).
 
 ### Community data reminders
 
@@ -61,6 +61,7 @@ These actions delete or replace mod folders. Make sure you need them before you 
 - **Unsubscribe**: deletes the mod's Workshop folder. You cannot unsubscribe while SuperDucky is offline. The folder is deleted only after Steam confirms the unsubscribe; if the deletion fails, the folder stays where it is.
 - **Cleanup during a scan**: while SuperDucky is connected to Steam, every scan (including **Refresh**) checks the Workshop folders. A Workshop mod that you have unsubscribed from, but whose folder is still there, has its folder deleted. The cleanup does not run when SuperDucky is offline, when reading the subscription list fails, or when the subscription list is empty. It only touches Workshop mods; local mods are not affected.
 - **Replacing with a local ZIP**: when the mod ID in an archive matches a local mod that is already installed, the archive's contents replace the original folder, and the original is not kept as a copy. If a mod with the same ID comes from another source, the result shows "Conflicts with …" and nothing is replaced.
+- **Marketplace auto-update**: when it is on, a Workshop mod that has an update is unsubscribed, its folder is deleted, and it is subscribed again. If the subscribe step fails, the folder is not restored and the mod stays unsubscribed. See [Mod updates and versions](/en-US/user-guide/updates).
 
 ## Local folder
 
