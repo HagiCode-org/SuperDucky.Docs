@@ -1,60 +1,82 @@
 ---
 title: Mod-Markt
-description: Workshop-Mods in SuperDucky durchsuchen, suchen und abonnieren, Abhängigkeiten prüfen und lokale Mods aus ZIP-Archiven eines Ordners installieren.
+description: "Workshop-Mods in SuperDucky aus dem Steam Workshop durchsuchen, suchen und abonnieren, Abhängigkeiten prüfen und lokale Mods aus ZIP-Archiven in einem Ordner installieren."
 sidebar:
-  order: 7
+  order: 6
 ---
 
-Im Markt finden und installieren Sie neue Mods. Er hat mehrere Quellen, jede ist ein **Anbieter**, zwischen denen Sie oben auf der Seite wechseln.
+Im **Mod-Markt** finden Sie neue Mods und installieren sie. Der Markt hat mehrere Quellen. Jede Quelle ist ein **Provider**, den Sie oben auf der Seite umschalten.
 
-| Anbieter | Funktion | Spiele |
-|----------|----------|--------|
+| Provider | Beschreibung | Unterstützte Spiele |
+|--------|----------|----------|
 | **Steam Workshop** | Workshop-Mods durchsuchen, suchen, abonnieren und Abo beenden | Escape from Duckov, Probably Stolen, The Binding of Isaac |
 | **Lokaler Ordner** | Mods aus ZIP-Archiven in einem Ordner installieren | Alle drei Spiele |
 | **NuGet-Feed** | Mods aus einem NuGet-Feed beziehen | Nur Escape from Duckov |
 
 :::note
-Der Anbieter Steam Workshop benötigt, dass der Steam-Client läuft. Meldet die Seite, es sei keine Modquelle verfügbar, starten Sie Steam und versuchen Sie es erneut.
+Beim Provider Steam Workshop muss der Steam-Client laufen. Erscheint die Meldung „Es wurden keine Mod-Quellen gefunden“, starten Sie zuerst Steam und versuchen Sie es dann erneut.
 :::
 
 ## Steam Workshop
 
-Die Seite öffnet sich bei **Angesagte Mods**. Geben Sie ein Stichwort, einen Tag oder einen Autor ein und klicken Sie auf **Suchen**, um Ergebnisse zu sehen.
+Nach dem Öffnen der Seite zeigt sie standardmäßig **Beliebte Mods**. Geben Sie im Suchfeld ein Stichwort, einen Tag oder einen Autorennamen ein und klicken Sie auf **Suchen**. Dann erscheinen die Suchergebnisse.
 
-- **Sortierung**: Relevanz, zuletzt aktualisiert, zuletzt vor längerer Zeit aktualisiert, höchste Bewertung, niedrigste Bewertung, meistabonniert, wenigstabonniert, meistheruntergeladen.
-- **Ansicht**: groß (mit Vorschaubildern und Details), normal und minimal (eine Liste, die pro Bildschirm mehr zeigt). Die Standardansicht und die Seitengröße legen Sie unter „Einstellungen → Mod-Markt“ fest; auf der Seite können Sie vorübergehend weiterhin wechseln.
-- **Karten**: zeigen Autor, Bewertung, Abonnenten und Zeit der letzten Aktualisierung. **Details anzeigen** öffnet Screenshots, Beschreibung und Abhängigkeiten.
+- **Sortierung**: Relevanz, Zuletzt aktualisiert, Am längsten nicht aktualisiert, Beste Bewertung, Schlechteste Bewertung, Meiste Abonnenten, Wenigste Abonnenten, Meiste Downloads.
+- **Ansicht**: Große Karten (mit Vorschaubild und Details), Normal und Minimal (eine Liste, die auf einen Bildschirm mehr Inhalt zeigt). Die Standardansicht und die Anzahl der Einträge pro Seite lassen sich unter „Einstellungen → Mod-Markt“ festlegen. Auf der Marktseite können Sie die Ansicht trotzdem vorübergehend umschalten.
+- **Karten**: Sie zeigen Autor, Bewertung, Abonnentenzahl und Aktualisierungszeit. Klicken Sie auf **Details ansehen**, um Vorschaubilder, Beschreibung und Abhängigkeiten zu sehen.
 
 ### Abonnieren und Abhängigkeiten
 
-- Klicken Sie auf **Abonnieren**, und Steam lädt den Mod herunter. Ein abonnierter Mod zeigt „Abonniert“; gibt es eine neue Version, zeigt er „Update verfügbar“ und eine Schaltfläche **Aktualisieren**.
-- Klicken Sie auf **Abo beenden**, um das Abonnement zu entfernen.
-- Das Feld **Abhängigkeiten** in den Details listet jede Abhängigkeit als installiert, fehlend oder unbekannt auf und kann **alle fehlenden Abhängigkeiten** auf einmal abonnieren. Zirkuläre Abhängigkeiten werden markiert.
-- Hat ein Mod sehr wenige Abonnenten oder steht sein Autor auf Ihrer Sperrliste, greifen die unten beschriebenen Einstellungen zur Abo-Sicherheit.
+- Klicken Sie auf **Abonnieren**. Steam lädt dann den Mod herunter. Abonnierte Mods zeigen „Abonniert“, und wenn eine neue Version vorliegt, „Update verfügbar“. Klicken Sie dann auf **Aktualisieren**.
+- Klicken Sie auf **Abo beenden**, um das Abo zu beenden. Dabei wird der Workshop-Ordner dieses Mods gelöscht, siehe unten unter „Vorgänge, die Mod-Ordner löschen oder ersetzen“.
+- Das Abhängigkeitspanel in den Mod-Details listet jede Abhängigkeit als „Installiert“, „Fehlt“ oder „Unbekannt“ auf. Mit **Fehlende Abhängigkeiten abonnieren** können Sie alle fehlenden auf einmal abonnieren. Zirkuläre Abhängigkeiten werden ebenfalls markiert.
+- Vor dem Abonnieren prüft SuperDucky die Community-Daten und weist Sie entsprechend der Einstellung „Sicherheit beim Abonnieren“ darauf hin, siehe unten.
 
-Abonnierte Mods werden in den Workshop-Ordner heruntergeladen. Kehren Sie zur Mod-Verwaltung zurück und klicken Sie auf **Aktualisieren**, dann erscheinen sie in „Ohne Gruppe“.
+Abonnierte Mods landen im Workshop-Ordner. Wechseln Sie zur „Mod-Verwaltung“ und klicken Sie auf **Aktualisieren**, dann erscheinen sie unter „Ohne Gruppe“.
 
-### Abo-Sicherheit
+### Sicherheit beim Abonnieren
 
-Unter „Einstellungen → Mod-Markt → Einstellungen des Steam-Markts“:
+Unter „Einstellungen → Mod-Markt → Steam-Markteinstellungen“ können Sie Folgendes einstellen:
 
-- **Mindestanzahl Abonnenten**: Mods unterhalb dieser Zahl verschwinden aus Listen, Suche und Angesagt; `0` schaltet dies aus. Bereits abonnierte Mods bleiben immer sichtbar.
-- **Gesperrte Autoren**: Geben Sie eine 17-stellige Steam-ID oder einen Link `steamcommunity.com/profiles/` ein, dann erscheinen die Mods dieses Autors nicht mehr. Eigene Profillinks (`/id/...`) werden nicht akzeptiert.
-- **Vor dem Abonnieren bestätigen**: zeigt die Zahl der Abonnenten und den Verlauf des Autors, bevor ein Steam-Abonnement beginnt; Sie können trotzdem fortfahren.
-- **Automatische Steam-Modaktualisierung**: erkennt Updates Ihrer abonnierten Mods und startet den Download; „Update-Verlauf“ zeigt die Aufzeichnung.
+- **Mindestanzahl Abonnenten**: Der Standardwert `0` bedeutet, dass die Option aus ist. Mods mit weniger Abonnenten als dieser Wert erscheinen nicht mehr in Liste, Suche und Beliebten Mods. Bereits abonnierte Mods bleiben immer sichtbar.
+- **Gesperrte Autoren**: Standardmäßig leer. Tragen Sie eine 17-stellige Steam-ID oder einen Link der Form `steamcommunity.com/profiles/` ein. Mods dieses Autors bleiben sichtbar, werden aber als „Dringend abgeraten“ bewertet. Vor dem Abonnieren erscheint ein Hinweis mit den Gründen. Individuelle Profil-Links (`steamcommunity.com/id/...`) werden nicht unterstützt.
+- **Vor dem Abonnieren bestätigen**: Standardmäßig aus. Ist sie eingeschaltet, erscheint vor jedem Abonnieren ein Bestätigungsdialog mit der Abonnentenzahl und dem Verlauf des Autors. Im Dialog können Sie den Autor auch sperren. Erscheint ein Hinweis, können Sie trotzdem abonnieren.
+- **Automatische Steam-Mod-Updates**: Standardmäßig aus. Ist sie eingeschaltet, prüft SuperDucky regelmäßig die Updates abonnierter Mods. Für Mods mit Update beendet es nacheinander das Abo, löscht den Mod-Ordner und abonniert den Mod erneut. Dieser Vorgang hat keinen Bestätigungsschritt, siehe [Mod-Updates und Versionen](/de-DE/user-guide/updates). Im **Update-Verlauf** sehen Sie die Einträge (höchstens 30).
+
+Ist „Vor dem Abonnieren bestätigen“ ausgeschaltet, erscheint ein Bestätigungsdialog nur für Mods, die als „Dringend abgeraten“ bewertet sind. Klicken Sie in diesem Dialog auf **Abbrechen**, wird keines dieser Abonnements ausgeführt. Kann die Sicherheitsprüfung nicht laufen, öffnet sich der Dialog bei eingeschalteter Bestätigung trotzdem und zeigt „Die Sicherheitsprüfungen konnten nicht ausgeführt werden. Sie können trotzdem abonnieren.“. Ist die Bestätigung ausgeschaltet, wird ohne Rückfrage abonniert.
+
+Beim Start von SuperDucky wird außerdem geprüft, ob abonnierte Mods Updates haben, die Steam noch nicht installiert hat. Vor dem Herunterladen werden Sie gefragt. Diese Prüfung ist unabhängig von der automatischen Aktualisierung oben. Die vollständige Beschreibung der Prüfung beim Start und der manuellen Prüfung steht unter [Mod-Updates und Versionen](/de-DE/user-guide/updates).
+
+### Hinweise aus den Community-Daten
+
+SuperDucky weist anhand der lokal zwischengespeicherten Steam-Community-Daten auf mögliche Risiken hin. Diese Hinweise sind nur Hinweise. Sie bedeuten nicht zwingend, dass ein Mod ein Problem hat.
+
+- **Vor dem Abonnieren**: Mods, die als „Dringend abgeraten“ bewertet sind, tragen auf der Karte den Hinweis „Nicht empfohlen“. Das Bestätigungsfenster beim Abonnieren nennt die Gründe.
+- **Beim Aktivieren**: Nach dem Aktivieren eines Workshop-Mods erscheint ein Hinweis, wenn seine erste Veröffentlichung weniger als 14 Tage zurückliegt, er weniger als 50 Bewertungen hat oder lokal keine Community-Daten vorliegen. Der Hinweis blockiert das Aktivieren nicht. Lokale Mods und NuGet-Mods werden standardmäßig nicht geprüft.
+
+### Vorgänge, die Mod-Ordner löschen oder ersetzen
+
+Die folgenden Vorgänge löschen oder ersetzen Mod-Ordner. Prüfen Sie vorher, ob Sie sie wirklich brauchen:
+
+- **Abo beenden**: Löscht den Workshop-Ordner dieses Mods. Ist SuperDucky offline, lässt sich kein Abo beenden. Der Ordner wird erst gelöscht, nachdem Steam das Beenden des Abos bestätigt hat. Schlägt das Löschen fehl, bleibt der Ordner erhalten.
+- **Bereinigung beim Prüfen**: Ist SuperDucky mit Steam verbunden, prüft es bei jeder Prüfung der Mods, auch beim Klick auf **Aktualisieren**, die Workshop-Ordner. Workshop-Mods, deren Abo beendet wurde, deren Ordner aber noch existiert, werden gelöscht. Im Offlinebetrieb, bei fehlgeschlagener Abfrage der Abo-Liste oder bei leerer Abo-Liste findet keine Bereinigung statt. Die Bereinigung betrifft nur Workshop-Mods. Lokale Mods bleiben unberührt.
+- **Ersetzen per lokalem ZIP**: Hat der Mod im ZIP dieselbe ID wie ein installierter lokaler Mod, ersetzt der Inhalt des ZIP den bisherigen Ordner. Der alte Ordner wird nicht als Kopie aufbewahrt. Stammt ein Mod mit derselben ID aus einer anderen Quelle, erscheint „Kollidiert mit xxx“, und es wird nicht ersetzt.
+- **Automatische Markt-Updates**: Ist die Funktion eingeschaltet, beendet SuperDucky für Workshop-Mods mit Update nacheinander das Abo, löscht den Mod-Ordner und abonniert den Mod erneut. Schlägt das erneute Abonnieren fehl, wird der Ordner nicht wiederhergestellt, und der Mod bleibt nicht abonniert. Details stehen unter [Mod-Updates und Versionen](/de-DE/user-guide/updates).
 
 ## Lokaler Ordner
 
-Wenn Mods als ZIP-Archive vorliegen, nutzen Sie diesen Anbieter, um sie gesammelt zu installieren:
+Wenn Sie Mods als ZIP-Archive erhalten haben, installieren Sie sie mit diesem Provider gesammelt:
 
-1. Klicken Sie auf **Ordner wählen** und wählen Sie den Ordner mit den ZIP-Dateien. **Jede ZIP-Datei ist ein Mod**.
-2. Die Liste zeigt die Mod-ID, die Version und den Dateinamen, die aus jedem Archiv gelesen wurden. Ein Archiv ohne gültiges Manifest zeigt „Installation nicht möglich“ mit dem Grund.
-3. Klicken Sie neben einem Archiv auf **Installieren** oder auf **Alle installieren**.
-4. Jedes Ergebnis lautet „Installiert“, „Ersetzt“, „Übersprungen“ oder „Fehlgeschlagen“, mit einer Zusammenfassung unten. Ein Konflikt mit einem vorhandenen Mod zeigt „Konflikt mit …“.
+1. Klicken Sie auf **Ordner auswählen** und wählen Sie den Ordner mit den ZIP-Dateien aus. **Jede ZIP-Datei ist ein Mod**.
+2. Die Liste zeigt für jedes Archiv die gelesene Mod-ID, die Version und den Dateinamen. Archive ohne gültiges Manifest zeigen „Installation nicht möglich“ mit dem Grund.
+3. Klicken Sie neben einem einzelnen Archiv auf **Installieren** oder auf **Alle installieren**.
+4. Die Ergebnisse lauten „Installiert“, „Ersetzt“, „Übersprungen“ oder „Fehlgeschlagen“. Unten auf der Seite steht eine Zusammenfassung. Bei einem Konflikt mit vorhandenen Mods erscheint „Kollidiert mit xxx“.
 
-Die Identität des Mods im Archiv wird zuerst gelesen (`info.ini` bei Escape from Duckov, `manifest.xml` bei Probably Stolen, `metadata.xml` bei The Binding of Isaac) und vor dem Ablegen des Mods erneut geprüft. Der Mod landet in einem Ordner, der nach seiner ID benannt ist. Installationen werden verweigert, solange Probably Stolen oder The Binding of Isaac läuft.
+Das Archiv wird zuerst anhand der Mod-Kennung geprüft (Escape from Duckov liest `info.ini`, Probably Stolen liest `manifest.xml`, The Binding of Isaac liest `metadata.xml`) und vor der Installation noch einmal kontrolliert. Der Mod wird schließlich in einen Ordner gelegt, der nach seiner ID benannt ist. Läuft Probably Stolen oder The Binding of Isaac, wird die Installation abgelehnt.
+
+In der App gibt es keine Schaltfläche zum Deinstallieren lokaler Mods. Um einen lokalen Mod zu entfernen, löschen Sie seinen Ordner manuell.
 
 ## Nur Escape from Duckov: NuGet und BML
 
-- **NuGet-Feed**: kann unter „Einstellungen → Mod-Markt“ aktiviert oder deaktiviert werden.
-- **BML-Import**: importieren Sie eine BML-Konfiguration aus der Profilverwaltung; siehe [Ladereihenfolge und Profile](/de-DE/user-guide/load-order-and-profiles).
+- **NuGet-Feed**: Standardmäßig ausgeschaltet. Sie können ihn unter „Einstellungen → Mod-Markt“ ein- oder ausschalten. Beim ersten Einschalten lesen Sie zuerst den Risikohinweis und klicken dann auf „Risiken verstanden, aktivieren“. NuGet-Mods werden bei der Prüfung auf Updates nicht berücksichtigt.
+- **BML-Import**: Klicken Sie in der **Profilverwaltung** auf **BML-Import**, um die BML-Konfiguration als neue Suite zu importieren. Siehe [Ladereihenfolge und Suiten](/de-DE/user-guide/load-order-and-profiles).

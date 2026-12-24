@@ -1,74 +1,77 @@
 ---
 title: Probably Stolen
-description: Mods von Probably Stolen mit SuperDucky verwalten - manifest.xml, Fähigkeitsdeklarationen und deren Bestätigung, Sicherungen von Speicherständen und wie sich das Spiel von Escape from Duckov unterscheidet.
+description: "Mods von Probably Stolen mit SuperDucky verwalten: manifest.xml, Fähigkeitsdeklarationen und deren Bestätigung, Sicherungen von Speicherständen und die Unterschiede zu Escape from Duckov."
 sidebar:
-  order: 6
+  order: 8
 ---
 
-SuperDucky unterstützt auch Probably Stolen (深空当铺). Gruppieren, Aktivieren, Vorschau und Profile funktionieren genau wie bei Escape from Duckov. Die Unterschiede liegen im Mod-Format und in der **Bestätigung von Fähigkeiten** beim Start.
+SuperDucky unterstützt auch Probably Stolen. Gruppen und Aktivieren funktionieren wie bei Escape from Duckov, und Vorschau und Suiten werden auf die gleiche Weise verwendet. Die Unterschiede liegen vor allem im Modformat und in der **Bestätigung von Fähigkeiten** beim Start. Dazu kommen einige Funktionen, die unter „Unterschiede zu Escape from Duckov“ aufgeführt sind.
 
-Wechseln Sie zuerst über „Aktuelles Spiel“ oben in der Navigationsleiste zu „Probably Stolen“. Der erste Wechsel richtet das Spiel ein; siehe [Erster Start](/de-DE/quick-start/first-launch).
+Wechseln Sie oben in der Navigationsleiste unter „Aktuelles Spiel“ zu „Probably Stolen“. Beim ersten Wechsel müssen Sie die Einrichtung dieses Spiels abschließen, siehe [Erster Start](/de-DE/quick-start/first-launch).
 
-![Seite Mod-Verwaltung für Probably Stolen mit der Gruppe Shop-Helfer, die drei Mods zeigt, zwei davon mit einem Kennzeichen Fähigkeiten](../../img/screenshots/user-guide/probably-stolen-mods-en-us/original.avif)
+![Mod-Verwaltung von Probably Stolen mit der Gruppe Shop helpers, die drei Mods zeigt; zwei davon tragen eine Fähigkeiten-Markierung](../../img/screenshots/user-guide/probably-stolen-mods-en-us/original.avif)
 
-## Mod-Format
+## Modformat
 
-Ein Mod für Probably Stolen ist ein Ordner mit einer `manifest.xml`, die `<ID>`, `<Name>`, `<ModVersion>`, `<Assemblies>` und `<Capabilities>` enthält. Lokale Mods liegen im Ordner `Mods` des Spiels, und Workshop-Mods liegen im Workshop-Ordner von Steam.
+Ein Mod von Probably Stolen ist ein Ordner mit einer Datei `manifest.xml`. Sie enthält `<ID>`, `<Name>`, `<ModVersion>`, `<Assemblies>` und `<Capabilities>`. Lokale Mods liegen im Ordner `Mods` im Spielverzeichnis, Workshop-Mods im Steam-Workshop-Ordner.
 
-SuperDucky liest Manifeste streng:
+SuperDucky prüft das Manifest streng:
 
-- Ein Mod **ohne `<Capabilities>`** kann nicht aktiviert werden, weil das Spiel ihn ablehnt;
-- erscheint dieselbe **`<ID>`** an zwei Stellen, werden beide Mods als in Konflikt markiert, und keiner kann aktiviert werden, bis Sie einen entfernen.
+- Ein Mod **ohne `<Capabilities>`** im Manifest lässt sich nicht aktivieren, weil das Spiel ihn ablehnt.
+- Steht dieselbe **`<ID>`** an **zwei Stellen**, werden beide Mods als Konflikt markiert, und keiner von beiden lässt sich aktivieren. Entfernen Sie zuerst einen davon.
 
 ## Fähigkeiten
 
-Eine Fähigkeit ist eine Berechtigung, die ein Mod in seinem Manifest deklariert und die das Spiel gewähren muss. Ein Mod mit Fähigkeiten zeigt auf seiner Karte ein Kennzeichen „Fähigkeiten: N“; fahren Sie mit der Maus darüber, um die Liste zu sehen.
+„Fähigkeiten“ sind Berechtigungen, die ein Mod im Manifest deklariert und die das Spiel freigeben muss. Mods mit Fähigkeiten zeigen auf der Karte die Markierung „Fähigkeiten: N“. Wenn Sie mit der Maus darüberfahren, sehen Sie die genaue Liste.
 
-![Vorschau aller fünf Mods von Probably Stolen, nach Gruppe eingefärbt, jede Karte mit der Anzahl ihrer Fähigkeiten](../../img/screenshots/user-guide/probably-stolen-all-groups-en-us/original.avif)
+![Vorschau aller Probably-Stolen-Mods: fünf Mods, nach Gruppe eingefärbt, jede Karte zeigt ihre Anzahl an Fähigkeiten](../../img/screenshots/user-guide/probably-stolen-all-groups-en-us/original.avif)
 
 | Fähigkeit | Bedeutung |
-|-----------|-----------|
-| Dateizugriff | Kann Dateien auf diesem Computer lesen und schreiben |
+|------|------|
+| Dateizugriff | Kann lokale Dateien lesen und schreiben |
 | Netzwerk | Kann auf das Netzwerk zugreifen |
 | Prozesse starten | Kann andere Programme starten |
-| Dynamischen Code ausführen | Kann Code erzeugen und ausführen, während das Spiel läuft |
+| Dynamischen Code ausführen | Kann zur Laufzeit Code erzeugen und ausführen |
 | Nativer Code | Kann native (nicht verwaltete) Bibliotheken laden |
-| Andere Assemblys | Kann über Reflexion die inneren Teile anderer Assemblys lesen |
-| Steam | Kann die Schnittstelle des Steam-Clients aufrufen |
-| Unbekannte Fähigkeit | Nicht erkannt; erlauben Sie sie nur, wenn Sie dem Mod vertrauen |
+| Andere Assemblies | Kann über Reflexion interne Member anderer Assemblies lesen |
+| Steam | Kann Schnittstellen des Steam-Clients aufrufen |
+| Unbekannte Fähigkeit | Nicht erkennbare Fähigkeit; sie ist nur erlaubt, wenn Sie dem Mod vertrauen |
 
 ## Bestätigung beim Start
 
-Das Umschalten eines Schalters in der Mod-Verwaltung ändert nur das aktuelle Profil. Wenn Sie auf **Spiel starten** klicken, plant SuperDucky zuerst den Abgleich und entscheidet dann, ob es Sie fragt:
+Ein Umschalten in der Mod-Verwaltung ändert nur die aktuelle Suite. Beim Speichern der Gruppen und beim Wechseln der Suite wird nichts in den Speicherstand geschrieben. Geschrieben wird erst beim Klick auf **Spiel starten**. Danach plant SuperDucky zuerst die Synchronisierung und entscheidet dann, ob Sie gefragt werden:
 
-1. Ist ein Mod **neu aktiviert** und deklariert Fähigkeiten, listet ein Dialog „Fähigkeiten des Mods bestätigen“ jeden solchen Mod und seine Fähigkeiten auf;
-2. Bei einem Mod, der bereits aktiviert ist, werden Sie nur erneut gefragt, wenn sein Manifest eine **neue Fähigkeit** deklariert, die Sie noch nicht bestätigt haben; eine reduzierte oder unveränderte Liste fragt nicht nach;
-3. Jeder Mod braucht ein **eigenes Kontrollkästchen** („Ich habe diese Fähigkeiten gelesen und erlaube diesem Mod, sie zu nutzen“). Es gibt kein „Alle genehmigen“ und keine gespeicherte Genehmigung;
-4. Klicken Sie auf **Bestätigen und starten**, sobald jeder Mod angehakt ist. **Abbrechen** schreibt nichts und startet das Spiel nicht.
+1. Wird ein Mod **neu aktiviert** und deklariert er Fähigkeiten, öffnet sich der Dialog „Mod-Fähigkeiten bestätigen“. Er listet diese Mods und ihre Fähigkeiten einzeln auf.
+2. Bei bereits aktivierten Mods wird nur dann erneut gefragt, wenn das Manifest **neue Fähigkeiten** enthält, die Sie noch nicht bestätigt haben. Weniger Fähigkeiten oder keine Änderung führen zu keiner Abfrage.
+3. Jeder Mod muss **einzeln** angehakt werden: „Ich habe diese Fähigkeiten gelesen und erlaube diesem Mod, sie zu nutzen“. Eine Option „Alle genehmigen“ gibt es nicht.
+4. Nachdem alle Mods angehakt sind, klicken Sie auf **Bestätigen und starten**. Mit **Abbrechen** wird nichts geschrieben, und das Spiel startet nicht.
 
-## Speicherdatei und Sicherungen
+Die Bestätigung wird im Vertrauenseintrag des Speicherstands (`modTrust`) gespeichert. Bleibt ein Mod aktiviert, fragt SuperDucky bei den folgenden Starts nicht mehr nach. Nur wenn sein Manifest neue Fähigkeiten hinzufügt, wird erneut gefragt. Deaktivieren Sie einen Mod, wird sein Vertrauenseintrag gelöscht. Beim nächsten Aktivieren muss er erneut bestätigt werden.
 
-SuperDucky aktiviert, deaktiviert und ordnet Mods, indem es den Speicherstand des Spiels `SaveFile.es3` bearbeitet. Es ändert nur drei Elemente auf oberster Ebene: die Ladereihenfolge (`modOrder`), die Vertrauenseinträge (`modTrust`) und es löscht die Signatur (`modTrustMac`), damit das Spiel die Datei neu signiert. Jedes andere Byte bleibt erhalten.
+## Speicherstand und Sicherungen
 
-- Vor jedem Schreiben wird der Speicherstand nach `SaveFile.es3.superducky-bak-<timestamp>` kopiert, und die letzten 10 Kopien bleiben erhalten.
-- Der neue Inhalt geht in eine temporäre Datei, wird zurückgelesen und geprüft und ersetzt dann das Original.
-- Hat der Speicherstand nicht die erwartete Form (zum Beispiel ein BOM, ist nicht UTF-8 oder hat doppelte Schlüssel auf oberster Ebene), **verweigert SuperDucky das Schreiben** und versucht nicht, ihn zu reparieren.
-- Schreibvorgänge werden verweigert, solange das Spiel läuft. Sehen Sie „Probably Stolen läuft; schließen Sie zuerst das Spiel“, beenden Sie das Spiel. Schlägt die Prozessprüfung selbst fehl, behandelt SuperDucky das Spiel als laufend.
+SuperDucky aktiviert, deaktiviert und ordnet Mods, indem es den Speicherstand des Spiels `SaveFile.es3` ändert. Dabei werden nur drei Einträge auf oberster Ebene verändert: die Ladereihenfolge `modOrder`, der Vertrauenseintrag `modTrust` und die Signatur `modTrustMac`, die gelöscht wird, damit das Spiel neu signiert. Alles andere bleibt unverändert.
+
+- Vor jedem Schreiben wird der Speicherstand als `SaveFile.es3.superducky-bak-<Zeitstempel>` kopiert. Es bleiben nur die letzten 10 Sicherungen erhalten.
+- Neuer Inhalt wird zuerst in eine temporäre Datei geschrieben, dann zurückgelesen und geprüft. Erst danach wird die Originaldatei ersetzt.
+- Hat der Speicherstand nicht das erwartete Format (zum Beispiel BOM, kein UTF-8 oder doppelte Felder auf oberster Ebene), **lehnt SuperDucky das Schreiben ab** und versucht keine Reparatur.
+- Läuft das Spiel, wird das Schreiben abgelehnt. Erscheint „Probably Stolen läuft. Schließen Sie das Spiel und starten Sie dann erneut.“, beenden Sie zuerst das Spiel. Lässt sich nicht feststellen, ob das Spiel läuft, gilt es ebenfalls als laufend.
 
 ## Workshop-Mods
 
-Workshop-Mods für Probably Stolen lassen sich aktivieren. Der Eintrag im Speicherstand kennzeichnet sie als aus dem Workshop stammend. Sie wurden auf einem echten Rechner noch nicht vollständig geprüft, daher kennzeichnet die Oberfläche sie mit „Nicht auf einem echten Rechner geprüft“ und sagt dies nach dem Start erneut.
+Workshop-Mods von Probably Stolen lassen sich aktivieren. Der Eintrag im Speicherstand kennzeichnet, dass sie aus dem Workshop stammen. Diese Mods wurden noch nicht vollständig auf einem echten Rechner getestet. Die Oberfläche kennzeichnet sie deshalb mit „Nicht auf einem echten Rechner geprüft“, und beim Start des Spiels erscheint der Hinweis erneut.
 
-## Wie es sich von Escape from Duckov unterscheidet
+## Unterschiede zu Escape from Duckov
 
 | Funktion | Escape from Duckov | Probably Stolen |
-|----------|--------------------|-----------------|
+|------|-----------|----------|
 | Mod-Manifest | `info.ini` | `manifest.xml` |
 | Workshop-Markt | Ja | Ja |
 | Spielprotokoll | Ja | Ja |
+| Lokales Mod-Repository | Ja | Ja |
 | Bestätigung von Fähigkeiten | Nein | Ja |
 | Speicherstand-Galerie | Ja | Nein |
 | NuGet-Markt | Ja | Nein |
 | BML-Import | Ja | Nein |
-| Abhängigkeitsprüfung des Starters | Ja | Nein |
-| Wenn der Abgleich fehlschlägt | Das Spiel startet trotzdem | Der Start wird blockiert |
+| Prüfung der Launcher-Abhängigkeiten | Ja | Nein |
+| Bei fehlgeschlagener Synchronisierung | Spiel trotzdem starten | Start blockieren |

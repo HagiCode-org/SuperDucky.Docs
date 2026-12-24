@@ -1,49 +1,53 @@
 ---
-title: Mod wird nicht geladen
-description: Schritte, wenn ein Mod in SuperDucky aktiviert ist, im Spiel aber nichts bewirkt - Speichern, Startweg, Pfade, Abhängigkeiten, Konflikte und Protokolle.
+title: Was tun, wenn ein Mod nicht geladen wird
+description: "Schritte, wenn ein Mod in SuperDucky aktiviert ist, im Spiel aber nichts bewirkt: Speichern, Startweg, Pfade, Abhängigkeiten, Konflikte und Protokolle."
 sidebar:
   order: 10
 ---
 
-Ermitteln Sie zuerst, welche Ebene versagt: SuperDucky sieht den Mod nicht, es sieht ihn, aber er ist nicht aktiviert, oder er wurde an das Spiel übergeben, und das Spiel hat ihn nicht geladen.
+Klären Sie zuerst, auf welcher Ebene das Problem liegt: SuperDucky sieht den Mod nicht, sieht ihn, hat ihn aber nicht aktiviert, oder der Mod wurde an das Spiel übergeben, das ihn dann nicht geladen hat.
 
 ## Schritt 1: Sieht SuperDucky den Mod?
 
 - Klicken Sie in der Mod-Verwaltung auf **Aktualisieren**.
-- Die Liste ist leer: Prüfen Sie den **Lokaler Mod-Ordner** und den **Steam-Workshop-Ordner** unter „Einstellungen → Spieloptionen“ oder verwenden Sie **Pfade automatisch erkennen**.
-- Nur ein Mod fehlt:
-  - Escape from Duckov: Der Ordner braucht eine `info.ini`.
-  - Probably Stolen: Der Ordner braucht eine `manifest.xml`, die `<Capabilities>` enthält. Ein Mod ohne `<Capabilities>` kann nicht aktiviert werden.
-  - The Binding of Isaac: Der Ordner braucht eine `metadata.xml`.
-- Zwei Mods von Probably Stolen zeigen beide einen Konflikt: Sie haben dieselbe `<ID>`. Entfernen Sie einen, dann kann der andere aktiviert werden.
-- Derselbe Mod von The Binding of Isaac im lokalen Ordner `mods` und im Workshop-Ordner zeigt einen Konflikt. Entfernen Sie eine der beiden Kopien.
+- Ist die Mod-Liste leer, prüfen Sie unter „Einstellungen → Spieloptionen“ den **Lokalen Mod-Ordner** und den **Steam-Workshop-Ordner**. Dort können Sie auf **Pfade automatisch erkennen** klicken.
+- Nur ein bestimmter Mod fehlt:
+  - Escape from Duckov: Der Ordner muss `info.ini` enthalten.
+  - Probably Stolen: Der Ordner muss `manifest.xml` enthalten und `<Capabilities>` aufweisen. Ein Mod ohne `<Capabilities>` kann nicht aktiviert werden.
+  - The Binding of Isaac: Der Ordner muss `metadata.xml` enthalten.
+- Bei Probably Stolen zeigen zwei Mods einen Konflikt: Ihre `<ID>` ist gleich. Entfernen Sie einen davon, dann lässt sich der andere aktivieren.
+- Ist derselbe Mod für The Binding of Isaac gleichzeitig im lokalen Ordner `mods` und im Steam Workshop vorhanden, zeigen beide Kopien einen Konflikt. Entfernen Sie eine der beiden Kopien.
 
-## Schritt 2: Haben Sie aktiviert und gespeichert?
+## Schritt 2: Aktiviert und gespeichert?
 
-- Nach dem Aktivieren zeigt die Seite „Sie haben ungespeicherte Änderungen“. Klicken Sie auf **Änderungen speichern**.
-- Nutzen Sie „Ergebnisse vorab ansehen“, um zu bestätigen, dass der Mod in der endgültigen Ladeliste erscheint.
+- Nach dem Aktivieren zeigt die Seite „Sie haben nicht gespeicherte Änderungen“. Klicken Sie auf **Änderungen speichern**.
+- Prüfen Sie mit **Ergebnisse vorab ansehen**, dass der Mod in der endgültigen Ladeliste erscheint.
 
-## Schritt 3: Haben Sie auf die richtige Weise gestartet?
+## Schritt 3: Richtige Startart gewählt?
 
-- **Probably Stolen** schreibt seinen Speicherstand nur, wenn Sie auf **Spiel starten** von SuperDucky klicken. Ein Start aus Steam verwendet, was zuletzt geschrieben wurde.
-- **The Binding of Isaac** schreibt den Aktivierungszustand des Mods, wenn Sie Gruppen speichern, Konfigurationen wechseln oder das Spiel starten. Ein Start aus Steam verwendet den zuletzt geschriebenen Zustand.
-- Ein neu aktivierter Mod mit Fähigkeiten muss im Dialog angehakt und bestätigt werden. Brechen Sie den Dialog ab, wird nichts geschrieben.
-- Sehen Sie „läuft, schließen Sie zuerst das Spiel“, beenden Sie das Spiel und starten Sie erneut.
+- Probably Stolen schreibt den Spielstand nur, wenn Sie in SuperDucky auf **Spiel starten** klicken. Beim Speichern von Gruppen und beim Wechseln der Suite wird nichts geschrieben. Starten Sie das Spiel direkt über Steam, wird die zuletzt geschriebene Konfiguration verwendet.
+- The Binding of Isaac schreibt den Aktivierungszustand der Mods beim Speichern von Gruppen, beim Wechseln der Suite und beim Spielstart. Starten Sie das Spiel direkt über Steam, wird der zuletzt geschriebene Zustand verwendet.
+- Neu aktivierte Mods mit deklarierten Fähigkeiten müssen im Bestätigungsdialog angekreuzt und bestätigt werden. Brechen Sie den Dialog ab, wird nichts geschrieben.
+- Erscheint beim Start „Reparieren und starten“, „Trotzdem starten“ oder „Abbrechen“, bedeutet das, dass in der persistenten Suite ein Mod nicht wiederhergestellt werden kann. Die genauen Regeln stehen unter [Lokales Mod-Repository](/de-DE/user-guide/mod-local-repository).
+- Erscheint die Meldung „Probably Stolen läuft. Schließen Sie das Spiel und starten Sie dann erneut.“ oder „The Binding of Isaac läuft. Schließen Sie das Spiel, bevor Sie synchronisieren.“, beenden Sie zuerst das Spiel und wiederholen Sie dann die Aktion.
 
 ## Schritt 4: Sind die Abhängigkeiten in Ordnung?
 
-Ist das Banner oben nicht „Mod-Konfiguration ist in Ordnung“, klicken Sie auf **Bericht anzeigen**:
+Zeigt das Banner oben auf der Seite nicht „Mod-Konfiguration ist in Ordnung“ an, klicken Sie auf **Bericht ansehen**:
 
-- fehlende Abhängigkeit: abonnieren oder installieren Sie sie;
+- Abhängigkeit fehlt: abonnieren oder installieren Sie sie;
 - Abhängigkeit nicht aktiviert: aktivieren Sie sie;
-- falsche Reihenfolge: verschieben Sie die Abhängigkeit vor den Mod, der sie benötigt;
-- zwei Mods mit demselben Namen aktiviert: behalten Sie nur einen.
+- Falsche Reihenfolge: verschieben Sie die Abhängigkeit vor den Mod, der sie braucht;
+- Mods mit gleichem Namen sind gleichzeitig aktiviert: behalten Sie nur einen.
 
-## Schritt 5: Das Spielprotokoll lesen
+## Schritt 5: Im Spielprotokoll nachsehen
 
-Öffnen Sie das [Spielprotokoll](/de-DE/user-guide/logs), klicken Sie auf **Überwachung starten**, starten Sie das Spiel und suchen Sie nach dem Namen des Mods. Gar keine Zeilen bedeuten, dass das Spiel den Mod nicht gefunden hat (zurück zu Schritt 1). Zeilen mit Fehlern bedeuten, dass Sie sie zusammen mit dem exportierten Protokoll melden sollten.
+Öffnen Sie das [Spielprotokoll](/de-DE/user-guide/logs), klicken Sie auf **Überwachung starten**, starten Sie das Spiel und suchen Sie dann im Suchfeld nach dem Namen des Mods.
 
-## Immer noch festgefahren
+- Findet sich kein Eintrag, beweist das nicht, dass das Spiel den Mod nicht geladen hat. Gehen Sie in diesem Fall zurück zu Schritt 1 und prüfen Sie alles der Reihe nach.
+- Erst wenn im Spielprotokoll Fehler zu diesem Mod stehen, geben Sie diese Zeilen zusammen mit dem exportierten Protokoll weiter.
 
-- Stellen Sie unter „Einstellungen → Fehlersuchwerkzeuge“ die Protokollstufe auf DEBUG, reproduzieren Sie das Problem einmal und **exportieren Sie aktuelle Protokolle**.
-- Eröffnen Sie ein Issue auf [GitHub Issues](https://github.com/ducky7go/SuperDucky/issues) mit Angabe des Spiels, der Version von SuperDucky (unten in der Navigationsleiste), des Namens des Mods und dessen, was Sie getan haben.
+## Noch nicht gelöst
+
+- Stellen Sie unter „Einstellungen → Debug-Werkzeuge“ die Protokollstufe auf DEBUG, reproduzieren Sie das Problem einmal und exportieren Sie dann **Aktuelle Protokolle exportieren**.
+- Melden Sie das Problem auf [GitHub Issues](https://github.com/HagiCode-org/SuperDucky.Release/issues) und nennen Sie das Spiel, die Version von SuperDucky (unten in der Navigationsleiste), den Namen des betroffenen Mods und was Sie getan haben.

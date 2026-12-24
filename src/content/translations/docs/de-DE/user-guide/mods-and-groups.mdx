@@ -1,79 +1,94 @@
 ---
 title: Mods und Gruppen
-description: Mods in SuperDucky suchen, filtern und aktivieren, sie in Gruppen ordnen, Stapelaktionen verwenden und den Abhängigkeits-Gesundheitscheck lesen.
+description: "In SuperDucky Mods prüfen, filtern und aktivieren, mit Gruppen ordnen, Massenaktionen ausführen und die Abhängigkeitsprüfung verstehen."
 sidebar:
   order: 2
 ---
 
-Die Mod-Verwaltung ist die Hauptseite von SuperDucky. Diese Seite erklärt, wie Sie Mods finden und aktivieren, sie in Gruppen ordnen und was der Abhängigkeits-Gesundheitscheck leistet.
+„Mod-Verwaltung“ ist die Hauptseite von SuperDucky. Dieser Abschnitt erklärt, wie Sie Mods finden und aktivieren, wie Sie sie mit Gruppen ordnen und was die Abhängigkeitsprüfung leistet.
 
-![Mod-Verwaltung für Escape from Duckov mit ausgewählter Gruppe „Kampf“ und drei aktivierten Mods](../../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
+![Mod-Verwaltung von Escape from Duckov mit ausgewählter Gruppe Combat und drei aktivierten Mods](../../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
 
-## Woher die Mods stammen
+## Woher die Mods kommen
 
-SuperDucky durchsucht zwei Orte:
+SuperDucky prüft zwei Orte:
 
-- **Lokal**: Mods, die Sie von Hand in den lokalen Mod-Ordner gelegt oder über den Mod-Markt aus einer ZIP-Datei installiert haben.
-- **Steam Workshop**: Mods, die Sie abonniert haben und die Steam in den Workshop-Ordner herunterlädt.
+- **Lokal**: Mods, die Sie selbst im „Lokaler Mod-Ordner“ abgelegt haben, oder Mods, die über eine ZIP-Datei im Mod-Markt installiert wurden.
+- **Steam Workshop**: Mods, die nach dem Abonnieren von Steam in den Workshop-Ordner heruntergeladen wurden.
 
-Ein Kennzeichen auf jeder Karte zeigt die Quelle. Neu gefundene Mods landen in der Standardgruppe „Ohne Gruppe“. Klicken Sie oben rechts auf **Aktualisieren**, um erneut zu suchen.
+Die Herkunft zeigt das Etikett auf der Karte. Neu gefundene Mods landen in der Standardgruppe „Ohne Gruppe“. Zum erneuten Prüfen klicken Sie oben rechts auf **Aktualisieren**. Die Schaltfläche **Alle Mods prüfen** im Seitenkopf öffnet die Seite [Sicherheitsprüfung für Mods](/de-DE/user-guide/security-scan) und startet die Prüfung aller prüfbaren Mods.
 
-Ist die Liste leer, sind die Pfade meist noch nicht festgelegt. Klicken Sie auf der Seite auf „Einstellungen öffnen“ und prüfen Sie die Mod-Ordner in den [Einstellungen](/de-DE/user-guide/settings).
+Ist die Liste leer, ist meist noch kein Pfad konfiguriert. Klicken Sie auf der Seite auf „Einstellungen öffnen“ und prüfen Sie die Mod-Ordner in den [Einstellungen](/de-DE/user-guide/settings).
 
-## Fortschritt der Suche
+## Bereinigung beim Scannen
 
-Während SuperDucky sucht, zeigt die Seite „Mods werden gesucht ...“ und vier Schritte: Einstellungen lesen, Installierte Mods suchen, Mods Gruppen zuordnen und Liste vorbereiten. Der aktuelle Schritt ist hervorgehoben, und die Seite zeigt „Schritt N von 4“.
+Ist ein Workshop-Mod abonniert beendet, liegt sein Ordner aber noch lokal, bereinigt SuperDucky ihn beim Prüfen:
 
-Die Suche meldet keinen Prozentwert, daher folgt der Fortschritt den echten Schritten und nicht einem Prozentwert. Nach 3 Sekunden zeigt die Seite die verstrichene Zeit. Läuft die Suche nach 10 Sekunden noch, heißt es: „Große Mod-Bibliotheken brauchen länger. Es ist nichts falsch; die Liste erscheint, wenn die Suche abgeschlossen ist.“
+- Die Bereinigung findet nur statt, wenn SuperDucky mit Steam verbunden ist und die Abo-Liste nicht leer ist. Bei Offline-Betrieb, wenn das Lesen der Abo-Liste fehlschlägt oder die Abo-Liste leer ist, wird keine Datei gelöscht.
+- Die Bereinigung betrifft nur Workshop-Mods. Der Ordner eines Mods, dessen Abo beendet wurde, wird gelöscht und der Mod aus der Liste ausgeblendet. Lokale Mods bleiben unberührt.
+- Schlägt das Löschen fehl, bleibt der Ordner an seinem Platz, und der Mod wird trotzdem ausgeblendet.
+
+Haben Sie alle Workshop-Mods abonniert beendet, ist die Abo-Liste leer. Dann findet diese Bereinigung nicht statt, und die verbliebenen Ordner werden weiterhin in der Liste angezeigt. Weitere Regeln zum Beenden von Abos und zum Ersetzen von Dateien finden Sie unter [Mod-Markt](/de-DE/user-guide/marketplace).
+
+## Scan-Fortschritt
+
+Während die Mods geprüft werden, zeigt die Seite „Mods werden gesucht...“ und die folgenden vier Schritte. Der aktuelle Schritt ist hervorgehoben und wird mit „Schritt N von 4“ angezeigt:
+
+1. Einstellungen lesen
+2. Installierte Mods scannen
+3. Mods mit Gruppen abgleichen
+4. Liste vorbereiten
+
+Der Scan meldet keinen Prozentwert. Der Fortschritt wird deshalb anhand der tatsächlichen Schritte angezeigt und nicht als Prozent. Nach mehr als 3 Sekunden zeigt die Seite die verstrichene Zeit an. Dauert der Scan länger als 10 Sekunden, erscheint der Hinweis „Bei vielen Mods dauert es länger. Alles in Ordnung; die Liste erscheint nach dem Scan.“
 
 ## Mods finden
 
-Die Werkzeugleiste bietet vier Wege, die Liste einzugrenzen:
+Die Werkzeugleiste bietet vier Möglichkeiten, die Auswahl einzugrenzen:
 
-- **Quelle**: nur lokale oder nur Workshop-Mods.
-- **Status**: nur aktivierte oder nur deaktivierte Mods.
-- **Suchfeld**: Suche nach Name, Autor oder Beschreibung; mit `/` fokussieren Sie es.
-- **Ansicht**: Standard-, Kompakt- und Einzeilenansicht. Bei vielen Mods lässt sich die Kompakt- oder Einzeilenansicht leichter durchblättern.
+- **Quelle**: nur lokale oder nur Workshop-Mods anzeigen.
+- **Status**: nur aktivierte oder nur deaktivierte Mods anzeigen.
+- **Suchfeld**: nach Name, Autor oder Beschreibung suchen. Mit `/` springen Sie schnell ins Suchfeld.
+- **Ansicht**: Standardansicht, Kompaktansicht und einzeilige Ansicht. Bei vielen Mods lassen sich Kompakt- oder einzeilige Ansicht besser durchsehen.
 
-Nach dem Filtern wirken **Gefilterte aktivieren** und **Gefilterte deaktivieren** nur auf die Mods, die Sie sehen. Ohne Filter heißen dieselben Schaltflächen **Alle aktivieren** und **Alle deaktivieren**. Blenden die Filter alle Mods aus, sagt die Seite das und bietet „Suche und Filter zurücksetzen“ an.
+Nach dem Filtern wirkt **Gefilterte aktivieren** oder **Gefilterte deaktivieren** nur auf die gerade sichtbaren Mods. Ohne Filter lauten die Schaltflächen **Alle aktivieren** und **Alle deaktivieren**. Führt eine Filterkombination dazu, dass alle Mods ausgeblendet sind, zeigt die Seite einen Hinweis und bietet **Suche und Filter zurücksetzen** an.
 
 ## Gruppen
 
-Gruppen halten zusammengehörige Mods beisammen, zum Beispiel „Kampf“, „Oberfläche“ oder „Shop-Helfer“. Jede Gruppe hat eine Farbe und einen Namen. Die Reihenfolge der Gruppen bestimmt außerdem die Ladereihenfolge (siehe [Ladereihenfolge und Profile](/de-DE/user-guide/load-order-and-profiles)).
+Gruppen fassen zusammengehörige Mods zusammen, etwa „Kampf“, „Oberfläche“ oder „Shop-Helfer“. Jede Gruppe hat eigene Farbe und eigenen Namen. Die Reihenfolge der Gruppen bestimmt zugleich die Ladereihenfolge der Mods (siehe [Ladereihenfolge und Suiten](/de-DE/user-guide/load-order-and-profiles)).
 
-- **Neu**: Klicken Sie oberhalb der Gruppenliste auf „Neu“ und geben Sie einen Namen ein.
-- **Bearbeiten und löschen**: Wählen Sie eine Gruppe aus und öffnen Sie das Menü „…“ über der Liste für „Bearbeiten“ und „Löschen“. Beim Löschen einer Gruppe mit Mods werden Sie gefragt, in welche Gruppe sie verschoben werden sollen.
-- **Gruppen umordnen**: Ziehen Sie den Griff links neben einer Gruppe oder wählen Sie „Nach oben“ oder „Nach unten“ im selben Menü „…“.
+- **Neu**: Klicken Sie über der Gruppenliste auf „Neu“ und geben Sie einen Namen ein.
+- **Bearbeiten und Löschen**: Wählen Sie zuerst eine Gruppe aus und öffnen Sie dann das Menü „…“ über der Gruppenliste. Dort stehen „Bearbeiten“ und „Löschen“. Beim Löschen einer Gruppe mit Mods wählen Sie, in welche Gruppe diese Mods verschoben werden.
+- **Reihenfolge der Gruppen ändern**: Ziehen Sie den Griff links neben einer Gruppe, oder wählen Sie im selben Menü „Nach oben“ oder „Nach unten“.
 - **Standardgruppe**: „Ohne Gruppe“ nimmt neu gefundene Mods auf und kann nicht gelöscht werden.
 
-Um die Mods aller Gruppen auf einmal zu sehen, nutzen Sie [Ergebnisse vorab ansehen](/de-DE/user-guide/load-order-and-profiles).
+Wollen Sie die Mods aller Gruppen gleichzeitig sehen, verwenden Sie [Ergebnisse vorab ansehen](/de-DE/user-guide/load-order-and-profiles).
 
 ## Mods verschieben und sortieren
 
-- **Ziehen** Sie den Griff auf einer Karte, um sie innerhalb ihrer Gruppe umzuordnen oder in eine andere Gruppe abzulegen.
-- Das Menü einer Karte bietet: aktivieren/deaktivieren, nach oben, nach unten, an den Anfang der Gruppe, ans Ende der Gruppe, in eine Gruppe senden, Ordner öffnen und auf Steam anzeigen.
-- **Stapelaktionen**: Wählen Sie mehrere Karten aus, dann erscheint eine Stapelleiste, um sie zu aktivieren, zu deaktivieren, in eine Gruppe zu verschieben oder an den Anfang oder das Ende einer Gruppe zu setzen. Mit `Esc` heben Sie die Auswahl auf.
+- **Ziehen** Sie den Griff links auf einer Karte, um die Reihenfolge innerhalb der Gruppe zu ändern oder die Karte in eine andere Gruppe zu ziehen.
+- Das Menü der Karte bietet: Aktivieren/Deaktivieren, Nach oben, Nach unten, An den Anfang der Gruppe verschieben, An das Ende der Gruppe verschieben, In Gruppe senden, Ordner öffnen und Im Steam Workshop ansehen.
+- **Massenaktionen**: Wählen Sie mehrere Karten aus. Dann erscheint die Leiste für Massenaktionen, mit der Sie gemeinsam aktivieren, deaktivieren, In Gruppe verschieben oder an den Anfang bzw. an das Ende der Gruppe verschieben können. Mit `Esc` heben Sie die Auswahl auf.
 
-Nach dem Verschieben von Mods zeigt die Seite „Sie haben ungespeicherte Änderungen“. Klicken Sie auf **Änderungen speichern**, um sie zu übernehmen.
+Nach dem Verschieben eines Mods zeigt die Seite „Sie haben nicht gespeicherte Änderungen“. Erst wenn Sie auf **Änderungen speichern** klicken, werden sie wirksam.
 
-## Abhängigkeits-Gesundheitscheck
+## Abhängigkeitsprüfung
 
-Das Banner oben zeigt, ob die aktuelle Konfiguration in Ordnung ist. SuperDucky prüft:
+Das Banner oben auf der Seite zeigt, ob die aktuelle Konfiguration in Ordnung ist. SuperDucky prüft:
 
 | Prüfung | Bedeutung |
 |---------|-----------|
-| Vorhandensein der Abhängigkeit | Jede deklarierte Abhängigkeit ist installiert |
-| Aktivierung der Abhängigkeit | Jede Abhängigkeit ist aktiviert |
-| Reihenfolge | Eine Abhängigkeit lädt vor dem Mod, der sie benötigt |
-| Zykluserkennung | Mods hängen nicht in einer Schleife voneinander ab |
-| Doppelte Namen | Keine zwei aktivierten Mods haben denselben Namen |
+| Vorhandensein der Abhängigkeiten | Ob die Abhängigkeiten, die ein Mod deklariert, installiert sind |
+| Aktivierung der Abhängigkeiten | Ob die Abhängigkeiten aktiviert sind |
+| Reihenfolge | Ob eine Abhängigkeit vor dem Mod steht, der sie braucht |
+| Zirkuläre Abhängigkeiten | Ob Mods in einem Zyklus voneinander abhängen |
+| Gleicher Name | Ob mehrere Mods mit gleichem Namen gleichzeitig aktiviert sind |
 
-Ist alles in Ordnung, ist das Banner grün und zeigt „Mod-Konfiguration ist in Ordnung“. Andernfalls zeigt es die Zahl der Fehler und Warnungen, und **Bericht anzeigen** erlaubt Ihnen:
+Ist alles in Ordnung, steht im grünen Banner „Mod-Konfiguration ist in Ordnung“. Werden Probleme gefunden, zeigt das Banner die Anzahl der Fehler und Warnungen. Mit **Bericht ansehen** können Sie:
 
-- eine fehlende oder deaktivierte Abhängigkeit direkt zu **aktivieren** oder **Auf Steam abonnieren** zu nutzen;
-- **Abhängigkeit suchen** oder **Mod suchen** zu nutzen, um die Mods in der Liste zu finden;
-- ein Problem, das Sie für harmlos halten, zu **ignorieren** und es später wieder zu **wiederherzustellen**.
+- fehlende oder nicht aktivierte Abhängigkeiten direkt **aktivieren** oder über **Steam abonnieren**;
+- mit **Abhängigkeit suchen** und **Mod suchen** die betreffenden Mods in der Liste finden;
+- Probleme, die Sie für unbedenklich halten, **ignorieren** und später mit **Wiederherstellen** zurückholen.
 
 :::tip
-Fehler lauten „vor dem Speichern beheben“; Warnungen dürfen gespeichert werden. Ein Abhängigkeitsfehler kann dazu führen, dass das Spiel nicht richtig funktioniert, daher sollten Sie diese zuerst beheben.
+Bei Fehlern wird empfohlen, sie vor dem Speichern zu beheben. Warnungen können Sie speichern. Abhängigkeitsfehler können dazu führen, dass das Spiel nicht richtig läuft, deshalb sollten Sie sie möglichst vorher beheben.
 :::

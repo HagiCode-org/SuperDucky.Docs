@@ -125,6 +125,7 @@ const SIDEBAR_SECTION_TRANSLATIONS: Record<Exclude<DocsLocale, "root">, Partial<
     releaseNotes: "Versionshinweise",
     dlc: "DLC",
     bundles: "Pakete",
+    scenarios: "Anwendungsfälle und Einschränkungen",
   },
   "es-ES": {
     productOverview: "Descripción general del producto",

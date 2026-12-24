@@ -1,0 +1,119 @@
+---
+title: Erfolge und Speicherstand-Galerie
+description: "In SuperDucky Steam-Erfolge ansehen und ändern. Freischalten und Sperren schreiben in Ihr echtes Steam-Konto. Erklärt Voraussetzungen, Bestätigungsdialog, Filter und Sortierung, Seltenheit und häufige Fehler sowie Datenquelle, Voraussetzungen und Funktionsschalter der Speicherstand-Galerie, die nur für Escape from Duckov verfügbar ist."
+sidebar:
+  order: 13
+---
+
+Diese Seite umfasst zwei Teile. Die Seite „Erfolge“ gilt für Escape from Duckov, Probably Stolen und The Binding of Isaac. Die „Speicherstand-Galerie“ ist nur für Escape from Duckov verfügbar.
+
+:::caution[Änderungen werden in Ihr echtes Steam-Konto geschrieben]
+Die Schaltflächen **Freischalten** und **Sperren** auf der Erfolgsseite ändern den Status des Erfolgs direkt in Ihrem Steam-Konto und nicht nur die Anzeige in SuperDucky. Nach dem Schreiben ist der Erfolg auf Steam bereits geändert. Um den ursprünglichen Zustand wiederherzustellen, müssen Sie die entsprechende Schaltfläche erneut anklicken; auch dabei wird in Ihr Konto geschrieben.
+
+Vor jeder Änderung erscheint ein Bestätigungsdialog. Überlegen Sie vor dem Bestätigen, ob Sie die Änderung wirklich vornehmen wollen.
+:::
+
+## Erfolgsseite
+
+### Geltungsbereich
+
+Die Erfolgsseite gilt für drei Spiele. Der Eintrag „Erfolge“ in der Navigationsleiste lässt sich erst öffnen, wenn das aktuelle Spiel eingerichtet ist, siehe [Überblick über die Oberfläche](/de-DE/user-guide/).
+
+### Voraussetzungen
+
+- **Der Steam-Client läuft.** Wird Steam nicht erkannt, zeigt die Seite „Der Steam-Client läuft nicht.“ und „Starten Sie den Steam-Client und versuchen Sie es erneut.“. Nachdem Sie Steam gestartet haben, klicken Sie auf **Wiederholen**.
+- **SuperDucky ist nicht im Offlinemodus.** Im Offlinemodus zeigt die Seite „Der Steam-Offlinemodus ist aktiv.“ und „Erfolge können erst nach dem Online-Gehen gelesen und geändert werden.“ und bietet die Schaltfläche **Online gehen** an. Die Beschreibung des Offlinemodus finden Sie unter [Steam-Offlinemodus](/de-DE/user-guide/steam-offline-mode).
+
+### Freischalten und Sperren
+
+1. Suchen Sie in der Erfolgsliste den betreffenden Erfolg und klicken Sie auf **Freischalten** oder **Sperren**.
+2. Prüfen Sie im Bestätigungsdialog den Erfolgsnamen und die Aktion. Der Dialog schreibt „Dies markiert diesen Erfolg auf Ihrem Steam-Konto als freigeschaltet.“ oder „Dies markiert diesen Erfolg auf Ihrem Steam-Konto als nicht freigeschaltet.“.
+3. Erst nach einem Klick auf die Bestätigungsschaltfläche (**Freischalten** oder **Sperren**) schreibt SuperDucky in Steam. Während des Schreibens zeigt die Zeile „Wird gespeichert...“, danach aktualisiert sich der Status.
+
+Beachten Sie:
+
+- Ein Klick auf **Abbrechen**, die Taste Esc oder ein Klick außerhalb des Dialogs schreibt nichts.
+- Es gibt keine Option „Nicht mehr fragen“; jede Änderung muss bestätigt werden.
+- Pro Vorgang wird nur ein Erfolg geändert.
+- Schlägt das Schreiben fehl, zeigt die Seite „„Name“ konnte nicht geändert werden: Grund“.
+
+### Filter, Suche und Sortierung
+
+- **Erfolge anzeigen**: Alle, Freigeschaltet, Gesperrt, jeweils mit der Anzahl hinter dem Eintrag.
+- **Suche**: Name, Beschreibung oder API-Name von Steam eingeben. Groß- und Kleinschreibung werden nicht unterschieden.
+- **Erfolge sortieren**: Spielreihenfolge (Standard), Seltenste zuerst oder Zuletzt freigeschaltet.
+- **Der leichteste nächste**: Unter den gesperrten Erfolgen, für die ein globaler Anteil vorliegt, ist es der Erfolg mit dem höchsten Anteil an Spielern, die ihn besitzen. Ein Klick darauf setzt die Filter zurück und zeigt diese Zeile an.
+
+Oben auf der Seite steht „N von M freigeschaltet“.
+
+### Seltenheit
+
+Steam gibt für jeden Erfolg den globalen Anteil an, also den Anteil der Spieler, die ihn besitzen. SuperDucky ordnet die Erfolge danach in folgende Stufen ein:
+
+| Seltenheit | Bedingung |
+|--------|--------|
+| Legendär | Höchstens 5 % der Spieler besitzen ihn |
+| Selten | Mehr als 5 %, höchstens 15 % |
+| Ungewöhnlich | Mehr als 15 %, höchstens 40 % |
+| Häufig | Mehr als 40 % |
+| Ohne Rang | Steam gibt keinen Anteil an |
+
+Kommen die Anteilsdaten nicht innerhalb von etwa 10 Sekunden an, zeigt die Seite „Die globalen Anteile sind nicht rechtzeitig eingetroffen und werden daher nicht angezeigt.“. Das wirkt sich nicht auf Freischalten und Sperren aus. Mit **Aktualisieren** lesen Sie die Anteile erneut ein.
+
+### Häufige Fehler
+
+| Meldung auf der Seite | Bedeutung | Abhilfe |
+|----------|------|------|
+| Der Steam-Client läuft nicht. | Es wurde kein Steam-Prozess erkannt | Starten Sie Steam und klicken Sie dann auf **Wiederholen** |
+| Der Steam-Offlinemodus ist aktiv. | SuperDucky ist im Offlinemodus | Klicken Sie auf **Online gehen** |
+| Steam ist noch nicht bereit. Versuchen Sie es gleich noch einmal. | Die Erfolgsdaten von Steam sind noch nicht vollständig geladen, oder Steam hat nach der Änderung keine Bestätigung geschickt | Warten Sie kurz und versuchen Sie es erneut |
+| Steam hat nicht rechtzeitig geantwortet. | Zeitüberschreitung bei der Anfrage | Versuchen Sie es später erneut |
+| Steam hat die Änderung abgelehnt. | Steam hat die Änderung nicht angenommen | Versuchen Sie es später erneut. Tritt der Fehler immer wieder auf, melden Sie ihn über den Feedback-Kanal in den [Einstellungen](/de-DE/user-guide/settings) |
+| Dieses Spiel definiert keine Steam-Erfolge. | Für dieses Spiel gibt es auf Steam keine Erfolgsliste | Keine Maßnahme nötig |
+| Die globalen Anteile sind nicht rechtzeitig eingetroffen und werden daher nicht angezeigt. | Zeitüberschreitung beim Laden der Anteile | Keine Auswirkung auf Änderungen; klicken Sie auf **Aktualisieren** |
+
+## Speicherstand-Galerie (nur Escape from Duckov)
+
+Die Speicherstand-Galerie zeigt den Fortschritt des Sammelkatalogs im Spiel. Sie lässt sich nach Tags, Qualität und Sammelstatus filtern. Außerdem können Sie Gegenstände suchen und zum Vergleich hinzufügen. In der Navigationsleiste erscheint dieser Eintrag nur für Escape from Duckov und heißt „Speicherstand-Galerie“.
+
+### Datenquelle
+
+Die Sammeldaten schreibt **SuperDucky.Connector** aus dem Spiel. Sie enthalten die Gegenstandsinformationen und den Sammelverlauf. SuperDucky liest diese Daten im Spieldatenpfad und zeigt sie auf der Seite an. Die Liste der Speicherstände stammt aus dem Speicherordner und ist von der Galerie getrennt.
+
+### Voraussetzungen der Galerie
+
+1. **Funktionsschalter einschalten.** Unter „Einstellungen → Galerie-Einstellungen → Funktionsschalter“ aktivieren Sie „Speicherstand-Galerie“. Der Schalter ist standardmäßig ausgeschaltet. Ist er aus, zeigt die Seite „Funktion deaktiviert“ und bietet eine Schaltfläche zu den Einstellungen an.
+2. **SuperDucky.Connector installieren.** Er ist eine notwendige Abhängigkeit der Galerie. Erkennt die Seite, dass sie nicht erfüllt ist, zeigt sie „Erforderliche Abhängigkeiten“. Klicken Sie dann auf **Installieren und aktivieren**, damit SuperDucky ihn installiert. Die Installation erfolgt über NuGet. Vor der ersten Installation erscheint eine NuGet-Risikoabfrage, und erst nach Ihrer Zustimmung wird installiert.
+3. **Spieldatenpfad ausfüllen.** Tragen Sie in den Einstellungen den „Spieldatenpfad“ von Escape from Duckov ein. Ist der Pfad leer, zeigt die Seite keinen Fehler. Die Gegenstandsliste bleibt leer, und es erscheint nur „Keine passenden Gegenstände“.
+
+Bleibt die Liste leer, prüfen Sie diese drei Punkte und klicken Sie dann auf **Aktualisieren**.
+
+### Filter, Suche und Vergleich
+
+- **Suche**: Gegenstandsname oder Beschreibung eingeben; Groß- und Kleinschreibung werden nicht unterschieden. Gibt man nur eine Zahl ein, wird exakt nach der Gegenstandsnummer gesucht, und die übrigen Filter werden ignoriert.
+- **Tag-Filter**: Sie können „Kein Tag-Filter“ oder „Nach Tag-Bedingungen filtern“ wählen. Im zweiten Fall gibt es zwei Gruppen: Tags, von denen mindestens einer enthalten sein muss, und Tags, bei denen ein Treffer zum Ausschluss genügt.
+- **Qualität**: Alle Qualitäten, Gewöhnlich, Gehoben, Selten oder Legendär. Die Qualität ergibt sich aus den Daten, die der Connector schreibt.
+- **Sammelstatus**: Alle, Gesammelt oder Nicht gesammelt.
+- **Einträge pro Seite**: 24, 48, 96, 192 oder 384. Standard sind 48.
+- **Aktualisieren**: Liest die Sammeldaten erneut ein und leert den Zwischenspeicher.
+
+Zum Vergleich:
+
+- Klicken Sie bei einem Gegenstand auf **Zum Vergleich hinzufügen**. Es lassen sich höchstens 6 Gegenstände gleichzeitig vergleichen. Darüber hinaus erscheint „Sie können bis zu 6 Gegenstände vergleichen“.
+- Im Vergleich können Sie einen Basisgegenstand festlegen.
+- Die Anzeigereihenfolge der Eigenschaften lässt sich unter „Einstellungen → Galerie-Einstellungen“ per Ziehen anpassen. Die Änderung wird gespeichert.
+
+### Häufige Fragen
+
+| Anzeige auf der Seite | Ursache | Abhilfe |
+|----------|------|------|
+| Funktion deaktiviert | Der Schalter „Speicherstand-Galerie“ in den Einstellungen ist nicht eingeschaltet | Schalten Sie ihn unter „Einstellungen → Galerie-Einstellungen → Funktionsschalter“ ein |
+| Erforderliche Abhängigkeiten | SuperDucky.Connector ist nicht installiert | Klicken Sie auf **Installieren und aktivieren** und bestätigen Sie den NuGet-Risikohinweis |
+| Keine passenden Gegenstände | Der Spieldatenpfad ist nicht gesetzt, oder die Connector-Daten sind nicht verfügbar | Prüfen Sie den Pfad und die Abhängigkeiten und klicken Sie dann auf **Aktualisieren** |
+| Items directory not found | Der Gegenstandsordner der Galerie existiert nicht (die Seite zeigt den englischen Originaltext) | Stellen Sie sicher, dass SuperDucky.Connector installiert ist, und klicken Sie dann auf **Aktualisieren**. Bleibt der Fehler bestehen, melden Sie ihn über den Feedback-Kanal in den [Einstellungen](/de-DE/user-guide/settings) |
+
+## Verwandte Seiten
+
+- [Einstellungen](/de-DE/user-guide/settings): Dort werden der Funktionsschalter der Galerie und der Spieldatenpfad festgelegt.
+- [Spielstand-Import und -Export](/de-DE/user-guide/saves): Exportieren, Importieren und Kopieren von Speicherständen.
+- [Spielprotokoll](/de-DE/user-guide/logs): Fehlersuche bei spielbezogenen Problemen.

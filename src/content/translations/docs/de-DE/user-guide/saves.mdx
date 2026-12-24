@@ -1,0 +1,158 @@
+---
+title: Spielstand-Import und -Export
+description: Exportieren Sie einen Spielstand als Paketdatei und importieren Sie sie zurück an den Speicherort des Spiels oder kopieren Sie sie auf einen anderen Speicherplatz desselben Spiels. Erklärt, welche Dateien bei jedem Spiel als Spielstand gelten, die Prüfungen vor dem Import, die Backups beim Überschreiben, die Einschränkungen bei laufendem Spiel, die Bedeutung häufiger Hinweise sowie die Übertragung von Spielständen auf einen anderen Computer.
+sidebar:
+  order: 12
+---
+
+Auf der Seite „Spielstand-Import und -Export“ können Sie einen Spielstand als `.zip`-Datei packen, dieses Paket wieder in das Spiel importieren oder einen Spielstand innerhalb desselben Spiels auf einen anderen Speicherplatz kopieren. Alle Vorgänge laufen auf diesem Computer. SuperDucky lädt keine Spielstände hoch und synchronisiert sie nicht automatisch mit anderen Computern. Beim Wechsel des Computers kopieren Sie die Paketdatei selbst auf das neue Gerät.
+
+:::caution
+Importieren und Kopieren überschreiben die Spielstanddateien des Spiels. Schließen Sie das Spiel vor dem Vorgang und exportieren Sie die betroffenen Spielstände vorher als Paket, damit Sie eine Sicherung haben. Probably Stolen und The Binding of Isaac verweigern das Schreiben, solange das Spiel läuft. Escape from Duckov hat diese Prüfung derzeit nicht, siehe [Einschränkungen, während das Spiel läuft](#einschränkungen-während-das-spiel-läuft).
+:::
+
+## Was geht und was nicht
+
+Das können Sie:
+
+- **Exportieren**: Einen Spielstand als Paket exportieren.
+- **Importieren**: Das Paket zuerst prüfen und es dann an den gewählten Ort schreiben.
+- **Kopieren**: Einen Spielstand innerhalb desselben Spiels auf einen anderen verfügbaren Speicherplatz kopieren.
+
+Das geht nicht:
+
+- Es gibt keine automatische oder zeitgesteuerte Sicherung und keine Cloud-Speicherung.
+- Es gibt keine Schaltfläche zum Wiederherstellen. Die Backup-Dateien, die beim Überschreiben entstehen, müssen Sie selbst zurück an den Speicherort kopieren, siehe [Backups beim Überschreiben](#backups-beim-überschreiben).
+- Spieleinstellungen und Mod-Dateien werden nicht geändert, und auch die in einer Suite gespeicherte Zuordnung zu einem Spielstand bleibt unverändert.
+- Ein Paket kann nur in das Spiel importiert werden, zu dem es gehört.
+
+## Welche Dateien als Spielstand gelten
+
+Die Spielstandliste liest die Dateien am Speicherort des Spiels, die den Regeln der folgenden Tabelle entsprechen. Den Speicherort legen Sie unter [Einstellungen](/de-DE/user-guide/settings) in den „Spieloptionen“ fest: bei Escape from Duckov den „Spieldatenpfad“, bei Probably Stolen den „Speicherordner“ und bei The Binding of Isaac den „Spieldatenordner“.
+
+| Spiel | Wo der Spielstand liegt | Als Spielstand gezählte Dateien | Nicht aufgelistete Dateien |
+|------|------------|----------------|----------------|
+| Escape from Duckov | Der Ordner `Saves` im Spieldatenpfad | Direkt in `Saves` liegende Dateien mit `.sav` oder `.save`; der Spielstandname ist der Dateiname ohne Erweiterung | `Global.json`, `Mods.ES3`, Unterordner, Backup-Dateien |
+| Probably Stolen | Der Speicherordner selbst | Dateien mit `save_`, einer Zahl und `.es3`, z. B. `save_1.es3`; der Spielstandname ist `save_1` | `SaveFile.es3`, `saves_index.es3`, tägliche Läufe, Backup-Dateien |
+| The Binding of Isaac | Der Spieldatenordner selbst | `persistentgamedata1.dat` bis `persistentgamedata3.dat` sowie gleichnamige Dateien mit Datum oder Präfix (`rep_`, `rep+`, `abp_`). Hat ein Speicherplatz mehrere datierte Dateien, wird nur die mit der neuesten Änderungszeit aufgelistet | Speicherplatz 4, `options.ini`, Backup-Dateien |
+
+Die Spielstandliste ist nach Änderungszeit sortiert, der neueste Eintrag steht oben.
+
+![Seite Spielstand-Import und -Export: Spielstandliste mit Save_1 bis Save_3, nach Änderungszeit sortiert. Jede Zeile hat die Schaltflächen „Kopieren nach…“ und „Exportieren“, oben rechts steht „Spielstand importieren“.](../../img/screenshots/user-guide/saves-list-en-us/original.avif)
+
+## Exportieren
+
+1. Suchen Sie in der Spielstandliste den Spielstand, den Sie exportieren wollen, und klicken Sie in dessen Zeile auf **Exportieren**.
+2. Wählen Sie im Speichern-Dialog des Systems den Speicherort. Der Standarddateiname hat das Format „Spielkennung-Spielstandname-JJJJMMTT-HHMMSS.zip“, z. B. `duckov-Save_1-20261127-201530.zip`. Standardmäßig wird der Downloads-Ordner des Systems verwendet.
+3. Nach einem erfolgreichen Export zeigt die Seite „Spielstand exportiert nach“ gefolgt vom Speicherpfad an.
+
+Das Paket ist eine ZIP-Datei mit zwei Teilen:
+
+- Eine Beschreibung mit Spiel, Spielstandname, Dateiname, Größe, SHA-256-Prüfwert, Änderungszeit des Spielstands, Exportzeit und SuperDucky-Version. Die Beschreibung enthält keine Pfade, Benutzernamen oder Rechnernamen des Computers.
+- Der Ordner `save` mit der originalen Spielstanddatei. Diese Datei wird nicht verändert.
+
+Beim Export sind zwei Punkte zu beachten:
+
+- Der Export prüft nicht, ob das Spiel läuft. Damit der Spielstand in einem stabilen Zustand ist, schließen Sie das Spiel vor dem Export am besten.
+- Zeigt der Speicherort auf den Spielstandordner des Spiels, wird der Export abgelehnt. Die Meldung lautet: „Der Export kann nicht in den Spielstandordner des Spiels schreiben. Wähle einen anderen Ordner.“. Liegt am Speicherort bereits eine Datei mit gleichem Namen, entscheidet der Speichern-Dialog des Systems über das Ersetzen. SuperDucky erstellt dabei kein Backup der alten Datei.
+
+## Importieren
+
+1. Klicken Sie auf der Seite auf **Spielstand importieren** und wählen Sie ein `.zip`-Paket aus.
+2. SuperDucky prüft das Paket zuerst lokal. Besteht es die Prüfung, öffnet sich der Dialog „Spielstand importieren“. Schlägt die Prüfung fehl, zeigt die Seite die passende Fehlermeldung an, und es wird keine Datei geschrieben.
+3. Prüfen Sie im Dialog: Spiel, Spielstand, Größe, Exportzeit, Integrität, Speicherplatz und Ziel. Der Punkt „Integrität“ zeigt „Geprüft. Größe und SHA-256 stimmen mit dem Paket überein.“ an. Das bedeutet, dass der Spielstand mit der Beschreibung übereinstimmt.
+4. Wählen Sie den Speicherplatz. Die Auswahlliste bietet drei Arten von Einträgen: „Name (belegt)“, „Name (frei)“ und „Neuer Slot (Name)“. Standardmäßig ist der ursprüngliche Dateiname aus dem Paket gewählt.
+5. Bestätigen Sie das Ziel. Standardmäßig ist es der Spielstandordner des Spiels. Mit **Ordner ändern** können Sie einen bereits vorhandenen Ordner wählen. SuperDucky legt keinen Ordner für Sie an.
+6. Klicken Sie auf **Importieren**. Nach Erfolg zeigt die Seite „Spielstand importiert nach“ gefolgt vom Zielpfad an. Mit **Abbrechen** wird nichts geschrieben und kein Backup erstellt.
+
+![Dialog Spielstand importieren: zeigt Spiel, Spielstand, Größe, Exportzeit und das Ergebnis der Integritätsprüfung; darunter stehen Speicherplatz und Ziel. Zum Überschreiben eines vorhandenen Spielstands muss „Vorhandenen Spielstand ersetzen“ aktiviert werden.](../../img/screenshots/user-guide/saves-import-en-us/original.avif)
+
+Vor dem Import prüft SuperDucky die folgenden Punkte. Schlägt einer davon fehl, wird nichts geschrieben:
+
+- Die Datei ist ein von SuperDucky exportiertes Paket und enthält nur die Beschreibung und eine Spielstanddatei.
+- Das Paket gehört zum aktuell ausgewählten Spiel.
+- Das Paket wurde nicht von einer neueren Version von SuperDucky erstellt.
+- Das Paket ist höchstens 256 MiB groß, und Größe sowie SHA-256 des Spielstands stimmen mit der Beschreibung überein.
+- Der gewählte Speicherplatz ist einer, den das Spiel anbietet.
+- Der Dateiname des Spielstands entspricht den Regeln des aktuellen Spiels (siehe Tabelle oben).
+
+## Backups beim Überschreiben
+
+Liegt am Ziel bereits ein Spielstand mit gleichem Namen, gilt Folgendes:
+
+- Ohne aktiviertes **Vorhandenen Spielstand ersetzen** wird der Import abgelehnt. Die Meldung lautet: „Ein Spielstand mit diesem Namen existiert bereits. Aktiviere Ersetzen, um ihn zu überschreiben.“. Dann können Sie die Option aktivieren oder einen anderen Speicherplatz wählen.
+- Mit aktiviertem Ersetzen wird die alte Datei vor dem Import in denselben Speicherordner kopiert. Der Name des Backups ist der ursprüngliche Dateiname plus `.superducky-bak-` und ein Zeitstempel, z. B. `save_11.es3.superducky-bak-20261127T201530-123`. Der Zeitstempel verwendet UTC und ist auf Millisekunden genau.
+- Pro Spielstanddatei werden höchstens 10 Backups aufbewahrt. Nach jedem Ersetzen werden überzählige ältere Backups gelöscht, die ältesten zuerst.
+- Backups liegen im selben Ordner wie das Original, erscheinen aber nicht in der Spielstandliste, und das Spiel liest sie nicht.
+
+Um einen alten Spielstand wiederherzustellen, schließen Sie zuerst das Spiel. Kopieren Sie danach die Backup-Datei in den Speicherort und entfernen Sie aus dem Dateinamen `.superducky-bak-` samt allem, was danach folgt. Sichern Sie vorher am besten auch den aktuellen Spielstand.
+
+## In demselben Spiel auf einen anderen Speicherplatz kopieren
+
+1. Suchen Sie in der Spielstandliste den Spielstand, den Sie kopieren wollen, und klicken Sie in dessen Zeile auf **Kopieren nach…**.
+2. Wählen Sie im Dialog „Spielstand kopieren“ den Zielspeicherplatz und klicken Sie auf **Kopieren**.
+
+![Dialog Spielstand kopieren: Save_1 wird auf einen neuen Speicherplatz kopiert, standardmäßig Save_4. Unten stehen die Schaltflächen „Abbrechen“ und „Kopieren“.](../../img/screenshots/user-guide/saves-copy-en-us/original.avif)
+
+Beim Kopieren wird direkt in den Speicherort des Spiels geschrieben. Es entsteht kein Paket, und der Originalspielstand bleibt unverändert. Welche Speicherplätze zur Auswahl stehen, bestimmt das Spiel. Der Speicherplatz des Originals selbst ist nicht enthalten:
+
+- **Escape from Duckov**: Vorhandene Speicherplätze. Trägt der Originalname eine Nummer, kommt ein neuer Speicherplatz mit fortlaufender Nummer hinzu.
+- **Probably Stolen**: Vorhandene Speicherplätze und ein neuer, nummerierter Speicherplatz.
+- **The Binding of Isaac**: Die Speicherplätze 1 bis 3 mit demselben Präfix.
+
+Ist der Zielspeicherplatz bereits belegt, zeigt der Dialog an: „Dieser Slot enthält bereits einen Spielstand. Das Kopieren ersetzt ihn, und eine Sicherung der alten Datei bleibt erhalten.“. Auch dann bleibt von der alten Datei ein Backup, wie beim Import. Ein Kopieren auf den eigenen Speicherplatz des Originals wird abgelehnt, und Spielstände über 256 MiB können nicht kopiert werden.
+
+## Einschränkungen, während das Spiel läuft
+
+| Spiel | Import oder Kopieren bei laufendem Spiel | Export bei laufendem Spiel |
+|------|----------------------|----------------|
+| Probably Stolen, The Binding of Isaac | Wird abgelehnt mit: „Schließe das Spiel, bevor in seinen Spielstandordner geschrieben wird.“ | Nicht eingeschränkt |
+| Escape from Duckov | SuperDucky prüft nicht. Import und Kopieren werden nicht abgelehnt, und es erscheint kein Hinweis | Nicht eingeschränkt |
+
+Bei Probably Stolen und The Binding of Isaac prüft SuperDucky beim Kopieren immer, ob das Spiel läuft. Beim Import geschieht das nur, wenn in den Spielstandordner des Spiels geschrieben wird. Beim Schreiben in einen anderen, von Ihnen gewählten Ordner findet keine Prüfung statt.
+
+Kann SuperDucky die Prozessliste des Systems nicht lesen, behandelt es das als „Spiel läuft“ und verweigert das Schreiben ebenfalls.
+
+Beenden Sie das Spiel unabhängig davon vor dem Importieren oder Kopieren am besten vollständig. Bei Escape from Duckov kann SuperDucky nicht bestätigen, ob das Spiel einen während des Laufs geschriebenen Spielstand überschreibt oder ignoriert. Schließen Sie das Spiel deshalb vor dem Vorgang.
+
+## Häufige Hinweise und Lösungen
+
+| Hinweis auf der Seite | Ursache | Lösung |
+|----------|------|----------|
+| Diese Datei ist kein SuperDucky-Spielstandpaket. | Die gewählte `.zip`-Datei wurde nicht auf dieser Seite exportiert | Wählen Sie ein Paket, das auf dieser Seite exportiert wurde |
+| Dieses Paket wurde mit einer neueren Version von SuperDucky erstellt. | Das Format des Pakets ist neuer als die installierte Version | Aktualisieren Sie SuperDucky und importieren Sie danach erneut, siehe [Herunterladen und installieren](/de-DE/installation) |
+| Das Paket enthält Einträge, die dort nicht stehen sollten. | Das Paket wurde verändert | Verwenden Sie ein anderes Paket |
+| Das Paket ist beschädigt. Sein Spielstand passt nicht zu seiner Beschreibung. | Das Paket ist beschädigt oder wurde verändert | Verwenden Sie ein anderes Paket |
+| Das Paket ist größer als das Limit von 256 MiB. | Das Paket ist zu groß | Dieses Paket kann nicht importiert werden |
+| Dieses Paket gehört zu einem anderen Spiel. | Paket und aktuelles Spiel stimmen nicht überein | Wechseln Sie zu dem Spiel, zu dem das Paket gehört, und importieren Sie es dann |
+| Das Spiel erkennt diesen Dateinamen für Spielstände nicht. | Der Dateiname entspricht nicht den Regeln des aktuellen Spiels | Dieser Spielstand kann nicht in das aktuelle Spiel importiert werden |
+| Der Zielordner fehlt. Wähle einen anderen Ordner. | Der gewählte Ordner wurde gelöscht oder verschoben | Klicken Sie auf **Ordner ändern** und wählen Sie einen vorhandenen Ordner |
+| Ein Spielstand mit diesem Namen existiert bereits. Aktiviere Ersetzen, um ihn zu überschreiben. | Am Ziel liegt bereits eine Datei mit gleichem Namen | Aktivieren Sie **Vorhandenen Spielstand ersetzen** oder wählen Sie einen anderen Speicherplatz |
+| Schließe das Spiel, bevor in seinen Spielstandordner geschrieben wird. | Probably Stolen oder The Binding of Isaac läuft | Schließen Sie das Spiel und versuchen Sie es erneut |
+| Die Datei konnte nicht gelesen werden. | Die Datei existiert nicht oder es fehlt die Leseberechtigung | Prüfen Sie, ob die Datei existiert und gelesen werden kann |
+| Der Spielstand konnte nicht geschrieben werden. Die alte Datei ist unverändert. | Beim Schreiben ist ein Fehler aufgetreten | Prüfen Sie den freien Speicherplatz und die Ordnerrechte, und versuchen Sie es dann erneut |
+| Der Spielstand wurde geschrieben, aber das Spiel führt ihn unter diesem Namen nicht auf. | Die Datei wurde geschrieben, aber das Spiel listet sie nicht. Häufige Ursache: Am selben Speicherplatz liegen noch andere Dateien mit anderem Datum | Das ist ein Hinweis, kein Fehler. Prüfen Sie im Spiel, ob der Spielstand verwendbar ist. Verschieben Sie bei Bedarf überzählige alte Dateien an einen anderen Ort |
+| Das Spiel bietet diesen Slot für diesen Spielstand nicht an. | Der Zielspeicherplatz ist nicht mehr gültig | Wählen Sie den Speicherplatz erneut aus |
+| Ein Spielstand kann nicht auf sich selbst kopiert werden. | Sie haben den Speicherplatz des Originalspielstands gewählt | Wählen Sie einen anderen Speicherplatz |
+| Schließe zuerst die Einrichtung des Spiels ab. | Für dieses Spiel ist noch kein Datenpfad festgelegt | Schließen Sie die Einrichtung des Spiels unter [Einstellungen](/de-DE/user-guide/settings) ab |
+| Ein unerwarteter Fehler ist aufgetreten. | Andere Ursache | Versuchen Sie es erneut. Tritt der Fehler wiederholt auf, melden Sie ihn über den Feedback-Kanal in den [Einstellungen](/de-DE/user-guide/settings) |
+
+## Spielstände auf einen anderen Computer übertragen
+
+1. Schließen Sie auf dem alten Computer das Spiel, exportieren Sie die Spielstände, die Sie übertragen wollen, und erhalten Sie so `.zip`-Pakete. Jeder Spielstand muss einzeln exportiert werden.
+2. Kopieren Sie die Pakete auf den neuen Computer. Die Methode ist frei wählbar, z. B. USB-Stick, Cloud-Speicher oder Netzwerkfreigabe.
+3. Installieren Sie SuperDucky auf dem neuen Computer, richten Sie das Spiel ein und tragen Sie den Pfad des Spiels in den Einstellungen ein. Ist der Pfad noch nicht eingetragen, können Sie beim Import den Zielordner auch im Vorschaudialog manuell wählen.
+4. Schließen Sie das Spiel, klicken Sie auf **Spielstand importieren**, wählen Sie das Paket, prüfen Sie die Vorschau, wählen Sie den Speicherplatz und klicken Sie auf **Importieren**.
+5. Starten Sie das Spiel und prüfen Sie, ob der Spielstand dort erscheint.
+
+Beim Übertragen gilt Folgendes:
+
+- Das Paket enthält keine Pfade des alten Computers. Pfade müssen deshalb nicht angepasst werden.
+- Ältere Versionen von SuperDucky können Pakete neuerer Versionen nicht importieren. Verwenden Sie auf beiden Computern möglichst dieselbe Version.
+- Backups gehören nicht zum Paket und werden nicht mit übertragen. Kopieren Sie sie bei Bedarf separat.
+
+## Verwandte Seiten
+
+- [Einstellungen](/de-DE/user-guide/settings): Konfiguration der Datenpfade der einzelnen Spiele.
+- [Ladereihenfolge und Suiten](/de-DE/user-guide/load-order-and-profiles): Suiten können den zugehörigen Spielstandnamen speichern.
+- [Häufige Fragen](/de-DE/faq)

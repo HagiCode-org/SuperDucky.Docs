@@ -1,0 +1,185 @@
+---
+title: Anwendungsfälle und Einschränkungen
+description: "Finden Sie anhand Ihres Bedarfs heraus, ob SuperDucky ihn lösen kann, wie es geht und welche Einschränkungen gelten. Aufgelistet sind die Dinge, die nicht möglich sind, die Unterschiede der Funktionen zwischen den Spielen sowie die Vorgänge, die Dateien löschen oder Ihr Steam-Konto ändern."
+---
+
+Diese Seite ist nach typischen Bedürfnissen gegliedert. Jeder Abschnitt sagt, ob etwas möglich ist, wie es geht und welche Einschränkungen gelten, und verlinkt auf die ausführlichen Beschreibungen. Suchen Sie Ihren Bedarf zuerst in der Schnellübersicht unten. Finden Sie ihn dort nicht, sehen Sie unter [Was nicht möglich ist](#was-nicht-möglich-ist) und [Funktionsvergleich der Spiele](#funktionsvergleich-der-spiele) nach.
+
+| Ihr Bedarf | Machbar | Details |
+|------------|---------|---------|
+| Zu viele Mods, um sie im Griff zu behalten | Ja | [Mods und Gruppen](/de-DE/user-guide/mods-and-groups) |
+| Mod nach dem Update defekt, alte Version zurückholen | Ja, unter Bedingungen | [Mod-Updates und Versionen](/de-DE/user-guide/updates) |
+| Zwischen mehreren Spielweisen wechseln | Ja | [Ladereihenfolge und Suiten](/de-DE/user-guide/load-order-and-profiles) |
+| Ladereihenfolge und Abhängigkeiten vor dem Start prüfen | Ja | [Ladereihenfolge und Suiten](/de-DE/user-guide/load-order-and-profiles) |
+| Sorge, ein Mod könnte unsicher sein | Prüfung möglich, Ergebnis nur als Hinweis | [Sicherheitsprüfung für Mods](/de-DE/user-guide/security-scan) |
+| Spielstände auf einen anderen Rechner übertragen | Ja | [Spielstand-Import und -Export](/de-DE/user-guide/saves) |
+| Steam läuft nicht, oder Sie möchten offline bleiben | Ja, mit Offlinemodus | [Steam-Offlinemodus](/de-DE/user-guide/steam-offline-mode) |
+| Verwendung unter Linux | Ja | [Herunterladen und installieren](/de-DE/installation#unter-linux-ausführen) |
+| Welche Funktionen ein Spiel hat | siehe Vergleich | [Funktionsvergleich der Spiele](#funktionsvergleich-der-spiele) |
+
+## Nach Bedarf suchen
+
+### Zu viele Mods, um sie im Griff zu behalten
+
+- **Machbar:** Ja. Lokale Mods und Mods aus dem Steam Workshop stehen in derselben Liste. Sie lassen sich nach Quelle, Status und Name filtern, mit Gruppen ordnen und stapelweise aktivieren oder deaktivieren.
+- **So geht's:** Legen Sie zuerst einige Gruppen an, etwa „Kampf“ und „Oberfläche“, und ziehen Sie die Mods hinein oder verschieben Sie sie über die Leiste für Massenaktionen. Nach dem Filtern bearbeiten Sie mit **Gefilterte aktivieren** oder **Gefilterte deaktivieren** jeweils einen ganzen Stapel.
+- **Einschränkungen:** Gruppen und Sortierung ändern nur die Liste und die Ladereihenfolge in SuperDucky, nicht die Mod-Dateien. The Binding of Isaac hat keine Ladereihenfolge; dort können Sie nur gruppieren sowie Mods aktivieren oder deaktivieren. Beim Scannen bereinigt SuperDucky außerdem (löscht) die Mod-Ordner von Workshop-Mods, deren Abo beendet wurde. Details unter [Vor der Nutzung beachten](#vor-der-nutzung-beachten).
+- **Details:** [Mods und Gruppen](/de-DE/user-guide/mods-and-groups)
+
+### Mod nach dem Update defekt, alte Version zurückholen
+
+- **Machbar:** Ja, unter Bedingungen. Voraussetzung ist, dass für die Suite schon vor dem Update die Persistenz aktiviert war. Der Schalter heißt in der Oberfläche „Persistente Suite“; beide Bezeichnungen meinen dieselbe Funktion. Ist er eingeschaltet, stellt SuperDucky vor dem Start des Spiels die Mods der Suite auf die aufgezeichnete Version zurück.
+- **So geht's:** Aktivieren Sie in den Einstellungen für dieses Spiel das lokale Mod-Repository; es ist standardmäßig ausgeschaltet. Schalten Sie dann in der Suite-Anleitung die Persistenz ein. Wenn danach Updates anstehen, klicken Sie für Mods, die Sie behalten möchten, im Dialog für Updates auf **Später** und nicht auf **Jetzt aktualisieren**.
+- **Einschränkungen:**
+  - Klicken Sie im Dialog für Updates auf **Jetzt aktualisieren** oder ersetzen Sie einen lokalen Mod per ZIP, dann übernimmt die Suite die neue Version in ihre Aufzeichnungen, und der Start stellt danach nicht mehr die alte Version her.
+  - Wird die Persistenz erst nach dem Update eingeschaltet, speichert sie die aktualisierte Version, und eine ältere Version lässt sich nicht zurückholen.
+  - Das lokale Mod-Repository listet nur gespeicherte Versionen auf. Eine Schaltfläche „Diese Version wiederherstellen“ gibt es nicht.
+  - Schlägt das Zurücksetzen fehl, hält der Start an, und Sie wählen zwischen **Reparieren und starten**, **Trotzdem starten** oder **Abbrechen**.
+- **Details:** [Mod-Updates und Versionen](/de-DE/user-guide/updates#was-tun-wenn-ein-mod-nach-dem-update-nicht-mehr-funktioniert), [Lokales Mod-Repository](/de-DE/user-guide/mod-local-repository)
+
+### Zwischen mehreren Spielweisen wechseln
+
+- **Machbar:** Ja. Jede Spielweise wird als eine Suite gespeichert. Beim Wechsel der Suite werden die aktivierten Mods und ihre Ladereihenfolge insgesamt ersetzt; die Mod-Dateien selbst werden nicht verschoben.
+- **So geht's:** Klicken Sie oben auf der Seite Mod-Verwaltung auf den Namen der aktuellen Suite und öffnen Sie die Profilverwaltung. Mit **Neu** speichern Sie eine Konfiguration. Sie können sie leer anlegen oder eine bestehende Suite kopieren. Wenn Sie eine bestimmte Suite brauchen, klicken Sie bei ihr auf **Wechseln zu**.
+- **Einschränkungen:**
+  - Eine Suite regelt nur den Aktivierungszustand der Mods und die Ladereihenfolge. Sie kopiert oder wechselt keine Spielstände.
+  - Die Suiten der einzelnen Spiele beeinflussen sich nicht gegenseitig.
+  - Probably Stolen schreibt beim Wechseln der Suite keinen Spielstand, sondern nur beim Klick auf **Spiel starten**.
+  - The Binding of Isaac hat keine Ladereihenfolge; Suiten speichern dort nur den Aktivierungszustand.
+  - Die „Speicherstand-Verknüpfung“ ist vorübergehend deaktiviert. Vorhandene Verknüpfungen bleiben erhalten, lassen sich derzeit aber weder neu anlegen noch ändern.
+- **Details:** [Ladereihenfolge und Suiten](/de-DE/user-guide/load-order-and-profiles)
+
+### Ladereihenfolge und Abhängigkeiten vor dem Start prüfen
+
+- **Machbar:** Ja. **Ergebnisse vorab ansehen** führt alle Gruppen in einer Liste zusammen und zeigt die endgültige Ladereihenfolge. Das Banner der Abhängigkeitsprüfung oben auf der Seite meldet fehlende oder deaktivierte Abhängigkeiten, falsche Reihenfolgen, zirkuläre Abhängigkeiten und Mods mit gleichem Namen.
+- **So geht's:** Klicken Sie nach Änderungen auf **Änderungen speichern** und danach auf **Ergebnisse vorab ansehen**, um die Reihenfolge zu prüfen. Zeigt das Banner Fehler oder Warnungen an, klicken Sie auf **Bericht ansehen**. Dort können Sie eine fehlende Abhängigkeit aktivieren oder über Steam abonnieren.
+- **Einschränkungen:**
+  - The Binding of Isaac hat keine Ladereihenfolge, daher ist **Ergebnisse vorab ansehen** dort nicht verfügbar.
+  - Die Abhängigkeitsprüfung berücksichtigt nur die Abhängigkeiten, die der Mod selbst deklariert. Sie garantiert nicht, dass das Spiel fehlerfrei läuft. Um zu prüfen, ob ein Mod tatsächlich wirkt, sehen Sie zusätzlich im [Spielprotokoll](/de-DE/user-guide/logs) nach.
+  - Fehler im Bericht sollten vor dem Speichern behoben werden; Warnungen können Sie direkt speichern.
+- **Details:** [Ladereihenfolge und Suiten](/de-DE/user-guide/load-order-and-profiles), [Mods und Gruppen](/de-DE/user-guide/mods-and-groups#abhängigkeitsprüfung), [Spiel starten](/de-DE/user-guide/launching-the-game)
+
+### Sorge, ein Mod könnte unsicher sein
+
+- **Machbar:** Ja, Sie können Sicherheitssignale einsehen. Sie sind nur ein Hinweis und kein Urteil. Die Prüfung läuft lokal, und wenn die Dateien vorliegen, funktioniert sie auch ohne Netzverbindung.
+- **So geht's:** Bestehen Sie zuerst die Prüfung aus 21 Fragen an der [Mod-Universität](/de-DE/user-guide/mod-university); danach gilt sie für alle Spiele. Klicken Sie dann in den Mod-Details auf dem Reiter **Sicherheit** auf **Auf Sicherheitssignale prüfen**, sehen Sie sich die Belege und die mit ILSpy dekompilierten Codeausschnitte einzeln an und entscheiden Sie anschließend anhand von Zweck und Herkunft des Mods, ob Sie ihn aktivieren.
+- **Einschränkungen:**
+  - Unterstützt werden nur Escape from Duckov und Probably Stolen. The Binding of Isaac hat keine Sicherheitsprüfung.
+  - Voraussetzung ist Windows x64 oder Linux x64.
+  - Ein Regeltreffer bedeutet nur, dass der Code eine bestimmte Art von Schnittstelle aufruft. Viele normale Mods tun das ebenfalls; ein Treffer heißt also nicht, dass ein Mod bösartig ist. Ohne Treffer ist ein Mod nicht automatisch sicher. Das Ergebnis gilt nur für den analysierten Code und die aktuell eingebauten Regeln.
+  - Nach einem Update oder einer Änderung an den Mod-Dateien kann der Bericht veraltet sein; dann müssen Sie erneut prüfen.
+  - Mods aus dem Steam Workshop können erst geprüft werden, wenn eine lokale Kopie vorhanden ist.
+- **Details:** [Sicherheitsprüfung für Mods](/de-DE/user-guide/security-scan), [Mod-Universität](/de-DE/user-guide/mod-university)
+
+### Spielstände auf einen anderen Rechner übertragen
+
+- **Machbar:** Ja. Exportieren Sie die Spielstände auf dem alten Rechner als Spielstand-Paket (`.zip`-Datei), kopieren Sie sie auf den neuen Rechner und importieren Sie sie dort.
+- **So geht's:** Schließen Sie auf dem alten Rechner das Spiel und exportieren Sie die Spielstände einzeln. Kopieren Sie die Pakete auf den neuen Rechner, installieren Sie SuperDucky, richten Sie das Spiel ein und tragen Sie den Spieldatenpfad ein. Schließen Sie danach das Spiel, klicken Sie auf **Spielstand importieren**, prüfen Sie die Vorschau, importieren Sie und starten Sie zuletzt das Spiel zur Kontrolle.
+- **Einschränkungen:**
+  - Nur Spielstände werden übertragen. Mods, Suiten, Versionsverläufe und Sicherungsdateien sind nicht im Paket enthalten und müssen bei Bedarf separat kopiert werden.
+  - Es gibt keine automatische Sicherung, keine geplante Sicherung und keine Cloud-Synchronisierung. Bewahren Sie die Pakete selbst gut auf.
+  - Eine ältere Version von SuperDucky kann keine Pakete importieren, die mit einer neueren Version erstellt wurden. Verwenden Sie auf beiden Rechnern möglichst dieselbe Version.
+  - Probably Stolen und The Binding of Isaac verweigern das Schreiben, während das Spiel läuft. Escape from Duckov führt diese Prüfung nicht durch; schließen Sie das Spiel deshalb vor dem Import.
+- **Details:** [Spielstand-Import und -Export](/de-DE/user-guide/saves)
+
+### Steam läuft nicht oder Sie möchten offline bleiben
+
+- **Machbar:** Ja. Im Offlinemodus sendet SuperDucky keine Anfragen an Steam. Lokale Mods, die Installation aus einem lokalen Ordner und die Speicherstand-Galerie funktionieren weiterhin.
+- **So geht's:** Wenn Steam nicht läuft, wählen Sie im Startdialog **Offlinemodus verwenden**. Möchten Sie bei jedem Start offline sein, aktivieren Sie **Meine Auswahl merken**; dadurch wird „Dauerhaft offline bleiben“ eingeschaltet. Sie können „Dauerhaft offline bleiben“ auch direkt unter **Einstellungen → Mod-Markt → Steam-Markteinstellungen → Steam-Verbindung** einschalten.
+- **Einschränkungen:**
+  - Suche, Abonnieren, das Beenden von Abos und die Prüfung auf Updates im Steam Workshop sind nicht verfügbar. Bereits zwischengespeicherte Mod-Details lassen sich weiterhin öffnen.
+  - Auf der Seite Erfolge lassen sich Erfolge weder lesen noch ändern.
+  - „Spiel starten“ startet das Spiel weiterhin über Steam. Der Offlinemodus ändert daran nichts.
+  - Um wieder online zu gehen, muss der Steam-Client laufen.
+- **Details:** [Steam-Offlinemodus](/de-DE/user-guide/steam-offline-mode)
+
+### Verwendung unter Linux
+
+- **Machbar:** Ja. Für Linux (x64) gibt es ein AppImage und ein Archiv; die Sicherheitsprüfung für Mods ist ebenfalls verfügbar.
+- **So geht's:** Laden Sie das AppImage oder das Archiv herunter, erlauben Sie die Ausführung als Programm und starten Sie es. Ist das Spiel über Steam installiert, klicken Sie einfach auf **Automatisch erkennen**. Die Spieldaten von Escape from Duckov und Probably Stolen liegen im Proton-Präfix von Steam; SuperDucky sucht sie anhand der Steam-Bibliothek.
+- **Einschränkungen:**
+  - Die Linux-Version gibt es nicht im Microsoft Store, daher gibt es dort keine Store-Updates; neue Versionen laden Sie von der Release-Seite herunter. Die Prüfung auf Updates innerhalb der App funktioniert unter Linux.
+  - The Binding of Isaac wird unter Linux anders geladen. Das Spiel lädt Workshop-Mods aus einem Kopienverzeichnis; Aktivieren und Deaktivieren wirken gleichzeitig auf die Kopie. Siehe [The Binding of Isaac](/de-DE/user-guide/isaac).
+  - Eine macOS-Version gibt es nicht.
+- **Details:** [Herunterladen und installieren](/de-DE/installation#unter-linux-ausführen), [The Binding of Isaac](/de-DE/user-guide/isaac)
+
+## Was nicht möglich ist
+
+| Was nicht geht | Tatsächlicher Stand | Wo nachlesen |
+|----------------|---------------------|--------------|
+| Mit einem Klick auf eine beliebige alte Version zurücksetzen | Das lokale Mod-Repository listet nur gespeicherte Versionen auf. Es gibt keine Aktion „Diese Version wiederherstellen“ oder „Zu dieser Version wechseln“. Das Spiel lädt immer den aktuellen Inhalt des Mod-Ordners. Eine alte Version lässt sich nur über die Persistenz zurückholen, und zwar nur beim Start und nur für Einträge, die schon vor dem Update persistent waren | [Lokales Mod-Repository](/de-DE/user-guide/mod-local-repository) |
+| Gespeicherte Versionen löschen | Es gibt keine Aktion zum Löschen von Versionen. Gespeicherte Versionen werden auch nicht wegen ihres Alters entfernt | [Lokales Mod-Repository](/de-DE/user-guide/mod-local-repository) |
+| Lokalen Mod deinstallieren | Die App hat keine Schaltfläche zum Deinstallieren lokaler Mods. Löschen Sie den Mod-Ordner von Hand | [Mod-Markt](/de-DE/user-guide/marketplace) |
+| Einen Start zurücknehmen, der bereits an Steam übergeben wurde | Abbrechen wirkt nur, bevor der Start an Steam übergeben wurde. Danach können Sie nur das Warten beenden; Steam öffnet das Spiel unter Umständen trotzdem | [Spiel starten](/de-DE/user-guide/launching-the-game) |
+| Nach dem Abbrechen eines Updates zurückrollen | Nach dem Abbrechen bleiben bereits abgeschlossene Updates erhalten; es wird nichts zurückgerollt. Steam lädt die abgebrochenen Mods unter Umständen im Hintergrund weiter herunter | [Mod-Updates und Versionen](/de-DE/user-guide/updates) |
+| Spielstände automatisch sichern oder in die Cloud synchronisieren | Es gibt keine automatische Sicherung, keine geplante Sicherung und keine Cloud-Speicherung. Sicherungen entstehen nur beim Importieren oder beim Kopieren mit Überschreiben eines Spielstands | [Spielstand-Import und -Export](/de-DE/user-guide/saves) |
+| Spielstände bei laufendem Escape from Duckov importieren oder kopieren | SuperDucky prüft nicht, ob Escape from Duckov läuft. Import und Kopieren werden nicht verweigert; Sie müssen das Spiel vorher selbst schließen | [Spielstand-Import und -Export](/de-DE/user-guide/saves) |
+| Speicherstand-Verknüpfungen neu anlegen oder ändern | Die Verknüpfung ist vorübergehend deaktiviert. Vorhandene Verknüpfungen bleiben erhalten, können aber nicht geändert werden | [Ladereihenfolge und Suiten](/de-DE/user-guide/load-order-and-profiles) |
+| Sehen, welche Mods The Binding of Isaac tatsächlich geladen hat | SuperDucky sieht nur die Statusdateien im Mod-Ordner und kann das Ladeergebnis des Spiels nicht auslesen | [The Binding of Isaac](/de-DE/user-guide/isaac) |
+| Ladereihenfolge für The Binding of Isaac festlegen | Das Spiel hat keine Ladereihenfolge, und SuperDucky schreibt auch keine | [The Binding of Isaac](/de-DE/user-guide/isaac) |
+| Offline suchen, abonnieren oder Erfolge lesen und ändern | Offline sind diese Aktionen nicht verfügbar. Gehen Sie zuerst online | [Steam-Offlinemodus](/de-DE/user-guide/steam-offline-mode) |
+| Unter macOS verwenden | Es gibt keine macOS-Version | [Herunterladen und installieren](/de-DE/installation) |
+
+## Funktionsvergleich der Spiele
+
+Die folgende Tabelle zeigt die Funktionen der drei Spiele. Sie stimmt mit den Vergleichstabellen auf den Seiten der einzelnen Spiele überein.
+
+| Funktion | Escape from Duckov | Probably Stolen | The Binding of Isaac |
+|----------|--------------------|-----------------|----------------------|
+| Markt im Steam Workshop | Ja | Ja | Ja |
+| Spielprotokoll | Ja | Ja | Ja |
+| Ladereihenfolge und Ergebnisse vorab | Ja | Ja | Nein |
+| Bestätigung von Fähigkeiten | Nein | Ja | Nein |
+| Speicherstand-Galerie | Ja | Nein | Nein |
+| Lokales Mod-Repository (Versionsverlauf) | Ja | Ja | Ja |
+| Steam-Erfolge | Ja | Ja | Ja |
+| BML-Import | Ja | Nein | Nein |
+| NuGet-Markt | Ja | Nein | Nein |
+| Prüfung der Launcher-Abhängigkeiten | Ja | Nein | Nein |
+
+Die Sicherheitsprüfung für Mods ist nicht in der Tabelle enthalten: Escape from Duckov und Probably Stolen unterstützen sie, The Binding of Isaac nicht.
+
+Was die einzelnen Punkte in der Oberfläche bewirken:
+
+- **Ladereihenfolge und Ergebnisse vorab ansehen**: Die Ladereihenfolge wird aus der Reihenfolge der Gruppen zusammengeführt, und Sie können sie vor dem Start prüfen.
+- **Bestätigung von Fähigkeiten**: Mods in Probably Stolen deklarieren Fähigkeiten. Beim Aktivieren oder bei neu hinzugekommenen Fähigkeiten müssen Sie jede einzeln bestätigen. Siehe [Probably Stolen](/de-DE/user-guide/probably-stolen).
+- **Speicherstand-Galerie**: Zeigt den Fortschritt der Sammlung im Spiel, gefiltert nach Tags, Qualität und Erwerbsstatus. Siehe [Erfolge und Speicherstand-Galerie](/de-DE/user-guide/achievements).
+- **Lokales Mod-Repository (Versionsverlauf)**: Speichert jede Version, die ein Mod hatte. Siehe [Lokales Mod-Repository](/de-DE/user-guide/mod-local-repository).
+- **BML-Import**: Erzeugt in der Profilverwaltung aus der Gruppenkonfiguration von BML eine neue Suite. Siehe [Ladereihenfolge und Suiten](/de-DE/user-guide/load-order-and-profiles).
+- **NuGet-Markt**: Holt Mods aus einer NuGet-Quelle. Beim ersten Aktivieren müssen Sie den Risikohinweis lesen und bestätigen. Siehe [Mod-Markt](/de-DE/user-guide/marketplace).
+- **Prüfung der Launcher-Abhängigkeiten**: Prüft vor dem Start, ob die vom Launcher geforderten Mods oder Pakete installiert und aktiviert sind. Fehlen sie, können Sie sie installieren, aktivieren oder aktualisieren oder den Start trotzdem erzwingen. Das ist nicht dasselbe wie die Abhängigkeitsprüfung auf der Seite Mod-Verwaltung.
+- **Steam-Erfolge**: Zeigt Steam-Erfolge an und ändert sie; Änderungen werden in Ihr Steam-Konto geschrieben. Siehe [Erfolge und Speicherstand-Galerie](/de-DE/user-guide/achievements).
+
+## Vor der Nutzung beachten
+
+Dieser Abschnitt fasst zusammen. Die Einzelheiten stehen auf den jeweiligen Seiten, und maßgeblich ist dort die Beschreibung.
+
+### Vorgänge, die Mod-Ordner löschen oder ersetzen
+
+| Vorgang | Ergebnis | Details |
+|---------|----------|---------|
+| Abo eines Workshop-Mods beenden | Der Workshop-Ordner dieses Mods wird gelöscht | [Mod-Markt](/de-DE/user-guide/marketplace) |
+| Bereinigung beim Scannen | Bei einem Scan mit Steam-Verbindung werden die Ordner abonnierter Mods gelöscht, die noch lokal liegen, deren Abo aber beendet ist. Ist die Abo-Liste leer oder SuperDucky offline, wird nichts bereinigt | [Mods und Gruppen](/de-DE/user-guide/mods-and-groups#bereinigung-beim-scannen) |
+| NuGet-Mod deinstallieren | Das installierte NuGet-Paket wird gelöscht | [Mod-Markt](/de-DE/user-guide/marketplace) |
+| Lokalen Mod mit gleichem Namen per ZIP installieren | Der Inhalt des Archivs ersetzt den bisherigen Ordner; vom alten Ordner bleibt keine Kopie erhalten | [Mod-Markt](/de-DE/user-guide/marketplace) |
+| Automatisches Markt-Update | Bei Mods mit einem Update werden nacheinander das Abo beendet, der Ordner gelöscht und das Abo erneut erstellt. Schlägt das erneute Abonnieren fehl, wird der Ordner nicht wiederhergestellt | [Mod-Updates und Versionen](/de-DE/user-guide/updates#automatisches-markt-update-und-update-verlauf) |
+| Wiederherstellung einer persistenten Suite beim Start | Mods, die von der aufgezeichneten Version abweichen, werden durch die aufgezeichnete Version ersetzt. Ein vollständiger Ordner wird zuerst im Lokalen Mod-Repository archiviert; ein unvollständiger Ordner wird nicht archiviert, sondern direkt ersetzt | [Lokales Mod-Repository](/de-DE/user-guide/mod-local-repository#wiederherstellung-einer-persistenten-suite) |
+
+### Vorgänge, die Ihr echtes Steam-Konto ändern
+
+- **Erfolge**: Auf der Seite Erfolge werden **Freischalten** und **Sperren** direkt in Ihr Steam-Konto geschrieben. Jede Änderung müssen Sie bestätigen. Details unter [Erfolge und Speicherstand-Galerie](/de-DE/user-guide/achievements).
+- **Abos**: Das Abonnieren und das Beenden von Abos bei Workshop-Mods ändern Ihre Abonnements auf Steam. Das gilt auch für **Fehlende Abhängigkeiten abonnieren** im Abhängigkeitspanel. Das automatische Markt-Update beendet zuerst das Abo und abonniert den Mod danach erneut. Details unter [Mod-Markt](/de-DE/user-guide/marketplace).
+- **Dialog für Updates**: Klicken Sie auf **Jetzt aktualisieren**, werden die Mods heruntergeladen; die Abonnements bleiben unverändert. Details unter [Mod-Updates und Versionen](/de-DE/user-guide/updates).
+
+### Was Sie vorher sichern sollten
+
+- **Mods**: Haben Sie Mod-Dateien von Hand geändert, sichern Sie sie, bevor Sie löschen, ersetzen oder die persistente Suite wiederherstellen lassen.
+- **Spielstände**: Exportieren Sie vor dem Importieren oder Kopieren ein Spielstand-Paket oder kopieren Sie einen Spielstandordner. Werden beim Importieren oder Kopieren vorhandene Spielstände überschrieben, sichert SuperDucky die alten Dateien vorher im selben Ordner; pro Spielstanddatei bleiben höchstens 10 Sicherungen erhalten. Details unter [Spielstand-Import und -Export](/de-DE/user-guide/saves).
+- **Spielkonfiguration**: Auch bevor Escape from Duckov `Global.json` und `Mods.ES3` überschreibt, wird eine Sicherung angelegt; pro Datei bleiben die letzten 10 erhalten. Details unter [Häufige Fragen](/de-DE/faq).
+- **Daten von SuperDucky**: Suiten, Versionsverläufe und Zwischenspeicher liegen in dem Ordner, den **Einstellungen → Grundeinstellungen → Speicherort von Konfiguration und Daten** anzeigt. Bei Bedarf können Sie sie von Hand sichern.
+
+## Verwandte Seiten
+
+- [Produktübersicht](/de-DE/product-overview)
+- [Überblick über die Oberfläche](/de-DE/user-guide/)
+- [Häufige Fragen](/de-DE/faq)

@@ -1,89 +1,104 @@
 ---
-title: Mod-Sicherheitsscan
-description: Sicherheitssignale eines Mods in SuperDucky scannen, statische Belege, ILSpy-Codeausschnitte und Abdeckung lesen, wissen wann neu gescannt wird, alle Mods scannen und verstehen, was ein Regeltreffer bedeutet und was nicht.
+title: Sicherheitsprüfung für Mods
+description: "Sicherheitssignale eines Mods in SuperDucky prüfen, statische Belege, ILSpy-Codeausschnitte und Abdeckung lesen, wissen, wann neu geprüft wird, alle Mods prüfen und verstehen, was ein Regeltreffer bedeutet und was nicht."
 sidebar:
-  order: 10
+  order: 11
 ---
 
-Bevor du einen Mod installierst oder behältst, zeigt dir der Sicherheitsscan, welche heiklen Schnittstellen seine Assemblys aufrufen. Der Scan läuft auf deinem Rechner und funktioniert auch offline, wenn die Mod-Dateien lokal vorliegen. Er gilt für Escape from Duckov und Probably Stolen unter Windows x64 und Linux x64; der benötigte Scanner, die .NET-Laufzeit und ILSpy sind in der App enthalten.
+Bevor Sie einen Mod installieren oder herunterladen, können Sie mit der **Sicherheitsprüfung** sehen, welche auffälligen Schnittstellen seine Assemblies aufrufen. Die Prüfung läuft auf diesem Computer und funktioniert auch ohne Netzwerk, wenn die lokalen Mod-Dateien vorhanden sind. Sie gilt für Escape from Duckov und Probably Stolen unter Windows x64 und Linux x64. Die dafür nötigen Komponenten sind im Installationspaket bereits enthalten. The Binding of Isaac unterstützt die Sicherheitsprüfung derzeit nicht.
 
-Ein Scanergebnis ist ein Hinweis, kein Urteil. Ein Regeltreffer zeigt nur, dass der Code des Mods einen Aufruf einer API enthält, die eine Regel überwacht. Ob du den Mod aktivierst, entscheidest du selbst.
+:::note
+Bevor Sie die Sicherheitsprüfung verwenden, müssen Sie auf der Seite [**Mod-Universität**](/de-DE/user-guide/mod-university) einmal die Prüfung bestehen. Die Prüfung umfasst 21 Fragen, und jede davon muss richtig beantwortet werden. Nach dem Freischalten gilt sie für alle Spiele. Spieleinrichtung und Mod-Verwaltung müssen nicht auf die Prüfung warten.
 
-## Einen Mod scannen
+Solange sie nicht bestanden ist, zeigt die Seite **Sicherheit** nur den Sperrhinweis und die Funktionsbeschreibung sowie die beiden Schaltflächen **Zur Mod-Universität** und **Zurück**. Der Reiter **Sicherheit** in den Mod-Details und **Alle Mods prüfen** weisen ebenfalls darauf hin, dass zuerst die Prüfung abgeschlossen werden muss.
+:::
 
-1. Öffne in der **Mod-Verwaltung** die Details eines installierten Mods oder im **Mod-Markt** einen heruntergeladenen Steam-Workshop-Eintrag.
-2. Öffne den Tab **Sicherheit** in den Mod-Details und klicke auf **Sicherheitssignale scannen**. Ein Workshop-Eintrag braucht zuerst eine lokale Kopie.
-3. Während des Scans kannst du **Scan abbrechen** klicken. Wenn ein Scan fehlschlägt, klicke auf **Scan erneut versuchen**.
+![Gesperrte Seite Sicherheit: oben der Hinweis, dass Sicherheitsscans und Berichte gesperrt bleiben, bis die Mod-Universität bestanden ist, darunter die Überschrift „Sicherheit ist gesperrt“ mit vier Beschreibungszeilen, unten die Schaltflächen „Zur Mod-Universität“ und „Zurück“](../../img/screenshots/user-guide/security-scan-locked-en-us/original.avif)
 
-Der Sicherheits-Tab zeigt oben den Statustext des Mods. Er besteht aus drei Teilen: dem Status (Text und Farbe), den Steam-Community-Daten (erster Upload, Anzahl der Bewertungen, Abonnements, Aufrufe, Likes und Risikogründe) und dem lokalen Scan (Bericht und Schaltfläche **Sicherheitssignale scannen**). Ein lokaler Mod hat keine Steam-Community-Daten; ein nicht installierter Workshop-Eintrag braucht eine lokale Kopie, um gescannt zu werden.
+Die Ergebnisse sind Hinweise, keine Urteile. Ein Regeltreffer sagt nur, dass der Code eines Mods den Aufruf einer bestimmten Schnittstelle enthält. Ob Sie den Mod aktivieren, entscheiden Sie selbst.
 
-Die Tabs **Abhängigkeiten** und **Lokal** zeigen keine Scan- oder Risikodaten. So wird die Sicherheitsinformation einer Abhängigkeit nicht mit dem aktuellen Mod verwechselt.
+## Einen Mod prüfen
 
-## Den Bericht lesen
+1. Öffnen Sie in der **Mod-Verwaltung** die Details eines installierten Mods oder im **Mod-Markt** die Details eines heruntergeladenen Steam-Workshop-Eintrags.
+2. Öffnen Sie in den Mod-Details den Reiter **Sicherheit** und klicken Sie auf **Auf Sicherheitssignale prüfen**. Workshop-Einträge brauchen vorher eine lokale Kopie, um geprüft werden zu können.
+3. Während der Prüfung können Sie auf **Prüfung abbrechen** klicken. Schlägt die Prüfung fehl, klicken Sie auf **Scan wiederholen**.
+
+Oben im Reiter Sicherheit steht direkt die Sicherheitslage des Mods als Text. Der Reiter umfasst drei Teile:
+
+- **Sicherheitslage**: Text mit Farbe.
+- **Steam-Community-Daten**: Datum der ersten Veröffentlichung, Anzahl der Bewertungen, Abonnentenzahl sowie Risikostufe und Grund.
+- **Lokale Prüfung**: der Bericht und die Schaltfläche **Auf Sicherheitssignale prüfen**.
+
+Lokale Mods haben keine Steam-Community-Daten. Nicht installierte Workshop-Einträge brauchen eine lokale Kopie, bevor sie geprüft werden können.
+
+Die Reiter **Abhängigkeiten** und **Lokal** zeigen keine Prüf- oder Risikodaten. So werden die Sicherheitsinformationen von Abhängigkeiten nicht versehentlich für den aktuellen Mod gehalten.
+
+## Einen Prüfbericht lesen
 
 ### Statische Belege und ILSpy-Ausschnitte
 
-Der Bericht beginnt mit den Belegen, die aus den Assemblys extrahiert wurden. Jeder Regeltreffer zeigt:
+Der Bericht listet zuerst die Belege auf, die aus den Assemblies extrahiert wurden, nach Kategorien gruppiert. Jeder Regeltreffer zeigt:
 
-- die Assembly und die Methode
-- die passende API
-- die Stelle im Code (ein `IL_`-Offset oder eine Metadatenposition)
+- Assembly und Methode
+- die gefundene Schnittstelle (API)
+- die Stelle im Code (`IL_`-Offset oder Position in den Metadaten)
 
-Mit **C#-Ausschnitt mit ILSpy anzeigen** siehst du den dekompilierten Code dieser Methode im Bericht. So verstehst du, in welchem Zusammenhang der Aufruf steht. Lässt sich kein Ausschnitt erzeugen, hilft dir die ursprüngliche Stelle, den Code zu finden.
+Klicken Sie auf **C# mit ILSpy ansehen**, um den dekompilierten Code der Methode im Bericht zu sehen. So erkennen Sie, in welchem Zusammenhang der Aufruf stattfindet. Kann kein Ausschnitt erzeugt werden, hilft die ursprüngliche Stelle weiterhin bei der Suche.
 
 ### Abdeckung
 
-**Abdeckung** zeigt, wie viele Assemblys tatsächlich analysiert wurden. Klappe **Scan-Details und SHA-256-Fingerabdrücke** auf, um zu sehen:
+**Abdeckung** zeigt, wie viele Assemblies die Prüfung tatsächlich analysiert hat. Unter **Scandetails und SHA-256-Prüfsummen** sehen Sie:
 
 - fehlende DLLs
-- Voraussetzungen außerhalb des Scanbereichs
-- Verweise, die nicht aufgelöst werden konnten
-- nicht erfasste native Binärdateien
-- Fähigkeitserklärungen (bei Probably Stolen liest der Bericht die `<Capabilities>` im selben Manifest und zeigt bei bestätigten Zuordnungen, ob die passende Fähigkeit deklariert ist; bei Escape from Duckov ist dies nicht verfügbar)
+- Vorabhängigkeiten, die nicht im Prüfbereich liegen
+- nicht auflösbare Verweise
+- nicht abgedeckte native Binärdateien
+- Fähigkeitsdeklarationen (Probably Stolen liest die Fähigkeiten aus dem Modmanifest und zeigt bei bestätigten Zuordnungen an, ob die passende Fähigkeit deklariert ist. Escape from Duckov bietet diesen Punkt nicht.)
 
-Gültige Belege aus den analysierten Assemblys werden auch dann angezeigt, wenn Lücken bestehen. Der Hinweis **Im analysierten Code hat keine eingebaute Regel getroffen** beschreibt nur den analysierten Code und die eingebauten Regeln dieser Version. Er bedeutet nicht, dass der ganze Mod sicher ist.
+Auch bei diesen Lücken werden die gültigen Belege aus den analysierten Assemblies angezeigt. Die Meldung **Im analysierten Code wurde kein integrierter Regeltreffer gefunden** bezieht sich nur auf den analysierten Code und die aktuell eingebauten Regeln. Sie bedeutet nicht, dass der gesamte Mod sicher ist.
 
-Der Scanbereich unterscheidet sich je Spiel: Bei Escape from Duckov wird die `<name>.dll` im Stammordner gescannt, wobei `name` der Wert in der `info.ini` im Stammordner ist; bei Probably Stolen die DLLs unter `<Assemblies>` in der `manifest.xml`.
+Der Prüfbereich hängt vom Spiel ab. Escape from Duckov prüft die Datei `<name>.dll`, wobei `<name>` der Wert von `name` in der `info.ini` im Hauptverzeichnis ist. Probably Stolen prüft die DLLs, die unter `<Assemblies>` in `manifest.xml` aufgeführt sind.
 
-### Was ein Treffer bedeutet
+### Was ein Regeltreffer bedeutet
 
-- **Ein Treffer heißt**: Der analysierte Code verweist auf eine API, die eine Regel überwacht.
-- **Ein Treffer heißt nicht**: Der Mod ist schädlich. Viele seriöse Mods rufen dieselben APIs auf.
-- **Empfehlung**: Prüfe die Belege und den ILSpy-Ausschnitt, wäge Zweck und Herkunft des Mods ab und entscheide dann, ob du ihn aktivierst.
+- **Ein Treffer bedeutet**: Der analysierte Code verweist auf eine Schnittstelle, die eine Regel betrachtet.
+- **Ein Treffer bedeutet nicht**: dass der Mod schädlich ist. Viele unbedenkliche Mods rufen dieselben Schnittstellen auf.
+- **Empfohlenes Vorgehen**: Sehen Sie sich Belege und ILSpy-Ausschnitte einzeln an, bewerten Sie den Mod anhand seines Zwecks und seiner Herkunft und entscheiden Sie dann, ob Sie ihn aktivieren.
 
-## Wann neu scannen
+## Wann neu prüfen
 
-Nachdem du Mod-Dateien aktualisiert, ersetzt oder bearbeitet hast, kann der Bericht **abgelaufen** anzeigen oder melden, dass die aktuelle Kopie nicht überprüft werden kann. Klicke dann auf **Neu scannen**, um einen Bericht zu erstellen, der zu den aktuellen Dateien passt.
+Nachdem Sie die Mod-Dateien aktualisiert, ersetzt oder bearbeitet haben, kann der Bericht als **Veraltet** markiert sein oder die aktuelle Kopie nicht mehr bestätigen. Klicken Sie dann auf **Erneut prüfen**, um einen neuen Bericht für die aktuellen Dateien zu erzeugen.
 
-Um zu prüfen, welche Dateien ein Scan erfasst hat, klappe **Scan-Details und SHA-256-Fingerabdrücke** auf. Dort siehst du den Snapshot dieses Scans und den Fingerabdruck jeder Datei.
+Um zu prüfen, zu welchen Dateien eine Prüfung gehört, öffnen Sie **Scandetails und SHA-256-Prüfsummen**. Dort sehen Sie den Snapshot dieser Prüfung und den Fingerabdruck jeder Datei.
 
-## Alle Mods scannen
+## Alle Mods prüfen
 
-Im Kopfbereich der Seite Mod-Verwaltung steht die Schaltfläche **Scan all mods** in derselben Zeile wie **Refresh**. Ein Klick öffnet die Seite **Sicherheit** und startet den Scan aller scannbaren installierten Mods in Listenreihenfolge: lokale Mods sowie Workshop-Mods mit Workshop-ID. NuGet-Mods und Workshop-Einträge ohne ID sind nicht enthalten. Fortschritt und Zusammenfassung werden auf der Seite **Sicherheit** angezeigt.
+Im Kopf der Mod-Verwaltung steht die Schaltfläche **Alle Mods prüfen** in derselben Zeile wie **Aktualisieren**. Ein Klick öffnet die Seite **Sicherheit** und startet die Prüfung aller prüfbaren installierten Mods nacheinander: lokale Mods und Workshop-Mods mit Workshop-ID. NuGet-Mods und Workshop-Einträge ohne ID werden nicht berücksichtigt. Fortschritt und Zusammenfassung erscheinen auf der Seite **Sicherheit**.
 
-- **Übersprungene Mods**: Ein Mod wird nur übersprungen, wenn sein gespeicherter Bericht abgeschlossen und aktuell ist, also weiterhin zu den aktuellen Dateien und Scanner-Regeln passt (unverändert). Mods ohne Bericht, mit abgelaufenem oder nicht überprüfbarem Bericht, mit fehlgeschlagenem oder abgebrochenem Scan werden erneut gescannt.
-- **Fortschritt**: Während des Laufs zeigt der obere Bereich der Seite **Sicherheit** eine Fortschrittsanzeige, den Namen des aktuellen Mods und die Anzahl gescannter, übersprungener und fehlgeschlagener Mods.
-- **Stop**: Bricht den laufenden Scan ab; die wartenden Mods werden nicht mehr gestartet. Die Zusammenfassung nennt, wo angehalten wurde.
-- **Seite verlassen**: Wenn du zu einer anderen Seite wechselst, läuft der Scan weiter; auf der Seite **Sicherheit** erscheint wieder derselbe Fortschritt.
-- **Spiel wechseln**: Ein Wechsel des aktiven Spiels bricht den Lauf ab; die Mods des neuen Spiels werden nicht gescannt.
-- **Einzelner Fehler**: Ein fehlgeschlagener Mod zählt nur als fehlgeschlagen, und der Lauf geht mit dem nächsten Mod weiter. Kann der Scanner selbst nicht laufen (etwa weil die Plattform nicht unterstützt wird), endet der gesamte Lauf früh, und die Zusammenfassung nennt den Grund.
-- **Deaktivierte Schaltfläche**: Die Schaltfläche ist deaktiviert, wenn der Scanner nicht verfügbar ist, das aktuelle Spiel keinen Scanner unterstützt oder kein Mod gescannt werden kann; ein Mauszeiger darüber zeigt den Grund. Während eines Scans bleibt die Schaltfläche anklickbar; ein Klick öffnet nur die Seite **Sicherheit**, um den laufenden Scan anzusehen.
+- **Bereits geprüfte Mods überspringen**: Übersprungen werden nur Mods mit abgeschlossenem Bericht, der zu den aktuellen Dateien und Prüfregeln passt (unverändert). Mods ohne Bericht sowie Mods mit veraltetem, nicht bestätigbarem, fehlgeschlagenem oder abgebrochenem Bericht werden erneut geprüft.
+- **Reihenfolge**: Die Prüfung folgt der Sortierung der Seite **Sicherheit**. Mods mit Regeltreffern kommen zuerst, danach folgen die Gruppen Nicht geprüft, Zu beachten und Ohne Treffer. Innerhalb jeder Gruppe wird nach Name sortiert.
+- **Fortschritt**: Während der Prüfung zeigt der Kopf der Seite **Sicherheit** einen Fortschrittsbalken, den Namen des aktuellen Mods sowie die Anzahl der geprüften, übersprungenen und fehlgeschlagenen Mods.
+- **Stoppen**: Bricht die laufende Prüfung ab und startet keine weiteren Mods der Warteschlange mehr. Die Zusammenfassung nennt, bei welchem Mod gestoppt wurde.
+- **Seite verlassen**: Der Wechsel zu einer anderen Seite stoppt die Prüfung nicht. Zurück auf der Seite **Sicherheit** wird derselbe Fortschritt angezeigt.
+- **Spiel wechseln**: Das Umschalten des aktuellen Spiels bricht den Lauf ab. Mods des neuen Spiels werden nicht geprüft.
+- **Einzelner Mod schlägt fehl**: Er zählt nur als fehlgeschlagen, und die Prüfung läuft mit dem nächsten Mod weiter. Kann der Prüfer selbst nicht laufen (zum Beispiel weil die Plattform nicht unterstützt wird), endet der gesamte Lauf vorzeitig, und die Zusammenfassung nennt den Grund.
+- **Schaltfläche nicht verfügbar**: Nach dem Bestehen der Mod-Universität ist die Schaltfläche deaktiviert, wenn der Prüfer nicht verfügbar ist, das aktuelle Spiel keine Prüfunterstützung hat (The Binding of Isaac) oder keine prüfbaren Mods vorhanden sind. Der Grund steht beim Darüberfahren mit der Maus. Ist die Mod-Universität noch nicht bestanden, bleibt die Schaltfläche klickbar und zeigt nur den Sperrhinweis. Während eine Prüfung läuft, bleibt die Schaltfläche klickbar und öffnet nur die Seite **Sicherheit**, um die laufende Prüfung anzusehen.
 
-Während ein vollständiger Scan läuft, zeigt der Tab **Sicherheit** in den Mod-Details nur einen Hinweis. Er startet keinen Einzelscan und bricht den vollständigen Scan nicht ab. Wenn der Lauf endet, funktioniert der Tab wieder normal.
+Während eine Prüfung aller Mods läuft, zeigt der Reiter **Sicherheit** in den Mod-Details nur einen Hinweis. Er startet keine Einzelprüfung und bricht auch die Gesamtprüfung nicht ab. Nach dem Ende ist der Reiter wieder normal.
 
 ## Seite Sicherheit
 
-Die Seite **Sicherheit** in der Seitenleiste fasst zwei Arten von Informationen je installiertem Mod auf einer Karte zusammen:
+Die Seite **Sicherheit** in der Seitenleiste zeigt für jeden installierten Mod zwei Arten von Informationen auf derselben Karte:
 
-- links: die Community-Daten aus dem lokalen Steam-Cache (erster Upload, Anzahl der Bewertungen, Abonnements und Risikostufe)
-- rechts: eine Zusammenfassung deines eigenen Scanberichts (Anzahl der Regeltreffer, Schweregrad, Abdeckung und Scandatum)
+- links: Community-Daten aus dem lokalen Steam-Cache (Datum der ersten Veröffentlichung, Anzahl der Bewertungen, Abonnentenzahl und Risikostufe)
+- rechts: Ihre eigene Zusammenfassung des Prüfberichts (Anzahl der Regeltreffer, Schweregrad, Abdeckung und Prüfdatum)
 
-Die Statusleiste oben zählt die Mods in vier Gruppen: **mit Regeltreffern**, **nicht gescannt**, **beachten** und **ohne Treffer**. Ein Klick auf einen Eintrag der Legende filtert die Liste. **Alle nicht gescannten Mods scannen** prüft nacheinander die Mods ohne Bericht; du kannst jederzeit anhalten.
+Die Lagezeile oben auf der Seite zählt vier Arten von Mods: **Regeltreffer**, **Nicht geprüft**, **Zu beachten** und **Ohne Treffer**. Ein Klick auf die Legende filtert die Liste. Die Prüfschaltfläche der Seite prüft nacheinander die Mods, für die noch kein Bericht vorliegt. Mit **Stoppen** können Sie jederzeit anhalten.
 
-Gespeicherte Berichte lassen sich auch auf Plattformen ansehen, auf denen der Scanner nicht verfügbar ist.
+Gespeicherte Berichte lassen sich auch auf Plattformen ansehen, auf denen der Prüfer nicht verfügbar ist.
 
 ## Verwandte Seiten
 
-- Zum Herunterladen und Aktualisieren von Mods siehe [Mod-Markt](/de-DE/user-guide/marketplace).
-- Um zu prüfen, ob ein Mod geladen wurde, siehe [Spielprotokoll](/de-DE/user-guide/logs).
-- Weitere Einstellungen der App findest du unter [Einstellungen](/de-DE/user-guide/settings).
+- Download und Updates im Mod-Markt: [Mod-Markt](/de-DE/user-guide/marketplace).
+- Prüfen, ob ein Mod korrekt geladen wurde: [Spielprotokoll](/de-DE/user-guide/logs).
+- Weitere Einstellungen der App: [Einstellungen](/de-DE/user-guide/settings).

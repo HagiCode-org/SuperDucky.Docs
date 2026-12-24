@@ -1,51 +1,67 @@
 ---
 title: Überblick über die Oberfläche
-description: Lernen Sie die Oberfläche von SuperDucky kennen - die linke Navigation, den Umschalter für das aktuelle Spiel, das Design und den Zweck jeder Seite.
+description: "Lernen Sie die Oberfläche von SuperDucky kennen: die linke Navigation, den Umschalter für das aktuelle Spiel, das Design und den Zweck jeder Seite."
 sidebar:
   order: 1
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-Die Oberfläche von SuperDucky hat eine Navigationsleiste links und den Seiteninhalt rechts. Dieser Abschnitt behandelt jede Seite der Reihe nach. Springen Sie direkt zu der Seite, die Sie gerade verwenden.
+Die Oberfläche von SuperDucky hat links eine Navigationsleiste und rechts den Seiteninhalt. Dieser Abschnitt beschreibt Seite für Seite, was dort geschieht, sodass Sie direkt zu der Funktion springen können, die Sie gerade verwenden. Wenn Sie noch nicht wissen, ob SuperDucky Ihren Bedarf erfüllen kann, lesen Sie zuerst [Anwendungsfälle und Einschränkungen](/de-DE/scenarios).
 
-![Seite Mod-Verwaltung im dunklen Design mit der Navigationsleiste, der Gruppenliste und den Mod-Karten](../../img/screenshots/product/dark-theme-en-us/original.avif)
+![Mod-Verwaltung im dunklen Design mit der Navigationsleiste, der Gruppenliste und den Mod-Karten](../../img/screenshots/product/dark-theme-en-us/original.avif)
 
 ## Navigationsleiste
 
-Von oben nach unten:
+Die Navigationsleiste enthält von oben nach unten:
 
-| Eintrag | Funktion |
-|---------|----------|
-| **Aktuelles Spiel** | Wechselt das Spiel, das Sie verwalten. Jedes Spiel hat eigene Mods, Profile und Einstellungen, und die ganze App folgt dem Wechsel |
-| **Design-Schaltfläche** | Wechselt zwischen hellem und dunklem Design |
-| **Startseite** | Schnellaktionen |
-| **Mod-Verwaltung** | Mods gruppieren, aktivieren, sortieren und vorab ansehen; siehe [Mods und Gruppen](/de-DE/user-guide/mods-and-groups) |
-| **Mod-Lokal-Repository** | Jede Version, die ein Mod jemals hatte, auf diesem Computer gespeichert; standardmäßig aus und pro Spiel einschaltbar; siehe [Mod-Lokal-Repository](/de-DE/user-guide/mod-local-repository) |
-| **Mod-Markt** | Workshop-Mods durchsuchen und abonnieren, ZIP-Dateien aus einem Ordner installieren; siehe [Mod-Markt](/de-DE/user-guide/marketplace) |
-| **Speicherstand-Galerie** | Sammelfortschritt der Galerie im Spiel; nur Escape from Duckov |
-| **Protokollsystem** | Spielprotokoll live; siehe [Spielprotokoll](/de-DE/user-guide/logs) |
-| **Chat** | Seite mit Dank und Unterstützung, mit Feedback- und Community-Links |
-| **Einstellungen** | Pfade, Sprache, Markt, Fehlersuche und Datenschutz; siehe [Einstellungen](/de-DE/user-guide/settings) |
+| Position | Funktion |
+|----------|----------|
+| **Aktuelles Spiel** | Wechselt das Spiel, das Sie verwalten. Jedes Spiel hat eigene Mods, Suiten und Einstellungen; beim Wechsel schaltet die ganze App um |
+| **Schaltfläche für das Design** | Wechselt zwischen dem hellen und dem dunklen Design |
+| **Startseite** | Einstieg für Schnellaktionen |
+| **Mod-Verwaltung** | Gruppieren, aktivieren, sortieren und Mods vorab ansehen, siehe [Mods und Gruppen](/de-DE/user-guide/mods-and-groups) |
+| **Lokales Mod-Repository** | Bewahrt den Versionsverlauf jedes Mods, damit Sie nachvollziehen können, was ein Update verändert hat, siehe [Lokales Mod-Repository](/de-DE/user-guide/mod-local-repository) |
+| **Sicherheit** | Prüft die Sicherheitssignale von Mods und zeigt Berichte, siehe [Sicherheitsprüfung für Mods](/de-DE/user-guide/security-scan). Vorher müssen Sie die Prüfung der Mod-Universität bestehen |
+| **Mod-Universität** | Die Prüfung mit 21 Fragen. Nach dem Bestehen werden die Sicherheitsprüfungen freigeschaltet. Spieleinstellungen und Mod-Verwaltung müssen nicht darauf warten, siehe [Mod-Universität](/de-DE/user-guide/mod-university) |
+| **Mod-Markt** | Workshop-Mods durchsuchen und abonnieren, ZIP-Dateien aus einem Ordner installieren, siehe [Mod-Markt](/de-DE/user-guide/marketplace) |
+| **Speicherstand-Galerie** | Zeigt den Sammelfortschritt im Spiel, nur bei Escape from Duckov, siehe [Erfolge und Speicherstand-Galerie](/de-DE/user-guide/achievements) |
+| **Spielstände** | Exportiert einen Spielstand als Paket und importiert Pakete wieder ins Spiel, siehe [Spielstand-Import und -Export](/de-DE/user-guide/saves) |
+| **Protokollsystem** | Zeigt das Spielprotokoll in Echtzeit an, siehe [Spielprotokoll](/de-DE/user-guide/logs) |
+| **Erfolge** | Zeigt die Steam-Erfolge des aktuellen Spiels und ändert sie. Änderungen werden in Ihr echtes Konto geschrieben, siehe [Erfolge und Speicherstand-Galerie](/de-DE/user-guide/achievements) |
+| **Chat** | Seite mit Dank und Unterstützung; außerdem Zugang zu Rückmeldungen und zur Austauschgruppe |
+| **Einstellungen** | Pfade, Sprache, Markt, Debug und Datenschutz, siehe [Einstellungen](/de-DE/user-guide/settings) |
 
-Unten in der Leiste stehen die Version der App und die Schaltfläche **Spiel starten**. Klicken Sie auf den kleinen Pfeil am Rand der Leiste, um sie auf reine Symbole zu reduzieren. Beim Starten öffnet sich eine Vollbildseite mit dem Fortschritt; siehe [Spiel starten](/de-DE/user-guide/launching-the-game).
+Auf der **Startseite** können Sie auf den Spielkarten ein Spiel einrichten, das Spiel wechseln und das aktuelle Spiel starten. Unten auf der Seite steht außerdem ein Text über Hagicode mit Links zur Website und zur QQ-Gruppe. Er hat mit der Verwaltung von Mods nichts zu tun.
 
-Die Einträge unterscheiden sich je nach Spiel: Probably Stolen und The Binding of Isaac haben keine Speicherstand-Galerie, daher verschwindet dieser Eintrag, wenn Sie zu ihnen wechseln.
+Mit der Schaltfläche **SuperDucky teilen** in der Seitenleiste öffnen Sie ein Fenster zum Teilen. Dort können Sie die QQ-Gruppennummer kopieren, der Gruppe beitreten oder einen Text mit Download-Adresse kopieren. Der Inhalt wird erst nach Ihrem Klick in die Zwischenablage kopiert. Bei Textkanälen öffnen sich keine SMS- oder E-Mail-Programme.
+
+Unten in der Navigationsleiste stehen die Version der App und die Schaltfläche **Spiel starten**. Der Ablauf nach dem Klick ist unter [Spiel starten](/de-DE/user-guide/launching-the-game) beschrieben. Über den kleinen Pfeil am Rand der Navigationsleiste klappen Sie sie auf eine schmale Spalte mit nur den Symbolen ein.
+
+Die Navigationspunkte unterscheiden sich je nach Spiel: Die Speicherstand-Galerie erscheint nur bei Escape from Duckov. Probably Stolen und The Binding of Isaac haben diesen Punkt nicht.
+
+Solange ein Spiel nicht eingerichtet ist, lassen sich die folgenden Navigationspunkte nicht öffnen. An der betreffenden Stelle erscheint der Hinweis „Richten Sie zuerst dieses Spiel ein“: „Mod-Verwaltung“, „Lokales Mod-Repository“, „Sicherheit“, „Mod-Markt“, „Speicherstand-Galerie“, „Spielstände“, „Protokollsystem“ und „Erfolge“. Nach der Einrichtung des Spiels sind sie verfügbar. „Startseite“, „Mod-Universität“, „Chat“ und „Einstellungen“ sind immer geöffnet.
 
 ## Speicherstand-Galerie
 
-Die Speicherstand-Galerie (nur Escape from Duckov) zeigt Ihren Sammelfortschritt im Spiel. Sie können nach Tag oder Seltenheit filtern, suchen und Einträge zu einem Vergleich hinzufügen. Die Daten der Galerie stammen von den Gegenstandsinformationen, die der Mod SuperDucky.Connector auf der Spielseite exportiert. Zeigt die Seite „Funktion deaktiviert“, schalten Sie sie unter „Einstellungen → Einstellungen der Galerie → Funktionsschalter“ ein.
+Die Speicherstand-Galerie (nur Escape from Duckov) zeigt den Sammelfortschritt im Spiel. Sie lässt sich nach Tags und Qualität filtern und durchsuchen. Außerdem können Sie Gegenstände zum Vergleich hinzufügen. Die Galeriedaten stammen aus den Gegenstandsinformationen, die der Mod SuperDucky.Connector auf der Spielseite exportiert. Zeigt die Seite die Meldung „Funktion deaktiviert“, schalten Sie die Funktion unter „Einstellungen → Galerie-Einstellungen → Funktionsschalter“ ein. Voraussetzungen und häufige Fragen finden Sie unter [Erfolge und Speicherstand-Galerie](/de-DE/user-guide/achievements).
 
-## Leitfäden zu den Seiten
+## Anleitung zu den einzelnen Seiten
 
 <CardGrid>
-  <LinkCard title="Mods und Gruppen" href="/de-DE/user-guide/mods-and-groups" description="Suche, Filtern, Stapelaktionen und der Abhängigkeits-Gesundheitscheck." />
-  <LinkCard title="Ladereihenfolge und Profile" href="/de-DE/user-guide/load-order-and-profiles" description="Umordnen, Ergebnisse vorab ansehen, Profile und Verlauf wiederherstellen." />
-  <LinkCard title="Spiel starten" href="/de-DE/user-guide/launching-the-game" description="Die Fortschrittsseite beim Start, Abbrechen eines Starts und die Prüfungen vor dem Start." />
-  <LinkCard title="Mod-Lokal-Repository" href="/de-DE/user-guide/mod-local-repository" description="Jede gespeicherte Version jedes Mods und warum nichts nach Alter gelöscht wird." />
-  <LinkCard title="Probably Stolen" href="/de-DE/user-guide/probably-stolen" description="Mod-Manifeste, Bestätigung von Fähigkeiten und Sicherungen von Speicherständen." />
-  <LinkCard title="The Binding of Isaac" href="/de-DE/user-guide/isaac" description="Mod-Ordner, Aktivieren und Deaktivieren, keine Ladereihenfolge und bekannte Grenzen." />
-  <LinkCard title="Mod-Markt" href="/de-DE/user-guide/marketplace" description="Workshop-Abonnements und lokale ZIP-Installationen." />
+  <LinkCard title="Anwendungsfälle und Einschränkungen" href="/de-DE/scenarios" description="Nach Bedarf nachschlagen, ob sich etwas lösen lässt, wie es geht und welche Einschränkungen gelten, sowie die Dinge, die nicht möglich sind, und die Unterschiede zwischen den Spielen." />
+  <LinkCard title="Mods und Gruppen" href="/de-DE/user-guide/mods-and-groups" description="Prüfen, filtern, Massenaktionen und die Prüfung der Abhängigkeiten." />
+  <LinkCard title="Ladereihenfolge und Suiten" href="/de-DE/user-guide/load-order-and-profiles" description="Reihenfolge anpassen, Ergebnisse vorab ansehen, Suiten, Suiten-Anleitung und Verlauf wiederherstellen." />
+  <LinkCard title="Spiel starten" href="/de-DE/user-guide/launching-the-game" description="Die vier Phasen des Startfortschritts, den Start abbrechen und die Prüfung der Mods vor dem Start." />
+  <LinkCard title="Lokales Mod-Repository" href="/de-DE/user-guide/mod-local-repository" description="Schalter, Jetzt prüfen, Versionsverlauf und die Wiederverwendung archivierter Versionen." />
+  <LinkCard title="Probably Stolen" href="/de-DE/user-guide/probably-stolen" description="Mod-Manifest, Bestätigung von Fähigkeiten und Sicherung der Spielstände." />
+  <LinkCard title="The Binding of Isaac" href="/de-DE/user-guide/isaac" description="Mod-Ordner, Aktivieren und Deaktivieren, keine Ladereihenfolge und bekannte Einschränkungen." />
+  <LinkCard title="Mod-Markt" href="/de-DE/user-guide/marketplace" description="Abonnieren im Steam Workshop und lokale Installation von ZIP-Dateien." />
+  <LinkCard title="Sicherheitsprüfung für Mods" href="/de-DE/user-guide/security-scan" description="Sicherheitssignale der Mods prüfen und Berichte ansehen. Vorher muss die Mod-Universität bestanden sein." />
   <LinkCard title="Spielprotokoll" href="/de-DE/user-guide/logs" description="Mit dem Protokoll herausfinden, warum ein Mod nicht geladen wurde." />
-  <LinkCard title="Einstellungen" href="/de-DE/user-guide/settings" description="Pfade, Wartezeit beim Start, Sprache und Datenschutz." />
+  <LinkCard title="Mod-Updates und Versionen" href="/de-DE/user-guide/updates" description="Update-Prüfung beim Start, manuelle Prüfung, einzelne Updates und Abbrechen, automatisches Markt-Update und was zu tun ist, wenn ein Mod nach dem Update defekt ist." />
+  <LinkCard title="Mod-Universität" href="/de-DE/user-guide/mod-university" description="Voraussetzung der Sicherheitsprüfung: die Prüfung mit 21 Fragen, falsche Antworten und Fortschritt, was nach dem Bestehen freigeschaltet wird und das Zurücksetzen." />
+  <LinkCard title="Spielstand-Import und -Export" href="/de-DE/user-guide/saves" description="Spielstand-Pakete exportieren, vor dem Import prüfen und sichern, in einen anderen Steckplatz desselben Spiels kopieren und auf einen anderen Rechner übertragen." />
+  <LinkCard title="Erfolge und Speicherstand-Galerie" href="/de-DE/user-guide/achievements" description="Steam-Erfolge ändern (dies schreibt in das echte Konto) und die Speicherstand-Galerie von Escape from Duckov." />
+  <LinkCard title="Einstellungen" href="/de-DE/user-guide/settings" description="Pfade, Wartezeit beim Spielstart, Sprache und Datenschutz." />
 </CardGrid>

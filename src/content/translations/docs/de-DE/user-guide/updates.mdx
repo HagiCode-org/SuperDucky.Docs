@@ -1,0 +1,141 @@
+---
+title: Mod-Updates und Versionen
+description: "Wie SuperDucky abonnierte Steam-Workshop-Mods aktualisiert. Erklärt die Update-Prüfung und den Dialog beim Start, die manuelle Prüfung, das Abbrechen von Updates, die Rückkehr von „Nicht mehr erinnern“, das automatische Markt-Update und den Update-Verlauf, das Verhalten im Offlinemodus sowie was zu tun ist, wenn ein Mod nach dem Update nicht mehr funktioniert."
+sidebar:
+  order: 7
+---
+
+Mit Mod-Updates ist gemeint, dass im Steam Workshop für einen abonnierten Mod eine neue Version erschienen ist. SuperDucky kennt dafür zwei Verfahren:
+
+- **Prüfung beim Start** (standardmäßig eingeschaltet): Beim Start prüft SuperDucky und fragt per Dialog, ob Sie die Updates herunterladen möchten.
+- **Automatisches Markt-Update** (standardmäßig ausgeschaltet): Prüft in festen Abständen und verarbeitet gefundene Updates automatisch. Dabei wird der Mod-Ordner gelöscht und der Mod danach erneut abonniert. Lesen Sie vor der Nutzung den Abschnitt [Automatisches Markt-Update und Update-Verlauf](#automatisches-markt-update-und-update-verlauf).
+
+Lokale Mods und NuGet-Mods nehmen an keiner der beiden Prüfungen teil. Die Aktualisierung der App selbst beschreibt [Herunterladen und installieren](/de-DE/installation/).
+
+## Prüfung beim Start
+
+Bei jedem Start prüft SuperDucky einmal, ob abonnierte Mods Steam-Updates haben, die Steam noch nicht installiert hat. Die Prüfung läuft, nachdem der Steam-Dienst bereit ist, und blockiert den Start nicht. Sie setzt voraus:
+
+- Der Steam-Client läuft.
+- SuperDucky ist nicht im Offlinemodus.
+- Das aktuelle Spiel ist eingerichtet.
+- In **Einstellungen → Mod-Markt** ist der Schalter „Mod-Updates beim Start prüfen“ eingeschaltet.
+
+Startet SuperDucky im Offlinemodus, wartet die Prüfung, bis Sie auf Online umgeschaltet haben. Läuft Steam beim Start nicht oder ist das Spiel noch nicht eingerichtet, findet diese Prüfung nicht erneut statt. Sie wird beim nächsten Start wiederholt, oder Sie starten sie manuell über die Mod-Verwaltung.
+
+Werden Updates gefunden, öffnet sich der Dialog „Mod-Updates verfügbar“. Er erscheint auf jeder Seite, listet die Mods mit Update auf und weist darauf hin: „Mods werden nacheinander heruntergeladen. Ihre Abonnements bleiben unverändert.“. Der Dialog hat drei Schaltflächen:
+
+- **Jetzt aktualisieren**: Beginnt die nacheinander erfolgende Aktualisierung. Der Fortschritt steht im Aktualisierungspanel.
+- **Später**: Schließt den Dialog. Beim nächsten Start erscheint die Erinnerung erneut.
+- **Nicht mehr erinnern**: Schließt den Dialog. Künftige Starts prüfen dann nicht mehr. Wie Sie das rückgängig machen, steht unter [„Nicht mehr erinnern“ rückgängig machen](#nicht-mehr-erinnern-rückgängig-machen).
+
+Mit Esc, dem Schließen-Knopf oder einem Klick außerhalb des Dialogs wirkt der Dialog wie **Später**.
+
+## Manuelle Prüfung
+
+Klicken Sie oben auf der Seite **Mod-Verwaltung** auf **Mod-Updates prüfen**. Während der Prüfung zeigt die Schaltfläche „Mod-Updates werden geprüft...“. Die Ergebnisse:
+
+| Situation | Anzeige |
+|------|----------|
+| Keine Updates | Alle abonnierten Mods sind auf dem neuesten Stand |
+| Updates gefunden | Der Update-Dialog öffnet sich direkt |
+| SuperDucky ist offline | SuperDucky ist offline, daher können keine Mod-Updates geprüft werden. Die Schaltfläche ist nicht verfügbar |
+| Aktives Spiel ist nicht eingerichtet | Das aktive Spiel ist noch nicht eingerichtet, daher können keine Mod-Updates geprüft werden |
+| Steam-Client läuft nicht | Der Steam-Client läuft nicht, daher können keine Mod-Updates geprüft werden |
+| Vorheriges Update noch nicht beendet | Ein Mod-Update läuft bereits. Versuchen Sie es später erneut. |
+| Fehler bei der Prüfung | Mod-Updates konnten nicht geprüft werden |
+
+Die manuelle Prüfung ist von „Nicht mehr erinnern“ nicht betroffen. Die Schaltfläche **Jetzt prüfen** auf der Seite **Lokales Mod-Repository** prüft nur die Versionsverläufe der Mods und hat mit dieser Update-Prüfung nichts zu tun.
+
+## Ablauf der Aktualisierung
+
+1. Die Aktualisierung folgt der Reihenfolge der Abonnements, die Steam zurückgibt. Erst wenn ein Mod fertig, fehlgeschlagen oder abgelaufen ist, beginnt der nächste.
+2. Für jeden Mod gilt: Lädt Steam ihn bereits herunter, wird er als „Übersprungen“ markiert. Andernfalls bittet SuperDucky Steam um den Download. Das Abonnement bleibt dabei bestehen. Das Panel zeigt den Fortschritt in Prozent. Gibt es 120 Sekunden lang keinen Fortschritt, wird der Mod als „Fehlgeschlagen“ markiert.
+3. Das Aktualisierungspanel trägt den Titel „Mods werden aktualisiert“ und zeigt „N / M“. Jeder Mod hat einen von fünf Zuständen: Wartet, Wird heruntergeladen, Fertig, Fehlgeschlagen oder Übersprungen. Beim Abbrechen kommt noch „Abgebrochen“ hinzu. Fehlgeschlagene und übersprungene Mods zeigen den Grund.
+4. Am Ende fasst das Panel das Ergebnis zusammen: „N aktualisiert“, „N fehlgeschlagen“ oder „N abgebrochen“. Mit **Schließen** klappen Sie das Panel ein.
+
+### Abbrechen
+
+Klicken Sie im Panel auf **Abbrechen**, beginnt SuperDucky keinen neuen Mod mehr. Noch nicht begonnene Mods und gerade laufende Downloads werden als „Abgebrochen“ markiert. Bereits abgeschlossene Updates bleiben erhalten, es gibt kein Zurückrollen, und die Abonnements ändern sich nicht.
+
+SuperDucky teilt Steam nicht mit, dass der Download gestoppt werden soll. Als „Abgebrochen“ markierte Mods können deshalb bei Steam weiter heruntergeladen werden. Prüfen Sie bei Bedarf die Download-Liste von Steam.
+
+### Fehler und Abbrüche
+
+Ein fehlgeschlagener Mod verliert seine bisherigen Dateien nicht. Er wird nicht zurückgerollt und nicht automatisch erneut versucht. Der Grund wird im Update-Verlauf festgehalten. Steht der Mod beim nächsten Start bei Steam weiterhin als aktualisierungsbedürftig, erscheint er wieder im Dialog.
+
+Wechselt SuperDucky während der Aktualisierung in den Offlinemodus, werden unvollständige Mods als „Abgebrochen“ markiert. Das Panel zeigt dann: „Beendet, weil SuperDucky offline gegangen ist. Mods, die nicht fertig waren, wurden abgebrochen.“.
+
+## „Nicht mehr erinnern“ rückgängig machen
+
+Nach **Nicht mehr erinnern** erscheint der Update-Dialog beim Start nicht mehr. Die manuelle Prüfung funktioniert weiterhin.
+
+Um die Erinnerung beim Start wieder zu aktivieren, öffnen Sie **Einstellungen → Mod-Markt** und schalten Sie „Mod-Updates beim Start prüfen“ ein. Der Schalter prüft nicht sofort. Er wirkt beim nächsten Start.
+
+## Automatisches Markt-Update und Update-Verlauf
+
+Die Option **Automatische Steam-Mod-Updates** finden Sie unter **Einstellungen → Mod-Markt**. Sie ist standardmäßig ausgeschaltet und unabhängig vom Schalter „Mod-Updates beim Start prüfen“.
+
+Ist sie eingeschaltet, prüft SuperDucky etwa eine Minute nach dem Start zum ersten Mal und danach alle 24 Stunden. Für jeden Mod mit gefundenem Update führt SuperDucky nacheinander folgende Schritte aus:
+
+1. Abo beenden;
+2. den Ordner des Mods löschen;
+3. etwa 1 Sekunde warten;
+4. erneut abonnieren.
+
+Zwischen den Mods liegen etwa 2 Sekunden. Der Vorgang hat keinen Bestätigungsschritt und lässt sich nicht abbrechen. Ob ein Update vorliegt, entscheidet die lokal gespeicherte Zeitangabe. Die Prüfung beim Start und die manuelle Prüfung lesen dagegen den Aktualisierungsstatus von Steam. Deshalb können die Ergebnisse voneinander abweichen.
+
+:::caution[Die automatische Aktualisierung löscht Mod-Ordner]
+Bei jedem Mod mit Update wird zuerst das Abo beendet, dann der Ordner gelöscht und danach neu abonniert. Schlägt das erneute Abonnieren fehl, etwa weil Steam einen Fehler meldet, Sie offline sind oder SuperDucky während des Vorgangs beendet wird, bleibt der Mod nicht abonniert. Der Ordner ist dann bereits gelöscht. SuperDucky stellt ihn nicht automatisch wieder her und wiederholt den Versuch nicht. Im Offlinemodus wird das erneute Abonnieren abgelehnt und im Verlauf als fehlgeschlagen vermerkt.
+
+Wollen Sie nach einem fehlerhaften Update zur alten Version zurückkehren, müssen Sie vor dem Update die Persistenz der Suite einschalten. Das Lokale Mod-Repository allein genügt nicht. Siehe unten [Was tun, wenn ein Mod nach dem Update nicht mehr funktioniert](#was-tun-wenn-ein-mod-nach-dem-update-nicht-mehr-funktioniert).
+:::
+
+:::note
+In der aktuellen Version läuft die automatische Aktualisierung nach einem Neustart von SuperDucky nicht von selbst weiter. Der Schalter in den Einstellungen kann jedoch weiterhin eingeschaltet angezeigt werden. Damit sie wieder läuft, schalten Sie den Schalter aus und danach wieder ein.
+:::
+
+### Update-Verlauf
+
+Ist die automatische Aktualisierung eingeschaltet, erscheint unter dem Schalter die Schaltfläche **Verlauf ansehen**. Sie öffnet den Dialog „Update-Verlauf der Steam-Mods“.
+
+- Jeder Eintrag zeigt Erfolg oder Fehler, Mod-Namen, Mod-ID, Zeitpunkt der Aktualisierung sowie alte und neue Version. Bei Fehlern wird außerdem die Fehlermeldung angezeigt. Die Spalten „Alte Version“ und „Neue Version“ zeigen die Zeitpunkte vor und nach dem Update, nicht die Versionsnummern. Ergebnisse manueller Aktualisierungen über das Panel werden ebenfalls hier festgehalten.
+- Es werden höchstens 30 Einträge angezeigt. Wird diese Grenze überschritten, wird der älteste Eintrag gelöscht.
+- Mit **Verlauf leeren** wird nur dieses Protokoll gelöscht. Keiner der Mods ist davon betroffen.
+
+## Verhalten im Offlinemodus
+
+- Im Offlinemodus führt SuperDucky keine Prüfung beim Start und keine automatische Prüfung durch und lädt nichts herunter.
+- Im Offlinemodus ist die Schaltfläche für die manuelle Prüfung nicht verfügbar. Sie zeigt: „SuperDucky ist offline, daher können keine Mod-Updates geprüft werden“.
+- Ist SuperDucky beim Start einer Aktualisierung bereits offline, erscheint: „Steam-Funktionen sind deaktiviert, solange SuperDucky offline ist. Gehen Sie online, um sie zu nutzen.“.
+- Wechselt SuperDucky während einer Aktualisierung in den Offlinemodus, werden die unvollständigen Mods abgebrochen. Siehe [Abbrechen](#abbrechen).
+
+Details zum Offlinemodus stehen unter [Steam-Offlinemodus](/de-DE/user-guide/steam-offline-mode).
+
+## Was tun, wenn ein Mod nach dem Update nicht mehr funktioniert
+
+Öffnen Sie zuerst das [Spielprotokoll](/de-DE/user-guide/logs) und finden Sie heraus, welcher Mod nicht geladen wurde. Ob Sie zur alten Version zurückkehren können, hängt davon ab, ob die Persistenz der Suite vor dem Update eingeschaltet war.
+
+SuperDucky kann eine alte Version nur über die **Persistenz** wieder in den Mod-Ordner legen. Der Schalter heißt „Persistente Suite“. Im [Lokalen Mod-Repository](/de-DE/user-guide/mod-local-repository) sind gespeicherte Versionen aufgelistet, aber es gibt dort keine Schaltfläche zum Wiederherstellen.
+
+| Wie das Update stattfand | Ergebnis beim nächsten Start, wenn die aktuelle Suite persistent ist |
+|------------------|----------------------------------|
+| Steam hat im Hintergrund aktualisiert | Die gespeicherte Version wird wiederhergestellt |
+| Automatisches Markt-Update | Die gespeicherte Version wird wiederhergestellt |
+| Sie haben im Update-Dialog **Jetzt aktualisieren** gewählt | Keine Wiederherstellung. Der Eintrag der Persistenz folgt der aktualisierten Version |
+| Sie haben den lokalen Mod per ZIP ersetzt | Keine Wiederherstellung. Der Eintrag der Persistenz folgt der neu installierten Version |
+
+Wollen Sie eine Version festhalten, schalten Sie die Persistenz ein, solange die Version noch funktioniert, und klicken Sie für diesen Mod nicht auf **Jetzt aktualisieren**. Der Update-Dialog aktualisiert alle aufgelisteten Mods. Wenn Sie einen Mod festhalten wollen, wählen Sie deshalb **Später**.
+
+Schalten Sie die Persistenz erst nach dem Update ein, speichert sie die aktualisierte Version, und eine ältere lässt sich nicht mehr zurückholen. Dann können Sie abwarten, bis der Autor den Fehler behoben hat, oder den Mod in der aktuellen Suite deaktivieren.
+
+Wurde der Ordner durch das automatische Update gelöscht, ohne dass das erneute Abonnieren gelang, abonnieren Sie den Mod auf der Steam-Workshop-Seite erneut. Klicken Sie danach in der **Mod-Verwaltung** auf **Aktualisieren**.
+
+Hilft das alles nicht, melden Sie das Problem über den Feedback-Kanal in den [Einstellungen](/de-DE/user-guide/settings). Fügen Sie einige relevante Zeilen aus dem Spielprotokoll bei und entfernen Sie vorher persönliche Pfade.
+
+## Verwandte Seiten
+
+- [Mod-Markt](/de-DE/user-guide/marketplace): Abonnieren, Abo beenden, Sicherheit beim Abonnieren und Markteinstellungen.
+- [Lokales Mod-Repository](/de-DE/user-guide/mod-local-repository): Speichert jede Version eines Mods für die Persistenz der Suite.
+- [Ladereihenfolge und Suiten](/de-DE/user-guide/load-order-and-profiles): Persistenz der Suite und Wiederherstellen aus dem Verlauf.
+- [Einstellungen](/de-DE/user-guide/settings): Alle Schalter im Mod-Markt.
