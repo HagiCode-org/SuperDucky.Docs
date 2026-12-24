@@ -1,0 +1,185 @@
+---
+title: 適用場景與限制
+description: 依你的需求查找 SuperDucky 能不能解決、怎麼做、有什麼限制，列出做不到的事、各遊戲的功能差異，以及會刪除檔案或變更 Steam 帳號的操作。
+---
+
+這一頁依常見需求編排。每一節都說明能不能做、怎麼做，以及有什麼限制，並連結到詳細說明。先在下面的速查表中找你的需求。找不到的話，看[做不到的事](#做不到的事)和[各游戏功能对照](#各遊戲功能對照)。
+
+| 你的需求 | 能不能 | 詳細說明 |
+|----------|--------|----------|
+| 模組太多，管不住 | 能 | [模組與分組](/zh-Hant/user-guide/mods-and-groups) |
+| 模組更新後壞了，想換回舊版本 | 有條件地能 | [模組更新與版本](/zh-Hant/user-guide/updates) |
+| 想在幾種玩法之間切換 | 能 | [載入順序與套件](/zh-Hant/user-guide/load-order-and-profiles) |
+| 啟動前確認載入順序和依賴項 | 能 | [載入順序與套件](/zh-Hant/user-guide/load-order-and-profiles) |
+| 擔心模組不安全 | 能掃描，結果只作參考 | [模組安全掃描](/zh-Hant/user-guide/security-scan) |
+| 換電腦遷移存檔 | 能 | [存檔匯入匯出](/zh-Hant/user-guide/saves) |
+| Steam 沒開，或不想連網 | 能，使用離線模式 | [Steam 離線模式](/zh-Hant/user-guide/steam-offline-mode) |
+| 在 Linux 上使用 | 能 | [下載與安裝](/zh-Hant/installation#在-linux-上執行) |
+| 查某個遊戲能用哪些功能 | 見對照表 | [各游戏功能对照](#各遊戲功能對照) |
+
+## 依需求查找
+
+### 模組太多，管不住
+
+- **能不能：** 能。本機模組和 Workshop 模組出現在同一份清單中，可以依來源、狀態和名稱篩選，用分組整理，並批次啟用或停用。
+- **怎麼做：** 先建立幾個分組，例如「戰鬥」「介面」，把模組拖進去，或用批次工具列移動。篩選之後，用**啟用篩選結果**或**停用篩選結果**一次處理一批。
+- **限制：** 分組和排序只改變 SuperDucky 裡的清單和載入順序，不會更動模組檔案。The Binding of Isaac 沒有載入順序，只能分組，以及啟用或停用模組。掃描時還會清理已退訂的 Workshop 模組資料夾，見[使用前注意](#使用前注意)。
+- **詳細說明：** [模組與分組](/zh-Hant/user-guide/mods-and-groups)
+
+### 模組更新後壞了，想換回舊版本
+
+- **能不能：** 有條件地能。前提是更新之前已經為套件打開了固化。固化的開關在介面上叫「固化套件」，兩個名字指的是同一個功能。打開後，啟動遊戲前 SuperDucky 會把套件裡的模組換回記錄的版本。
+- **怎麼做：** 在設定裡為這個遊戲打開模組本機倉庫，它預設關閉。然後在套件說明裡打開固化。之後有更新時，要保留的模組請在更新對話框裡點**稍後**，不要點**立即更新**。
+- **限制：**
+  - 在更新對話框裡點**立即更新**，或用 ZIP 取代本機模組之後，套件的記錄會跟到新版本，之後啟動不會換回舊版本。
+  - 更新之後才打開固化，記錄的是更新後的版本，換不回更早的版本。
+  - 模組本機倉庫只列出儲存過的版本，沒有「恢復到這個版本」的按鈕。
+  - 換回失敗時，啟動會停下，由你選擇**修復並啟動**、**仍要啟動**或**取消**。
+- **詳細說明：** [模組更新與版本](/zh-Hant/user-guide/updates#模組更新後壞了怎麼辦)、[模組本機倉庫](/zh-Hant/user-guide/mod-local-repository)
+
+### 想在幾種玩法之間切換
+
+- **能不能：** 能。每種玩法儲存為一個套件。切換套件會整體取代啟用的模組和它們的載入順序，模組檔案本身不會移動。
+- **怎麼做：** 點擊模組管理頂部「套件：」後面的名稱，打開模組套件管理。用**新增**儲存一套設定，可以建立空白套件，也可以複製已有的套件。需要哪一套，就對它點**切換到**。
+- **限制：**
+  - 套件只管模組的啟用狀態和載入順序，不複製、不切換存檔。
+  - 每個遊戲的套件互不影響。
+  - Probably Stolen 在切換套件時不寫入存檔，只在點擊**啟動遊戲**時寫入。
+  - The Binding of Isaac 沒有載入順序，套件只記錄啟用狀態。
+  - 「綁定存檔」暫時停用。已有的綁定會保留，但目前不能新建或修改。
+- **詳細說明：** [載入順序與套件](/zh-Hant/user-guide/load-order-and-profiles)
+
+### 啟動前確認載入順序和依賴項
+
+- **能不能：** 能。**預覽結果**會把所有分組合併成一個清單，顯示最終的載入順序。頁面頂部的依賴健康橫幅會回報缺少或未啟用的依賴項、順序錯誤、循環依賴和同名模組。
+- **怎麼做：** 修改後點**儲存變更**，再點**預覽結果**核對順序。橫幅顯示錯誤或警告時，點**查看報告**，可以啟用缺少的依賴項，或透過 Steam 訂閱它。
+- **限制：**
+  - The Binding of Isaac 沒有載入順序，預覽結果不可用。
+  - 依賴檢查只看模組自己宣告的依賴。它不保證遊戲一定正常，要確認模組是否生效，還需要看[遊戲日誌](/zh-Hant/user-guide/logs)。
+  - 報告裡的錯誤建議修復後再儲存，警告可以直接儲存。
+- **詳細說明：** [載入順序與套件](/zh-Hant/user-guide/load-order-and-profiles)、[模組與分組](/zh-Hant/user-guide/mods-and-groups#依賴健康檢查)、[啟動遊戲](/zh-Hant/user-guide/launching-the-game)
+
+### 擔心模組不安全
+
+- **能不能：** 能查看安全訊號，但它只是線索，不是結論。掃描在本機完成，有本機檔案時斷網也能用。
+- **怎麼做：** 先在[模組大學](/zh-Hant/user-guide/mod-university)通過一次 21題的評估，通過後對所有遊戲生效。然後在模組詳情的**安全**標籤點**掃描安全訊號**，逐條查看證據和 ILSpy 反編譯片段，再結合模組的用途和來源，決定是否啟用。
+- **限制：**
+  - 只支援 Escape from Duckov 和 Probably Stolen，The Binding of Isaac 沒有安全掃描。
+  - 需要 Windows x64 或 Linux x64。
+  - 命中規則只表示程式碼呼叫了某類介面，很多正常模組也會呼叫，不等於惡意。沒有命中也不代表模組安全，結果只針對已分析的程式碼和目前內建的規則。
+  - 更新或修改模組檔案之後，報告可能過期，需要重新掃描。
+  - Workshop 模組要先有本機副本，才能掃描。
+- **詳細說明：** [模組安全掃描](/zh-Hant/user-guide/security-scan)、[模組大學](/zh-Hant/user-guide/mod-university)
+
+### 換電腦遷移存檔
+
+- **能不能：** 能。在舊電腦上把存檔匯出為存檔包（`.zip` 檔案），複製到新電腦後匯入。
+- **怎麼做：** 在舊電腦上關閉遊戲，逐個匯出要遷移的存檔。把存檔包複製到新電腦，安裝 SuperDucky，完成該遊戲的設定並填好遊戲路徑。關閉遊戲後，點擊**匯入存檔**，核對預覽，再匯入，最後啟動遊戲確認。
+- **限制：**
+  - 只遷移存檔。模組、套件、歷史版本和備份檔都不在存檔包裡，需要的話另外複製。
+  - 沒有自動備份、定時備份和雲端同步，存檔包要自己儲存好。
+  - 舊版 SuperDucky 不能匯入新版本產生的包，兩台電腦盡量使用同一版本。
+  - Probably Stolen 和 The Binding of Isaac 在遊戲執行時拒絕寫入。Escape from Duckov 不做這項檢查，匯入前請先關閉遊戲。
+- **詳細說明：** [存檔匯入匯出](/zh-Hant/user-guide/saves)
+
+### Steam 沒開，或不想連網
+
+- **能不能：** 能。離線模式下，SuperDucky 不向 Steam 發出請求。本機模組、本機資料夾安裝和存檔圖鑑照常使用。
+- **怎麼做：** Steam 未執行時，在啟動對話框裡選擇**使用離線模式**。如果想每次啟動都離線，勾選**記住我的選擇**，它會開啟「永久保持離線」。也可以直接到**設定 → 模組市場 → Steam 市場設定 → Steam 連線**裡開啟「永久保持離線」。
+- **限制：**
+  - Workshop 的搜尋、訂閱、退訂和更新檢查都不可用，已快取的模組詳情仍可打開。
+  - 成就頁無法讀取或變更成就。
+  - 「啟動遊戲」仍然是透過 Steam 啟動遊戲，離線模式不會改變這一點。
+  - 要切回線上，Steam 用戶端需要正在執行。
+- **詳細說明：** [Steam 離線模式](/zh-Hant/user-guide/steam-offline-mode)
+
+### 在 Linux 上使用
+
+- **能不能：** 能。Linux（x64）提供 AppImage 和壓縮檔，模組安全掃描同樣可用。
+- **怎麼做：** 下載 AppImage 或壓縮檔，允許它作為程式執行後啟動。遊戲是透過 Steam 安裝的，點擊**自動偵測路徑**即可。Escape from Duckov 和 Probably Stolen 的遊戲資料在 Steam 的 Proton 前綴裡，SuperDucky 會根據 Steam 程式庫去找。
+- **限制：**
+  - Linux 版沒有 Microsoft Store 版，不會透過商店更新，需要到發布頁下載新版本。應用程式內檢查更新在 Linux 上可用。
+  - The Binding of Isaac 在 Linux 上的載入方式不同。遊戲從副本目錄載入 Workshop 模組，啟用和停用會同時作用於副本，見[The Binding of Isaac](/zh-Hant/user-guide/isaac)。
+  - 沒有 macOS 版本。
+- **詳細說明：** [下載與安裝](/zh-Hant/installation#在-linux-上執行)、[The Binding of Isaac](/zh-Hant/user-guide/isaac)
+
+## 做不到的事
+
+| 做不到的事 | 實際情況 | 去哪看 |
+|------------|----------|--------|
+| 一鍵恢復到任意舊版本 | 模組本機倉庫只列出儲存過的版本，沒有「恢復到這個版本」或「切換到這個版本」的操作。遊戲載入的始終是模組資料夾裡的目前內容。唯一能放回舊版本的是固化，且只在啟動時、只針對更新前已固化的紀錄 | [模組本機倉庫](/zh-Hant/user-guide/mod-local-repository) |
+| 刪除已儲存的版本 | 沒有刪除版本的操作，已儲存的版本也不會因為時間久遠而被刪除 | [模組本機倉庫](/zh-Hant/user-guide/mod-local-repository) |
+| 解除安裝本機模組 | 應用程式裡沒有解除安裝本機模組的按鈕，要手動刪除模組的資料夾 | [模組市場](/zh-Hant/user-guide/marketplace) |
+| 撤回已經交給 Steam 的啟動 | 中止只能在交給 Steam 之前生效。交給之後只能停止等待，Steam 可能仍會開啟遊戲 | [啟動遊戲](/zh-Hant/user-guide/launching-the-game) |
+| 取消更新後回滾 | 取消後，已經完成的更新保留，不回滾。Steam 可能仍在背景下載被取消的模組 | [模組更新與版本](/zh-Hant/user-guide/updates) |
+| 自動備份或雲端同步存檔 | 沒有自動備份、定時備份和雲端儲存。備份只在匯入或複製覆蓋存檔時產生 | [存檔匯入匯出](/zh-Hant/user-guide/saves) |
+| Escape from Duckov 執行時匯入或複製存檔 | SuperDucky 不檢查 Escape from Duckov 是否在執行，匯入和複製都不會被拒絕，需要你自己先關閉遊戲 | [存檔匯入匯出](/zh-Hant/user-guide/saves) |
+| 新增或修改存檔綁定 | 綁定功能暫時停用，已有的綁定只保留，不能修改 | [載入順序與套件](/zh-Hant/user-guide/load-order-and-profiles) |
+| 查看遊戲實際載入了哪些模組（The Binding of Isaac） | SuperDucky 只能看到模組資料夾裡的狀態檔，讀不到遊戲的載入結果 | [The Binding of Isaac](/zh-Hant/user-guide/isaac) |
+| 為 The Binding of Isaac 設定載入順序 | 遊戲沒有載入順序，SuperDucky 也不寫入順序 | [The Binding of Isaac](/zh-Hant/user-guide/isaac) |
+| 離線時搜尋、訂閱或讀寫成就 | 離線時這些操作都不可用，需要先切換為線上 | [Steam 離線模式](/zh-Hant/user-guide/steam-offline-mode) |
+| 在 macOS 上使用 | 沒有 macOS 版本 | [下載與安裝](/zh-Hant/installation) |
+
+## 各遊戲功能對照
+
+下表列出三款遊戲各自的功能。它與各遊戲頁面的對比表一致。
+
+| 功能 | Escape from Duckov | Probably Stolen | The Binding of Isaac |
+|------|-----------|----------|-----------|
+| Workshop 市場 | 有 | 有 | 有 |
+| 遊戲日誌 | 有 | 有 | 有 |
+| 載入順序與預覽結果 | 有 | 有 | 無 |
+| 能力確認 | 無 | 有 | 無 |
+| 存檔圖鑑 | 有 | 無 | 無 |
+| 模組本機倉庫（版本歷史） | 有 | 有 | 有 |
+| Steam 成就 | 有 | 有 | 有 |
+| BML 匯入 | 有 | 無 | 無 |
+| NuGet 市場 | 有 | 無 | 無 |
+| 啟動器依賴檢查 | 有 | 無 | 無 |
+
+模組安全掃描不在上表裡：Escape from Duckov 和 Probably Stolen 支援，The Binding of Isaac 不支援。
+
+各項在介面上的作用：
+
+- **載入順序與預覽結果**：依分組順序合併出載入順序，啟動前可以核對。
+- **能力確認**：Probably Stolen 的模組宣告了能力，啟用或新增能力時需要你逐個確認，見[Probably Stolen](/zh-Hant/user-guide/probably-stolen)。
+- **存檔圖鑑**：依標籤、品質和取得狀態查看遊戲內圖鑑的進度，見[成就與存檔圖鑑](/zh-Hant/user-guide/achievements)。
+- **模組本機倉庫（版本歷史）**：儲存每個模組出現過的版本，見[模組本機倉庫](/zh-Hant/user-guide/mod-local-repository)。
+- **BML 匯入**：在套件管理裡，從 BML 的分組設定產生一個新套件，見[載入順序與套件](/zh-Hant/user-guide/load-order-and-profiles)。
+- **NuGet 市場**：從 NuGet 來源取得模組。首次啟用需要閱讀風險提示並確認，見[模組市場](/zh-Hant/user-guide/marketplace)。
+- **啟動器依賴檢查**：啟動前檢查啟動器要求的模組或套件是否已安裝、已啟用。缺少時可以安裝、啟用或更新，也可以選擇強制啟動。它和模組管理頁的依賴健康檢查不是同一件事。
+- **Steam 成就**：查看並修改 Steam 成就，修改會寫入你的 Steam 帳號，見[成就與存檔圖鑑](/zh-Hant/user-guide/achievements)。
+
+## 使用前注意
+
+這一節是彙總。每一項的細節在對應頁面裡，以那裡的說明為準。
+
+### 會刪除或取代模組資料夾的操作
+
+| 操作 | 結果 | 詳細說明 |
+|------|------|----------|
+| 退訂 Workshop 模組 | 刪除該模組的 Workshop 資料夾 | [模組市場](/zh-Hant/user-guide/marketplace) |
+| 掃描時清理已退訂的模組 | 連線 Steam 掃描時，刪除仍留在本機的已退訂模組資料夾。訂閱清單為空或離線時不清理 | [模組與分組](/zh-Hant/user-guide/mods-and-groups#掃描時的清理) |
+| 解除安裝 NuGet 模組 | 刪除已安裝的 NuGet 套件 | [模組市場](/zh-Hant/user-guide/marketplace) |
+| 用 ZIP 安裝同名的本機模組 | 壓縮檔裡的內容取代原資料夾，原資料夾不保留副本 | [模組市場](/zh-Hant/user-guide/marketplace) |
+| 市場自動更新 | 對有更新的模組依序取消訂閱、刪除資料夾、重新訂閱。重新訂閱失敗時資料夾不會恢復 | [模組更新與版本](/zh-Hant/user-guide/updates#市場自動更新與更新紀錄) |
+| 固化套件啟動時還原 | 把與紀錄不同的模組取代為紀錄的版本。完整的資料夾先封存到模組本機倉庫，殘缺的資料夾不封存，直接取代 | [模組本機倉庫](/zh-Hant/user-guide/mod-local-repository#固化套件的還原) |
+
+### 會改動真實 Steam 帳號的操作
+
+- **成就**：成就頁的**解鎖**和**重新鎖定**直接寫入你的 Steam 帳號，每次修改都要確認。詳見[成就與存檔圖鑑](/zh-Hant/user-guide/achievements)。
+- **訂閱**：訂閱和退訂 Workshop 模組，會改變你在 Steam 上的訂閱。依賴面板裡的**訂閱缺少的依賴項**也是如此。市場自動更新會先取消訂閱再重新訂閱。詳見[模組市場](/zh-Hant/user-guide/marketplace)。
+- **更新對話框**：點擊**立即更新**會下載模組，訂閱關係保持不變。詳見[模組更新與版本](/zh-Hant/user-guide/updates)。
+
+### 先備份什麼
+
+- **模組**：如果你手動改過模組檔案，刪除、取代或固化還原之前先備份它。
+- **存檔**：匯入或複製之前，先匯出一份存檔包，或複製一份存檔資料夾。匯入和複製覆蓋已有存檔時，舊檔案會先備份到同一個資料夾，每個存檔檔案最多保留10份。詳見[存檔匯入匯出](/zh-Hant/user-guide/saves)。
+- **遊戲設定**：Escape from Duckov 覆蓋 `Global.json` 和 `Mods.ES3` 之前也會備份，每個檔案保留最近10份。詳見[常見問題](/zh-Hant/faq)。
+- **SuperDucky 資料**：套件、歷史版本和快取儲存在「設定 → 基本設定 → 設定與資料位置」顯示的資料夾裡，需要時可以手動備份。
+
+## 相關頁面
+
+- [產品概覽](/zh-Hant/product-overview)
+- [介面總覽](/zh-Hant/user-guide/)
+- [常見問題](/zh-Hant/faq)

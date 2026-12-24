@@ -1,51 +1,67 @@
 ---
 title: 介面總覽
-description: 認識 SuperDucky 介面——左側導覽列、目前遊戲切換器、主題，以及每個頁面的用途。
+description: 認識 SuperDucky 的介面：左側導覽列、目前遊戲切換、主題，以及每個頁面負責什麼。
 sidebar:
   order: 1
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-SuperDucky 的介面左側是導覽列，右側是頁面內容。本節會逐一介紹每個頁面；你可以直接跳到正在使用的那一頁。
+SuperDucky 的介面左側是導覽列，右側是頁面內容。本節按頁面逐一說明，你可以直接跳到正在使用的功能。如果你還不確定某個需求能不能用 SuperDucky 解決，先看[適用場景與限制](/zh-Hant/scenarios)。
 
-![深色主題下的模組管理頁面，包含導覽列、分組列表與模組卡片](../../img/screenshots/product/dark-theme-en-us/original.avif)
+![暗色主題下的模組管理頁面：左側是導覽列，中間是分組列表，右側是模組卡片](../../img/screenshots/product/dark-theme-en-us/original.avif)
 
 ## 導覽列
 
-由上到下：
+導覽列從上到下依序是：
 
-| 項目 | 功能 |
+| 位置 | 功能 |
 |------|------|
-| **目前遊戲** | 切換你管理的遊戲。每款遊戲都有各自的模組、設定檔與設定，整個應用程式會隨切換而改變 |
-| **主題按鈕** | 在淺色與深色主題之間切換 |
-| **首頁** | 快速操作 |
-| **模組管理** | 分組、啟用、排序與預覽模組；請參見[模組與分組](/zh-Hant/user-guide/mods-and-groups) |
-| **模組本機儲存庫** | 保存每個模組出現過的所有版本，保存在這台電腦上；預設關閉，依遊戲個別開啟；請參見[模組本機儲存庫](/zh-Hant/user-guide/mod-local-repository) |
-| **模組市集** | 瀏覽並訂閱創意工坊模組，從資料夾安裝 ZIP 檔；請參見[模組市集](/zh-Hant/user-guide/marketplace) |
-| **存檔圖庫** | 遊戲內圖鑑的收集進度；僅限《逃离鸭科夫》 |
-| **日誌系統** | 即時遊戲日誌；請參見[遊戲日誌](/zh-Hant/user-guide/logs) |
-| **聊天** | 感謝與支持頁面，提供回饋與社群連結 |
-| **設定** | 路徑、語言、市集、除錯與隱私；請參見[設定](/zh-Hant/user-guide/settings) |
+| **目前遊戲** | 切換正在管理的遊戲。每個遊戲有各自的模組、套件和設定，切換後整個應用程式跟著切換 |
+| **主題按鈕** | 在亮色與暗色主題之間切換 |
+| **首頁** | 快速操作入口 |
+| **模組管理** | 分組、啟用、排序和預覽模組，見[模組與分組](/zh-Hant/user-guide/mods-and-groups) |
+| **模組本機倉庫** | 保留每個模組的版本歷程，用來查看更新改了什麼，見[模組本機倉庫](/zh-Hant/user-guide/mod-local-repository) |
+| **安全** | 掃描模組的安全訊號並查看報告，見[模組安全掃描](/zh-Hant/user-guide/security-scan)。使用前需要先通過模組大學的評估 |
+| **模組大學** | 21 題的評估。通過後解鎖安全掃描；遊戲設定和模組管理不需要等待評估，見[模組大學](/zh-Hant/user-guide/mod-university) |
+| **模組市場** | 瀏覽與訂閱創意工坊模組、從資料夾安裝 ZIP，見[模組市場](/zh-Hant/user-guide/marketplace) |
+| **存檔圖鑑** | 查看遊戲內收集圖鑑的進度，僅逃離鴨科夫，見[成就與存檔圖鑑](/zh-Hant/user-guide/achievements) |
+| **存檔匯入匯出** | 把一個存檔匯出為存檔包，也可以把存檔包匯入回遊戲，見[存檔匯入匯出](/zh-Hant/user-guide/saves) |
+| **日誌系統** | 即時查看遊戲日誌，見[遊戲日誌](/zh-Hant/user-guide/logs) |
+| **成就** | 查看並修改目前遊戲的 Steam 成就。修改會寫入真實帳號，見[成就與存檔圖鑑](/zh-Hant/user-guide/achievements) |
+| **借一步說話** | 感謝與支援頁面，也有回饋和交流群的入口 |
+| **設定** | 路徑、語言、市場、除錯和隱私，見[設定](/zh-Hant/user-guide/settings) |
 
-導覽列底部顯示應用程式版本與 **啟動遊戲** 按鈕。點選導覽列邊緣的小箭頭，可將導覽列收合為僅顯示圖示。啟動遊戲時會開啟全螢幕進度頁面；請參見[啟動遊戲](/zh-Hant/user-guide/launching-the-game)。
+**首頁**的遊戲卡片上可以設定遊戲、切換遊戲，並啟動目前遊戲。頁面下方還有一段介紹 Hagicode 的內容，附有官網和 QQ 群的連結，與管理模組無關。
 
-各遊戲的項目有所不同：《深空当铺》與《以撒的結合》沒有存檔圖庫，因此切換到這兩款遊戲時該項目會消失。
+側邊欄的**分享 SuperDucky**按鈕會開啟分享視窗。你可以複製 QQ 群號、加入群聊，或複製一段帶下載位址的文字。內容只在你點擊後複製到剪貼簿，文字管道不會開啟簡訊或電子郵件。
 
-## 存檔圖庫
+導覽列底部顯示應用程式版本和**啟動遊戲**按鈕。點擊按鈕後的啟動過程見[啟動遊戲](/zh-Hant/user-guide/launching-the-game)。點擊導覽列邊緣的小箭頭可以摺疊成只顯示圖示的窄欄。
 
-存檔圖庫（僅限《逃离鸭科夫》）顯示你在遊戲內的收集進度。你可以依標籤或稀有度篩選、搜尋，並將項目加入比較。圖庫資料來自遊戲端 SuperDucky.Connector 模組匯出的物品資訊。若頁面顯示「功能已停用」，請在「設定 → 圖庫設定 → 功能開關」中開啟。
+不同遊戲的導覽項目並不完全相同：存檔圖鑑只在逃離鴨科夫中顯示，深空當鋪和以撒的結合沒有這一項。
 
-## 頁面指南
+遊戲還沒有設定時，下面這些導覽項目無法開啟，相關位置會提示「請先設定此遊戲」：「模組管理」「模組本機倉庫」「安全」「模組市場」「存檔圖鑑」「存檔匯入匯出」「日誌系統」和「成就」。完成該遊戲的設定後，它們才可以使用。「首頁」「模組大學」「借一步說話」和「設定」始終可以開啟。
+
+## 存檔圖鑑
+
+存檔圖鑑（僅逃離鴨科夫）展示遊戲內的收集進度，可以依標籤、品質篩選和搜尋，也可以把物品加入比較。圖鑑資料來自遊戲端的 SuperDucky.Connector 模組匯出的物品資訊。如果頁面提示「功能已停用」，到「設定 → 圖鑑設定 → 功能開關」啟用即可。使用前提和常見問題見[成就與存檔圖鑑](/zh-Hant/user-guide/achievements)。
+
+## 各頁面指南
 
 <CardGrid>
-  <LinkCard title="模組與分組" href="/zh-Hant/user-guide/mods-and-groups" description="掃描、篩選、批次操作與相依項目健康檢查。" />
-  <LinkCard title="載入順序與設定檔" href="/zh-Hant/user-guide/load-order-and-profiles" description="重新排序、預覽結果、設定檔與還原歷史。" />
-  <LinkCard title="啟動遊戲" href="/zh-Hant/user-guide/launching-the-game" description="啟動進度頁面、中止啟動，以及啟動前的檢查。" />
-  <LinkCard title="模組本機儲存庫" href="/zh-Hant/user-guide/mod-local-repository" description="每個模組已保存的所有版本，以及為何不會因時間而刪除。" />
-  <LinkCard title="深空当铺" href="/zh-Hant/user-guide/probably-stolen" description="模組清單、能力核准與存檔備份。" />
+  <LinkCard title="適用場景與限制" href="/zh-Hant/scenarios" description="依需求查找能不能解決、怎麼做、有什麼限制，以及做不到的事和各遊戲的差異。" />
+  <LinkCard title="模組與分組" href="/zh-Hant/user-guide/mods-and-groups" description="掃描、篩選、批次操作，以及依賴項健康檢查。" />
+  <LinkCard title="載入順序與套件" href="/zh-Hant/user-guide/load-order-and-profiles" description="調整順序、預覽結果、套件、套件說明和還原歷史紀錄。" />
+  <LinkCard title="啟動遊戲" href="/zh-Hant/user-guide/launching-the-game" description="啟動進度的四個階段、中止啟動，以及啟動前的模組檢查。" />
+  <LinkCard title="模組本機倉庫" href="/zh-Hant/user-guide/mod-local-repository" description="開關、立即檢查、版本歷程和已封存版本的重用。" />
+  <LinkCard title="深空當鋪" href="/zh-Hant/user-guide/probably-stolen" description="模組清單、能力確認和存檔備份。" />
   <LinkCard title="以撒的結合" href="/zh-Hant/user-guide/isaac" description="模組資料夾、啟用與停用、沒有載入順序，以及已知限制。" />
-  <LinkCard title="模組市集" href="/zh-Hant/user-guide/marketplace" description="創意工坊訂閱與本機 ZIP 安裝。" />
-  <LinkCard title="遊戲日誌" href="/zh-Hant/user-guide/logs" description="使用日誌找出模組沒有載入的原因。" />
-  <LinkCard title="設定" href="/zh-Hant/user-guide/settings" description="路徑、啟動等待時間、語言與隱私。" />
+  <LinkCard title="模組市場" href="/zh-Hant/user-guide/marketplace" description="創意工坊訂閱與本機 ZIP 安裝。" />
+  <LinkCard title="模組安全掃描" href="/zh-Hant/user-guide/security-scan" description="掃描模組的安全訊號並查看報告，掃描前需先通過模組大學的評估。" />
+  <LinkCard title="遊戲日誌" href="/zh-Hant/user-guide/logs" description="用日誌排查模組為什麼沒有載入。" />
+  <LinkCard title="模組更新與版本" href="/zh-Hant/user-guide/updates" description="啟動時的更新檢查、手動檢查、逐一更新與取消、市場自動更新，以及更新後模組壞了怎麼辦。" />
+  <LinkCard title="模組大學" href="/zh-Hant/user-guide/mod-university" description="安全掃描的前提：21 題評估、答錯與進度、通過後解鎖什麼，以及重置。" />
+  <LinkCard title="存檔匯入匯出" href="/zh-Hant/user-guide/saves" description="匯出存檔包、匯入前的校驗與備份、同遊戲複製到其他槽位，以及換電腦遷移。" />
+  <LinkCard title="成就與存檔圖鑑" href="/zh-Hant/user-guide/achievements" description="修改 Steam 成就（會寫入真實帳號），以及逃離鴨科夫的存檔圖鑑。" />
+  <LinkCard title="設定" href="/zh-Hant/user-guide/settings" description="路徑、啟動等待時間、語言和隱私。" />
 </CardGrid>

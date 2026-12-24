@@ -94,6 +94,7 @@ const SIDEBAR_SECTION_TRANSLATIONS: Record<Exclude<DocsLocale, "root">, Partial<
     releaseNotes: "版本更新說明",
     dlc: "DLC",
     bundles: "套件組合",
+    scenarios: "適用場景與限制",
   },
   "fr-FR": {
     productOverview: "Vue d’ensemble du produit",

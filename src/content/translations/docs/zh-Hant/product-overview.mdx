@@ -1,79 +1,87 @@
 ---
-title: SuperDucky 產品總覽
-description: SuperDucky（超級丫丫）是適用於 PC 遊戲的桌面模組管理器：裝了數十個模組也不亂，更新壞了能退回舊版本，啟動前先看載入順序，一鍵切換整組玩法。支援《逃离鸭科夫》、《深空当铺》與《以撒的結合》，可從 Microsoft Store 與 GitHub Releases 取得。
+title: "SuperDucky 產品概覽"
+description: "SuperDucky（超級丫丫）是 PC 遊戲的桌面模組管理器：裝了幾十個模組也不亂，更新前固化過的套件能在啟動時換回記錄的模組版本，啟動前先看載入順序，一鍵切換整套玩法。支援逃離鴨科夫、深空當鋪和以撒的結合，適用於 Windows 和 Linux。"
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductOverviewLead from '@/components/ProductOverviewLead.astro';
 
-SuperDucky（中文名「超級丫丫」）是適用於 PC 遊戲的桌面模組管理器。**裝了數十個模組也不亂，更新弄壞了能退回舊版本，啟動前先確認載入順序，換一種玩法只需切換一個設定檔。**
+SuperDucky（中文名「超級丫丫」）是一款面向 PC 遊戲的桌面模組管理器。**裝了幾十個模組也不亂，更新前固化（開關名「固化套件」）過的套件能在啟動時換回記錄的模組版本，啟動前先確認載入順序，換一種玩法只需切換一個套件。**
 
 <ProductOverviewLead
   primaryLabel="下載與安裝"
-  primaryHref="/zh-Hant/installation"
-  secondaryLabel="管理你的第一批模組"
-  secondaryHref="/zh-Hant/quick-start/first-mods"
+  primaryHref="/installation"
+  secondaryLabel="管理第一批模組"
+  secondaryHref="/quick-start/first-mods"
   facts={[
-    "支援《逃离鸭科夫》、《深空当铺》與《以撒的結合》",
-    "Windows 10 / 11，可從 Microsoft Store 或 GitHub Releases 取得",
-    "只從 Steam 與本機 Mods 資料夾複製，不會修改你的原始檔案",
+    '支援逃離鴨科夫、深空當鋪、以撒的結合',
+    'Windows 10 / 11 和 Linux（x64）。Windows 版可透過 Microsoft Store 或 GitHub Releases 取得',
+    '啟用和排序不會改動模組內容；退訂、解除安裝、覆蓋安裝、套件「固化」和開啟的市場自動更新會刪除或取代模組資料夾',
   ]}
 />
 
-![SuperDucky 模組管理頁面，左側為分組列表，右側為已啟用的模組卡片](../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
+![SuperDucky 模組管理頁面：左側是分組列表，右側是已啟用的模組卡片](../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
 
 ## 支援的遊戲
 
-每款遊戲都有各自的模組、設定檔與設定。
+每個遊戲都有自己獨立的模組、套件和設定。
 
-| 遊戲 | Steam 應用程式 ID | 模組清單檔 | 備註 |
-|------|-------------------|------------|------|
-| 逃离鸭科夫 | 3167020 | `info.ini` | 預設遊戲，功能最完整 |
-| 深空当铺 | 4348910 | `manifest.xml` | 啟用模組時會要求你確認其宣告的能力；沒有 NuGet 市集與存檔圖庫 |
-| 以撒的結合 | 250900 | `metadata.xml` | 沒有載入順序，也沒有能力核准；沒有存檔圖庫與 NuGet 市集；模組透過 `disable.it` 檔案啟用或停用 |
+| 遊戲 | Steam 應用程式 ID | 模組清單 | 說明 |
+|------|--------------|----------|------|
+| 逃離鴨科夫（Escape from Duckov） | 3167020 | `info.ini` | 預設遊戲，功能最完整 |
+| 深空當鋪（Probably Stolen） | 4348910 | `manifest.xml` | 啟用模組時需要確認模組宣告的能力，沒有 NuGet 市場和存檔圖鑑 |
+| 以撒的結合（The Binding of Isaac） | 250900 | `metadata.xml` | 沒有載入順序和能力確認，沒有存檔圖鑑和 NuGet 市場；啟用與停用透過模組資料夾裡的 `disable.it` 實現 |
 
-各遊戲之間的差異見[深空当铺](/zh-Hant/user-guide/probably-stolen)與[以撒的結合](/zh-Hant/user-guide/isaac)。
+各遊戲之間的差異見[深空當鋪](/zh-Hant/user-guide/probably-stolen)和[以撒的結合](/zh-Hant/user-guide/isaac)。
 
 ## 它解決什麼問題
 
-安裝一兩個模組時手動處理並不困難，但模組一多就會難以找到、載入順序出錯、更新後某個模組壞掉，切換到另一種玩法時也容易一團亂。下面四項是 SuperDucky 的核心：
+裝一兩個模組很簡單。裝到幾十個以後，就容易找不到模組、排不對順序，更新後還可能壞掉。想換一套玩法，又怕弄亂。下面四項是 SuperDucky 的核心：
 
 | 你遇到的問題 | SuperDucky 怎麼解決 | 詳細說明 |
 |--------------|---------------------|----------|
-| 模組太多，找不到也管不住 | 一個列表彙整本機與創意工坊的模組，用分組、篩選與搜尋收攏，並可批次啟用或停用 | [模組與分組](/zh-Hant/user-guide/mods-and-groups) |
-| 模組更新後壞了 | 為每個模組保存出現過的每個版本，依內容區分，不會因時間而被刪除 | [模組本機儲存庫](/zh-Hant/user-guide/mod-local-repository) |
-| 不知道載入順序對不對 | 拖曳排序，啟動前用「預覽結果」看到合併後的最終順序 | [載入順序與設定檔](/zh-Hant/user-guide/load-order-and-profiles) |
-| 想在不同玩法間切換 | 每種玩法存成一個設定檔，一鍵切換，每次儲存都留有歷史，可以還原 | [載入順序與設定檔](/zh-Hant/user-guide/load-order-and-profiles) |
+| 模組太多，找不到也管不住 | 一個清單彙整本機和創意工坊的模組，用分組、篩選和搜尋收攏，批次啟用或停用 | [模組與分組](/zh-Hant/user-guide/mods-and-groups) |
+| 模組更新後壞了 | 儲存每個模組出現過的版本。更新前固化過的套件會在啟動時換回記錄的版本，例外情況見連結 | [模組更新與版本](/zh-Hant/user-guide/updates#模組更新後壞了怎麼辦) |
+| 不知道載入順序對不對 | 拖曳排序，啟動前用「預覽結果」看到合併後的最終順序 | [載入順序與套件](/zh-Hant/user-guide/load-order-and-profiles) |
+| 想在不同玩法間切換 | 每種玩法存成一個套件，一鍵切換，每次儲存都留下歷史，可以還原 | [載入順序與套件](/zh-Hant/user-guide/load-order-and-profiles) |
 
-![預覽結果：所有分組合併為一個列表，卡片依分組著色](../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
+![預覽結果：所有分組合併顯示，卡片依分組著色](../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
 
-模組本機儲存庫預設關閉，需要依遊戲分別開啟；關閉期間不會封存任何內容。設定檔的「固化」功能依賴它：開啟後，SuperDucky 會在每次啟動前比對設定檔中的模組，並將它們還原為紀錄的版本；若有模組無法還原，啟動會被拒絕，你可以選擇「修復並啟動」、「仍然啟動」或「取消」。
+想先確認自己的具體需求能不能解決，例如換電腦遷移存檔、Steam 沒開、在 Linux 上使用，可以看[適用場景與限制](/zh-Hant/scenarios)。它還列出了做不到的事和各遊戲的功能差異。
 
-## 圍繞核心的配套功能
+模組本機倉庫預設關閉，需要按遊戲單獨開啟。關閉期間不歸檔任何內容。套件的「固化」功能依賴它：開啟後，每次啟動前 SuperDucky 會把套件裡的模組恢復到記錄的版本，換不回時會拒絕啟動，由你選擇「修復並啟動」「仍要啟動」或「取消」。
 
-- **模組市集**：在 SuperDucky 裡瀏覽、搜尋、訂閱、取消訂閱並更新 Steam 創意工坊的模組，可設定最低訂閱人數、封鎖作者，並開啟自動更新。詳見[模組市集](/zh-Hant/user-guide/marketplace)。
-- **相依項目健康檢查**：檢查相依項目是否已安裝、已啟用、排在需要它的模組之前，是否存在循環相依，以及是否有同名模組同時啟用，並提供就地啟用或訂閱的按鈕。詳見[模組與分組](/zh-Hant/user-guide/mods-and-groups#相依項目健康檢查)。
-- **模組安全掃描**：安裝或啟用模組之前，先看它的組件呼叫了哪些需要留意的介面。掃描在本機完成，結果是線索而不是結論，是否啟用由你決定。適用於《逃离鸭科夫》與《深空当铺》。詳見[模組安全掃描](/zh-Hant/user-guide/security-scan)。
+## 圍繞核心的配套能力
+
+- **模組市場**：在 SuperDucky 裡瀏覽、搜尋、訂閱、退訂並更新 Steam Workshop 的模組，可設定最低訂閱人數、封鎖作者，並開啟自動更新。詳見[模組市場](/zh-Hant/user-guide/marketplace)。
+- **模組更新**：啟動時檢查已訂閱模組是否有新版本，也可以在模組管理頁手動檢查。更新會逐一進行，可以取消。市場自動更新預設關閉，它會刪除模組資料夾再重新訂閱。詳見[模組更新與版本](/zh-Hant/user-guide/updates)。
+- **依賴健康檢查**：自動檢查依賴項是否已安裝、已啟用、排在前面，有沒有循環依賴，是否同時啟用了同名模組，並提供就地啟用或訂閱的按鈕。詳見[模組與分組](/zh-Hant/user-guide/mods-and-groups#依賴健康檢查)。
+- **模組安全掃描**：安裝或啟用一個模組之前，先看它的組件調用了哪些需要留意的介面。掃描在本機完成，結果是線索而不是結論，是否啟用由你決定。適用於逃離鴨科夫和深空當鋪，僅 Windows x64 和 Linux x64 可用。使用前需要先通過「模組大學」的評估，見下文。詳見[模組安全掃描](/zh-Hant/user-guide/security-scan)。
 - **日誌系統**：即時讀取遊戲日誌，依模組名稱搜尋，判斷模組到底卡在哪一步。詳見[遊戲日誌](/zh-Hant/user-guide/logs)。
 
-此外還有全螢幕的啟動進度頁面（可中止啟動）、首次啟動的同意書與快速檢查、十種介面語言，以及淺色與深色主題。
+### 模組大學
+
+「安全」頁面裡的掃描與報告預設鎖定。**模組大學**講解掃描的運作方式和如何讀懂結果，頁面下方是一份 21 題的評估。通過一次即可為所有遊戲解鎖掃描與報告。在設定的安全中心可以重設這項通過紀錄。遊戲設定和模組管理不需要等待它。詳見[模組大學](/zh-Hant/user-guide/mod-university)。
+
+另外還有[介面總覽](/zh-Hant/user-guide/)、[存檔匯入匯出](/zh-Hant/user-guide/saves)和[成就與存檔圖鑑](/zh-Hant/user-guide/achievements)。啟動遊戲時會顯示全螢幕的進度頁面，可以在那裡中止啟動。介面提供十種語言，並有亮色和暗色主題。
 
 ## 可以放心的幾件事
 
-- **原始檔案不會被改動**：本機儲存庫只從 Steam 資料夾與本機 `Mods` 資料夾複製，不會修改它們。
-- **變更先確認再生效**：移動或啟用後，頁面會顯示「你有未儲存的變更」，必須按下「儲存變更」才會生效；還原歷史紀錄也只是先載入編輯器。
-- **存檔不會被動**：設定檔可以記錄它所屬的存檔名稱，但 SuperDucky 不會複製、切換或改寫存檔。
-- **資料與隱私**：資料存放位置與遙測收集的內容，見[常見問題](/zh-Hant/faq)。
+- **知道什麼時候會動模組檔案**：啟用、停用和排序不改模組內容（以撒的結合只增刪 `disable.it` 標記）。退訂創意工坊模組、解除安裝 NuGet 模組、用 ZIP 覆蓋安裝、套件「固化」和開啟的市場自動更新會刪除或取代模組資料夾，細節見[常見問題](/zh-Hant/faq)和[模組更新與版本](/zh-Hant/user-guide/updates)。
+- **變更先確認再生效**：移動或啟用模組之後，頁面會提示「您有尚未儲存的變更」，點擊「儲存變更」才會生效。還原歷史紀錄也只是先載入編輯器。
+- **存檔**：套件可以記下對應的存檔名。SuperDucky 不會自動複製或切換你的存檔，但會在儲存設定、切換套件或啟動遊戲時，依遊戲的規則寫入遊戲資料裡的設定或存檔紀錄，具體時機見[常見問題](/zh-Hant/faq)。需要匯出、匯入或複製存檔時，見[存檔匯入匯出](/zh-Hant/user-guide/saves)。
+- **資料與隱私**：資料放在哪裡、遙測收集什麼、怎樣關閉，見[常見問題](/zh-Hant/faq)。
 
 :::note
-本文件中的截圖使用虛構的示範模組（作者 `DuckModder`），不代表任何人真實的模組庫。
+文件中的截圖使用虛構的示範模組（作者為 `DuckModder`），不代表任何真實的模組庫。
 :::
 
 ## 從哪裡開始
 
 <CardGrid>
-  <LinkCard title="下載與安裝" href="/zh-Hant/installation" description="從 Microsoft Store 或 GitHub Releases 取得超級丫丫（SuperDucky），包括舊版本。" />
-  <LinkCard title="首次啟動" href="/zh-Hant/quick-start/first-launch" description="選擇語言與遊戲，然後設定模組資料夾路徑。" />
-  <LinkCard title="管理你的第一批模組" href="/zh-Hant/quick-start/first-mods" description="分組、啟用、預覽順序，然後啟動遊戲。" />
-  <LinkCard title="常見問題" href="/zh-Hant/faq" description="模組沒有載入、資料存放位置、遙測與隱私。" />
+  <LinkCard title="下載與安裝" href="/zh-Hant/installation" description="從 Microsoft Store 或 GitHub Releases 取得 SuperDucky（超級丫丫），包括歷史版本和 Linux 版本。" />
+  <LinkCard title="首次啟動" href="/zh-Hant/quick-start/first-launch" description="同意協議，選擇語言和遊戲，設定模組資料夾路徑。" />
+  <LinkCard title="管理第一批模組" href="/zh-Hant/quick-start/first-mods" description="分組、啟用、預覽順序，然後啟動遊戲。" />
+  <LinkCard title="適用場景與限制" href="/zh-Hant/scenarios" description="依需求查找能不能解決、怎麼做、有什麼限制，並列出做不到的事。" />
+  <LinkCard title="常見問題" href="/zh-Hant/faq" description="平台、模組沒有載入、資料放在哪裡、遙測與隱私。" />
 </CardGrid>

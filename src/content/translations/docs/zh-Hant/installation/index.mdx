@@ -1,45 +1,76 @@
 ---
 title: 下載與安裝
-description: 從 Microsoft Store 或 GitHub Releases 取得超級丫丫（SuperDucky）——取得方式、下載舊版本、系統需求、更新方式，以及資料存放位置。
+description: 從 Microsoft Store 或 GitHub Releases 取得 SuperDucky（超級丫丫）：Windows 與 Linux 安裝套件怎麼選、歷史版本下載、系統需求、更新方式，以及安裝後資料儲存在哪裡。
 sidebar:
   order: 1
 ---
 
-你可以從 **Microsoft Store** 取得 SuperDucky，也可以從 **GitHub Releases** 下載最新版與舊版。Windows 會為 Store 版本自動安裝與更新，你不需要事先安裝 Node.js 或其他執行環境。
+SuperDucky 可以透過 **Microsoft Store** 取得（僅限 Windows），也可以從 **GitHub Releases** 下載最新版本和歷史版本，其中包括 Windows 與 Linux 的安裝套件。透過商店安裝的版本由 Windows 負責安裝與更新，不需要先安裝 Node.js 或其他執行環境。
 
-## 取得方式
+## 取得
 
-| 項目 | 說明 |
+| 項目 | 內容 |
 |------|------|
-| 取得位置 | Microsoft Store，或 [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
-| Store ID | `9NDBTDKQBX30` |
-| 在 Store 中的名稱 | 中文為「超級丫丫」，英文為 SuperDucky |
-| 系統 | Windows 10 / 11 |
+| 取得方式 | Microsoft Store（僅限 Windows），或 [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
+| 商店識別碼 | `9NDBTDKQBX30` |
+| 商店裡的名稱 | 中文「超級丫丫」，英文 SuperDucky |
+| 適用系統 | Windows 10 / 11；Linux（x64）。目前沒有 macOS 版本 |
 
-1. 開啟 Microsoft Store，搜尋「SuperDucky」（或「超級丫丫」），或直接開啟 Store ID 為 `9NDBTDKQBX30` 的頁面。
-2. 按下 **取得**，等待安裝完成。
+1. 開啟 Microsoft Store，搜尋「超級丫丫」或 SuperDucky，或直接開啟商店識別碼為 `9NDBTDKQBX30` 的頁面。
+2. 點擊**取得**，等待安裝完成。
 3. 從開始功能表啟動 SuperDucky。
 
-## 從 GitHub 下載最新版與舊版
+## 從 GitHub 下載最新和歷史版本
 
-除了 Microsoft Store，你也可以到 [SuperDucky.Release](https://github.com/HagiCode-org/SuperDucky.Release/releases) 的發布頁面下載任何版本，包括最新版與舊版。
+除了 Microsoft Store，你也可以在 [SuperDucky.Release](https://github.com/HagiCode-org/SuperDucky.Release/releases) 的發佈頁面下載任一版本，包括最新版本和以前的歷史版本。
 
 1. 開啟 [https://github.com/HagiCode-org/SuperDucky.Release/releases](https://github.com/HagiCode-org/SuperDucky.Release/releases)。
-2. 選擇要的版本。最上方的是最新版，其餘為歷史版本。
-3. 在該版本的 **Assets** 中下載安裝程式並執行。
+2. 選擇需要的版本。清單最上面的是最新版本，往下是歷史版本。
+3. 在該版本的 **Assets** 裡選擇適合你系統的檔案，下載後依下表操作。
 
-從 GitHub 下載的版本不會由 Microsoft Store 更新。需要較新的版本時，請回到發布頁面。每個版本的變更內容請見[版本說明](/zh-Hant/release-notes)。
+| 檔案 | 系統 | 說明 |
+|------|------|------|
+| `SuperDucky.Setup.<版本>.exe` | Windows | 安裝程式，安裝後從開始功能表啟動。大多數 Windows 使用者選這個 |
+| `SuperDucky.<版本>.exe` | Windows | 可攜版，不需要安裝，直接執行 |
+| `SuperDucky.<版本>.msix` | Windows | MSIX 應用程式套件。能否直接安裝，取決於系統是否信任它的簽章 |
+| `SuperDucky-<版本>-x64.AppImage` | Linux | 應用程式映像，加上執行權限後直接執行 |
+| `SuperDucky-<版本>-linux-x64.tar.gz`、`SuperDucky-linux-x64-<版本>.zip` | Linux | 壓縮檔，解壓縮後執行其中的 `superducky` |
+
+從 GitHub 下載的版本不會透過 Microsoft Store 更新。需要新版本時，請回到發佈頁面下載。每個版本的變化見[版本更新說明](/zh-Hant/release-notes)。
+
+### 在 Linux 上執行
+
+- **AppImage**：在檔案屬性裡允許它作為程式執行，或在終端機執行 `chmod +x SuperDucky-<版本>-x64.AppImage`，然後執行它。
+- **壓縮檔**：解壓縮到任意資料夾，進入解壓出的資料夾，執行 `superducky`。
+
+Linux 版本只提供 x64 架構。
+
+### 平台差異
+
+| 功能 | Windows | Linux |
+|------|---------|-------|
+| Microsoft Store 安裝與更新 | 支援 | 不支援 |
+| 模組安全掃描 | 支援（需要 x64） | 支援（需要 x64） |
+| 應用程式內檢查更新 | 支援（MSIX 版除外，見下文） | 支援 |
+
+以撒的結合在 Linux 上有限制，詳見[以撒的結合](/zh-Hant/user-guide/isaac)。
 
 ## 更新
 
-Store 版本會自動更新。你也可以在 Microsoft Store 的「資料庫」下手動檢查。從 GitHub 下載的版本則需要到[發布頁面](https://github.com/HagiCode-org/SuperDucky.Release/releases)取得新版本來更新。每個版本的變更內容請見[版本說明](/zh-Hant/release-notes)。
+透過 Microsoft Store 安裝的版本由商店自動更新，也可以在 Microsoft Store 的「資料庫」裡手動檢查更新。
+
+除 Microsoft Store 版和 MSIX 套件之外，其他安裝方式都會在應用程式內檢查更新：主視窗開啟後檢查一次，之後每 6 小時檢查一次。發現新版本時，側邊欄版本號上方會出現「可更新至 x.y.z」，點擊它會開啟新版本的發佈頁面。檢查只讀取發佈資訊，不帶任何使用者資料。
+
+以 MSIX 方式執行的版本（包括商店版）不做應用程式內檢查。從 GitHub 下載的 `.msix` 檔案同樣不會提示更新，需要自行到[發佈頁面](https://github.com/HagiCode-org/SuperDucky.Release/releases)查看。
+
+每個版本的變化見[版本更新說明](/zh-Hant/release-notes)。
 
 ## 安裝之後
 
-- 第一次啟動會開啟設定精靈，請參見[首次啟動](/zh-Hant/quick-start/first-launch)。
-- 設定、設定檔與快取都保存在應用程式的資料資料夾中。確切位置顯示在「設定 → 基本 → 設定與資料位置」下；另請參見[遙測與隱私](/zh-Hant/faq/data-and-privacy)。每款遊戲的資料都存放在其中的 `games/<game>/` 下，彼此分開。
+- 第一次啟動會進入初始化流程，見[首次啟動](/zh-Hant/quick-start/first-launch)。
+- 應用程式的設定、套件和快取保存在應用程式的資料資料夾裡。具體位置顯示在「設定 → 基本設定 → 設定與資料位置」，更多說明見[遙測與隱私](/zh-Hant/faq/data-and-privacy)。每個遊戲的資料在其中的 `games/<game>/` 下，互不干擾。
 
-## 系統需求
+## 前置條件
 
-- 已透過 Steam 安裝你要管理的遊戲（《逃离鸭科夫》、《深空当铺》或《以撒的結合》）。
-- 若要在市集中訂閱創意工坊模組，需要執行中的 Steam 用戶端。
+- 透過 Steam 安裝好你要管理的遊戲（逃離鴨科夫、深空當鋪或以撒的結合）。
+- 想使用模組市場訂閱創意工坊模組時，需要 Steam 用戶端處於執行狀態。
