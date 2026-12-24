@@ -31,6 +31,8 @@ The Security tab shows the mod's status text at the top. It has three parts:
 
 A local mod has no Steam community data. A Workshop entry that is not installed needs a local copy before it can be scanned.
 
+The **Dependencies** and **Local** tabs show no scan or risk data, so a dependency's security information is never mistaken for the current mod's.
+
 ## Read the report
 
 ### Static evidence and ILSpy snippets
@@ -71,9 +73,9 @@ To check which files a scan covered, expand **Scan details and SHA-256 fingerpri
 
 ## Scan all mods
 
-The header of the Mod Management page has a **Scan all mods** button, on the same line as **Refresh**. Clicking it opens the **Security** page and starts scanning, one mod after another, every installed mod that has no report yet: local mods, and Workshop mods that have a Workshop ID. NuGet mods and Workshop entries without an ID are not included. Progress and the summary are shown on the **Security** page.
+The header of the Mod Management page has a **Scan all mods** button, on the same line as **Refresh**. Clicking it opens the **Security** page and starts scanning, one mod after another, every scannable installed mod: local mods, and Workshop mods that have a Workshop ID. NuGet mods and Workshop entries without an ID are not included. Progress and the summary are shown on the **Security** page.
 
-- **Skipped mods**: a mod that already has a saved report is skipped, including one whose report has expired, so the run does not refresh an expired report. To update it, click **Rescan** in the mod's **Security** tab. A mod whose scan failed or was cancelled has no saved report, so it is scanned.
+- **Skipped mods**: a mod is skipped only when its saved report is completed and current, meaning it still matches the current files and scanner rules. Mods with no report, an expired or unverifiable report, a failed scan or a cancelled scan are scanned again.
 - **Order**: the run follows the sort of the **Security** page. Mods with rule hits come first, then the mods that are not scanned, need attention or have no hits, and mods within each group are sorted by name.
 - **Progress**: during a run, the top of the **Security** page shows a progress bar, the current mod's name, and the counts of scanned, skipped and failed mods.
 - **Stop**: cancels the running scan and does not start the queued mods. The summary says where it stopped.
