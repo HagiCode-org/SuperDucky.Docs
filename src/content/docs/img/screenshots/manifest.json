@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T17:10:52.261Z",
+  "generatedAt": "2026-12-24T17:47:25.891Z",
   "libraryRoot": "src/content/docs/img/screenshots",
   "items": [
     {
@@ -850,6 +850,98 @@
       "metadataPath": "src/content/docs/img/screenshots/user-guide/saves-list-zh-cn/metadata.json",
       "originalPath": "src/content/docs/img/screenshots/user-guide/saves-list-zh-cn/original.avif",
       "updatedAt": "2026-12-24T11:33:50.322Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/security-mod-detail-en-us",
+      "slug": "security-mod-detail-en-us",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "Mod detail Security tab",
+      "alt": "Security tab in the mod detail dialog for Lantern Overlay. Under the title, the current status reads Rule hits with a count of 4, followed by the Steam community data and a Watch risk assessment.",
+      "description": "Security tab in the mod detail dialog for Lantern Overlay. Under the title, the current status reads Rule hits with a count of 4, followed by the Steam community data and a Watch risk assessment.",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "security",
+        "en-US"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/security-mod-detail-en-us/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/security-mod-detail-en-us",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/security-mod-detail-en-us/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/security-mod-detail-en-us/original.avif",
+      "updatedAt": "2026-12-24T17:46:52.363Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/security-mod-detail-zh-cn",
+      "slug": "security-mod-detail-zh-cn",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "模组详情的安全标签",
+      "alt": "模组详情中 Lantern Overlay 的“安全”标签。标题下方显示当前安全情况为“有规则命中”、命中数 4，接着是 Steam 社区数据和风险评估，评估为“观察”。",
+      "description": "模组详情中 Lantern Overlay 的“安全”标签。标题下方显示当前安全情况为“有规则命中”、命中数 4，接着是 Steam 社区数据和风险评估，评估为“观察”。",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "安全",
+        "zh-CN"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/security-mod-detail-zh-cn/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/security-mod-detail-zh-cn",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/security-mod-detail-zh-cn/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/security-mod-detail-zh-cn/original.avif",
+      "updatedAt": "2026-12-24T17:46:55.181Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/security-page-en-us",
+      "slug": "security-page-en-us",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "Security page (unlocked)",
+      "alt": "Security page after unlocking. The top bar shows the counts for rule hits, not scanned, watch and clear, with a prompt to look at the four mods with hits first. Below are cards for mods with rule hits, each with its hit count and a Review evidence button, then mods not scanned yet.",
+      "description": "Security page after unlocking. The top bar shows the counts for rule hits, not scanned, watch and clear, with a prompt to look at the four mods with hits first. Below are cards for mods with rule hits, each with its hit count and a Review evidence button, then mods not scanned yet.",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "security",
+        "en-US"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/security-page-en-us/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/security-page-en-us",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/security-page-en-us/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/security-page-en-us/original.avif",
+      "updatedAt": "2026-12-24T17:46:58.629Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/security-page-zh-cn",
+      "slug": "security-page-zh-cn",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "安全页（解锁后）",
+      "alt": "安全页解锁后的样子。顶部是“先看这 4 个”的提示和一排统计数字，分别统计各类模组的数量。下方是有规则命中的模组卡片，每张卡片显示规则命中数和“查看证据”按钮，再往下是未扫描的模组。",
+      "description": "安全页解锁后的样子。顶部是“先看这 4 个”的提示和一排统计数字，分别统计各类模组的数量。下方是有规则命中的模组卡片，每张卡片显示规则命中数和“查看证据”按钮，再往下是未扫描的模组。",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "安全",
+        "zh-CN"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/security-page-zh-cn/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/security-page-zh-cn",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/security-page-zh-cn/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/security-page-zh-cn/original.avif",
+      "updatedAt": "2026-12-24T17:47:02.307Z",
       "analysisStatus": "skipped"
     },
     {

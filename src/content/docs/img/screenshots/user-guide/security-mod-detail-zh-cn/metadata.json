@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "assetId": "security-mod-detail-zh-cn",
+  "slug": "security-mod-detail-zh-cn",
+  "title": "Security Mod Detail Zh Cn",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "安全",
+    "zh-CN"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/security-mod-detail-zh-cn.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/security-mod-detail-zh-cn",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T17:46:52.364Z",
+    "updatedAt": "2026-12-24T17:46:55.181Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/security-mod-detail-zh-cn.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "模组详情的安全标签",
+    "description": "模组详情中 Lantern Overlay 的“安全”标签。标题下方显示当前安全情况为“有规则命中”、命中数 4，接着是 Steam 社区数据和风险评估，评估为“观察”。"
+  }
+}

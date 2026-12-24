@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "assetId": "security-page-en-us",
+  "slug": "security-page-en-us",
+  "title": "Security Page En Us",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "security",
+    "en-US"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/security-page-en-us.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/security-page-en-us",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T17:46:55.182Z",
+    "updatedAt": "2026-12-24T17:46:58.629Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/security-page-en-us.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "Security page (unlocked)",
+    "description": "Security page after unlocking. The top bar shows the counts for rule hits, not scanned, watch and clear, with a prompt to look at the four mods with hits first. Below are cards for mods with rule hits, each with its hit count and a Review evidence button, then mods not scanned yet."
+  }
+}

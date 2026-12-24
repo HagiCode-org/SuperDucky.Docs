@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "assetId": "security-page-zh-cn",
+  "slug": "security-page-zh-cn",
+  "title": "Security Page Zh Cn",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "安全",
+    "zh-CN"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/security-page-zh-cn.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/security-page-zh-cn",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T17:46:58.630Z",
+    "updatedAt": "2026-12-24T17:47:02.307Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/security-page-zh-cn.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "安全页（解锁后）",
+    "description": "安全页解锁后的样子。顶部是“先看这 4 个”的提示和一排统计数字，分别统计各类模组的数量。下方是有规则命中的模组卡片，每张卡片显示规则命中数和“查看证据”按钮，再往下是未扫描的模组。"
+  }
+}

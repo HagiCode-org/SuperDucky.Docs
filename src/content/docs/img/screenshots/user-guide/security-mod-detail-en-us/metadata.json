@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "assetId": "security-mod-detail-en-us",
+  "slug": "security-mod-detail-en-us",
+  "title": "Security Mod Detail En Us",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "security",
+    "en-US"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/security-mod-detail-en-us.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/security-mod-detail-en-us",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T17:46:49.302Z",
+    "updatedAt": "2026-12-24T17:46:52.363Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/security-mod-detail-en-us.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "Mod detail Security tab",
+    "description": "Security tab in the mod detail dialog for Lantern Overlay. Under the title, the current status reads Rule hits with a count of 4, followed by the Steam community data and a Watch risk assessment."
+  }
+}
