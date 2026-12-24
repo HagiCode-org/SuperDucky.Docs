@@ -1,47 +1,63 @@
 ---
 title: Telemetry and Privacy
-description: Which anonymous telemetry SuperDucky collects, what it does not collect, how to view or turn it off in Settings, and where app data lives on your computer.
+description: Which anonymous usage data SuperDucky sends through PostHog, what it does not send, how consent works on first launch, how to turn sharing off in Settings, and where app data lives on your computer.
 sidebar:
   order: 11
 ---
 
 ## Where data lives on this computer
 
-SuperDucky keeps its settings, profiles and caches in the app's data folder. The data folder is named `superducky`. The Microsoft Store version is a packaged app, and Windows may redirect what it writes to `%APPDATA%/superducky/` into the app's own storage, so go by the path shown under "Settings → Basic → Config and data location".
+SuperDucky keeps its settings, profiles and caches in the app's data folder, which is named `superducky`. On Windows it is usually `%APPDATA%\superducky\`. The Microsoft Store version is a packaged app, and Windows may redirect what it writes there into the app's own storage. On Linux it is usually `~/.config/superducky/`. Go by the path shown under "Settings → Basic → Configuration and data location".
 
-`config/settings.json` holds the global settings (language, telemetry switch, custom paths). Each game's mod paths, profiles, history versions and caches are under `games/<game>/`. "Config and data location" in "Settings → Basic" shows the location in use.
+`config/settings.json` holds the global settings (language, telemetry switch, custom paths). Each game's mod paths, profiles, history versions and caches are under `games/<game>/`. "Configuration and data location" in "Settings → Basic" shows the location in use.
 
 When you upgrade from the single-game version, the old data is migrated into the Escape from Duckov folder. The original files are fully backed up to `migration-backups/<time>/` first and are never deleted or overwritten.
 
-## Telemetry
+## Anonymous usage data
 
-SuperDucky uses Microsoft Application Insights to collect **anonymous** telemetry that helps improve the product:
+SuperDucky collects **anonymous** usage data through PostHog to help improve the product. The data is forwarded to PostHog through `t.hagicode.com`, and no other analytics service receives it.
 
-- **Performance data**: start-up time, page load speed, response time of features, memory and CPU use;
-- **Feature usage**: which pages are visited, which mod-management features are used, profile actions, marketplace browsing and settings changes;
-- **Anonymous error reports**: script errors, crash information and failed operations. Error messages are anonymised before they are sent, with file paths and similar personal details removed.
+### When sending starts
 
-What it does **not** collect:
+- On first launch, one of the agreements is "Data collection". Sealing it means you agree to share anonymous usage data. Every agreement must be sealed to continue, so sharing is on once first launch is complete.
+- The "Share anonymous usage data" switch under "Settings → Basic → Privacy" can be turned off at any time. After you turn it off and click **Save**, sending stops at once, with no restart needed. Turn it on again and save to resume.
 
-- names, email addresses, user names or other personal identity information;
-- IP addresses (the service is configured not to record them);
-- exact file paths, which are replaced by placeholders such as `[MOD_PATH]` and `[STEAM_PATH]`;
-- persistent identifiers that follow you across sessions; no tracking cookies are used.
+### What is sent
 
-The data is not sold and not used for ad targeting.
+- **App activity**: starting and quitting the app; the pages you open (page names only); enabling, disabling, installing and uninstalling mods, with the source (local, Steam Workshop or NuGet) and, for Steam Workshop mods, the numeric ID; counts from mod scans; creating, enabling and deleting profiles (without the profile name); the new values of a few settings (language, default view mode, theme, subscription confirmation).
+- **Feature use**: the steps of the first-run setup; starting a game launch and its result (started, failed, aborted or cancelled), the number of mods synced and the seconds it took; the question number, kind and whether it was answered correctly in Mod University (without the question or answer text); renaming a profile, its persistence switch, and whether it is bound to a save (yes or no only, without the save name); the on/off state of the Mod Local Repository and the counts from its checks.
+- **Failure and error categories**: the category of a failed action and of an app error (for example a rendering error). No error messages.
+- **General information**: app version, platform (Windows, macOS, Linux or other), the current game and the display language.
+
+### What is not sent
+
+- file paths and folder names;
+- mod names, profile names, save names and IDs, and the titles and descriptions of Steam Workshop items;
+- search text, and the contents of mods or saves;
+- the question text and your answers in Mod University;
+- error messages and stack traces;
+- your name, user name, computer name or account information;
+- any identifier that stays the same between launches.
+
+### Identifiers
+
+Each launch gets a new anonymous identifier that exists only in memory and is gone when the app closes. It is not written to your computer, and PostHog does not create user profiles for these events.
 
 ## View and turn off
 
-Under **Privacy and telemetry** in "Settings → Basic" you can:
+Under **Privacy** in "Settings → Basic" you can:
 
-- see whether data collection is on;
-- turn data collection off;
-- read the full privacy statement.
+- see whether "Share anonymous usage data" is on, and click **Save** after you change it;
+- click **View privacy statement** to read the full privacy statement in the current display language.
 
 ## Mod Local Repository data
 
-With the [Mod Local Repository](/en-US/user-guide/mod-local-repository) on, the archived versions of each mod are kept on this computer under `games/<game>/mod-history/`, one repository per mod. SuperDucky only reads the Steam folder and the local `Mods` folder, never changes them, and never deletes archived versions automatically.
+With the [Mod Local Repository](/en-US/user-guide/mod-local-repository) on, the archived versions of each mod are kept on this computer under `games/<game>/mod-history/`, one repository per mod. Archiving only reads the Steam folder and the local `Mods` folder and does not change the files in them. SuperDucky also never deletes archived versions automatically.
 
 ## About game saves
 
-SuperDucky changes the game's configuration only when you save a setup, switch suites or launch the game. For Probably Stolen, the save is backed up before every write; see [Probably Stolen](/en-US/user-guide/probably-stolen). The Binding of Isaac makes no backup file: it only creates or deletes `disable.it` in each mod folder, and restores the state it recorded before a write that fails; see [The Binding of Isaac](/en-US/user-guide/isaac).
+SuperDucky changes the game's configuration only when you save settings, switch profiles or launch the game. The timing depends on the game.
+
+- Escape from Duckov: it updates `Global.json` and `Mods.ES3` in the `Saves` folder of the game's data folder.
+- Probably Stolen: it writes the save only when you launch the game. The save is backed up before every write; see [Probably Stolen](/en-US/user-guide/probably-stolen).
+- The Binding of Isaac: it makes no backup file. It only creates or deletes `disable.it` in each mod folder, and restores the state it recorded before a write that fails; see [The Binding of Isaac](/en-US/user-guide/isaac).

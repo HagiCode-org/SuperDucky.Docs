@@ -1,6 +1,6 @@
 ---
 title: FAQ
-description: Common SuperDucky questions - supported games, mods that do not take effect, Steam saying the game is running, Probably Stolen capability approval, and where to report problems.
+description: Common SuperDucky questions - supported games and platforms, whether it runs on Linux, whether it changes your mod files and saves, mods that do not take effect, Steam saying the game is running, Probably Stolen capability approval, why a security scan will not start, and where to report problems.
 sidebar:
   order: 1
 ---
@@ -9,11 +9,25 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 ## Which games and platforms are supported?
 
-Escape from Duckov, Probably Stolen and The Binding of Isaac. SuperDucky is released through the Microsoft Store and GitHub Releases (the latest and earlier versions are on GitHub) and runs on Windows 10 / 11. See [Download and install](/en-US/installation).
+Escape from Duckov, Probably Stolen and The Binding of Isaac. The platforms are Windows 10 / 11 and Linux (x64). There is no macOS version at the moment. The Windows version can be installed from the Microsoft Store, and installers for both platforms are on GitHub Releases. See [Download and install](/en-US/installation).
+
+## Does it run on Linux?
+
+Yes. The Linux build (x64) comes as an AppImage or as archives; see [Download and install](/en-US/installation#running-on-linux). The mod security scan works on Linux x64 too. For The Binding of Isaac on Linux, it has not been confirmed yet whether the game loads mods from the local `mods` folder.
 
 ## Do mods of different games affect each other?
 
 No. Each game has its own mod paths, profiles, groups and caches, stored under `games/<game>/` in the user data folder. Switching games switches the whole app to that game's data.
+
+## Does SuperDucky change my mod files or saves?
+
+It does not change mod files by default. What gets written depends on the game:
+
+- **Escape from Duckov**: when you save settings, switch profiles or launch the game, it updates `Global.json` and `Mods.ES3` in the `Saves` folder of the game's data folder.
+- **Probably Stolen**: it writes the save only when you click **Launch game**. Each write is backed up first; see [Probably Stolen](/en-US/user-guide/probably-stolen).
+- **The Binding of Isaac**: it creates or deletes a `disable.it` marker in the mod folder, and changes no other file of the mod. If a write fails, the previous state is restored; see [The Binding of Isaac](/en-US/user-guide/isaac).
+
+In addition, a profile set as a "Persistent suite" replaces the mod folders with the recorded versions before launch, and the replaced content is first archived in the [Mod Local Repository](/en-US/user-guide/mod-local-repository). SuperDucky does not copy or switch your saves on its own.
 
 ## I enabled a mod but it does nothing in the game
 
@@ -30,7 +44,7 @@ When launching from SuperDucky, it briefly turns off its own Steam connection. I
 
 ## Why does Probably Stolen ask me to confirm capabilities?
 
-Only a **newly enabled** mod that declares capabilities, or an already enabled mod that **adds** a capability you have not approved, triggers the dialog. Each mod needs its own checkbox, there is no "approve all", and approvals are not remembered. Cancelling writes nothing. See [Probably Stolen](/en-US/user-guide/probably-stolen).
+Only a **newly enabled** mod that declares capabilities, or an already enabled mod that **adds** a capability you have not approved, triggers the dialog. Each mod needs its own checkbox, and there is no "approve all". The approval is recorded in that mod's entry in the save, so it is not asked again unless the mod adds a capability. Cancelling writes nothing. See [Probably Stolen](/en-US/user-guide/probably-stolen).
 
 ## Probably Stolen says it is running and asks me to close it
 
@@ -39,6 +53,12 @@ SuperDucky never edits the save while the game runs. Close the game and launch a
 ## My Workshop mod is missing from Mod Management
 
 Click **Refresh** to rescan, and check that the Steam Workshop folder path in "Settings → Game options" is correct. A mod you just subscribed to must finish downloading in Steam first.
+
+## Why won't the security scan start?
+
+The security scan and its reports need a one-time assessment in the "Mod University" page first. It has 21 questions and applies to every game once passed. Until then, the Security page shows a locked message and a "Go to Mod University" button.
+
+The scan has two more conditions. It covers Escape from Duckov and Probably Stolen only, since The Binding of Isaac has no security scan. It also needs Windows x64 or Linux x64. If you have passed the assessment and the scan still does not start, check that your system and the game meet these two conditions.
 
 ## Where is my data, and is it uploaded?
 
@@ -58,7 +78,7 @@ Ten: 简体中文, 繁體中文, English (US), 日本語, 한국어, Deutsch, Fr
 
 ## Where do I report problems?
 
-Open an issue on [GitHub Issues](https://github.com/ducky7go/SuperDucky/issues). Attaching the log exported from "Settings → Debug tools" makes it much easier to find the cause.
+Open an issue on [GitHub Issues](https://github.com/HagiCode-org/SuperDucky.Release/issues). Attaching the log exported from "Settings → Debug tools" makes it much easier to find the cause. The Chat page in the app has the same issue link and the community group information.
 
 <CardGrid>
   <LinkCard title="Mod not loading" href="/en-US/faq/mod-not-loading" description="Steps from saving and launching to dependencies and logs." />

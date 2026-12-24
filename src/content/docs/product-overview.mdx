@@ -1,12 +1,12 @@
 ---
 title: SuperDucky 产品概览
-description: SuperDucky(超级丫丫)是 PC 游戏的桌面模组管理器:装了几十个模组也不乱,更新坏了能退回旧版本,启动前先看加载顺序,一键切换整套玩法。支持逃离鸭科夫、深空当铺和以撒的结合,通过 Microsoft Store 和 GitHub Releases 获取。
+description: SuperDucky（超级丫丫）是 PC 游戏的桌面模组管理器：装了几十个模组也不乱，更新坏了能退回旧版本，启动前先看加载顺序，一键切换整套玩法。支持逃离鸭科夫、深空当铺和以撒的结合，适用于 Windows 和 Linux。
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductOverviewLead from '@/components/ProductOverviewLead.astro';
 
-SuperDucky(中文名“超级丫丫”)是一款面向 PC 游戏的桌面模组管理器。**装了几十个模组也不乱,更新弄坏了能退回旧版本,启动前先确认加载顺序,换一种玩法只需切换一个套件。**
+SuperDucky（中文名“超级丫丫”）是一款面向 PC 游戏的桌面模组管理器。**装了几十个模组也不乱，更新弄坏了能退回旧版本，启动前先确认加载顺序，换一种玩法只需切换一个套件。**
 
 <ProductOverviewLead
   primaryLabel="下载与安装"
@@ -15,12 +15,12 @@ SuperDucky(中文名“超级丫丫”)是一款面向 PC 游戏的桌面模组�
   secondaryHref="/quick-start/first-mods"
   facts={[
     '支持逃离鸭科夫、深空当铺、以撒的结合',
-    'Windows 10 / 11,通过 Microsoft Store 或 GitHub Releases 获取',
-    '只从 Steam 和本地 Mods 文件夹复制,从不修改你的原始文件',
+    'Windows 10 / 11 和 Linux（x64）。Windows 版可通过 Microsoft Store 或 GitHub Releases 获取',
+    '默认不改动模组文件，只有开启套件“固化”后，启动前才会替换模组文件夹',
   ]}
 />
 
-![SuperDucky 模组管理页面:左侧是分组列表,右侧是已启用的模组卡片](./img/screenshots/user-guide/duckov-mods-zh-cn/original.avif)
+![SuperDucky 模组管理页面：左侧是分组列表，右侧是已启用的模组卡片](./img/screenshots/user-guide/duckov-mods-zh-cn/original.avif)
 
 ## 支持的游戏
 
@@ -28,52 +28,56 @@ SuperDucky(中文名“超级丫丫”)是一款面向 PC 游戏的桌面模组�
 
 | 游戏 | Steam 应用 ID | 模组清单 | 说明 |
 |------|--------------|----------|------|
-| 逃离鸭科夫(Escape from Duckov) | 3167020 | `info.ini` | 默认游戏,功能最全 |
-| 深空当铺(Probably Stolen) | 4348910 | `manifest.xml` | 启用模组时需要确认模组声明的能力,没有 NuGet 市场和存档图鉴 |
-| 以撒的结合(The Binding of Isaac) | 250900 | `metadata.xml` | 没有加载顺序和能力确认,没有存档图鉴和 NuGet 市场;启用与停用通过模组文件夹里的 `disable.it` 实现 |
+| 逃离鸭科夫(Escape from Duckov) | 3167020 | `info.ini` | 默认游戏，功能最全 |
+| 深空当铺(Probably Stolen) | 4348910 | `manifest.xml` | 启用模组时需要确认模组声明的能力，没有 NuGet 市场和存档图鉴 |
+| 以撒的结合(The Binding of Isaac) | 250900 | `metadata.xml` | 没有加载顺序和能力确认，没有存档图鉴和 NuGet 市场；启用与停用通过模组文件夹里的 `disable.it` 实现 |
 
 各游戏之间的差异见[深空当铺](/user-guide/probably-stolen)和[以撒的结合](/user-guide/isaac)。
 
 ## 它解决什么问题
 
-装一两个模组很简单。装到几十个以后,就容易找不到、排不对、更新后坏掉,想换一套玩法又怕弄乱。下面四项是 SuperDucky 的核心:
+装一两个模组很简单。装到几十个以后，就容易找不到模组，排不对顺序，更新后还可能坏掉。想换一套玩法，又怕弄乱。下面四项是 SuperDucky 的核心：
 
 | 你遇到的问题 | SuperDucky 怎么解决 | 详细说明 |
 |--------------|---------------------|----------|
-| 模组太多,找不到也管不住 | 一个列表汇总本地和创意工坊的模组,用分组、筛选和搜索收拢,批量启用或禁用 | [模组与分组](/user-guide/mods-and-groups) |
-| 模组更新后坏了 | 为每个模组保存出现过的每个版本,按内容区分,不会因时间被删除 | [模组本地仓库](/user-guide/mod-local-repository) |
-| 不知道加载顺序对不对 | 拖动排序,启动前用“预览结果”看到合并后的最终顺序 | [加载顺序与套件](/user-guide/load-order-and-profiles) |
-| 想在不同玩法间切换 | 每种玩法存成一个套件,一键切换,每次保存都留历史,可以还原 | [加载顺序与套件](/user-guide/load-order-and-profiles) |
+| 模组太多，找不到也管不住 | 一个列表汇总本地和创意工坊的模组，用分组、筛选和搜索收拢，批量启用或禁用 | [模组与分组](/user-guide/mods-and-groups) |
+| 模组更新后坏了 | 为每个模组保存出现过的每个版本，按内容区分，不会因时间被删除 | [模组本地仓库](/user-guide/mod-local-repository) |
+| 不知道加载顺序对不对 | 拖动排序，启动前用“预览结果”看到合并后的最终顺序 | [加载顺序与套件](/user-guide/load-order-and-profiles) |
+| 想在不同玩法间切换 | 每种玩法存成一个套件，一键切换，每次保存都留历史，可以还原 | [加载顺序与套件](/user-guide/load-order-and-profiles) |
 
-![预览结果:所有分组合并显示,卡片按分组着色](./img/screenshots/user-guide/duckov-load-order-zh-cn/original.avif)
+![预览结果：所有分组合并显示，卡片按分组着色](./img/screenshots/user-guide/duckov-load-order-zh-cn/original.avif)
 
-模组本地仓库默认关闭,需要按游戏单独开启;关闭期间不归档任何内容。套件的“固化”功能依赖它:打开后,每次启动前 SuperDucky 会把套件里的模组恢复到记录的版本,换不回时会拒绝启动,由你选择“修复并启动”“仍然启动”或“取消”。
+模组本地仓库默认关闭，需要按游戏单独开启。关闭期间不归档任何内容。套件的“固化”功能依赖它：打开后，每次启动前 SuperDucky 会把套件里的模组恢复到记录的版本，换不回时会拒绝启动，由你选择“修复并启动”“仍然启动”或“取消”。
 
 ## 围绕核心的配套能力
 
-- **模组市场**:在 SuperDucky 里浏览、搜索、订阅、退订并更新 Steam 创意工坊的模组,可设置最低订阅人数、屏蔽作者,并开启自动更新。详见[模组市场](/user-guide/marketplace)。
-- **依赖健康检查**:自动检查依赖是否已安装、已启用、排在前面,有没有循环依赖,是否同时启用了同名模组,并提供就地启用或订阅的按钮。详见[模组与分组](/user-guide/mods-and-groups#依赖健康检查)。
-- **模组安全扫描**:安装或启用一个模组之前,先看它的程序集调用了哪些需要留意的接口。扫描在本机完成,结果是线索而不是结论,是否启用由你决定。适用于逃离鸭科夫和深空当铺。详见[模组安全扫描](/user-guide/security-scan)。
-- **日志系统**:实时读取游戏日志,按模组名搜索,判断模组到底卡在哪一步。详见[游戏日志](/user-guide/logs)。
+- **模组市场**：在 SuperDucky 里浏览、搜索、订阅、退订并更新 Steam 创意工坊的模组，可设置最低订阅人数、屏蔽作者，并开启自动更新。详见[模组市场](/user-guide/marketplace)。
+- **依赖健康检查**：自动检查依赖是否已安装、已启用、排在前面，有没有循环依赖，是否同时启用了同名模组，并提供就地启用或订阅的按钮。详见[模组与分组](/user-guide/mods-and-groups#依赖健康检查)。
+- **模组安全扫描**：安装或启用一个模组之前，先看它的程序集调用了哪些需要留意的接口。扫描在本机完成，结果是线索而不是结论，是否启用由你决定。适用于逃离鸭科夫和深空当铺，仅 Windows x64 和 Linux x64 可用。使用前需要先通过“模组大学”的评估，见下文。详见[模组安全扫描](/user-guide/security-scan)。
+- **日志系统**：实时读取游戏日志，按模组名搜索，判断模组到底卡在哪一步。详见[游戏日志](/user-guide/logs)。
 
-另外还有全屏的启动进度页面(可以中止启动)、首次启动的协议与快速检查、十种界面语言和亮暗主题。
+### 模组大学
+
+“安全”页面里的扫描与报告默认锁定。**模组大学**讲解扫描的工作方式和如何读懂结果，页面下方是一份 21 题的评估。通过一次即可为所有游戏解锁扫描与报告。在设置的安全中心可以重置这项通过记录。游戏设置和模组管理不需要等待它。
+
+另外还有首页、存档导入导出和成就。启动游戏时会显示全屏的进度页面，可以在那里中止启动。界面提供十种语言，并有亮色和暗色主题。
 
 ## 可以放心的几件事
 
-- **不改你的原始文件**:本地仓库只从 Steam 文件夹和本地 `Mods` 文件夹复制,从不修改它们。
-- **改动先确认再生效**:移动或启用模组之后,页面会提示“您有未保存的更改”,点击“保存更改”才会生效;还原历史记录也只是先载入编辑器。
-- **存档不会被动**:套件可以记下对应的存档名,但 SuperDucky 不会复制、切换或改写存档。
-- **数据与隐私**:数据放在哪里、遥测收集什么,见[常见问题](/faq)。
+- **默认不改模组文件**：本地仓库只读取 Steam 文件夹和本地 `Mods` 文件夹。只有开启套件“固化”后，启动前才会把模组文件夹替换成记录的版本，替换前原内容先归档。以撒的结合通过模组文件夹里的 `disable.it` 标记来启用和停用模组。
+- **改动先确认再生效**：移动或启用模组之后，页面会提示“您有未保存的更改”，点击“保存更改”才会生效。还原历史记录也只是先载入编辑器。
+- **存档**：套件可以记下对应的存档名。SuperDucky 不会自动复制或切换你的存档，但会在保存设置、切换套件或启动游戏时，按游戏的规则写入游戏数据里的配置或存档记录，具体时机见[常见问题](/faq)。
+- **数据与隐私**：数据放在哪里、遥测收集什么、怎样关闭，见[常见问题](/faq)。
 
 :::note
-文档中的截图使用虚构的演示模组(作者为 `DuckModder`),不代表任何真实的模组库。
+文档中的截图使用虚构的演示模组（作者为 `DuckModder`），不代表任何真实的模组库。
 :::
 
 ## 从哪里开始
 
 <CardGrid>
-  <LinkCard title="下载与安装" href="/installation" description="从 Microsoft Store 或 GitHub Releases 获取 SuperDucky(超级丫丫),包括历史版本。" />
-  <LinkCard title="首次启动" href="/quick-start/first-launch" description="选择语言和游戏,配置模组文件夹路径。" />
-  <LinkCard title="管理第一批模组" href="/quick-start/first-mods" description="分组、启用、预览顺序,然后启动游戏。" />
-  <LinkCard title="常见问题" href="/faq" description="模组没有加载、数据放在哪里、遥测与隐私。" />
+  <LinkCard title="下载与安装" href="/installation" description="从 Microsoft Store 或 GitHub Releases 获取 SuperDucky（超级丫丫），包括历史版本和 Linux 版本。" />
+  <LinkCard title="首次启动" href="/quick-start/first-launch" description="同意协议，选择语言和游戏，配置模组文件夹路径。" />
+  <LinkCard title="管理第一批模组" href="/quick-start/first-mods" description="分组、启用、预览顺序，然后启动游戏。" />
+  <LinkCard title="常见问题" href="/faq" description="平台、模组没有加载、数据放在哪里、遥测与隐私。" />
 </CardGrid>

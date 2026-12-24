@@ -1,6 +1,6 @@
 ---
 title: SuperDucky Product Overview
-description: SuperDucky is a desktop mod manager for PC games. Keep dozens of mods in order, roll back to an older version when an update breaks something, check the load order before launch, and switch a whole setup in one click. It supports Escape from Duckov, Probably Stolen and The Binding of Isaac, and comes from the Microsoft Store or GitHub Releases.
+description: SuperDucky is a desktop mod manager for PC games. Keep dozens of mods in order, roll back to an older version when an update breaks something, check the load order before launch, and switch a whole setup in one click. It supports Escape from Duckov, Probably Stolen and The Binding of Isaac, and runs on Windows and Linux.
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
@@ -15,8 +15,8 @@ SuperDucky (中文名“超级丫丫”) is a desktop mod manager for PC games. 
   secondaryHref="/en-US/quick-start/first-mods"
   facts={[
     'Supports Escape from Duckov, Probably Stolen and The Binding of Isaac',
-    'Windows 10 / 11, from the Microsoft Store or GitHub Releases',
-    'Only copies from Steam and the local Mods folder; never modifies your original files',
+    'Windows 10 / 11 and Linux (x64); the Windows version is also on the Microsoft Store and GitHub Releases',
+    'Mod files are left alone by default; only a "Persistent suite" replaces mod folders before launch',
   ]}
 />
 
@@ -47,23 +47,27 @@ One or two mods are easy to install by hand. With dozens, they become hard to fi
 
 ![Preview results: all groups merged, with cards colored by group](../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
 
-The Mod Local Repository is off by default and is turned on per game; while it is off, nothing is archived. A profile's persistence option relies on it: when on, SuperDucky restores the mods in the profile to the recorded versions before every launch, and if one cannot be restored the launch is refused and you choose "Repair and launch", "Launch anyway" or "Cancel".
+The Mod Local Repository is off by default and is turned on per game; while it is off, nothing is archived. A profile's "Persistent suite" option relies on it: when on, SuperDucky restores the mods in the profile to the recorded versions before every launch, and if one cannot be restored the launch is refused and you choose "Repair and launch", "Launch anyway" or "Cancel".
 
 ## Features around the core
 
 - **Mod marketplace**: browse, search, subscribe to, unsubscribe from and update Steam Workshop mods inside SuperDucky, with a minimum subscriber count, blocked authors and automatic updates. See [Mod marketplace](/en-US/user-guide/marketplace).
 - **Dependency health check**: checks whether a dependency is installed, enabled and ordered before the mods that need it, whether there is a cycle, and whether same-name mods are enabled together, with buttons to enable or subscribe in place. See [Mods and groups](/en-US/user-guide/mods-and-groups#dependency-health-check).
-- **Mod security scan**: before you install or enable a mod, see which interfaces its assemblies call that deserve attention. The scan runs on your machine; a result is a lead, not a verdict, and you decide whether to enable the mod. It applies to Escape from Duckov and Probably Stolen. See [Mod security scan](/en-US/user-guide/security-scan).
+- **Mod security scan**: before you install or enable a mod, see which interfaces its assemblies call that deserve attention. The scan runs on your machine; a result is a lead, not a verdict, and you decide whether to enable the mod. It applies to Escape from Duckov and Probably Stolen, runs only on Windows x64 and Linux x64, and needs the Mod University assessment to be passed first (see below). See [Mod security scan](/en-US/user-guide/security-scan).
 - **Log System**: reads the game log live and lets you search by mod name to see exactly where a mod gets stuck. See [Game log](/en-US/user-guide/logs).
 
-There are also the full-screen launch progress page (where you can abort a launch), the first-launch agreements and quick check, ten interface languages and light and dark themes.
+### Mod University
+
+Scans and reports on the Security page stay locked by default. **Mod University** explains how the scans work and how to read their results, and ends with a 21-question assessment on the same page. Passing it once unlocks scans and reports for every game; the Security Center in Settings can reset that pass. Game setup and mod management do not wait for it.
+
+There are also the home page, save import and export, achievements, the full-screen launch progress page (where you can abort a launch), ten interface languages and light and dark themes.
 
 ## What you can rely on
 
-- **Your original files stay untouched**: the local repository only copies from the Steam folder and the local `Mods` folder and never modifies them.
+- **Mod files are left alone by default**: the local repository only reads the Steam folder and the local `Mods` folder. Only when a profile is a "Persistent suite" does SuperDucky replace the mod folders before launch, and it archives the replaced content first. Enabling and disabling a Binding of Isaac mod is done with a `disable.it` marker in the mod folder.
 - **Changes are confirmed before they apply**: after a move or an enable the page says "You have unsaved changes", and nothing takes effect until you click "Save changes"; restoring a history entry only loads it into the editor first.
-- **Saves are left alone**: a profile can record the save name it belongs to, but SuperDucky does not copy, switch or rewrite saves.
-- **Data and privacy**: where data is stored and what telemetry collects are in the [FAQ](/en-US/faq).
+- **Saves**: a profile can record the save name it belongs to. SuperDucky does not copy or switch your saves on its own, but when you save settings, switch profiles or launch the game it writes the configuration or save records in the game's data, at times that depend on the game. See the [FAQ](/en-US/faq).
+- **Data and privacy**: where data is stored, what telemetry collects and how to turn it off are in the [FAQ](/en-US/faq).
 
 :::note
 Screenshots in this documentation use fictional demo mods (author `DuckModder`). They do not show anyone's real mod library.
@@ -72,8 +76,8 @@ Screenshots in this documentation use fictional demo mods (author `DuckModder`).
 ## Where to start
 
 <CardGrid>
-  <LinkCard title="Download and install" href="/en-US/installation" description="Get SuperDucky (超级丫丫) from the Microsoft Store or GitHub Releases, including earlier versions." />
-  <LinkCard title="First launch" href="/en-US/quick-start/first-launch" description="Choose a language and a game, then set the mod folder paths." />
+  <LinkCard title="Download and install" href="/en-US/installation" description="Get SuperDucky (超级丫丫) from the Microsoft Store or GitHub Releases, including earlier versions and the Linux builds." />
+  <LinkCard title="First launch" href="/en-US/quick-start/first-launch" description="Accept the agreements, choose a language and a game, then set the mod folder paths." />
   <LinkCard title="Manage your first mods" href="/en-US/quick-start/first-mods" description="Group, enable, preview the order, then launch the game." />
-  <LinkCard title="FAQ" href="/en-US/faq" description="Mods not loading, where data is stored, telemetry and privacy." />
+  <LinkCard title="FAQ" href="/en-US/faq" description="Platforms, mods not loading, where data is stored, telemetry and privacy." />
 </CardGrid>

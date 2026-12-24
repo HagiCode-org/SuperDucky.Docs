@@ -1,6 +1,6 @@
 ---
 title: Settings
-description: SuperDucky's Settings page - basic settings, game options and launch wait time, install wizard, mod market, debug tools, security center and save gallery.
+description: SuperDucky's Settings page - basic settings (display language, data location, privacy), game options and launch wait time, install wizard, mod market, debug tools, security center and save gallery.
 sidebar:
   order: 9
 ---
@@ -10,8 +10,8 @@ Click **Settings** in the navigation bar. The categories are on the left and the
 ## Basic
 
 - **Display language**: the language of the whole app. There are ten languages, listed in [Display language](#display-language) below. It applies immediately and stays after a restart.
-- **Config and data location**: shows the config file and data folder in use, useful for backups and troubleshooting.
-- **Privacy and telemetry**: view and control data collection; see [Telemetry and privacy](/en-US/faq/data-and-privacy).
+- **Configuration and data location**: shows the config file and data folder in use, useful for backups and troubleshooting.
+- **Privacy**: the "Share anonymous usage data" switch, and the entry to the full privacy statement. Turning sharing off stops sending data, and the change needs **Save**. See [Telemetry and privacy](/en-US/faq/data-and-privacy).
 
 ## Display language
 
@@ -56,15 +56,15 @@ Make sure that **the game has fully started within this time** after you click l
 
 ## Install wizard
 
-You can **reset the wizard state** so the setup wizard shows again next time. The reset applies only to the current game, which must be set up again before you can use it.
+You can **reset the wizard state** so the first-launch flow shows again next time.
 
-The display language and the agreements of the first launch do not belong to one game, so a reset does not bring them back. A quiz you have already passed is not asked again after a reset either. See [First launch](/en-US/quick-start/first-launch).
+The reset clears the setup record of every game, and the display language, agreement records and Mod University pass saved on first launch. So the next launch starts from the language choice, the agreements must be sealed again, and the security features need the Mod University assessment again. Mod folder paths that were already filled in, and your mods, profiles, history versions and caches, are kept. See [First launch](/en-US/quick-start/first-launch).
 
 ## Mod market
 
 - **Default view mode**: large, normal or minimal.
 - **Page size**: automatic or a fixed number.
-- **Steam market settings**: auto-update, update history, cache time and subscription safety; see [Mod marketplace](/en-US/user-guide/marketplace).
+- **Steam market settings**: auto-update, update history, cache time and subscription safety (including the minimum subscriber count and the list of blocked authors); see [Mod marketplace](/en-US/user-guide/marketplace).
 - **NuGet market settings**: enable or disable the NuGet feed (Escape from Duckov only).
 
 ## Debug tools
@@ -72,6 +72,8 @@ The display language and the agreements of the first launch do not belong to one
 Set the log level (DEBUG, INFO, WARN, ERROR), log file rotation and how many files to keep, open the log folder, and export logs. See [Game log](/en-US/user-guide/logs).
 
 ## Security center
+
+**Security feature control** shows whether Mod University has been passed. Scans and reports are available only after it is passed. Reset it, and you need to take the assessment again before you can use them.
 
 When you click an external link in the app, SuperDucky first shows a confirmation dialog. Tick "Do not show this again for such links" to add the domain to **Trusted domains**, whose links then open directly. Here you can review and remove trusted domains, or clear them all.
 
@@ -81,4 +83,4 @@ Shown for Escape from Duckov only. It holds the gallery's feature switch and the
 
 ## Reporting problems
 
-For problems or suggestions, open an issue on [GitHub Issues](https://github.com/ducky7go/SuperDucky/issues). The Chat page has the community group information.
+For problems or suggestions, open an issue on [GitHub Issues](https://github.com/HagiCode-org/SuperDucky.Release/issues). You can also find the community group information on the Chat page of the app.
