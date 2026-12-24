@@ -15,7 +15,7 @@ describe("blog promotions", () => {
     expect(resolveBlogAdProps({ isBlogPost: true, locale: "zh-CN" }).promotions).toEqual([
       expect.objectContaining({
         id: "docs-product-overview-fallback-zh",
-        title: "查看 HagiCode 产品概览",
+        title: "查看 SuperDucky 产品概览",
         ctaLabel: "查看文档",
         source: "fallback",
       }),
@@ -24,7 +24,7 @@ describe("blog promotions", () => {
     expect(resolveBlogAdProps({ isBlogPost: true, locale: "en-US" }).promotions).toEqual([
       expect.objectContaining({
         id: "docs-product-overview-fallback-en",
-        title: "Explore the HagiCode Product Overview",
+        title: "Explore the SuperDucky Product Overview",
         source: "fallback",
       }),
     ])
