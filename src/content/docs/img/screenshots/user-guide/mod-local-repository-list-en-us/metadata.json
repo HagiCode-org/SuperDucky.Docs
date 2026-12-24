@@ -13,10 +13,10 @@
   ],
   "source": {
     "type": "imported",
-    "originalPath": "/home/newbe36524/repos/hagi/hagicode-mono/repos/SuperDucky.Docs/screenshot-staging/user-guide/mod-local-repository-list-en-us.png"
+    "originalPath": "screenshot-staging/user-guide/mod-local-repository-list-en-us.png"
   },
   "paths": {
-    "assetDir": "/home/newbe36524/repos/hagi/hagicode-mono/repos/SuperDucky.Docs/src/content/docs/img/screenshots/user-guide/mod-local-repository-list-en-us",
+    "assetDir": "src/content/docs/img/screenshots/user-guide/mod-local-repository-list-en-us",
     "original": "original.avif"
   },
   "status": {

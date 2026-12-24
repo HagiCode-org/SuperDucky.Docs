@@ -13,10 +13,10 @@
   ],
   "source": {
     "type": "imported",
-    "originalPath": "/home/newbe36524/repos/hagi/hagicode-mono/repos/SuperDucky.Docs/screenshot-staging/user-guide/launch-stage-zh-cn.png"
+    "originalPath": "screenshot-staging/user-guide/launch-stage-zh-cn.png"
   },
   "paths": {
-    "assetDir": "/home/newbe36524/repos/hagi/hagicode-mono/repos/SuperDucky.Docs/src/content/docs/img/screenshots/user-guide/launch-stage-zh-cn",
+    "assetDir": "src/content/docs/img/screenshots/user-guide/launch-stage-zh-cn",
     "original": "original.avif"
   },
   "status": {
