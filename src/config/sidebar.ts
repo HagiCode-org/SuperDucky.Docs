@@ -171,6 +171,7 @@ const SIDEBAR_SECTION_TRANSLATIONS: Record<Exclude<DocsLocale, "root">, Partial<
     releaseNotes: "릴리스 노트",
     dlc: "DLC",
     bundles: "번들",
+    scenarios: "사용 사례와 제한 사항",
   },
   "pt-BR": {
     productOverview: "Visão geral do produto",

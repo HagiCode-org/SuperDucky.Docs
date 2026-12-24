@@ -1,45 +1,76 @@
 ---
 title: 다운로드 및 설치
-description: Microsoft Store 또는 GitHub Releases에서 SuperDucky(超级丫丫)를 받는 방법, 이전 버전을 내려받는 방법, 시스템 요구 사항, 업데이트 방식, 데이터 저장 위치를 안내합니다.
+description: Microsoft Store 또는 GitHub Releases에서 SuperDucky(超级丫丫)를 받으세요. Windows와 Linux 설치 패키지 선택 방법, 이전 버전 다운로드, 시스템 요구 사항, 업데이트 방식, 설치 후 데이터 저장 위치를 설명합니다.
 sidebar:
   order: 1
 ---
 
-SuperDucky는 **Microsoft Store**에서 받거나, **GitHub Releases**에서 최신 버전과 이전 버전을 내려받을 수 있습니다. Store 버전은 Windows가 설치와 업데이트를 대신 처리하며, Node.js나 다른 런타임을 먼저 설치할 필요가 없습니다.
+SuperDucky는 **Microsoft Store**(Windows 전용)에서 받을 수 있고, **GitHub Releases**에서 최신 버전과 이전 버전을 내려받을 수도 있습니다. GitHub Releases에는 Windows와 Linux 설치 패키지가 모두 있습니다. Store에서 설치한 버전은 Windows가 설치와 업데이트를 맡으므로, Node.js나 다른 런타임을 먼저 설치할 필요가 없습니다.
 
 ## 받기
 
 | 항목 | 내용 |
 |------|------|
-| 위치 | Microsoft Store 또는 [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
+| 받는 곳 | Microsoft Store(Windows 전용), 또는 [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
 | Store ID | `9NDBTDKQBX30` |
-| Store 표시 이름 | 중국어는 "超级丫丫", 영어는 SuperDucky |
-| 시스템 | Windows 10 / 11 |
+| Store에서의 이름 | 중국어 “超级丫丫”, 영어 SuperDucky |
+| 지원 시스템 | Windows 10 / 11; Linux(x64). 현재 macOS 버전은 없습니다 |
 
-1. Microsoft Store를 열고 "SuperDucky"(또는 "超级丫丫")를 검색하거나, Store ID `9NDBTDKQBX30`인 페이지를 직접 엽니다.
-2. **받기**를 클릭하고 설치가 끝날 때까지 기다립니다.
-3. 시작 메뉴에서 SuperDucky를 실행합니다.
+1. Microsoft Store를 열고 “SuperDucky” 또는 “超级丫丫”를 검색하거나, Store ID `9NDBTDKQBX30`의 페이지를 직접 여세요.
+2. **받기**를 클릭하고 설치가 끝날 때까지 기다리세요.
+3. 시작 메뉴에서 SuperDucky를 실행하세요.
 
-## GitHub에서 최신 버전과 이전 버전 내려받기
+## GitHub에서 최신 버전과 이전 버전 다운로드
 
-Microsoft Store 외에도 [SuperDucky.Release](https://github.com/HagiCode-org/SuperDucky.Release/releases)의 릴리스 페이지에서 최신 버전과 이전 버전을 포함한 모든 버전을 내려받을 수 있습니다.
+Microsoft Store 말고도, [SuperDucky.Release](https://github.com/HagiCode-org/SuperDucky.Release/releases)의 릴리스 페이지에서 최신 버전과 이전 버전을 포함해 원하는 버전을 내려받을 수 있습니다.
 
-1. [https://github.com/HagiCode-org/SuperDucky.Release/releases](https://github.com/HagiCode-org/SuperDucky.Release/releases)를 엽니다.
-2. 원하는 버전을 고릅니다. 맨 위 항목이 최신 버전이며, 아래 항목은 이전 버전 기록입니다.
-3. 해당 버전의 **Assets**에서 설치 프로그램을 내려받아 실행합니다.
+1. [https://github.com/HagiCode-org/SuperDucky.Release/releases](https://github.com/HagiCode-org/SuperDucky.Release/releases)를 여세요.
+2. 원하는 버전을 고르세요. 목록 맨 위가 최신 버전이고, 아래로 갈수록 이전 버전입니다.
+3. 해당 버전의 **Assets**에서 사용하는 시스템에 맞는 파일을 고른 뒤, 아래 표에 따라 진행하세요.
 
-GitHub에서 내려받은 버전은 Microsoft Store가 업데이트하지 않습니다. 더 새로운 버전이 필요하면 릴리스 페이지로 돌아오세요. 각 버전의 변경 사항은 [릴리스 노트](/ko-KR/release-notes)에 있습니다.
+| 파일 | 시스템 | 설명 |
+|------|--------|------|
+| `SuperDucky.Setup.<version>.exe` | Windows | 설치 프로그램. 설치 후 시작 메뉴에서 SuperDucky를 실행합니다. 대부분의 Windows 사용자는 이 파일을 고르면 됩니다 |
+| `SuperDucky.<version>.exe` | Windows | 휴대용 버전. 설치하지 않고 바로 실행합니다 |
+| `SuperDucky.<version>.msix` | Windows | MSIX 앱 패키지. 시스템이 서명을 신뢰하는지에 따라 직접 설치할 수 있는지가 결정됩니다 |
+| `SuperDucky-<version>-x64.AppImage` | Linux | 앱 이미지. 실행 권한을 준 뒤 바로 실행합니다 |
+| `SuperDucky-<version>-linux-x64.tar.gz`, `SuperDucky-linux-x64-<version>.zip` | Linux | 압축 파일. 압축을 풀고 안에 있는 `superducky`를 실행합니다 |
+
+GitHub에서 받은 버전은 Microsoft Store에서 업데이트되지 않습니다. 새 버전이 필요하면 릴리스 페이지로 돌아와 직접 받으세요. 각 버전의 변경 사항은 [릴리스 노트](/ko-KR/release-notes)에서 확인할 수 있습니다.
+
+### Linux에서 실행하기
+
+- **AppImage**: 파일 속성에서 프로그램으로 실행하도록 허용하거나, 터미널에서 `chmod +x SuperDucky-<version>-x64.AppImage`를 실행한 뒤 실행하세요.
+- **압축 파일**: 원하는 폴더에 압축을 풀고, 압축이 풀린 폴더로 들어가 `superducky`를 실행하세요.
+
+Linux 버전은 x64 아키텍처만 제공합니다.
+
+### 플랫폼 차이
+
+| 기능 | Windows | Linux |
+|------|---------|-------|
+| Microsoft Store 설치 및 업데이트 | 지원 | 지원하지 않음 |
+| 모드 보안 검사 | 지원(x64 필요) | 지원(x64 필요) |
+| 앱 내 업데이트 확인 | 지원(MSIX 버전 제외, 아래 참고) | 지원 |
+
+Linux에서 The Binding of Isaac의 제한 사항은 [The Binding of Isaac](/ko-KR/user-guide/isaac)을 참고하세요.
 
 ## 업데이트
 
-Store 버전은 자동으로 업데이트됩니다. Microsoft Store의 "라이브러리"에서 직접 확인할 수도 있습니다. GitHub에서 내려받은 버전은 [릴리스 페이지](https://github.com/HagiCode-org/SuperDucky.Release/releases)에서 새 버전을 받아 업데이트해야 합니다. 각 버전의 변경 사항은 [릴리스 노트](/ko-KR/release-notes)에 있습니다.
+Microsoft Store에서 설치한 버전은 스토어가 자동으로 업데이트합니다. Microsoft Store의 “라이브러리”에서 직접 업데이트를 확인할 수도 있습니다.
+
+Microsoft Store 버전과 MSIX 패키지를 제외한 다른 설치 방식은 앱 안에서 업데이트를 확인합니다. 주 창이 열린 뒤 한 번 확인하고, 이후에는 6시간마다 확인합니다. 새 버전이 발견되면 사이드바의 버전 번호 위에 “업데이트 가능 x.y.z”가 나타납니다. 이를 클릭하면 새 버전의 릴리스 페이지가 열립니다. 확인 과정은 릴리스 정보만 읽으며, 어떤 사용자 데이터도 보내지 않습니다.
+
+MSIX 방식으로 실행되는 버전(Store 버전 포함)은 앱 안에서 업데이트를 확인하지 않습니다. GitHub에서 받은 `.msix` 파일도 마찬가지로 업데이트를 알려주지 않으므로, 새 버전이 있는지 [릴리스 페이지](https://github.com/HagiCode-org/SuperDucky.Release/releases)에서 직접 확인해야 합니다.
+
+각 버전의 변경 사항은 [릴리스 노트](/ko-KR/release-notes)에서 확인할 수 있습니다.
 
 ## 설치 후
 
-- 첫 실행 시 설정 마법사가 열립니다. [첫 실행](/ko-KR/quick-start/first-launch)을 참고하세요.
-- 설정, 프로필, 캐시는 앱의 데이터 폴더에 보관됩니다. 정확한 위치는 "설정 → 기본 → 설정 및 데이터 위치"에 표시됩니다. [원격 측정과 개인정보 보호](/ko-KR/faq/data-and-privacy)도 참고하세요. 게임별 데이터는 그 아래 `games/<game>/`에 있으며, 다른 게임과 분리되어 있습니다.
+- 처음 실행하면 초기화 과정이 시작됩니다. 자세한 내용은 [처음 실행](/ko-KR/quick-start/first-launch)을 참고하세요.
+- 앱의 설정, 세트 및 캐시는 앱의 데이터 폴더에 저장됩니다. 정확한 위치는 “설정 → 기본 설정 → 설정 및 데이터 위치”에 표시되며, 자세한 설명은 [원격 측정 및 개인정보](/ko-KR/faq/data-and-privacy)에서 확인할 수 있습니다. 각 게임의 데이터는 그 안의 `games/<game>/` 아래에 있으며, 서로 간섭하지 않습니다.
 
-## 요구 사항
+## 사전 조건
 
-- Steam을 통해 설치된, 관리하려는 게임(Escape from Duckov, Probably Stolen 또는 The Binding of Isaac).
-- 마켓에서 Steam 워크숍 모드를 구독하려면 Steam 클라이언트가 실행 중이어야 합니다.
+- Steam으로 관리하려는 게임(Escape from Duckov, Probably Stolen 또는 The Binding of Isaac)을 설치해 두세요.
+- 모드 마켓에서 창작마당 모드를 구독하려면 Steam 클라이언트가 실행 중이어야 합니다.
