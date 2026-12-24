@@ -1,13 +1,13 @@
 ---
 title: Mod Local Repository
-description: With the Mod Local Repository on, SuperDucky keeps every version each mod has had. This page covers the switch, Check now, the version history, reuse of archived versions, and why stored versions are never deleted for their age.
+description: With the Mod Local Repository on, SuperDucky keeps every version each mod has had. This page covers the switch, Check now, the version history, reuse of archived versions, how a persistent suite restores mods at launch, and why stored versions are never deleted for their age.
 sidebar:
   order: 5
 ---
 
-The Mod Local Repository keeps, on this computer, every version each mod has had. It covers Steam Workshop mods and the local `Mods` folder of the game. Use it to look back at what an update changed, and to find an earlier version when an update breaks a mod.
+The Mod Local Repository keeps, on this computer, every version each mod has had. It covers Steam Workshop mods and the local `Mods` folder of the game. Use it to look back at what an update changed. When an update breaks a mod, you can also find an earlier version.
 
-It only stores and shows versions. The game always loads what is in the mod folder now, and SuperDucky does not switch to an old version for you. The only thing that puts a stored version back into the mod folder is a [persistent suite](/en-US/user-guide/load-order-and-profiles), and only at launch.
+It only stores and shows versions, and it does not switch versions for you. The game always loads what is in the mod folder now. The only thing that puts a stored version back into the mod folder is a [persistent suite](/en-US/user-guide/load-order-and-profiles), and only at launch. See "Restoring with a persistent suite" below.
 
 ![Mod Local Repository page: archived mods, one card per mod](../../img/screenshots/user-guide/mod-local-repository-list-en-us/original.avif)
 
@@ -22,7 +22,7 @@ The Mod Local Repository is set per game and is off by default. While it is off,
 
 When it is on:
 
-- SuperDucky compares the mods at an interval and archives any new version it finds. The default interval is 60 minutes; you can set a whole number of minutes from 5 to 1440.
+- SuperDucky compares the mods at an interval and archives any new version it finds. The default interval is 60 minutes. You can set a whole number of minutes from 5 to 1440.
 - **Check now** runs one comparison straight away. While the switch is off, Check now is not available, and the page asks you to turn the switch on first.
 
 | Label in the app | Where |
@@ -36,9 +36,11 @@ When it is on:
 ## Repository page
 
 - **While off:** the page explains what the Mod Local Repository is and offers **Enable Mod Local Repository**. Mods archived earlier stay readable below, read only, with the note that nothing new is archived while it is off.
-- **While on:** the page shows the totals, **Check now**, and one row per stored mod. Open a row to see that mod's versions.
+- **While on:** the page shows the totals at the top, then **Check now** and one row per stored mod. Open a row to see that mod's versions.
 
 ![Version history of one mod: each archived version with its fingerprint and the version the mod declares](../../img/screenshots/user-guide/mod-local-repository-versions-en-us/original.avif)
+
+The details dialog of an installed mod shows the same version history.
 
 ## How versions are told apart
 
@@ -46,6 +48,25 @@ When it is on:
 - **The version time is when SuperDucky archived it**, in local time. It is not the date the author published the mod. The version number the author wrote is shown only as secondary text.
 - **Returning to an archived version reuses it.** If a mod folder goes back to a version that is already stored, SuperDucky uses the stored copy and does not store a second one.
 - **Current content that is not archived yet is shown first, in its own row:** "Steam current, not archived yet" or "Current in the Mods folder, not archived yet". This row has no time.
+
+## Version history is read only
+
+The version history list has no "Restore version", "Export" or "Compare" buttons. You cannot pick an old version here to load it.
+
+## Restoring with a persistent suite
+
+After you turn on **Persistent suite** for a suite, SuperDucky records the current version of each mod in that suite. Before every launch, it checks these mods:
+
+- A mod that matches its record exactly is only read, never written.
+- A mod that differs from its record gets the recorded version copied into a temporary folder next to the mod. SuperDucky checks each file there, then swaps that folder with the mod folder. It checks again after the swap, and if that check fails, it rolls back and leaves the original folder as it was.
+- If the current content is complete, SuperDucky archives it in the Mod Local Repository before replacing it, so nothing is lost.
+- If the current folder is incomplete (a manifest or a declared file is missing), its content cannot be fingerprinted, so SuperDucky **does not archive it first** and replaces it directly. Back up any changes you care about before you launch.
+- If the mod folder does not exist, SuperDucky does not restore it, and it does not block the launch.
+- If the recorded version cannot be found in the repository, or the current folder cannot be read or compared, that mod is not replaced and the launch stops with the dialog "A persistent suite mod cannot be restored." You can then choose:
+  - **Repair and launch**: clean up leftovers from an interrupted replacement, then check again;
+  - **Launch anyway**: skip the suite check for this launch and leave the mods as they are;
+  - **Cancel**: do not start the game.
+- When the Mod Local Repository is off, the persistent suite does not check anything. Turning on a persistent suite also requires the Mod Local Repository to be on.
 
 ## Never deleted for their age
 
@@ -55,12 +76,12 @@ When it is on:
 
 ## Limits
 
-- **Originals are only read.** SuperDucky copies from the Steam folder and the local `Mods` folder and never changes them.
+- **Archiving only reads the originals.** SuperDucky copies from the Steam folder and the local `Mods` folder and never changes them when it archives. Only a persistent suite replaces a mod folder, at launch, under the rules above.
 - **It uses the bundled Git.** Archiving uses the Git that ships with SuperDucky. If Git cannot run, the repository pauses: nothing is archived or read, and the page says why.
-- **A damaged repository affects only its mod.** If one mod's repository cannot be read, the page reports the problem for that mod only. It is left as it is and is not repaired, rebuilt or deleted.
+- **A damaged repository affects only its mod.** If one mod's repository cannot be read, the page reports the problem for that mod only. It is left as it is and is not written to again.
 - **You cannot pick an old version to load.** There is no "switch to this version" function yet.
 
 ## Related pages
 
-- [Load order and suites](/en-US/user-guide/load-order-and-profiles): how a persistent suite uses stored versions at launch.
+- [Load order and suites](/en-US/user-guide/load-order-and-profiles): persistent suite settings, and how suites manage load order.
 - [Launching the game](/en-US/user-guide/launching-the-game): the checks before launch and how to abort a launch.

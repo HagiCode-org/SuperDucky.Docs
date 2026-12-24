@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-SuperDucky supports Probably Stolen (深空当铺) as well. Grouping, enabling, previewing and profiles work exactly as they do for Escape from Duckov. The differences are the mod format and the **capability approval** when you launch.
+SuperDucky supports Probably Stolen (深空当铺) as well. Grouping and enabling work the same as for Escape from Duckov, and so do previewing and suites. The differences are the mod format and the **capability approval** when you launch, plus the features listed in "How it differs from Escape from Duckov" below.
 
 First switch to "Probably Stolen" in "Current game" at the top of the navigation bar. The first switch sets the game up; see [First launch](/en-US/quick-start/first-launch).
 
@@ -22,7 +22,7 @@ SuperDucky reads manifests strictly:
 
 ## Capabilities
 
-A capability is a permission a mod declares in its manifest and needs the game to grant. A mod with capabilities shows a "Capabilities: N" badge on its card; hover to see the list.
+A capability is a permission a mod declares in its manifest and needs the game to grant. A mod with capabilities shows a "Capabilities: N" badge on its card. Hover over it to see the list.
 
 ![Preview of all five Probably Stolen mods tinted by group, each card showing its capability count](../../img/screenshots/user-guide/probably-stolen-all-groups-en-us/original.avif)
 
@@ -39,25 +39,27 @@ A capability is a permission a mod declares in its manifest and needs the game t
 
 ## Confirmation at launch
 
-Flipping a switch in Mod Management changes only the current profile. When you click **Launch game**, SuperDucky first plans the sync and then decides whether to ask you:
+Flipping a switch in Mod Management changes only the current profile. Saving groups and switching profiles do not write the save. Only **Launch game** writes it. When you click it, SuperDucky first plans the sync and then decides whether to ask you:
 
 1. If a mod is **newly enabled** and declares capabilities, a "Confirm mod capabilities" dialog lists each such mod and its capabilities;
-2. For a mod that is already enabled, you are asked again only if its manifest declares a **new capability** you have not approved before; a reduced or unchanged list asks nothing;
-3. Each mod needs its **own checkbox** ("I have read these capabilities and allow this mod to use them"). There is no "approve all" and no remembered approval;
+2. For a mod that is already enabled, you are asked again only if its manifest declares a **new capability** you have not approved before. A reduced or unchanged list asks nothing;
+3. Each mod needs its **own checkbox** ("I have read these capabilities and allow this mod to use them"). There is no "approve all" option;
 4. Click **Confirm and start** once every mod is checked. **Cancel** writes nothing and does not start the game.
+
+Approval is saved in the save's trust record (`modTrust`). While a mod stays enabled, it is not asked again at later launches. Only a new capability in its manifest brings the question back. Disabling a mod deletes its trust record, so enabling it again asks for approval again.
 
 ## Save file and backups
 
-SuperDucky enables, disables and orders mods by editing the game save `SaveFile.es3`. It changes only three top-level members: the load order (`modOrder`), the trust records (`modTrust`), and it deletes the signature (`modTrustMac`) so the game signs the file again. Every other byte is kept.
+SuperDucky enables, disables and orders mods by editing the game save `SaveFile.es3`. It changes only three top-level members: the load order (`modOrder`), the trust records (`modTrust`), and the signature (`modTrustMac`), which it deletes so the game signs the file again. Every other byte is kept.
 
-- Before each write, the save is copied to `SaveFile.es3.superducky-bak-<timestamp>`, and the latest 10 copies are kept.
+- Before each write, the save is copied to `SaveFile.es3.superducky-bak-<timestamp>`. The latest 10 copies are kept.
 - The new content goes to a temporary file, is read back and checked, then replaces the original.
 - If the save is not in the expected shape (for example it has a BOM, is not UTF-8, or has duplicate top-level keys), SuperDucky **refuses to write** and does not try to repair it.
-- Writes are refused while the game is running. When you see "Probably Stolen is running; close the game first", quit the game. If the process check itself fails, SuperDucky treats the game as running.
+- Writes are refused while the game is running. When you see "Probably Stolen is running. Close the game, then start again.", quit the game. If SuperDucky cannot tell whether the game is running, it also treats the game as running.
 
 ## Workshop mods
 
-Workshop mods for Probably Stolen can be enabled. The record written to the save marks them as coming from the Workshop. They have not been fully verified on a real machine yet, so the UI labels them "Not verified on a real machine" and says so again after launch.
+Workshop mods for Probably Stolen can be enabled. The record written to the save marks them as coming from the Workshop. Testing for them is not complete yet, so the UI labels them "Not verified on a real machine" and shows that label again after launch.
 
 ## How it differs from Escape from Duckov
 
@@ -66,6 +68,7 @@ Workshop mods for Probably Stolen can be enabled. The record written to the save
 | Mod manifest | `info.ini` | `manifest.xml` |
 | Workshop marketplace | Yes | Yes |
 | Game log | Yes | Yes |
+| Mod Local Repository | Yes | Yes |
 | Capability approval | No | Yes |
 | Save Gallery | Yes | No |
 | NuGet market | Yes | No |

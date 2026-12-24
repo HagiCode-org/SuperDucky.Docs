@@ -5,27 +5,27 @@ sidebar:
   order: 8
 ---
 
-When a mod does not take effect, the clearest clue is in the game log. The Log System page reads the current game's log live inside SuperDucky, so you do not have to look for the log file yourself.
+When a mod does not take effect, the game log may have a clue. The Log System page reads the current game's log live inside SuperDucky, so you do not have to look for the log file yourself.
 
 ![Log System page monitoring the Escape from Duckov log with a loading line for each mod](../../img/screenshots/user-guide/game-log-en-us/original.avif)
 
 ## Use it
 
 1. Click **Log System** in the navigation bar.
-2. Click **Start monitoring**. A "Monitoring" badge appears at the top right and new lines are appended live.
-3. Click **Stop monitoring** when you want to read in peace.
+2. Click **Start monitoring**. A "Monitoring" badge appears and new lines are appended live.
+3. Click **Stop monitoring** when you want to stop and read.
 
 The toolbar:
 
-| Button | What it does |
-|--------|--------------|
-| **Stop monitoring** | Pauses reading new log lines |
-| **Clear** | Clears what the page shows |
+| Button or control | What it does |
+|-------------------|--------------|
+| **Start monitoring** / **Stop monitoring** | Starts or pauses reading new log lines |
+| **Clear** | Clears what the page shows. The log file is not changed. |
 | **Editor** | Opens the log file in an editor |
 | **Folder** | Opens the folder that holds the log |
-| **Top / Bottom** | Jumps to the start or end of the log |
-| **Search logs** | Shows only the lines that contain the keyword |
-| **Auto-scroll** | Keeps the view on the newest line |
+| **Top** / **Bottom** | Jumps to the start or end of the log |
+| Search box (Search logs...) | Shows only the lines that contain the keyword, and the number of matches |
+| **Auto-scroll** switch | When on, the view stays on the newest line |
 
 The footer shows the monitoring state, the number of displayed lines (for example `18 / 18`) and the log size.
 
@@ -35,17 +35,21 @@ The footer shows the monitoring state, the number of displayed lines (for exampl
 The log in the screenshot is demo data, not the real output format of the game. A real log depends on the game and on each mod.
 :::
 
-When you debug a mod, use the log like this:
+When you debug a mod, you can use the log like this:
 
-- **Search by mod name**: type the mod name in the search box to see only its lines, with the number of matches. If nothing matches, the game probably never found the mod; go back to Mod Management and check that it is enabled and saved.
-- **Check the order**: the order in which the mods log their loading is the real load order, which you can compare with "Preview results".
-- **Look for errors**: search for `error`, `exception` or the mod name; the error usually sits next to that mod's loading lines.
-- **See whether it got to the end**: after a normal start the log keeps growing. A log that stops halfway means a mod or the game itself failed there.
+- **Search by keyword**: type the mod name or `error` in the search box. The page shows only the lines that contain it, with the number of matches. The log does not always name the mod, so no matches does not prove the mod was not loaded. In that case, go back to [Mod not loading](/en-US/faq/mod-not-loading) and check that SuperDucky sees the mod and that it is enabled and saved.
+- **Compare with "Preview results"**: the order in which the mods appear in the log can help you compare with "Preview results", but it does not guarantee the game's load order.
+- **Look for errors and exceptions**: search for `error`, `exception` or the mod name. An error message is often next to the loading lines of the mod that caused it.
+- **See whether it got to the end**: after a normal start, the log usually keeps growing. A log that stops halfway may mean a mod or the game failed there.
 
-The three games keep their logs in different places and SuperDucky finds them itself. If the page is empty, make sure the game has been started once and that the game data path (Escape from Duckov), save folder (Probably Stolen) or game data folder (The Binding of Isaac) is set in [Settings](/en-US/user-guide/settings).
+SuperDucky finds the log file from the paths in Settings, so you do not need to specify the file itself. The three games use different settings: "Game data path" for Escape from Duckov, "Save folder" for Probably Stolen, and "Game data folder" for The Binding of Isaac. If the page is empty, make sure the game has been started once and that the matching path is set in [Settings](/en-US/user-guide/settings).
 
-The Binding of Isaac's log is usually `log.txt` in its game data folder. That location has not been checked on a real machine; see [The Binding of Isaac](/en-US/user-guide/isaac).
+The Binding of Isaac's log file is `log.txt` in its game data folder. Its location on Windows has not been confirmed. See [The Binding of Isaac](/en-US/user-guide/isaac).
+
+## Steam client log
+
+If SuperDucky cannot detect the Steam client at startup, it shows a "Steam client is not running" dialog. The **Export Steam logs** button in that dialog packs the Steam client logs into a file. The archive may contain local paths and network information, so check it before you share it. For more about this dialog, see [Steam offline mode](/en-US/user-guide/steam-offline-mode).
 
 ## SuperDucky's own log
 
-SuperDucky's own log is separate from the game log. Under "Settings → Debug tools" you can set the log level (DEBUG, INFO, WARN, ERROR) and log rotation, open the log folder, and **export recent logs / export all logs**. Attach an exported log when you report a problem.
+SuperDucky's own log is separate from the game log. Under "Settings → Debug tools" you can set the log level (DEBUG, INFO, WARN, ERROR) and turn on log rotation. You can also open the log folder. To report a problem, click **Export recent logs** or **Export all logs**, and attach the exported file.
