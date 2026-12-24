@@ -21,13 +21,25 @@ No. Each game has its own mod paths, profiles, groups and caches, stored under `
 
 ## Does SuperDucky change my mod files or saves?
 
-It does not change mod files by default. What gets written depends on the game:
+Enabling, disabling and reordering do not change what is inside your mod files. The Binding of Isaac is the exception: a mod is enabled or disabled by creating or deleting `disable.it` in its folder; see [The Binding of Isaac](/en-US/user-guide/isaac).
 
-- **Escape from Duckov**: when you save settings, switch profiles or launch the game, it updates `Global.json` and `Mods.ES3` in the `Saves` folder of the game's data folder.
+The following actions delete or replace mod folders:
+
+- **Unsubscribing a Workshop mod**: after you unsubscribe in SuperDucky, the mod's Workshop folder is deleted.
+- **Cleaning up unsubscribed mods during a scan**: if you unsubscribe in the game or in Steam and the folder stays behind, SuperDucky deletes it when it scans mods while connected to Steam.
+- **Uninstalling a local mod**: the mod's folder is deleted.
+- **Installing from a ZIP**: if a mod with the same ID is installed, its folder is replaced with the archive's content.
+- **Persistent suites**: before launch, a mod that differs from its recorded version is replaced with that version. A complete mod is archived to the [Mod Local Repository](/en-US/user-guide/mod-local-repository) first; an incomplete folder (missing its manifest or a declared file) cannot be archived and is replaced without a copy.
+
+If you edited something inside a mod folder by hand, back it up yourself before any of these.
+
+How the game configuration and save are written depends on the game:
+
+- **Escape from Duckov**: when you click **Save changes**, switch profiles or launch the game, it updates `Global.json` and `Mods.ES3` in the `Saves` folder of the game's data folder. Before it overwrites an existing file, it copies it next to the original as `<file name>.superducky_back_<time>` and keeps the latest 10 copies of each file.
 - **Probably Stolen**: it writes the save only when you click **Launch game**. Each write is backed up first; see [Probably Stolen](/en-US/user-guide/probably-stolen).
-- **The Binding of Isaac**: it creates or deletes a `disable.it` marker in the mod folder, and changes no other file of the mod. If a write fails, the previous state is restored; see [The Binding of Isaac](/en-US/user-guide/isaac).
+- **The Binding of Isaac**: it makes no backup file. If writing `disable.it` fails, the recorded previous state is restored.
 
-In addition, a profile set as a "Persistent suite" replaces the mod folders with the recorded versions before launch, and the replaced content is first archived in the [Mod Local Repository](/en-US/user-guide/mod-local-repository). SuperDucky does not copy or switch your saves on its own.
+SuperDucky does not copy or switch your saves on its own.
 
 ## I enabled a mod but it does nothing in the game
 

@@ -58,6 +58,6 @@ SuperDucky 通过 PostHog 收集**匿名**使用数据，用来改进产品。�
 
 SuperDucky 只在你保存设置、切换套件或启动游戏时修改游戏的配置，具体时机因游戏而异。
 
-- 逃离鸭科夫：会更新游戏数据文件夹 `Saves` 下的 `Global.json` 和 `Mods.ES3`。
+- 逃离鸭科夫：会更新游戏数据文件夹 `Saves` 下的 `Global.json` 和 `Mods.ES3`，覆盖已有文件前先在旁边备份，每个文件保留最近 10 份。
 - 深空当铺：只在点击启动游戏时写入存档，每次写入前都会备份，见[深空当铺](/user-guide/probably-stolen)。
 - 以撒的结合：不生成备份文件。它只在模组文件夹里创建或删除 `disable.it`，写入失败时按写入前的记录恢复，见[以撒的结合](/user-guide/isaac)。
