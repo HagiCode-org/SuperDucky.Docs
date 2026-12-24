@@ -52,7 +52,7 @@ A save package is a ZIP file with two parts:
 Two things to know about export:
 
 - Export does not check whether the game is running. To keep the save in a stable state, close the game before you export.
-- If you pick a destination inside the game's save folder, the export is refused with "Export cannot write into the game's save folder. Choose another folder." If the destination already has a file with the same name, the system save dialog handles the replacement. SuperDucky does not back up the old file.
+- If the destination is the game's save folder itself, the export is refused with "Export cannot write into the game's save folder. Choose another folder." If the destination already has a file with the same name, the system save dialog handles the replacement. SuperDucky does not back up the old file.
 
 ## Import
 
@@ -104,6 +104,8 @@ If the target slot already has a save, the dialog warns "This slot already has a
 | Escape from Duckov | Not checked. Import and copy are not refused and show no warning | Not limited |
 
 If SuperDucky cannot read the list of running processes, it treats the game as running and refuses the write in the same way.
+
+For Probably Stolen and The Binding of Isaac, copy always checks whether the game is running. Import checks only when it writes into the game's save folder. When it writes into a folder you chose yourself, the check does not run.
 
 Whichever game you use, close it completely before you import or copy. SuperDucky cannot tell whether a running Escape from Duckov will overwrite or ignore a save written while it runs, so close the game first.
 

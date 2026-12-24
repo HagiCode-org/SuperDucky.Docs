@@ -10,14 +10,14 @@ SuperDucky supports The Binding of Isaac (以撒的结合, Steam app ID 250900).
 The first time you switch to this game you need to set it up; see [First launch](/en-US/quick-start/first-launch).
 
 :::note
-This page describes behavior on Linux, based on the game's file layout there. Windows paths, the save file name and the log location have not been confirmed. SuperDucky cannot read which mods the game actually loaded; it can only see the state files in the mod folders.
+The enable, disable and copy-folder behavior on this page follows the file layout on Linux. The Windows path, the save file name and the log location cannot be confirmed for now, so follow the location shown in Settings. SuperDucky cannot read which mods the game actually loaded; it can only see the state files in the mod folders.
 :::
 
 ## Mod format
 
 A mod for The Binding of Isaac is a folder with a `metadata.xml` inside. SuperDucky reads the mod's name and directory name, along with its `<id>`, version and tags, from that file. It reads only this file, not the Lua code in the mod.
 
-- **Local mods** go in the `mods` folder in the game's install folder, one subfolder per mod. Whether the game loads this folder on Linux has not been confirmed yet.
+- **Local mods** go in the `mods` folder in the game's install folder, one subfolder per mod. On Linux, SuperDucky cannot confirm whether the game loads the `mods` folder in the install folder.
 - **Workshop mods** are in Steam's Workshop content folder `steamapps/workshop/content/250900/`. Each subscribed mod is one folder, named after its Workshop item number. On Linux the game loads the copy it makes of each Workshop mod instead; see "Enabling and disabling" below.
 
 SuperDucky tells mods apart by their identity. A local mod's identity is the `<id>` in `metadata.xml`. Without an `<id>`, it uses `<directory>`, and without that, the folder name. A Workshop mod's identity is its folder name, which is the Workshop item number.
@@ -29,7 +29,7 @@ SuperDucky tells mods apart by their identity. A local mod's identity is the `<i
 
 The Binding of Isaac is a native game, and SuperDucky does not use a Proton prefix for it.
 
-- **Game data folder** (called "Game data folder" in Settings): the folder that holds the game's saves, log and settings. On Linux it is `~/.local/share/binding of isaac afterbirth+/`. The Windows path has not been confirmed. A common location is `%UserProfile%\Documents\My Games\Binding of Isaac Repentance+\`.
+- **Game data folder** (called "Game data folder" in Settings): the folder that holds the game's saves, log and settings. On Linux it is `~/.local/share/binding of isaac afterbirth+/`. On Windows, a common location is `%UserProfile%\Documents\My Games\Binding of Isaac Repentance+\`, but the actual location is the one shown in Settings.
 - **Mod copy folder** (Linux only): `~/.local/share/binding of isaac afterbirth+ mods/`, next to the game data folder. The game copies each Workshop mod into it and loads only from there. SuperDucky finds it from the game data folder; it is not a setting. It is detected only when this folder already exists.
 - **Install folder and Workshop folder**: SuperDucky detects these through Steam's library folders.
 - **Local mods folder**: SuperDucky detects it automatically only when it already exists. If it is not detected, choose the `mods` folder in the game directory by hand in Settings.
@@ -73,7 +73,7 @@ Mods for The Binding of Isaac do not need capability approval. Launching the gam
 
 - **Mod marketplace**: browse, subscribe to and unsubscribe from Workshop mods for Steam app ID 250900. See [Mod marketplace](/en-US/user-guide/marketplace).
 - **ZIP install**: when you install a ZIP from a folder, SuperDucky identifies the mod from its `metadata.xml`. Installs are refused while The Binding of Isaac is running.
-- **Achievements page**: available.
+- **Achievements**: available. See [Achievements and save gallery](/en-US/user-guide/achievements).
 
 ## Mod Local Repository and persistent suites
 
@@ -87,11 +87,11 @@ The version history is read only and has no restore button. When the game launch
 
 ## Saves
 
-SuperDucky reads the save list and never changes a save. Binding a suite to a save is temporarily switched off. Existing bindings can still be seen.
+SuperDucky never changes a save automatically. Importing and copying saves are described on [Save import and export](/en-US/user-guide/saves). Both write into the save folder, and both are refused while the game is running. Binding a suite to a save is temporarily switched off, and existing bindings are kept.
 
 ## Logs
 
-The game log is `log.txt` in the game data folder. You can read it on the [Game log](/en-US/user-guide/logs) page. Its location on Windows has not been confirmed.
+The game log is `log.txt` in the game data folder. You can read it on the [Game log](/en-US/user-guide/logs) page. On Windows, follow the location shown in Settings.
 
 ## How it differs from the other games
 
@@ -99,7 +99,7 @@ The game log is `log.txt` in the game data folder. You can read it on the [Game 
 |---------|-------------------|-----------------|----------------------|
 | Mod manifest | `info.ini` | `manifest.xml` | `metadata.xml` |
 | Workshop market | Yes | Yes | Yes |
-| Game log | Yes | Yes | Yes (Windows location not confirmed) |
+| Game log | Yes | Yes | Yes (on Windows, follow the location shown in Settings) |
 | Mod Local Repository | Yes | Yes | Yes |
 | Load order | Yes | Yes | No |
 | Capability approval | No | Yes | No |
@@ -116,4 +116,4 @@ The game log is `log.txt` in the game data folder. You can read it on the [Game 
 - After an unsubscribe, a copy the game left behind shows up as a local mod. SuperDucky does not delete the copy.
 - Whether the game keeps a copy's `disable.it` when it updates a Workshop mod has not been confirmed.
 - macOS is not supported. SuperDucky cannot find the game path or check whether the game is running, so it refuses to write.
-- Save gallery, NuGet market, BML import, launcher dependency check, capability approval and hot reload are not offered.
+- Save gallery, NuGet market, BML import, launcher dependency check and capability approval are not offered.
