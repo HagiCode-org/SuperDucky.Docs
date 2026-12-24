@@ -11,6 +11,11 @@ SuperDucky Docs is the documentation site for SuperDucky. It brings product intr
 ## What you'll find
 
 - [Product overview](https://sd.hagicode.com/en-US/product-overview/) — Start here to learn what SuperDucky is.
+- [Installation](https://sd.hagicode.com/en-US/installation/) — Get SuperDucky from the Microsoft Store or GitHub Releases, and find where it keeps its data.
+- [Quick start](https://sd.hagicode.com/en-US/quick-start/first-launch/) — Walk through the first launch and set up your game's mod folder.
+- [User guide](https://sd.hagicode.com/en-US/user-guide/) — Learn the interface, mods, groups, load order, saves and more.
+- [Scenarios and limits](https://sd.hagicode.com/en-US/scenarios/) — Check whether SuperDucky can handle your task, and what it cannot do.
+- [FAQ](https://sd.hagicode.com/en-US/faq/) — Browse common questions, including Linux support and troubleshooting.
 - [Release notes](https://sd.hagicode.com/en-US/release-notes/) — Read about changes between versions.
 - [Blog](https://sd.hagicode.com/en-US/blog/) — Explore articles and tutorials.
 
@@ -59,7 +64,7 @@ Browse Steam Workshop mods without leaving the app.
 
 ### Save editing (coming soon)
 
-Edit your save files from the same place. This feature is not released yet.
+Edit your save files from the same place. This feature is not released yet. Exporting, importing and copying saves as packages is described in the [saves guide](https://sd.hagicode.com/en-US/user-guide/saves/).
 
 ![Animated illustration of save editing](readme-assets/save-editing-en.gif)
 
