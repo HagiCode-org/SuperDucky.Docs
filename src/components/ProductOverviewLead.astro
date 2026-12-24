@@ -3,17 +3,20 @@ import { Picture } from 'astro:assets';
 import leadAvatar from '@/assets/r2/cat-head-gallery/g022-blueprint-03.avif';
 import { getR2Entry, getR2PoolObjectKeys } from '@/lib/r2-images';
 
-/** Opening block of the product overview: the two actions a reader wants first, then the facts they check before installing. */
+/** Opening block of the product overview: the actions a reader wants first (install, try the web demo, learn), then the facts they check before installing. */
 interface Props {
   primaryLabel: string;
   primaryHref: string;
   secondaryLabel: string;
   secondaryHref: string;
+  demoLabel: string;
+  /** Says where the web demo runs and that its data is made up. */
+  demoNote: string;
   /** Short, self-contained statements (supported tools, platforms, price). */
   facts: string[];
 }
 
-const { primaryLabel, primaryHref, secondaryLabel, secondaryHref, facts } = Astro.props as Props;
+const { primaryLabel, primaryHref, secondaryLabel, secondaryHref, demoLabel, demoNote, facts } = Astro.props as Props;
 /** Decorative avatar: vendored default in the HTML, optional random swap from the manifest pool. */
 const avatar = getR2Entry('product-overview-lead');
 const avatarPool = getR2PoolObjectKeys(avatar);
@@ -34,6 +37,7 @@ const avatarPool = getR2PoolObjectKeys(avatar);
         />
       </svg>
     </a>
+    <a class="po-lead__demo" href="https://sd-demo.hagicode.com" target="_blank" rel="noopener noreferrer">{demoLabel}</a>
     <a class="po-lead__secondary" href={secondaryHref}>{secondaryLabel}</a>
     <div class="po-lead__avatar" aria-hidden="true">
       <Picture
@@ -51,6 +55,8 @@ const avatarPool = getR2PoolObjectKeys(avatar);
       />
     </div>
   </div>
+
+  <p class="po-lead__note">{demoNote}</p>
 
   <ul class="po-lead__facts">
     {facts.map((fact) => <li>{fact}</li>)}
@@ -120,6 +126,30 @@ const avatarPool = getR2PoolObjectKeys(avatar);
     transform: translateY(1px);
   }
 
+  .po-lead__demo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--sl-color-text-accent);
+    border-radius: 0.875rem;
+    color: var(--sl-color-text-high);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+  }
+
+  .po-lead__demo:hover {
+    background: color-mix(in srgb, var(--sl-color-text-accent) 14%, transparent);
+  }
+
+  .po-lead__note {
+    margin: 0.75rem 0 0;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+    line-height: 1.55;
+  }
+
   .po-lead__secondary {
     color: var(--sl-color-text-high);
     font-weight: 600;
@@ -134,6 +164,7 @@ const avatarPool = getR2PoolObjectKeys(avatar);
   }
 
   .po-lead__primary:focus-visible,
+  .po-lead__demo:focus-visible,
   .po-lead__secondary:focus-visible {
     outline: 2px solid var(--sl-color-text-accent);
     outline-offset: 3px;

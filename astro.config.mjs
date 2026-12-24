@@ -128,6 +128,28 @@ export default defineConfig({
           links: {
             siteId: "superducky-docs",
             siteUrl: "https://sd.hagicode.com/",
+            // Site-wide entry to the browser demo of the app (repos/SuperDucky, src/web-demo).
+            extraLinks: {
+              header: [
+                {
+                  id: "web-demo",
+                  href: "https://sd-demo.hagicode.com",
+                  external: true,
+                  label: {
+                  'zh-CN': '在线试用',
+                  'zh-Hant': '線上試用',
+                  'en-US': 'Web demo',
+                  'de-DE': 'Web-Demo',
+                  'es-ES': 'Demo web',
+                  'fr-FR': 'Démo web',
+                  'ja-JP': 'Web デモ',
+                  'ko-KR': '웹 데모',
+                  'pt-BR': 'Demo web',
+                  'ru-RU': 'Веб-демо',
+                  },
+                },
+              ],
+            },
           },
           aiDisclosures: {
             isAITranslation: true,
