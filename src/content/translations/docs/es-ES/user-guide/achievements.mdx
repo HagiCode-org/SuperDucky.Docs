@@ -1,0 +1,119 @@
+---
+title: Logros y galería de guardados
+description: Vea y modifique los logros de Steam en SuperDucky. Los cambios se escriben en su cuenta real de Steam. Explica los requisitos, la confirmación, los filtros y el orden, la rareza, los errores comunes y la galería de guardados, que solo está disponible en Escape from Duckov.
+sidebar:
+  order: 13
+---
+
+Esta página tiene dos partes. La página **Logros** funciona con Escape from Duckov, Probably Stolen y The Binding of Isaac. La **Galería de guardados** solo está disponible en Escape from Duckov.
+
+:::caution[Los cambios se escriben en su cuenta real de Steam]
+Los botones **Desbloquear** y **Bloquear** de la página de logros modifican directamente el estado de los logros de su cuenta de Steam, no solo lo que se muestra en SuperDucky. Una vez escrito el cambio, el logro ya ha cambiado en Steam. Para volver al estado anterior, tendrá que volver a pulsar el botón correspondiente, y eso también se escribe en su cuenta.
+
+Antes de cada cambio aparece un cuadro de confirmación. Antes de confirmar, piense si de verdad quiere cambiarlo.
+:::
+
+## Página de logros
+
+### Ámbito
+
+La página de logros funciona con los tres juegos. La entrada **Logros** de la barra de navegación solo se puede abrir cuando el juego actual ya está inicializado; consulte [Visión general de la interfaz](/es-ES/user-guide/).
+
+### Requisitos previos
+
+- **El cliente de Steam tiene que estar en ejecución.** Si no se detecta Steam, la página muestra «El cliente de Steam no está en ejecución.» y «Inicia el cliente de Steam y vuelve a intentarlo.». Inicie Steam y haga clic en **Reintentar**.
+- **SuperDucky no puede estar en modo sin conexión.** Sin conexión, la página muestra «El modo sin conexión de Steam está activado.» y «Conéctate para leer y modificar los logros.», y ofrece el botón **Conectarse**. Para más información sobre el modo sin conexión, consulte [Steam en modo sin conexión](/es-ES/user-guide/steam-offline-mode).
+
+### Desbloquear y bloquear
+
+1. En la lista de logros, busque el logro que quiera cambiar y haga clic en **Desbloquear** o en **Bloquear**.
+2. En el cuadro de confirmación, compruebe el nombre del logro y la acción. El cuadro indica «Esto marca el logro como desbloqueado en tu cuenta de Steam.» o «Esto marca el logro como bloqueado en tu cuenta de Steam.».
+3. Haga clic en el botón de confirmación (**Desbloquear** o **Bloquear**). Solo entonces SuperDucky escribe el cambio en Steam. Mientras se escribe, la fila muestra «Guardando...» y, al terminar, se actualiza el estado.
+
+Tenga en cuenta lo siguiente:
+
+- Si hace clic en **Cancelar**, pulsa Esc o hace clic fuera del cuadro de confirmación, no se escribe nada.
+- No hay ninguna opción de «no volver a preguntar»: cada cambio necesita confirmación.
+- Se modifica un logro cada vez.
+- Si la escritura falla, la página muestra «No se pudo cambiar «Nombre del logro»: motivo».
+
+### Filtros, búsqueda y orden
+
+- **Mostrar logros**: Todos, Desbloqueados o Bloqueados, cada uno con su número.
+- **Buscar logros**: escriba el nombre, la descripción o el nombre de la API de Steam. No distingue mayúsculas de minúsculas.
+- **Ordenar logros**: Orden del juego (predeterminado), Del más raro al más común o Desbloqueados recientemente.
+- **Más fácil a continuación**: entre los logros bloqueados que tienen un porcentaje global, el que tiene el porcentaje de jugadores más alto. Al hacer clic en él, se borran los filtros y la página se sitúa en esa fila.
+
+La cabecera de la página muestra el progreso como «N de M desbloqueados».
+
+### Rareza
+
+Steam indica para cada logro el porcentaje global, es decir, la proporción de jugadores que lo tienen. SuperDucky lo agrupa en los siguientes niveles:
+
+| Rareza | Condición |
+|--------|-----------|
+| Legendario | Lo tiene como máximo el 5 % de los jugadores |
+| Raro | Lo tiene más del 5 % y como máximo el 15 % |
+| Poco común | Lo tiene más del 15 % y como máximo el 40 % |
+| Común | Lo tiene más del 40 % |
+| Sin clasificar | Steam no ofreció un porcentaje |
+
+Si los porcentajes globales no llegan en unos 10 segundos, la página muestra «No se recibieron a tiempo los porcentajes globales, así que no se muestran.». Esto no afecta a desbloquear ni a bloquear; haga clic en **Actualizar** para volver a leerlos.
+
+### Errores comunes
+
+| Aviso de la página | Significado | Qué hacer |
+|--------------------|-------------|-----------|
+| El cliente de Steam no está en ejecución. | No se detecta el proceso de Steam | Inicie Steam y haga clic en **Reintentar** |
+| El modo sin conexión de Steam está activado. | SuperDucky está en modo sin conexión | Haga clic en **Conectarse** |
+| Steam todavía no está listo. Inténtalo de nuevo en un momento. | Los datos de logros de Steam aún no se han cargado, o no se ha recibido confirmación de Steam tras el cambio | Espere un momento y vuelva a intentarlo |
+| Steam no respondió a tiempo. | La petición ha agotado el tiempo de espera | Vuelva a intentarlo más tarde |
+| Steam ha rechazado el cambio. | Steam no ha aceptado el cambio | Vuelva a intentarlo más tarde. Si se repite, infórmelo desde **Informar de un problema** en [Configuración](/es-ES/user-guide/settings) |
+| Este juego no define ningún logro de Steam. | El juego no tiene lista de logros en Steam | No hace falta hacer nada |
+| No se recibieron a tiempo los porcentajes globales, así que no se muestran. | La carga de los porcentajes ha agotado el tiempo | No afecta a los cambios. Haga clic en **Actualizar** |
+
+## Galería de guardados (solo Escape from Duckov)
+
+La galería de guardados muestra el progreso de la colección de objetos dentro del juego. Se puede filtrar por etiqueta, calidad y estado de la colección, y también se pueden buscar objetos y añadirlos a una comparación. En la barra de navegación, solo Escape from Duckov muestra esta entrada, con el nombre «Galería de guardados».
+
+### De dónde salen los datos
+
+Los datos de la galería los escribe **SuperDucky.Connector**, un componente del juego, e incluyen la información de los objetos y el historial de colección. SuperDucky lee estos datos desde la ruta de datos del juego y los muestra en la página. La lista de partidas guardadas procede de la carpeta de guardados y es independiente de la galería.
+
+### Requisitos previos
+
+1. **Active la función.** En **Configuración → Configuración de la galería → Interruptores de funciones**, active **Galería de guardados**. Este interruptor viene desactivado por defecto. Mientras esté desactivado, la página muestra «Función desactivada» y un enlace para ir a la configuración.
+2. **Instale SuperDucky.Connector.** Es una dependencia necesaria de la galería. Si la página detecta que falta, muestra «Dependencias necesarias», y el botón **Instalar y activar** la instala desde SuperDucky. Se instala desde NuGet; antes de la primera instalación aparece la confirmación de riesgo de NuGet, y la instalación solo se hace si la acepta.
+3. **Rellene la ruta de datos del juego.** En la configuración, rellene «Ruta de datos del juego» de Escape from Duckov. Si no está rellenada, la página no muestra error, la lista de objetos aparece vacía y solo se muestra «No hay elementos que coincidan».
+
+Si la lista sigue vacía, compruebe estos tres puntos y, después, haga clic en **Actualizar**.
+
+### Filtros, búsqueda y comparación
+
+- **Buscar elementos...**: escriba el nombre o la descripción del objeto. No distingue mayúsculas de minúsculas. Si escribe solo números, la búsqueda coincide exactamente con el número del objeto e ignora los demás filtros.
+- **Filtrar por etiqueta**: puede elegir «Sin filtro de etiquetas» o «Filtrar por condiciones de etiquetas». En el segundo caso, puede definir dos grupos de etiquetas: «Debe incluir etiquetas (basta con una)», y «No debe incluir etiquetas (basta con excluir una)».
+- **Calidad**: Todas las calidades, Común, Poco común, Raro o Legendario. La calidad la determinan los datos que escribe Connector.
+- **Estado de la colección**: Todos, Coleccionados o Sin coleccionar.
+- **Por página**: 24, 48, 96, 192 o 384 elementos. El valor predeterminado es 48.
+- **Actualizar**: vuelve a leer los datos de la galería y vacía la caché.
+
+En cuanto a la comparación:
+
+- Al hacer clic en **Añadir a la comparación** de un objeto, se pueden comparar hasta 6 objetos a la vez. Si se supera el límite, aparece «Puedes comparar hasta 6 elementos».
+- Dentro de la comparación se puede definir un objeto base con **Usar como base**.
+- El orden de visualización de las propiedades se puede ajustar arrastrando en «Configuración de la galería», y el cambio se guarda.
+
+### Problemas comunes
+
+| Aviso o síntoma | Causa | Qué hacer |
+|-----------------|-------|-----------|
+| Función desactivada | El interruptor «Galería de guardados» no está activado | Actívelo en **Configuración → Configuración de la galería → Interruptores de funciones** |
+| Dependencias necesarias | SuperDucky.Connector no está instalado | Haga clic en **Instalar y activar** y acepte la confirmación de riesgo de NuGet |
+| No hay elementos que coincidan | No está definida la ruta de datos del juego, o los datos de Connector no están disponibles | Compruebe la ruta y la dependencia, y después haga clic en **Actualizar** |
+| Items directory not found | La carpeta de objetos de la galería no existe (texto en inglés que muestra la página) | Compruebe que SuperDucky.Connector está instalado y haga clic en **Actualizar**. Si sigue apareciendo, infórmelo desde **Informar de un problema** en [Configuración](/es-ES/user-guide/settings) |
+
+## Páginas relacionadas
+
+- [Configuración](/es-ES/user-guide/settings): aquí se configuran el interruptor de la galería y la ruta de datos del juego.
+- [Partidas guardadas](/es-ES/user-guide/saves): exportar, importar y copiar partidas guardadas.
+- [Registro del juego](/es-ES/user-guide/logs): para investigar problemas relacionados con el juego.

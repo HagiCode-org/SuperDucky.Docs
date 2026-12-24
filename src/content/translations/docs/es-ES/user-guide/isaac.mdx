@@ -1,121 +1,122 @@
 ---
 title: The Binding of Isaac
-description: Gestione mods de The Binding of Isaac (Steam 250900) con SuperDucky: metadata.xml, activar y desactivar, sin orden de carga, además del historial de mods, partidas, registros y límites conocidos.
+description: Administrar mods de The Binding of Isaac (Steam 250900) con SuperDucky: metadata.xml, activación y desactivación, falta de orden de carga, repositorio local de mods, guardados, registro y limitaciones conocidas.
 sidebar:
-  order: 7
+  order: 9
 ---
 
-SuperDucky admite The Binding of Isaac (以撒的结合, ID de aplicación de Steam 250900). Rebirth, Repentance y Repentance+ se tratan aquí como un solo juego. La gestión de mods funciona de forma muy parecida a los otros dos juegos, con dos diferencias claras: **no hay orden de carga** y **no hay aprobación de capacidades**.
+SuperDucky es compatible con *The Binding of Isaac* (Steam, ID de aplicación 250900). Aquí se consideran el mismo juego Rebirth, Repentance y Repentance+. La administración de mods es muy parecida a la de los otros dos juegos, pero hay dos diferencias importantes: **no tiene orden de carga** y **no tiene confirmación de capacidades**.
 
-La primera vez que cambie a este juego necesita configurarlo; véase [Primer inicio](/es-ES/quick-start/first-launch).
+La primera vez que cambie a este juego debe completar la configuración; consulte [Primer inicio](/es-ES/quick-start/first-launch).
 
 :::note
-Todo lo que en esta página aparece con "normalmente" o "habitualmente" se infiere de los archivos del juego y de la práctica común. No se ha comprobado en una máquina real. La carpeta de datos de Linux, la carpeta de copias de mods, cómo surten efecto la activación y la desactivación, la ubicación del registro y el nombre del proceso sí se han comprobado en una máquina Linux real (véase más abajo). Las rutas y el comportamiento de Windows no se han comprobado en una máquina real. SuperDucky no puede leer qué mods cargó realmente el juego.
+Las explicaciones de esta página sobre activación, desactivación y el directorio de copias se basan en la distribución de archivos en Linux. Las rutas, los nombres de archivo de guardado y la ubicación de los registros en Windows todavía no se han podido confirmar; utilice las ubicaciones que aparezcan en la configuración. SuperDucky no puede leer qué mods cargó realmente el juego; solo ve los archivos de estado de la carpeta de mods.
 :::
 
-## Formato de mods
+La siguiente imagen muestra la página Gestión de mods de The Binding of Isaac. Los mods del ejemplo son ficticios: uno local y tres de Workshop, todos desactivados.
 
-Un mod de The Binding of Isaac es una carpeta con un `metadata.xml` dentro. SuperDucky lee de ese archivo el nombre, el directorio, el `<id>`, la versión y las etiquetas. Solo lee este archivo, no el código Lua del mod.
+![Página Gestión de mods de The Binding of Isaac con cuatro mods ficticios: MoreItemPools (local) y Tiny Rooms, Shop Helper y Seeded Floors (Steam Workshop). Todos están desactivados.](../../img/screenshots/user-guide/isaac-mods-en-us/original.avif)
 
-- **Los mods locales** van en la carpeta `mods` de la carpeta de instalación del juego, una subcarpeta por mod. Todavía no se ha comprobado si el juego carga esta carpeta en Linux.
-- **Los mods del Workshop** están en la carpeta de contenido del Workshop de Steam `steamapps/workshop/content/250900/`, una carpeta por mod suscrito, con el nombre de su número de elemento del Workshop. En Linux el juego carga en su lugar la copia que hace de cada mod del Workshop; véase "Activar y desactivar" más abajo.
+## Formato de los mods
 
-SuperDucky distingue los mods por su identidad. La identidad de un mod local es el `<id>` de `metadata.xml`, o su `<directory>` si no tiene `<id>`, o el nombre de su carpeta si no tiene ninguno. La identidad de un mod del Workshop es el nombre de su carpeta, que es el número de elemento del Workshop.
+Un mod de The Binding of Isaac es una carpeta que contiene `metadata.xml`. SuperDucky lee de ahí el nombre del mod y el nombre de su directorio, además de `<id>`, la versión y las etiquetas. Solo lee ese archivo y no lee el código Lua del mod.
 
-- Un `metadata.xml` sin `<id>` genera una advertencia. Un mod cuyo archivo está dañado, o cuya identidad no se puede leer, se marca como no válido y no se puede activar.
-- Si el mismo mod aparece tanto en local como en el Workshop con la misma identidad, ambas copias se marcan como conflicto y ninguna se puede activar. Elimine primero una de ellas.
+- **Los mods locales** están en la carpeta `mods` del directorio de instalación del juego, con una subcarpeta por mod. En Linux, SuperDucky no puede confirmar si el juego carga la carpeta `mods` del directorio de instalación.
+- **Los mods de Workshop** se guardan, después de suscribirse, en la carpeta de contenido de Workshop de Steam `steamapps/workshop/content/250900/`, con una carpeta por mod nombrada con el número de Workshop. En Linux, el juego carga la copia que se crea a partir de ellos; consulte «Activar y desactivar».
+
+SuperDucky identifica los mods por su identidad. La identidad de un mod local es el `<id>` de `metadata.xml`. Si no hay `<id>`, se usa `<directory>` y, si tampoco existe, el nombre de la carpeta. La identidad de un mod de Workshop es el nombre de su carpeta, es decir, el número de Workshop.
+
+- Si `metadata.xml` no tiene `<id>`, aparece una advertencia. Un mod con el archivo dañado o cuya identidad no se puede leer se marca como no válido y no se puede activar.
+- Si el mismo mod aparece a la vez en la carpeta local y en Workshop, con la misma identidad, ambas copias se marcan en conflicto y no se pueden activar. Hay que eliminar una de ellas.
 
 ## Rutas
 
-The Binding of Isaac es un juego nativo, y SuperDucky no usa un prefijo de Proton para él.
+The Binding of Isaac es un juego nativo, y SuperDucky no usa un prefijo de Proton.
 
-- **Carpeta de datos del juego** (llamada "Carpeta de datos del juego" en Configuración): la carpeta que contiene las partidas, el registro y los ajustes del juego. En Linux es `~/.local/share/binding of isaac afterbirth+/`. En Windows suele ser `%UserProfile%\Documents\My Games\Binding of Isaac Repentance+\` (rutas de Windows no comprobadas en una máquina real).
-- **Carpeta de copias de mods** (solo Linux): `~/.local/share/binding of isaac afterbirth+ mods/`, junto a la carpeta de datos del juego. El juego copia cada mod del Workshop en ella y carga solo desde allí. SuperDucky la encuentra a partir de la carpeta de datos del juego; no es un ajuste. Solo se detecta cuando esta carpeta ya existe.
-- **Carpeta de instalación y carpeta del Workshop**: SuperDucky las detecta a través de las bibliotecas de carpetas de Steam.
-- **Carpeta de mods locales**: SuperDucky la detecta automáticamente solo cuando ya existe. Si no se detecta, elija a mano la carpeta `mods` del directorio del juego en Configuración.
+- **Carpeta de datos del juego** (en la configuración, «Carpeta de datos del juego»): carpeta donde se guardan los guardados, los registros y los ajustes del juego. En Linux es `~/.local/share/binding of isaac afterbirth+/`. En Windows, la ubicación habitual es `%UserProfile%\Documents\My Games\Binding of Isaac Repentance+\`; la ubicación real es la que aparezca en la configuración.
+- **Carpeta de copias de los mods** (solo existe en Linux): `~/.local/share/binding of isaac afterbirth+ mods/`, junto a la carpeta de datos del juego. El juego copia ahí cada mod de Workshop y carga desde esa carpeta. SuperDucky la encuentra a partir de la carpeta de datos del juego; no aparece en la configuración. Solo se detecta si la carpeta ya existe.
+- **Directorio de instalación y carpeta de Workshop**: SuperDucky los detecta automáticamente a partir de las bibliotecas de Steam.
+- **Carpeta local de mods**: solo se detecta automáticamente si ya existe. Si no se detecta, seleccione a mano la carpeta `mods` del directorio del juego en la configuración.
 
 ## Activar y desactivar
 
-- **Activado**: la carpeta del mod **no** contiene `disable.it`.
-- **Desactivado**: la carpeta del mod contiene un archivo `disable.it` vacío.
+- **Activado**: en la carpeta del mod **no** hay ningún archivo `disable.it`.
+- **Desactivado**: en la carpeta del mod hay un archivo `disable.it` vacío.
 
-En Linux el juego carga los mods del Workshop solo desde la carpeta de copias, así que la activación y la desactivación funcionan así:
+En Linux, el juego carga las copias de los mods de Workshop, así que activar y desactivar funciona así:
 
-- Un `disable.it` en la copia: el juego no carga el mod, y el archivo permanece en su sitio.
-- Un `disable.it` solo en la carpeta del Workshop, cuando la copia ya existe: el juego lo ignora y el mod se carga con normalidad.
-- Cuando la copia aún no se ha hecho, un `disable.it` en la carpeta del Workshop se copia con ella en la nueva copia, así que el juego tampoco carga ese mod.
+- Si la copia tiene un `disable.it`, el juego no carga el mod, y los archivos se conservan.
+- Si solo la carpeta de origen de Workshop tiene un `disable.it` y la copia ya existe, el juego lo ignora y el mod se carga con normalidad.
+- Si la copia todavía no se ha creado, el `disable.it` de la carpeta de origen se copia junto con ella, y ese mod tampoco se carga.
 
-Por tanto, SuperDucky crea o elimina `disable.it` tanto en la copia como en la carpeta del Workshop, y mantiene los dos iguales. Una copia que el juego haga después empieza en el mismo estado. No se ha comprobado todavía si el juego conserva el `disable.it` de una copia cuando actualiza un mod del Workshop.
+Por eso SuperDucky crea o elimina `disable.it` tanto en la copia como en la carpeta de origen de Workshop, para que ambas estén de acuerdo. Las copias que se creen después también tendrán el mismo estado. Después de que el juego actualice un mod de Workshop, SuperDucky no puede determinar si el estado de desactivado se conserva en la copia; compruebe el estado de activación de los mods tras cada actualización.
 
-SuperDucky solo crea o elimina este archivo. No cambia ningún otro archivo del mod y no elimina el mod. Un mod desactivado permanece en la lista.
+SuperDucky solo crea o elimina este archivo al activar o desactivar; no modifica otros archivos del mod ni elimina el mod al desactivarlo. Un mod desactivado sigue apareciendo en la lista.
 
-La sincronización ocurre en dos momentos: una vez cuando guarda grupos o cambia de suite, y otra vez más cuando hace clic en **Iniciar juego**.
+Durante el análisis también se puede eliminar un mod: si un mod de Workshop ya se ha dado de baja, SuperDucky está conectado a Steam y la lista de suscripciones no está vacía, la carpeta de Workshop de ese mod se elimina y el mod se oculta de la lista. Esto es igual que en los otros juegos; consulte «Limpieza al analizar» en [Mods y grupos](/es-ES/user-guide/mods-and-groups). SuperDucky no elimina los archivos de la carpeta de copias; aparecen como mods locales, según se explica en «Limitaciones conocidas».
+
+Al guardar los grupos, al cambiar de conjunto y al pulsar **Iniciar juego** se escribe el estado de activación.
 
 Reglas de escritura:
 
-- Las escrituras se **rechazan mientras el juego está en ejecución**. Cierre primero el juego. Si SuperDucky no puede saber si el juego está en ejecución, también lo considera en ejecución.
-- Antes de escribir, SuperDucky recuerda el estado original de cada `disable.it`. Si una escritura falla a mitad, restaura los archivos que había cambiado a partir de ese registro. No se crea ningún archivo de copia de seguridad.
-- Si SuperDucky se detiene a la fuerza durante una escritura, esos cambios no se pueden restaurar automáticamente.
+- Se **rechaza** la escritura mientras el juego está en ejecución. Cierre el juego primero. Si no es posible saber si está en ejecución, también se considera que sí lo está.
+- Antes de escribir, SuperDucky recuerda el estado original de cada `disable.it`. Si la escritura falla a mitad, restaura los archivos cambiados según ese registro. No se generan archivos de copia de seguridad.
+- Si SuperDucky se cierra a la fuerza durante la escritura, esos cambios no se pueden restaurar automáticamente.
 
 ## Sin orden de carga
 
-The Binding of Isaac no tiene orden de carga, y SuperDucky no escribe uno. Los controles que dependen del orden se ocultan: "Mover al inicio" y "Mover al final", los movimientos arriba y abajo dentro de un grupo, la ordenación por arrastre dentro de un grupo, y la parte de orden de la guía de suites.
+The Binding of Isaac no tiene orden de carga, y SuperDucky tampoco escribe ningún orden. La interfaz oculta las operaciones relacionadas con el orden: «Mover al principio del grupo» y «Mover al final del grupo», los movimientos arriba y abajo dentro de un grupo, el arrastre para ordenar y la parte de orden de la guía del conjunto.
 
-Los grupos, la activación y la desactivación siguen funcionando, y arrastrar un mod a un grupo funciona como antes. SuperDucky no comprueba el orden en que el juego carga los mods.
+Los grupos, la activación y la desactivación siguen disponibles, y arrastrar un mod a un grupo también funciona. SuperDucky no comprueba en qué orden carga el juego los mods.
 
-## Sin aprobación de capacidades
+## Sin confirmación de capacidades
 
-Los mods de The Binding of Isaac no necesitan aprobación de capacidades. Iniciar el juego nunca muestra el cuadro "Confirmar capacidades del mod".
+Los mods de The Binding of Isaac no requieren aprobar capacidades. Al iniciar el juego no aparece el cuadro «Confirmar capacidades de los mods».
 
 ## Workshop, mercado y logros
 
-- **Mercado de mods**: explore, suscríbase y dese de baja de mods del Workshop para el ID de aplicación de Steam 250900. Véase [Mercado de mods](/es-ES/user-guide/marketplace).
-- **Instalación desde ZIP**: al instalar un ZIP desde una carpeta, SuperDucky identifica el mod a partir de su `metadata.xml`. Las instalaciones se rechazan mientras The Binding of Isaac está en ejecución.
-- **Página de logros**: disponible.
+- **Mercado de mods**: busque, suscríbase y cancele suscripciones a mods de Workshop con el ID de aplicación de Steam 250900. Consulte [Mercado de mods](/es-ES/user-guide/marketplace).
+- **Instalación desde ZIP**: al instalar desde una carpeta, SuperDucky identifica el mod a partir de `metadata.xml`. Si The Binding of Isaac está en ejecución, se rechaza la instalación.
+- **Logros**: disponibles; consulte [Logros y galería de guardados](/es-ES/user-guide/achievements).
 
-## Historial de mods y suites persistentes
+## Repositorio local de mods y conjunto persistente
 
-El historial de mods está activado. Funciona junto con el [Repositorio local de mods](/es-ES/user-guide/mod-local-repository), que está desactivado por defecto y se activa por juego en Configuración.
+Este juego admite el [repositorio local de mods](/es-ES/user-guide/mod-local-repository). Está desactivado por defecto y hay que activarlo en la configuración de este juego. Cuando está activado:
 
-- Cuando cambian los archivos de un mod (archivos añadidos, cambiados o eliminados), eso cuenta como una versión nueva.
-- Activar o desactivar un mod (añadir o eliminar `disable.it`) **no** crea una versión nueva.
-- La imagen de vista previa en la carpeta raíz del mod (por ejemplo `previewpic.jpg`) cuenta para una versión, así que cambiar la vista previa crea una versión nueva.
-- Cuando una suite persistente restaura el contenido de una versión, conserva el estado de activación actual de cada mod: un mod que estaba desactivado antes de la restauración sigue desactivado.
-- En Linux, el historial lee y escribe la copia que carga el juego. Para un mod del Workshop que ya se ha copiado, "restaurar versión" escribe en la copia, así que el juego carga el contenido restaurado. No se ha comprobado todavía si una actualización del Workshop sobrescribe el contenido restaurado en la copia; véanse los límites conocidos más abajo.
+- Un cambio en el contenido de los archivos de un mod (añadir, modificar o eliminar archivos) se registra como una versión nueva.
+- Activar o desactivar (añadir o eliminar `disable.it`) **no** genera una versión nueva.
+- Los archivos de vista previa de la raíz del mod (por ejemplo, `previewpic.jpg`) cuentan como contenido, así que cambiar la imagen de vista previa genera una versión nueva.
 
-## Partidas
+El historial de versiones es de solo lectura y no tiene botón de restauración. El conjunto persistente puede devolver los mods a la versión registrada al iniciar el juego, y conserva el estado de activación actual de cada mod: un mod que estaba desactivado antes de la restauración sigue desactivado después. En Linux, si un mod de Workshop ya tiene copia, la restauración escribe en la copia, y el juego carga el contenido restaurado.
 
-En Linux el juego escribe su partida como `<fecha>.abp_persistentgamedata1.dat` (la ranura 1 es la que se ha medido), con `options.ini` al lado. La lista de partidas de SuperDucky tiene una entrada por cada ranura de la 1 a la 3. Un nombre puede llevar un prefijo `<fecha>.`, y también puede llevar un prefijo `rep_`, `rep+` o `abp_`. Cuando una ranura tiene varios archivos con fecha, solo se lista el modificado más recientemente; los demás no son partidas. El patrón de nombre de archivo en Windows (sin fecha) no se ha comprobado en una máquina real.
+## Guardado
 
-SuperDucky solo lee la lista de partidas y nunca cambia una partida. Vincular una suite a una partida está desactivado temporalmente. Las vinculaciones que ya existen siguen siendo visibles.
+SuperDucky no modifica los guardados de forma automática. La importación y la copia de guardados están en [Importación y exportación de guardados](/es-ES/user-guide/saves); estas operaciones escriben en la carpeta de guardados y se rechazan mientras el juego está en ejecución. La vinculación de guardados está desactivada temporalmente, y las vinculaciones existentes se conservan.
 
-## Registros
+## Registro
 
-El registro del juego es `log.txt` en la carpeta de datos del juego (comprobado en Linux). El juego lo reescribe en cada inicio en lugar de añadir líneas, así que solo contiene el inicio más reciente. Puede leerlo en la página [Registro del juego](/es-ES/user-guide/logs). Su ubicación en Windows no se ha comprobado en una máquina real.
+El registro del juego es el archivo `log.txt` de la carpeta de datos del juego. Puede consultarlo en la página [Registro del juego](/es-ES/user-guide/logs). La ubicación en Windows es la que aparezca en la configuración.
 
-## En qué se diferencia de los otros juegos
+## Diferencias con otros juegos
 
 | Función | Escape from Duckov | Probably Stolen | The Binding of Isaac |
-|---------|-------------------|-----------------|----------------------|
+|---------|--------------------|-----------------|----------------------|
 | Manifiesto del mod | `info.ini` | `manifest.xml` | `metadata.xml` |
-| Mercado del Workshop | Sí | Sí | Sí |
-| Registro del juego | Sí | Sí | Sí (ubicación en Windows no comprobada en una máquina real) |
+| Mercado de Workshop | Sí | Sí | Sí |
+| Registro del juego | Sí | Sí | Sí (en Windows, la ubicación es la que aparezca en la configuración) |
+| Repositorio local de mods | Sí | Sí | Sí |
 | Orden de carga | Sí | Sí | No |
-| Aprobación de capacidades | No | Sí | No |
-| Galería de partidas | Sí | No | No |
-| Mercado NuGet | Sí | No | No |
-| Importación BML | Sí | No | No |
+| Confirmación de capacidades | No | Sí | No |
+| Galería de guardados | Sí | No | No |
+| Mercado de NuGet | Sí | No | No |
+| Importación de BML | Sí | No | No |
 | Comprobación de dependencias del lanzador | Sí | No | No |
-| Cuando la sincronización falla | Inicia el juego igualmente | Bloquea el inicio | Inicia el juego igualmente |
+| Si falla la sincronización | Se inicia el juego igualmente | Se bloquea el inicio | Se inicia el juego igualmente |
 
-## Límites conocidos
+## Limitaciones conocidas
 
-- No hay orden de carga ni interfaz de depuración. SuperDucky no puede confirmar qué mods cargó realmente el juego; solo puede ver el estado de `disable.it` en la carpeta del mod (la copia en Linux).
-- En Linux, el historial lee y escribe la copia de un mod del Workshop que tenga una, y la carpeta del Workshop para uno que no la tenga. No se ha comprobado todavía si una actualización del Workshop sobrescribe el contenido restaurado en la copia.
-- Tras una cancelación de suscripción, una copia que dejó el juego aparece como mod local.
-- No se ha comprobado todavía si el juego conserva el `disable.it` de una copia cuando actualiza un mod del Workshop.
-- En algunos escritorios de Linux (XWayland), el propio juego puede fallar al iniciarse. Es un problema del juego; SuperDucky no cambia el juego para evitarlo.
-- macOS no está soportado.
-- El paquete de títulos cubre actualmente solo una pequeña muestra de títulos del Workshop, así que la mayoría de los mods muestran el nombre de `metadata.xml`.
-- La galería de partidas, el mercado NuGet, la importación BML, la comprobación de dependencias del lanzador, la aprobación de capacidades y la recarga en caliente no se ofrecen.
-- Esta página todavía no tiene capturas de la interfaz.
+- No hay orden de carga. SuperDucky no puede confirmar qué mods carga realmente el juego; solo ve el estado de `disable.it` en la carpeta del mod (en Linux, la copia).
+- En Linux, el repositorio local de mods lee y escribe lo que el juego carga: los mods de Workshop que tienen copia usan la copia, y los que no la tienen usan la carpeta de origen de Workshop. Después de que el juego actualice un mod de Workshop, SuperDucky no puede determinar si la copia conserva el contenido restaurado.
+- Si cancela la suscripción y el juego ha dejado una copia, esa copia aparece en la lista como mod local. SuperDucky no elimina copias.
+- macOS no es compatible: SuperDucky no puede encontrar la ruta del juego ni comprobar si el juego está en ejecución, así que rechaza las escrituras.
+- No son compatibles el análisis de seguridad de mods, la galería de guardados, el mercado de NuGet, la importación de BML, la comprobación de dependencias del lanzador ni la confirmación de capacidades.

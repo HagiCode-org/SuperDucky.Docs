@@ -1,60 +1,82 @@
 ---
 title: Mercado de mods
-description: Explore, busque y suscríbase a mods del Steam Workshop en SuperDucky, compruebe dependencias e instale mods locales desde archivos ZIP en una carpeta.
+description: Explorar, buscar y suscribirse a mods de Steam Workshop desde SuperDucky, revisar sus dependencias e instalar mods locales desde archivos ZIP de una carpeta.
 sidebar:
-  order: 7
+  order: 6
 ---
 
-El mercado es donde encuentra e instala mods nuevos. Tiene varias fuentes, cada una un **proveedor** entre el que cambia en la parte superior de la página.
+El «Mercado de mods» sirve para encontrar mods nuevos e instalarlos. Tiene varias fuentes; cada fuente es un **proveedor**, y se cambia en la parte superior de la página.
 
-| Proveedor | Qué hace | Juegos |
-|-----------|----------|--------|
-| **Steam Workshop** | Explorar, buscar, suscribirse y darse de baja de mods del Workshop | Escape from Duckov, Probably Stolen, The Binding of Isaac |
-| **Carpeta local** | Instalar mods desde archivos ZIP en una carpeta | Los tres juegos |
+| Proveedor | Descripción | Juegos compatibles |
+|-----------|-------------|--------------------|
+| **Steam Workshop** | Explorar, buscar, suscribirse y cancelar la suscripción a mods de Workshop | Escape from Duckov, Probably Stolen, The Binding of Isaac |
+| **Carpeta local** | Instalar mods desde archivos ZIP de una carpeta | Los tres juegos |
 | **Fuente NuGet** | Obtener mods desde una fuente NuGet | Solo Escape from Duckov |
 
 :::note
-El proveedor Steam Workshop necesita que el cliente de Steam esté en ejecución. Si la página dice que no hay ninguna fuente de mods disponible, inicie Steam e inténtelo de nuevo.
+Para usar el proveedor Steam Workshop, el cliente de Steam debe estar en ejecución. Si aparece «No se han encontrado fuentes de mods», inicie Steam y vuelva a intentarlo.
 :::
 
 ## Steam Workshop
 
-La página se abre en **Mods en tendencia**. Escriba una palabra clave, una etiqueta o un autor y haga clic en **Buscar** para ver resultados.
+Al abrir la página se muestran de forma predeterminada los **Mods en tendencia**. Escriba una palabra clave, una etiqueta o el nombre de un autor en el cuadro de búsqueda y pulse **Buscar** para ver los resultados.
 
-- **Ordenar**: relevancia, actualizados recientemente, actualizados hace más tiempo, mejor valorados, peor valorados, más suscritos, menos suscritos, más descargados.
-- **Vista**: grande (con vistas previas y detalles), normal y mínima (una lista que muestra más por pantalla). Defina la vista predeterminada y el tamaño de página en "Configuración → Mercado de mods"; aún puede cambiarla temporalmente en la página.
-- **Tarjetas**: muestran autor, valoración, suscriptores y hora de actualización. **Ver detalles** abre las capturas, la descripción y las dependencias.
+- **Orden**: relevancia, actualizados recientemente, actualizados hace más tiempo, mejor valorados, peor valorados, más suscritos, menos suscritos y más descargados.
+- **Vista**: tarjetas grandes (con imagen de vista previa e información detallada), vista normal y vista mínima (lista, con más contenido en cada pantalla). La vista predeterminada y el número de elementos por página se configuran en «Configuración → Mercado de mods», y en la página del mercado puede cambiarlas temporalmente.
+- **Tarjetas**: muestran el autor, la valoración, el número de suscriptores y la fecha de actualización. Pulse **Ver detalles** para ver las capturas, la descripción y las dependencias.
 
-### Suscribirse y dependencias
+### Suscripción y dependencias
 
-- Haga clic en **Suscribirse** y Steam descarga el mod. Un mod suscrito muestra "Suscrito"; cuando existe una versión nueva muestra "Actualización disponible" y un botón **Actualizar**.
-- Haga clic en **Cancelar suscripción** para eliminar la suscripción.
-- El panel **Dependencias** de los detalles enumera cada dependencia como instalada, faltante o desconocida, y puede **suscribirse a todas las dependencias faltantes** a la vez. Las dependencias circulares se marcan.
-- Si un mod tiene muy pocos suscriptores o su autor está en su lista de bloqueados, se aplican los ajustes de "Seguridad de suscripciones" de abajo.
+- Pulse **Suscribirse** para que Steam descargue el mod. Los mods a los que está suscrito muestran «Suscrito»; si hay una versión nueva, aparece «Actualización disponible», y basta con pulsar **Actualizar**.
+- Pulse **Cancelar suscripción** para darse de baja. Al darse de baja se elimina la carpeta del mod en Workshop; véase más abajo «Operaciones que eliminan o reemplazan carpetas de mods».
+- El panel **Dependencias** de los detalles del mod indica si cada dependencia está «Instalado», «Falta» o «Desconocido», y permite **Suscribirse a las que faltan** de una sola vez. Si se detecta una dependencia circular, también se indica.
+- Antes de suscribirse, SuperDucky revisa los datos de la comunidad y, según la configuración de «Seguridad de la suscripción», le avisa; véase más abajo.
 
-Los mods suscritos se descargan en la carpeta del Workshop. Vuelva a Gestión de mods y haga clic en **Actualizar**, y aparecerán en "Sin grupo".
+Después de suscribirse, el mod se descarga en la carpeta de Workshop. Vuelva a «Gestión de mods» y pulse **Actualizar** para que aparezca en «Sin grupo».
 
-### Seguridad de suscripciones
+### Seguridad de la suscripción
 
-En "Configuración → Mercado de mods → Ajustes del mercado de Steam":
+En «Configuración → Mercado de mods → Configuración del mercado de Steam» puede ajustar:
 
-- **Mínimo de suscriptores**: los mods por debajo de este número desaparecen de las listas, las búsquedas y las tendencias; `0` lo desactiva. Los mods que ya tiene suscritos siempre permanecen visibles.
-- **Autores bloqueados**: introduzca un ID de Steam de 17 dígitos o un enlace `steamcommunity.com/profiles/`, y los mods de ese autor dejan de aparecer. No se aceptan enlaces de perfil personalizados (`/id/...`).
-- **Confirmar antes de suscribirse**: muestra el número de suscriptores y el historial del autor antes de iniciar una suscripción de Steam; aun así puede continuar.
-- **Actualización automática de mods de Steam**: detecta actualizaciones de sus mods suscritos e inicia la descarga; "Historial de actualizaciones" muestra el registro.
+- **Mínimo de suscriptores**: por defecto es `0`, lo que significa que está desactivado. Los mods con menos suscriptores que este valor no aparecen en la lista, en la búsqueda ni en tendencia. Los mods a los que ya está suscrito siempre son visibles.
+- **Autores bloqueados**: por defecto la lista está vacía. Si introduce un ID de Steam de 17 cifras o un enlace `steamcommunity.com/profiles/`, los mods de ese autor siguen apareciendo, pero se marcan como «Evitar», y antes de suscribirse aparece un aviso que enumera los motivos. No se admiten enlaces de perfil personalizados (`steamcommunity.com/id/...`).
+- **Confirmar antes de suscribirse**: desactivado por defecto. Si lo activa, antes de cada suscripción aparece un cuadro de confirmación con el número de suscriptores y el historial del autor; en ese cuadro también puede bloquear al autor. Cuando aparece un aviso, puede continuar suscribiéndose.
+- **Actualización automática de mods de Steam**: desactivada por defecto. Si la activa, SuperDucky comprueba periódicamente si hay actualizaciones de los mods a los que está suscrito y, para los que tienen una, cancela la suscripción, elimina la carpeta del mod y vuelve a suscribirse. Este proceso no pide confirmación; consulte [Actualizaciones de mods y versiones](/es-ES/user-guide/updates). En «Historial de actualizaciones» puede ver el registro (se muestran hasta 30 entradas).
+
+Con «Confirmar antes de suscribirse» desactivado, solo aparece el cuadro de confirmación para los mods marcados como «Evitar». Si cancela en ese cuadro, no se ejecuta ninguna suscripción de ese lote. Si las comprobaciones de seguridad no se pueden ejecutar y la confirmación está activada, el cuadro se abre igualmente y muestra «No se pudieron ejecutar las comprobaciones de seguridad. Aun así puedes suscribirte.». Con la confirmación desactivada, la suscripción se realiza sin más.
+
+Al iniciar SuperDucky también se comprueba si los mods a los que está suscrito tienen actualizaciones que Steam todavía no ha instalado, y antes de descargar le pide confirmación. Esta comprobación es independiente de la actualización automática anterior. Para la explicación completa de las comprobaciones al iniciar y manuales, consulte [Actualizaciones de mods y versiones](/es-ES/user-guide/updates).
+
+### Avisos de datos de la comunidad
+
+SuperDucky usa los datos de la comunidad de Steam guardados en caché en el equipo para avisarle de los mods que podrían ser arriesgados. Estos avisos son solo indicaciones y no significan necesariamente que el mod tenga un problema.
+
+- **Antes de suscribirse**: los mods marcados como «Evitar» muestran en la tarjeta la etiqueta «No recomendado», y el cuadro de confirmación enumera los motivos.
+- **Al activar**: después de activar un mod de Workshop, si su primera subida tiene menos de 14 días, si tiene menos de 50 valoraciones o si no hay datos de la comunidad guardados en el equipo, aparece un aviso. El aviso no impide la activación. Los mods locales y los mods NuGet no pasan por esta comprobación de forma predeterminada.
+
+### Operaciones que eliminan o reemplazan carpetas de mods
+
+Las siguientes operaciones eliminan o reemplazan carpetas de mods; confirme antes si las necesita:
+
+- **Cancelar suscripción**: elimina la carpeta de Workshop de ese mod. Sin conexión no se puede cancelar una suscripción. La carpeta se elimina solo después de que Steam confirme la baja; si la eliminación falla, la carpeta se conserva.
+- **Limpieza al analizar**: si SuperDucky está conectado a Steam, cada vez que analiza los mods (incluido al pulsar **Actualizar**) comprueba la carpeta de Workshop. Las carpetas de mods de Workshop que ya se han dado de baja, pero que siguen en el equipo, se eliminan. Si SuperDucky está sin conexión, si falla la lectura de la lista de suscripciones o si la lista está vacía, no se hace ninguna limpieza. La limpieza solo afecta a los mods de Workshop; los mods locales no se ven afectados.
+- **Reemplazo desde ZIP local**: si el ID del mod del archivo ZIP coincide con el de un mod local instalado, el contenido del ZIP reemplaza la carpeta original, y no se conserva una copia de la carpeta original. Si el mod con el mismo ID procede de otra fuente, aparece «Entra en conflicto con» seguido del nombre de ese mod, y no se reemplaza.
+- **Actualización automática del mercado**: cuando está activada, para cada mod de Workshop con una actualización disponible se cancela la suscripción, se elimina la carpeta del mod y se vuelve a suscribir. Si la nueva suscripción falla, la carpeta no se restaura y el mod queda sin suscribir. Consulte [Actualizaciones de mods y versiones](/es-ES/user-guide/updates).
 
 ## Carpeta local
 
-Cuando los mods llegan como archivos ZIP, use este proveedor para instalarlos en lote:
+Si los mods le llegaron como archivos ZIP, use este proveedor para instalarlos en lote:
 
-1. Haga clic en **Elegir carpeta** y seleccione la carpeta que contiene los ZIP. **Cada ZIP es un mod**.
-2. La lista muestra el ID del mod, la versión y el nombre de archivo leídos de cada archivo. Un archivo sin un manifiesto válido muestra "No se puede instalar" con el motivo.
-3. Haga clic en **Instalar** junto a un archivo, o en **Instalar todos**.
-4. Cada resultado es "Instalado", "Reemplazado", "Omitido" o "Fallido", con un resumen abajo. Un conflicto con un mod existente muestra "Entra en conflicto con …".
+1. Pulse **Elegir carpeta** y seleccione la carpeta donde están los ZIP. **Cada archivo ZIP es un mod**.
+2. La lista muestra el ID, la versión y el nombre de archivo del mod leído de cada ZIP. Los archivos que no tienen un manifiesto válido aparecen con «No se puede instalar:» seguido del motivo.
+3. Pulse **Instalar** junto a un archivo concreto, o pulse **Instalar todos**.
+4. El resultado de cada instalación puede ser «Instalado», «Reemplazado», «Omitido» o «Error», y la parte inferior de la página muestra el resumen. Si hay un conflicto con un mod existente, se indica con «Entra en conflicto con» seguido del nombre.
 
-La identidad del mod del archivo se lee primero (`info.ini` para Escape from Duckov, `manifest.xml` para Probably Stolen, `metadata.xml` para The Binding of Isaac) y se vuelve a comprobar antes de colocar el mod; el mod termina en una carpeta con el nombre de su ID. Las instalaciones se rechazan mientras Probably Stolen o The Binding of Isaac estén en ejecución.
+SuperDucky comprueba antes el identificador del mod en el archivo (en Escape from Duckov lee `info.ini`, en Probably Stolen lee `manifest.xml` y en The Binding of Isaac lee `metadata.xml`) y lo vuelve a comprobar antes de instalar. El mod acaba en una carpeta con su ID como nombre. Si Probably Stolen o The Binding of Isaac se están ejecutando, la instalación se rechaza.
+
+En la aplicación no hay ningún botón para desinstalar un mod local. Para eliminar un mod local, debe borrar su carpeta a mano.
 
 ## Solo Escape from Duckov: NuGet y BML
 
-- **Fuente NuGet**: puede activarse o desactivarse en "Configuración → Mercado de mods".
-- **Importación BML**: importe una configuración de BML desde la gestión de perfiles; véase [Orden de carga y perfiles](/es-ES/user-guide/load-order-and-profiles).
+- **Fuente NuGet**: desactivada por defecto; se puede activar o desactivar en «Configuración → Mercado de mods». La primera vez que la active, debe leer la advertencia de riesgo y pulsar «Entiendo los riesgos, activar». Los mods de NuGet no participan en la comprobación de actualizaciones de mods.
+- **Importar BML**: en **Gestión de perfiles** pulse **Importar BML** para convertir la configuración de BML en un conjunto nuevo; consulte [Orden de carga y conjuntos](/es-ES/user-guide/load-order-and-profiles).

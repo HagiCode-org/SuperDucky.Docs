@@ -1,51 +1,55 @@
 ---
 title: Registro del juego
-description: Lea el registro del juego en vivo en la página Sistema de registros de SuperDucky, búsquelo, use el desplazamiento automático, ábralo en un editor y compruebe si un mod se ha cargado.
+description: Vea los registros del juego en tiempo real con el Sistema de registros de SuperDucky. Busque, use el desplazamiento automático y ábralos en un editor para saber si un mod se ha cargado correctamente.
 sidebar:
-  order: 8
+  order: 14
 ---
 
-Cuando un mod no surte efecto, la pista más clara está en el registro del juego. La página Sistema de registros lee en vivo el registro del juego actual dentro de SuperDucky, así que no tiene que buscar usted el archivo de registro.
+Cuando un mod no tiene efecto, el registro del juego puede dar pistas. La página **Sistema de registros** lee en tiempo real el registro del juego actual dentro de SuperDucky, así que no tiene que buscar el archivo de registro por su cuenta.
 
-![Página Sistema de registros monitorizando el registro de Escape from Duckov con una línea de carga para cada mod](../../img/screenshots/user-guide/game-log-en-us/original.avif)
+![Página Sistema de registros monitorizando el registro de Escape from Duckov, con una línea de carga para cada mod](../../img/screenshots/user-guide/game-log-en-us/original.avif)
 
-## Cómo usarlo
+## Uso
 
 1. Haga clic en **Sistema de registros** en la barra de navegación.
-2. Haga clic en **Iniciar monitorización**. Aparece una insignia "Monitorizando" en la esquina superior derecha y las líneas nuevas se añaden en vivo.
-3. Haga clic en **Detener monitorización** cuando quiera leer con calma.
+2. Haga clic en **Iniciar monitorización**. El indicador de estado cambia a «Monitorizando» y las líneas nuevas del registro se añaden en tiempo real.
+3. Cuando necesite detenerse a leer, haga clic en **Detener monitorización**.
 
-La barra de herramientas:
+Botones y controles de la barra de herramientas:
 
-| Botón | Qué hace |
-|-------|----------|
-| **Detener monitorización** | Pausa la lectura de líneas nuevas del registro |
-| **Borrar** | Borra lo que muestra la página |
+| Botón o control | Función |
+|-----------------|---------|
+| **Iniciar monitorización** / **Detener monitorización** | Inicia o pausa la lectura de nuevas líneas del registro |
+| **Borrar** | Borra el contenido que se muestra en la página, sin modificar el archivo de registro |
 | **Editor** | Abre el archivo de registro en un editor |
-| **Carpeta** | Abre la carpeta que contiene el registro |
-| **Inicio / Final** | Salta al principio o al final del registro |
-| **Buscar en el registro** | Muestra solo las líneas que contienen la palabra clave |
-| **Desplazamiento automático** | Mantiene la vista en la línea más reciente |
+| **Carpeta** | Abre la carpeta donde está el registro |
+| **Arriba** / **Abajo** | Salta al principio o al final del registro |
+| Cuadro de búsqueda («Buscar en los registros...») | Muestra solo las líneas que contienen la palabra clave y muestra el número de coincidencias |
+| Interruptor **Desplazamiento automático** | Si está activado, la vista siempre se queda en la última línea |
 
-El pie muestra el estado de la monitorización, el número de líneas mostradas (por ejemplo `18 / 18`) y el tamaño del registro.
+En la parte inferior de la página se muestran el estado de la monitorización, el número de líneas visibles (por ejemplo, `18 / 18`) y el tamaño del archivo de registro.
 
 ## Cómo leerlo
 
 :::note
-El registro de la captura de pantalla son datos de demostración, no el formato de salida real del juego. Un registro real depende del juego y de cada mod.
+El registro de la imagen es de demostración y no refleja el formato real de salida del juego. El contenido real del registro depende del juego y de cada mod.
 :::
 
-Cuando depure un mod, use el registro así:
+Para investigar un problema con un mod, puede usar el registro así:
 
-- **Busque por nombre de mod**: escriba el nombre del mod en el cuadro de búsqueda para ver solo sus líneas, con el número de coincidencias. Si no coincide nada, lo más probable es que el juego nunca haya encontrado el mod; vuelva a Gestión de mods y compruebe que está activado y guardado.
-- **Compruebe el orden**: el orden en que los mods registran su carga es el orden de carga real, que puede comparar con "Vista previa de resultados".
-- **Busque errores**: busque `error`, `exception` o el nombre del mod; el error suele estar junto a las líneas de carga de ese mod.
-- **Vea si llegó al final**: tras un inicio normal, el registro sigue creciendo. Un registro que se detiene a mitad indica que un mod o el propio juego falló ahí.
+- **Buscar por palabra clave**: escriba el nombre del mod o `error` en el cuadro de búsqueda. La página solo muestra las líneas que contienen esa palabra y el número de coincidencias. Es posible que el registro no mencione el nombre del mod, así que no encontrarlo no demuestra que el mod no se haya cargado. En ese caso, consulte [¿Qué hacer si un mod no se carga?](/es-ES/faq/mod-not-loading) para comprobar si SuperDucky ve el mod, si está activado y si se ha guardado.
+- **Comparar con «Vista previa de resultados»**: el orden en que aparecen los mods en el registro puede ayudarle a compararlo con **Vista previa de resultados**, pero no garantiza que sea el orden de carga del juego.
+- **Buscar errores y excepciones**: busque `error`, `exception` o el nombre del mod. La información del error puede aparecer justo al lado de los registros de carga relacionados.
+- **Comprobar si el registro llega hasta el final**: cuando el juego arranca correctamente, el registro suele seguir creciendo. Si se queda detenido a mitad, puede que un mod o el propio juego haya fallado en ese punto.
 
-Los tres juegos guardan sus registros en lugares distintos, y SuperDucky los encuentra por sí mismo. Si la página está vacía, asegúrese de que el juego se haya iniciado al menos una vez y de que la ruta de datos del juego (Escape from Duckov), la carpeta de partidas (Probably Stolen) o la carpeta de datos del juego (The Binding of Isaac) esté configurada en [Configuración](/es-ES/user-guide/settings).
+SuperDucky encuentra el archivo de registro a partir de las rutas de la configuración; no necesita indicar el archivo en sí. Cada juego usa un ajuste distinto: en Escape from Duckov es «Ruta de datos del juego», en Probably Stolen es «Carpeta de guardado» y en The Binding of Isaac es «Carpeta de datos del juego». Si la página aparece vacía, compruebe primero que el juego se ha iniciado al menos una vez y, después, rellene la ruta correspondiente en [Configuración](/es-ES/user-guide/settings).
 
-El registro de The Binding of Isaac suele ser `log.txt` en su carpeta de datos del juego. Esa ubicación no se ha comprobado en una máquina real; véase [The Binding of Isaac](/es-ES/user-guide/isaac).
+El archivo de registro de The Binding of Isaac es `log.txt`, dentro de la carpeta de datos del juego. La ubicación en Windows es la que aparezca en la configuración. Para más detalles, consulte [The Binding of Isaac](/es-ES/user-guide/isaac).
 
-## Registro propio de SuperDucky
+## Registros del cliente de Steam
 
-El registro de SuperDucky es independiente del registro del juego. En "Configuración → Herramientas de depuración" puede definir el nivel de registro (DEBUG, INFO, WARN, ERROR) y la rotación de registros, abrir la carpeta de registros, y **exportar registros recientes / exportar todos los registros**. Adjunte un registro exportado cuando informe de un problema.
+Si al iniciar no se detecta el cliente de Steam, aparece el cuadro de diálogo «El cliente de Steam no está en ejecución». El botón **Exportar registros de Steam** de ese cuadro guarda los registros del cliente de Steam en un archivo comprimido. El archivo puede contener rutas locales e información de red, así que revíselo antes de enviarlo. Para más información sobre este cuadro de diálogo, consulte [Steam en modo sin conexión](/es-ES/user-guide/steam-offline-mode).
+
+## Registros de SuperDucky
+
+Los registros de ejecución de SuperDucky son independientes de los del juego. En **Configuración → Herramientas de depuración** puede cambiar el nivel de registro (DEBUG, INFO, WARN, ERROR), activar la rotación de registros y abrir la carpeta de registros. Si necesita informar de un problema, haga clic en **Exportar registros recientes** o **Exportar todos los registros** y adjunte el archivo exportado; así resulta más fácil investigarlo.

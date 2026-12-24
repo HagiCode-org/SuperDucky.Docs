@@ -1,69 +1,71 @@
 ---
-title: Modo sin conexión de Steam
-description: Use SuperDucky sin Steam. Conozca las funciones de Steam que se desactivan, qué ocurre al iniciar y cómo volver a conectarse.
+title: Steam en modo sin conexión
+description: Usar SuperDucky en modo sin conexión cuando no hay Steam o no quiere conectarse a Steam. Qué funciones de Steam se desactivan, qué pasa al iniciar y cómo volver a conectarse.
 sidebar:
-  order: 11
+  order: 16
 ---
 
-SuperDucky puede funcionar sin Steam. Esto es el modo sin conexión. Sin conexión, SuperDucky no envía ninguna solicitud a Steam, así que las funciones de Steam Workshop quedan desactivadas y el resto de la aplicación funciona como antes. Los mods locales, los perfiles, el origen de la carpeta local y la galería de partidas guardadas no se ven afectados.
+SuperDucky puede funcionar sin conectarse a Steam; es el modo sin conexión. Sin conexión, SuperDucky no envía ninguna solicitud a Steam, por lo que las funciones de Steam Workshop se detienen y el resto sigue funcionando, incluidos los mods locales, el origen de carpeta local y la galería de guardados.
 
 ## Dos ajustes
 
-Ambos ajustes están en **Ajustes → Mercado → Ajustes del mercado de Steam → Conexión con Steam**.
+Los dos ajustes están en **Configuración → Mercado de mods → Configuración del mercado de Steam → Conexión con Steam**.
 
-| Ajuste | Valor predeterminado | Qué hace |
+| Ajuste | Valor predeterminado | Función |
 | --- | --- | --- |
-| **Mantener sin conexión permanentemente** | Desactivado | SuperDucky se inicia sin conexión cada vez y no comprueba si Steam está en ejecución. Mientras esté activado, no se permite conectarse desde la aplicación; desactívelo primero. |
-| **Preguntar cuando Steam no esté en ejecución** | Activado | Si Steam no está en ejecución al iniciar, SuperDucky pregunta si quiere usar el modo sin conexión. Si lo desactiva, se omite la pregunta y se inicia con conexión. |
+| **Mantener sin conexión permanentemente** | Desactivado | SuperDucky se inicia siempre sin conexión y no comprueba si Steam está en ejecución. Mientras está activado, no se puede pasar a conexión desde la aplicación; primero hay que desactivar este ajuste. |
+| **Preguntar cuando Steam no esté en ejecución** | Activado | Si Steam no está en ejecución al iniciar, SuperDucky pregunta si quiere usar el modo sin conexión. Si está desactivado, no pregunta y se inicia conectado. |
 
-Al activar **Mantener sin conexión permanentemente**, el cambio se aplica de inmediato, también en la sesión actual. Al desactivarlo, se guarda el ajuste; después SuperDucky comprueba si Steam está en ejecución y se conecta si lo está.
+Al activar **Mantener sin conexión permanentemente**, el efecto es inmediato, y la sesión actual también pasa a modo sin conexión. Al desactivarlo, se guarda el ajuste y SuperDucky comprueba si Steam está en ejecución: si lo está, se conecta; si no, sigue sin conexión y le indica que primero debe iniciar el cliente de Steam.
 
-## Qué ocurre al iniciar
+## Comportamiento al iniciar
 
-Al iniciar, SuperDucky revisa los ajustes guardados y si Steam está en ejecución:
+Al iniciar, SuperDucky lee los ajustes guardados y comprueba si Steam está en ejecución:
 
-| Mantener sin conexión permanentemente | Steam en ejecución | Preguntar cuando Steam no esté en ejecución | Resultado |
+| Mantener sin conexión permanentemente | ¿Steam en ejecución? | Preguntar cuando Steam no esté en ejecución | Resultado |
 | --- | --- | --- | --- |
-| Activado | (no se comprueba) | (no se usa) | Sin conexión, sin preguntar |
-| Desactivado | Sí | (no se usa) | Con conexión, sin diálogo |
-| Desactivado | No | Activado | Diálogo de inicio |
-| Desactivado | No | Desactivado | Sin conexión en esta sesión |
+| Activado | (no se comprueba) | (no se usa) | Sin conexión directamente, sin preguntar |
+| Desactivado | Sí | (no se usa) | Conectado, sin cuadro de diálogo |
+| Desactivado | No | Activado | Aparece el cuadro de inicio |
+| Desactivado | No | Desactivado | Sin conexión durante esta sesión |
 
-El diálogo de inicio ofrece:
+El cuadro de inicio ofrece estas opciones:
 
 - **Abrir Steam**: inicia el cliente de Steam.
-- **Reintentar detección**: comprueba de nuevo. Si Steam está en ejecución, SuperDucky se conecta y el diálogo se cierra.
-- **Usar modo sin conexión**: pasa a modo sin conexión en esta sesión. Marque antes **Recordar mi elección** para activar también **Mantener sin conexión permanentemente**, de modo que los próximos inicios sean sin conexión sin preguntar.
-- **Cerrar** (X, Escape o clic fuera del diálogo): mantiene SuperDucky con conexión en esta sesión. El diálogo vuelve a mostrarse en el siguiente inicio.
+- **Volver a comprobar**: vuelve a comprobar. Si Steam está en ejecución, SuperDucky se conecta y cierra el cuadro.
+- **Usar modo sin conexión**: sin conexión durante esta sesión. Si marca **Recordar mi elección**, la opción **Mantener sin conexión permanentemente** se activa y **Preguntar cuando Steam no esté en ejecución** se desactiva; a partir de entonces, cada inicio será sin conexión sin preguntar.
+- **Exportar registros de Steam**: guarda en un archivo comprimido los registros del cliente de Steam. Ese archivo puede contener rutas locales e información de red; revíselo antes de enviarlo. Consulte [Registro del juego](/es-ES/user-guide/logs).
+- **Cerrar** (la X de la esquina superior derecha, la tecla Esc o hacer clic fuera del cuadro): mantiene la conexión durante esta sesión. El cuadro volverá a aparecer en el siguiente inicio.
 
-## Qué se desactiva sin conexión
+## Funciones desactivadas sin conexión
 
-Mientras SuperDucky esté sin conexión:
+Cuando SuperDucky está sin conexión:
 
-- Steam Workshop aparece como no disponible en la lista de orígenes del mercado y no se puede seleccionar. Si estaba seleccionado cuando empezó el modo sin conexión, el mercado cambia a la carpeta local.
-- Suscribirse y cancelar la suscripción a mods de Steam Workshop se rechaza, incluidos los botones de suscripción del diálogo de detalles del mod, el árbol de dependencias, el informe de estado y la comprobación de dependencias del lanzador.
+- Steam Workshop aparece en la lista de fuentes de mods como «No disponible sin conexión» y no se puede seleccionar. Si estaba seleccionada al pasar a modo sin conexión, el mercado cambia primero a otra fuente disponible; si no hay ninguna, cambia a la carpeta local, y si tampoco hay, borra la selección y muestra una explicación.
+- No se pueden suscribir ni dar de baja mods de Steam Workshop, incluidos los botones de suscripción del cuadro de detalles del mod, del árbol de dependencias, del informe de salud y de la comprobación de dependencias del lanzador.
+- No se limpian las carpetas de Workshop de mods dados de baja al analizar. Las reglas de limpieza están en [Mods y grupos](/es-ES/user-guide/mods-and-groups).
 - Los botones **Ver en Steam** y los enlaces a `steamcommunity.com`, `steampowered.com` o direcciones `steam:` están desactivados.
-- La búsqueda y las tendencias de mods de Steam Workshop no están disponibles. Los detalles de mods que ya están en caché siguen abriéndose.
-- Las actualizaciones automáticas de mods de Steam no contactan con Steam.
+- No se puede buscar en Workshop ni ver los mods en tendencia. Los detalles de mods que ya están en caché siguen pudiendo abrirse.
+- La actualización automática de los mods de Steam no se conecta a Steam.
 
-Un control desactivado muestra el motivo cuando pasa el cursor sobre él o lo enfoca.
+Los controles desactivados muestran el motivo cuando el puntero pasa por encima o reciben el foco.
 
-Los datos de Steam en caché siguen siendo legibles sin conexión, incluidas las entradas de caché caducadas.
+Sin conexión, los datos de Steam guardados en caché siguen pudiendo leerse, incluidas las entradas caducadas.
 
-El diálogo de detalles de un mod instalado usa esta caché para un mod de Workshop instalado de cualquiera de los dos juegos: si la caché tiene una descripción, muestra esa descripción en BBCode en lugar de la local; si tiene imágenes, muestra la primera en la vista previa y el conjunto completo como galería encima de la descripción. Sin datos en caché, el diálogo muestra la descripción y la imagen locales, como antes.
+Para los mods de Workshop ya instalados, el cuadro de detalles usa primero esta caché. Si la caché tiene una descripción, el cuadro la muestra en formato BBCode en lugar de la descripción local. Si la caché tiene varias imágenes, el cuadro muestra la galería. Si no hay caché disponible, el cuadro indica que la caché no está disponible.
 
 ## Volver a conectarse
 
-Sin conexión, la parte superior de la página muestra **Modo sin conexión: las funciones de Steam están desactivadas** con un botón **Conectarse**. Este comprueba si Steam está en ejecución:
+Sin conexión, la parte superior de la página muestra **Modo sin conexión: las funciones de Steam están desactivadas**, junto al botón **Conectarse**. Al pulsarlo, SuperDucky comprueba si Steam está en ejecución:
 
-- Si Steam está en ejecución, SuperDucky se conecta y las funciones de Steam quedan disponibles.
-- Si Steam no está en ejecución, SuperDucky sigue sin conexión y lo indica. Inicie el cliente de Steam e inténtelo de nuevo.
-- Si **Mantener sin conexión permanentemente** está activado, SuperDucky sigue sin conexión y el mensaje indica que primero hay que desactivar ese ajuste en los ajustes del mercado.
+- Si Steam está en ejecución, SuperDucky se conecta y las funciones de Steam vuelven a estar disponibles.
+- Si Steam no está en ejecución, SuperDucky sigue sin conexión y muestra «No se pudo conectar», indicando que no se detectó Steam en ejecución. Inicie el cliente de Steam y vuelva a intentarlo.
+- Si **Mantener sin conexión permanentemente** está activado, SuperDucky sigue sin conexión y el aviso le pide que primero desactive esa opción en la configuración del mercado.
 
-Al desactivar **Mantener sin conexión permanentemente** en los ajustes, también se comprueba Steam y se conecta si está en ejecución.
+Al desactivar **Mantener sin conexión permanentemente** en la configuración, también se comprueba Steam: si está en ejecución, se conecta; si no lo está, sigue sin conexión y muestra un aviso.
 
-Para más información sobre el mercado, consulte [Mercado de mods](/es-ES/user-guide/marketplace).
+Para más operaciones del mercado de mods, consulte [Mercado de mods](/es-ES/user-guide/marketplace).
 
-## Errores
+## Mensajes de error
 
-Las solicitudes a Steam rechazadas sin conexión devuelven el código de error `errors.steam.offline`. El proceso principal también comprueba las direcciones de Steam antes de abrirlas, así que un enlace que evite la interfaz también se rechaza.
+Sin conexión, si se rechaza una operación de Steam, aparece el mensaje: «Las funciones de Steam están desactivadas mientras SuperDucky está sin conexión. Conéctate para usarlas.». Aunque se abra un enlace de Steam saltándose la interfaz, SuperDucky lo rechaza.

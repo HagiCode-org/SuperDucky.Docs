@@ -1,51 +1,67 @@
 ---
-title: Descripción de la interfaz
-description: Conozca la interfaz de SuperDucky: la navegación izquierda, el selector de juego actual, el tema y la finalidad de cada página.
+title: Visión general de la interfaz
+description: Conozca la interfaz de SuperDucky: la barra de navegación de la izquierda, el cambio de juego actual, el tema y las funciones de cada página.
 sidebar:
   order: 1
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-La interfaz de SuperDucky tiene una barra de navegación a la izquierda y el contenido de la página a la derecha. Esta sección cubre cada página por turno; vaya directamente a la que esté usando.
+La interfaz de SuperDucky tiene una barra de navegación a la izquierda y el contenido de la página a la derecha. Esta sección explica cada página por separado, y puede ir directamente a la función que esté usando. Si todavía no sabe si SuperDucky puede resolver su necesidad, empiece por [Casos de uso y limitaciones](/es-ES/scenarios).
 
-![Página Gestión de mods con el tema oscuro, la barra de navegación, la lista de grupos y las tarjetas de mods](../../img/screenshots/product/dark-theme-en-us/original.avif)
+![Página Gestión de mods con el tema oscuro: barra de navegación a la izquierda, lista de grupos en el centro y tarjetas de mods a la derecha](../../img/screenshots/product/dark-theme-en-us/original.avif)
 
 ## Barra de navegación
 
-De arriba abajo:
+La barra de navegación, de arriba abajo, contiene:
 
-| Elemento | Qué hace |
-|----------|----------|
-| **Juego actual** | Cambia el juego que gestiona. Cada juego tiene sus propios mods, perfiles y configuración, y toda la aplicación sigue el cambio |
-| **Botón de tema** | Alterna entre el tema claro y el oscuro |
-| **Inicio** | Acciones rápidas |
-| **Gestión de mods** | Agrupe, active, ordene y previsualice mods; véase [Mods y grupos](/es-ES/user-guide/mods-and-groups) |
-| **Repositorio local de mods** | Cada versión que ha tenido cada mod, guardada en este equipo; desactivado por defecto y se activa por juego; véase [Repositorio local de mods](/es-ES/user-guide/mod-local-repository) |
-| **Mercado de mods** | Explore y suscríbase a mods del Workshop, e instale ZIP desde una carpeta; véase [Mercado de mods](/es-ES/user-guide/marketplace) |
-| **Galería de partidas** | Progreso de colección de la galería del juego; solo Escape from Duckov |
-| **Sistema de registros** | Registro del juego en vivo; véase [Registro del juego](/es-ES/user-guide/logs) |
-| **Chat** | Página de agradecimientos y apoyo, con comentarios y enlaces a la comunidad |
-| **Configuración** | Rutas, idioma, mercado, depuración y privacidad; véase [Configuración](/es-ES/user-guide/settings) |
+| Posición | Función |
+|----------|---------|
+| **Juego actual** | Cambia el juego que administra. Cada juego tiene sus propios mods, conjuntos y ajustes, y al cambiar toda la aplicación cambia con él |
+| **Botón de tema** | Alterna entre el tema claro y el tema oscuro |
+| **Inicio** | Entrada a las acciones rápidas |
+| **Gestión de mods** | Agrupa, activa, ordena y previsualiza los mods; consulte [Mods y grupos](/es-ES/user-guide/mods-and-groups) |
+| **Repositorio local de mods** | Conserva el historial de versiones de cada mod para ver qué cambió en cada actualización; consulte [Repositorio local de mods](/es-ES/user-guide/mod-local-repository) |
+| **Seguridad** | Analiza las señales de seguridad de los mods y muestra los informes; consulte [Análisis de seguridad de mods](/es-ES/user-guide/security-scan). Antes de usarlo, hay que aprobar la evaluación de Universidad de mods |
+| **Universidad de mods** | Evaluación de 21 preguntas. Al aprobarla se desbloquea el análisis de seguridad; la configuración de los juegos y la gestión de mods no esperan a la evaluación; consulte [Universidad de mods](/es-ES/user-guide/mod-university) |
+| **Mercado de mods** | Explora y suscribe mods de Steam Workshop, e instala ZIP desde una carpeta; consulte [Mercado de mods](/es-ES/user-guide/marketplace) |
+| **Galería de guardados** | Muestra el progreso de la colección del juego; solo en Escape from Duckov; consulte [Logros y galería de guardados](/es-ES/user-guide/achievements) |
+| **Partidas guardadas** | Exporta un guardado a un paquete de guardados, o importa de nuevo un paquete en el juego; consulte [Importación y exportación de guardados](/es-ES/user-guide/saves) |
+| **Sistema de registros** | Muestra el registro del juego en tiempo real; consulte [Registro del juego](/es-ES/user-guide/logs) |
+| **Logros** | Consulta y modifica los logros de Steam del juego actual. Los cambios se escriben en su cuenta real; consulte [Logros y galería de guardados](/es-ES/user-guide/achievements) |
+| **Chat** | Página de agradecimiento y apoyo, con acceso a comentarios y al grupo de la comunidad |
+| **Configuración** | Rutas, idioma, mercado, depuración y privacidad; consulte [Configuración](/es-ES/user-guide/settings) |
 
-La parte inferior de la barra muestra la versión de la aplicación y el botón **Iniciar juego**. Haga clic en la pequeña flecha del borde de la barra para contraerla a solo iconos. Al iniciar se abre una página de progreso a pantalla completa; véase [Iniciar el juego](/es-ES/user-guide/launching-the-game).
+En la **página de inicio**, las tarjetas de juego permiten configurar un juego, cambiar de juego e iniciar el juego actual. Debajo hay un texto que presenta Hagicode, con enlaces a su sitio web y al grupo de QQ; no está relacionado con la gestión de mods.
 
-Los elementos varían según el juego: Probably Stolen y The Binding of Isaac no tienen Galería de partidas, así que ese elemento desaparece al cambiar a ellos.
+El botón **Compartir SuperDucky** de la barra lateral abre la ventana de compartir. Puede copiar el número del grupo de QQ, unirse al grupo o copiar un texto con la dirección de descarga. El contenido solo se copia al portapapeles cuando lo pulsa, y los canales de texto no abren SMS ni correo electrónico.
 
-## Galería de partidas
+En la parte inferior de la barra de navegación aparecen la versión de la aplicación y el botón **Iniciar juego**. Para el proceso de inicio, consulte [Iniciar el juego](/es-ES/user-guide/launching-the-game). Haga clic en la pequeña flecha del borde de la barra de navegación para plegarla y dejar solo los iconos.
 
-La Galería de partidas (solo Escape from Duckov) muestra su progreso de colección dentro del juego. Puede filtrar por etiqueta o rareza, buscar y añadir elementos a una comparación. Los datos de la galería proceden de la información de elementos exportada por el mod SuperDucky.Connector en el lado del juego. Si la página dice "Función desactivada", actívela en "Configuración → Configuración de la galería → Interruptores de funciones".
+Las entradas de navegación no son exactamente iguales en todos los juegos: la galería de guardados solo aparece en Escape from Duckov, y Probably Stolen y The Binding of Isaac no tienen esa entrada.
 
-## Guías de cada página
+Si el juego todavía no está configurado, estas entradas no se pueden abrir y la zona correspondiente muestra el aviso «Configura primero este juego»: «Gestión de mods», «Repositorio local de mods», «Seguridad», «Mercado de mods», «Galería de guardados», «Partidas guardadas», «Sistema de registros» y «Logros». Cuando termine la configuración de ese juego, podrá usarlas. «Inicio», «Universidad de mods», «Chat» y «Configuración» siempre se pueden abrir.
+
+## Galería de guardados
+
+La galería de guardados (solo en Escape from Duckov) muestra el progreso de la colección del juego. Puede filtrar por etiquetas y calidad, buscar y añadir objetos a la comparación. Los datos de la colección proceden de la información de los objetos que exporta el mod SuperDucky.Connector del lado del juego. Si la página muestra «La galería de guardados está desactivada», actívela en **Configuración → Configuración de la galería → Interruptores de funciones**. Para los requisitos previos y las preguntas frecuentes, consulte [Logros y galería de guardados](/es-ES/user-guide/achievements).
+
+## Guía por páginas
 
 <CardGrid>
-  <LinkCard title="Mods y grupos" href="/es-ES/user-guide/mods-and-groups" description="Análisis, filtrado, acciones por lote y la comprobación de salud de dependencias." />
-  <LinkCard title="Orden de carga y perfiles" href="/es-ES/user-guide/load-order-and-profiles" description="Reordenar, vista previa de resultados, perfiles y restaurar historial." />
-  <LinkCard title="Iniciar el juego" href="/es-ES/user-guide/launching-the-game" description="La página de progreso de inicio, cómo cancelar un inicio y las comprobaciones previas." />
-  <LinkCard title="Repositorio local de mods" href="/es-ES/user-guide/mod-local-repository" description="Cada versión guardada de cada mod, y por qué nada se elimina por antigüedad." />
-  <LinkCard title="Probably Stolen" href="/es-ES/user-guide/probably-stolen" description="Manifiestos de mods, aprobación de capacidades y copias de seguridad de partidas." />
-  <LinkCard title="The Binding of Isaac" href="/es-ES/user-guide/isaac" description="Carpetas de mods, activar y desactivar, sin orden de carga y límites conocidos." />
-  <LinkCard title="Mercado de mods" href="/es-ES/user-guide/marketplace" description="Suscripciones al Workshop e instalaciones locales desde ZIP." />
-  <LinkCard title="Registro del juego" href="/es-ES/user-guide/logs" description="Use el registro para averiguar por qué no se cargó un mod." />
+  <LinkCard title="Casos de uso y limitaciones" href="/es-ES/scenarios" description="Consulte si su necesidad tiene solución, cómo resolverla, qué limitaciones tiene y qué no puede hacer, además de las diferencias entre juegos." />
+  <LinkCard title="Mods y grupos" href="/es-ES/user-guide/mods-and-groups" description="Análisis, filtros, operaciones en bloque y comprobación de dependencias." />
+  <LinkCard title="Orden de carga y conjuntos" href="/es-ES/user-guide/load-order-and-profiles" description="Ajustar el orden, la vista previa de resultados, los conjuntos, su descripción y el historial de restauración." />
+  <LinkCard title="Iniciar el juego" href="/es-ES/user-guide/launching-the-game" description="Las cuatro fases del progreso de inicio, cancelar el inicio y la comprobación de mods antes de iniciar." />
+  <LinkCard title="Repositorio local de mods" href="/es-ES/user-guide/mod-local-repository" description="Activación, comprobación inmediata, historial de versiones y reutilización de las versiones archivadas." />
+  <LinkCard title="Probably Stolen" href="/es-ES/user-guide/probably-stolen" description="Manifiesto de mods, confirmación de capacidades y copias de seguridad de guardados." />
+  <LinkCard title="The Binding of Isaac" href="/es-ES/user-guide/isaac" description="Carpetas de mods, activación y desactivación, la falta de orden de carga y las limitaciones conocidas." />
+  <LinkCard title="Mercado de mods" href="/es-ES/user-guide/marketplace" description="Suscripciones en Workshop e instalación desde un ZIP local." />
+  <LinkCard title="Análisis de seguridad de mods" href="/es-ES/user-guide/security-scan" description="Análisis de las señales de seguridad de los mods e informes; requiere aprobar antes la evaluación de Universidad de mods." />
+  <LinkCard title="Registro del juego" href="/es-ES/user-guide/logs" description="Use los registros para averiguar por qué un mod no se ha cargado." />
+  <LinkCard title="Actualizaciones de mods y versiones" href="/es-ES/user-guide/updates" description="Comprobación de actualizaciones al iniciar y manualmente, actualización una a una con cancelación, actualización automática del mercado y qué hacer si un mod falla tras una actualización." />
+  <LinkCard title="Universidad de mods" href="/es-ES/user-guide/mod-university" description="Requisito del análisis de seguridad: evaluación de 21 preguntas, errores y progreso, qué desbloquea al aprobarla y cómo restablecerla." />
+  <LinkCard title="Importación y exportación de guardados" href="/es-ES/user-guide/saves" description="Exportar paquetes de guardados, validaciones y copias de seguridad antes de importar, copiar a otras ranuras del mismo juego y migrar a otro equipo." />
+  <LinkCard title="Logros y galería de guardados" href="/es-ES/user-guide/achievements" description="Modificar los logros de Steam (se escriben en la cuenta real) y la galería de guardados de Escape from Duckov." />
   <LinkCard title="Configuración" href="/es-ES/user-guide/settings" description="Rutas, tiempo de espera al iniciar, idioma y privacidad." />
 </CardGrid>

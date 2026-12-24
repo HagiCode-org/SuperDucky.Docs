@@ -1,0 +1,158 @@
+---
+title: Importación y exportación de partidas guardadas
+description: Exporte una partida guardada como paquete y luego impórtela en la carpeta de partidas del juego o cópiela a otra ranura del mismo juego. Explica qué archivos cuentan como partidas, las comprobaciones antes de importar, las copias de seguridad al sobrescribir, las restricciones con el juego en ejecución, los avisos comunes y cómo migrar partidas a otro equipo.
+sidebar:
+  order: 12
+---
+
+La página **Partidas guardadas** permite empaquetar una partida guardada en un archivo `.zip`, importar ese paquete de nuevo al juego o copiar la partida a otra ranura dentro del mismo juego. Todas las operaciones se realizan en su equipo. SuperDucky no sube las partidas ni las sincroniza automáticamente con otros equipos. Si cambia de equipo, tendrá que copiar usted mismo el archivo del paquete.
+
+:::caution
+Importar y copiar modifican los archivos de partida del juego. Antes de hacerlo, cierre el juego y exporte un paquete de las partidas que vaya a modificar, como copia de seguridad. En Probably Stolen y The Binding of Isaac, SuperDucky rechaza escribir mientras el juego está en ejecución. En Escape from Duckov, por ahora, SuperDucky no hace esta comprobación; consulte [Restricciones con el juego en ejecución](#restricciones-con-el-juego-en-ejecución).
+:::
+
+## Qué puede y qué no puede hacer
+
+Lo que sí puede hacer:
+
+- **Exportar**: empaquetar una partida como paquete.
+- **Importar**: comprobar un paquete y escribirlo en la ubicación que elija.
+- **Copiar**: copiar una partida a otra ranura disponible dentro del mismo juego.
+
+Lo que no puede hacer:
+
+- No hace copias de seguridad automáticas, programadas ni en la nube.
+- No tiene botón de restauración. Las copias de seguridad que quedan al sobrescribir tiene que copiarlas usted mismo a la ubicación de la partida; consulte [Copias de seguridad al sobrescribir](#copias-de-seguridad-al-sobrescribir).
+- No modifica la configuración del juego, los archivos de los mods ni la vinculación de partidas que registra el conjunto.
+- Un paquete solo se puede importar en el juego al que pertenece.
+
+## Qué archivos cuentan como partidas
+
+La lista de partidas lee los archivos de la ubicación de partidas del juego que cumplen las reglas de la tabla siguiente. La ubicación de cada juego se configura en [Configuración](/es-ES/user-guide/settings), en **Opciones del juego**: en Escape from Duckov se rellena «Ruta de datos del juego», en Probably Stolen, «Carpeta de guardado», y en The Binding of Isaac, «Carpeta de datos del juego».
+
+| Juego | Dónde están las partidas | Archivos que cuentan como partida | Archivos que no aparecen en la lista |
+|-------|--------------------------|------------------------------------|--------------------------------------|
+| Escape from Duckov | En la carpeta `Saves` dentro de la ruta de datos del juego | Archivos `.sav` o `.save` ubicados directamente en `Saves`. El nombre de la partida es el nombre del archivo sin la extensión | `Global.json`, `Mods.ES3`, subcarpetas y archivos de copia de seguridad |
+| Probably Stolen | En la propia carpeta de guardado | `save_` seguido de un número y la extensión `.es3`, por ejemplo `save_1.es3`. El nombre de la partida es `save_1` | `SaveFile.es3`, `saves_index.es3`, partidas diarias y archivos de copia de seguridad |
+| The Binding of Isaac | En la propia carpeta de datos del juego | `persistentgamedata1.dat` a `persistentgamedata3.dat`, y los archivos con el mismo nombre que llevan fecha o prefijo (`rep_`, `rep+`, `abp_`). Si una ranura tiene varios archivos con fecha, solo se lista el de fecha de modificación más reciente | La ranura 4, `options.ini` y archivos de copia de seguridad |
+
+La lista se ordena por fecha de modificación, con la más reciente primero.
+
+![Página de la lista de partidas: Save_1 a Save_3 ordenadas por fecha de modificación. Cada fila tiene los botones «Copiar a…» y «Exportar», y el botón «Importar partida» está arriba a la derecha.](../../img/screenshots/user-guide/saves-list-en-us/original.avif)
+
+## Exportar
+
+1. En la lista de partidas, busque la que quiera exportar y haga clic en **Exportar** de esa fila.
+2. En el cuadro de diálogo para guardar que abre el sistema, elija la ubicación. El nombre predeterminado tiene el formato «identificador del juego-nombre de la partida-año, mes y día-hora, minuto y segundo.zip», por ejemplo `duckov-Save_1-20261127-201530.zip`. La ubicación predeterminada es la carpeta de descargas del sistema.
+3. Cuando la exportación termina, la página muestra «Partida exportada a» seguido de la ruta de guardado.
+
+Un paquete es un archivo ZIP con dos partes:
+
+- Una descripción con el juego, el nombre de la partida, el nombre del archivo, el tamaño, el valor SHA-256, la fecha de modificación de la partida, la fecha de exportación y la versión de SuperDucky. La descripción no incluye rutas del equipo, nombres de usuario ni nombres de máquina.
+- El archivo original de la partida, dentro de la carpeta `save`. Su contenido no se modifica.
+
+Al exportar, tenga en cuenta dos puntos:
+
+- La exportación no comprueba si el juego está en ejecución. Para que la partida esté en un estado estable, se recomienda cerrar el juego antes de exportar.
+- Si la ubicación elegida es la carpeta de partidas del juego, la exportación se rechaza con el aviso «La exportación no puede escribir en la carpeta de partidas del juego. Elige otra carpeta.». Si en la ubicación ya hay un archivo con el mismo nombre, la confirmación de reemplazo la pide el cuadro de diálogo del sistema. SuperDucky no crea copias de seguridad de los archivos anteriores.
+
+## Importar
+
+1. Haga clic en **Importar partida** en la página y elija un paquete `.zip`.
+2. SuperDucky comprueba el paquete en su equipo. Si pasa la comprobación, abre el cuadro de diálogo **Importar partida**. Si falla, la página muestra el aviso de error correspondiente y no se escribe ningún archivo.
+3. En el cuadro de diálogo, compruebe el juego, la partida, el tamaño, la fecha de exportación, la integridad, la ranura y la ubicación de escritura. La fila **Integridad** muestra «Verificada. El tamaño y el SHA-256 coinciden con el paquete.», lo que indica que el contenido de la partida coincide con su descripción.
+4. Elija la ranura. La lista desplegable tiene tres tipos de opciones: «Nombre (en uso)», «Nombre (vacía)» y «Ranura nueva (Nombre)», donde Nombre es el nombre de la partida. Por defecto se usa el nombre de archivo original del paquete.
+5. Confirme la ubicación de escritura. Por defecto es la ubicación de partidas del juego. Con **Cambiar carpeta** puede elegir otra carpeta que ya exista. SuperDucky no crea carpetas por usted.
+6. Haga clic en **Importar**. Cuando termina, la página muestra «Partida importada a» seguido de la ruta de escritura. Si hace clic en **Cancelar**, no se escribe nada y no se crea ninguna copia de seguridad.
+
+![Diálogo Importar partida: muestra el juego, la partida, el tamaño, la fecha de exportación y el resultado de la comprobación de integridad, y debajo, la ranura y la ubicación de escritura. Para sobrescribir una partida existente hay que marcar «Reemplazar la partida existente».](../../img/screenshots/user-guide/saves-import-en-us/original.avif)
+
+Antes de importar, SuperDucky comprueba lo siguiente. Si alguno de estos puntos no se cumple, no se escribe ningún archivo:
+
+- El archivo es un paquete exportado por SuperDucky, y solo contiene la descripción y un archivo de partida.
+- El paquete pertenece al juego seleccionado.
+- El paquete no fue generado por una versión más reciente de SuperDucky.
+- El tamaño del paquete no supera los 256 MiB, y el tamaño y el SHA-256 de la partida coinciden con la descripción.
+- La ranura elegida es una ranura que el juego ofrece.
+- El nombre del archivo de partida cumple las reglas del juego actual (ver la tabla anterior).
+
+## Copias de seguridad al sobrescribir
+
+Si ya existe una partida con el mismo nombre en la ubicación de destino, la importación se rige por estas condiciones:
+
+- Si no marca **Reemplazar la partida existente**, la importación se rechaza con el aviso «Ya existe una partida con este nombre. Marca Reemplazar para sobrescribirla.». Puede marcar la casilla o elegir otra ranura.
+- Con la casilla marcada, antes de importar el archivo anterior se copia a la misma ubicación de partidas. El nombre de la copia es el nombre original seguido de `.superducky-bak-` y una marca de tiempo, por ejemplo `save_11.es3.superducky-bak-20261127T201530-123`. La marca de tiempo usa la hora UTC, con precisión de milisegundos.
+- Cada archivo de partida conserva como máximo 10 copias de seguridad. Tras cada reemplazo, las copias que superen ese número se eliminan, empezando por las más antiguas.
+- Las copias están en la misma carpeta que el archivo original, pero no aparecen en la lista de partidas y el juego no las lee.
+
+Para volver a una partida anterior, cierre el juego, copie el archivo de copia de seguridad a la ubicación de partidas y quite de su nombre `.superducky-bak-` y todo lo que va después. Antes de copiarlo, se recomienda guardar también una copia de la partida actual.
+
+## Copiar a otra ranura dentro del mismo juego
+
+1. En la lista de partidas, busque la que quiera copiar y haga clic en **Copiar a…** de esa fila.
+2. En el cuadro de diálogo **Copiar partida**, elija la ranura de destino y haga clic en **Copiar**.
+
+![Diálogo Copiar partida: Save_1 se copia a una ranura nueva, Save_4 por defecto, con los botones «Cancelar» y «Copiar» abajo.](../../img/screenshots/user-guide/saves-copy-en-us/original.avif)
+
+La copia se escribe directamente en la ubicación de partidas del juego, sin crear un paquete, y la partida original no se modifica. Las ranuras disponibles las determina el juego, y no incluyen la ranura en la que ya está la partida:
+
+- **Escape from Duckov**: las ranuras de partida existentes. Si el nombre de la partida original tiene un número, también aparece una ranura nueva con el número siguiente.
+- **Probably Stolen**: las ranuras de partida existentes, más una ranura nueva con un número nuevo.
+- **The Binding of Isaac**: las ranuras 1 a 3 con el mismo prefijo.
+
+Si la ranura de destino ya tiene una partida, el cuadro de diálogo muestra «Esta ranura ya tiene una partida. Copiar la reemplaza y se conserva una copia de seguridad del archivo anterior.». Tras la copia, el archivo anterior también deja copia de seguridad. No se puede copiar una partida sobre la ranura en la que ya está, ni copiar una partida de más de 256 MiB.
+
+## Restricciones con el juego en ejecución
+
+| Juego | Importar o copiar con el juego en ejecución | Exportar con el juego en ejecución |
+|-------|---------------------------------------------|------------------------------------|
+| Probably Stolen y The Binding of Isaac | Se rechaza con el aviso «Cierra el juego antes de escribir en su carpeta de partidas.» | Sin restricciones |
+| Escape from Duckov | SuperDucky no comprueba nada: importar y copiar no se rechazan ni muestran ningún aviso | Sin restricciones |
+
+En Probably Stolen y The Binding of Isaac, al copiar siempre se comprueba si el juego está en ejecución. Al importar, la comprobación solo se hace cuando se escribe en la carpeta de partidas del juego, no cuando se escribe en una carpeta que usted haya elegido.
+
+Si SuperDucky no puede leer la lista de procesos del sistema, considera que el juego está en ejecución y también rechaza la escritura.
+
+En todos los casos, antes de importar o copiar, cierre el juego por completo. En Escape from Duckov, SuperDucky no puede confirmar si el juego sobrescribirá o ignorará una partida escrita mientras está en ejecución, así que cierre el juego antes de operar.
+
+## Avisos comunes y cómo resolverlos
+
+| Aviso en la página | Causa | Qué hacer |
+|--------------------|-------|-----------|
+| Este archivo no es un paquete de partida de SuperDucky. | El `.zip` seleccionado no lo exportó esta página | Elija un paquete exportado desde esta página |
+| Este paquete lo creó una versión más reciente de SuperDucky. | El formato del paquete es más nuevo que la versión actual | Actualice SuperDucky y vuelva a importar; consulte [Descarga e instalación](/es-ES/installation) |
+| El paquete tiene entradas que no deberían estar. | El paquete fue modificado | Use otro paquete |
+| El paquete está dañado. Su partida no coincide con su descripción. | El paquete está dañado o fue modificado | Use otro paquete |
+| El paquete supera el límite de 256 MiB. | El paquete es demasiado grande | Este paquete no se puede importar |
+| Este paquete es de otro juego. | El paquete no coincide con el juego actual | Cambie al juego al que pertenece el paquete y vuelva a importar |
+| El juego no reconoce este nombre de archivo de partida. | El nombre no cumple las reglas del juego actual | Esta partida no se puede importar en el juego actual |
+| Falta la carpeta de destino. Elige otra carpeta. | La carpeta fue eliminada o movida | Haga clic en **Cambiar carpeta** y elija una carpeta existente |
+| Ya existe una partida con este nombre. Marca Reemplazar para sobrescribirla. | Ya hay un archivo con ese nombre en el destino | Marque **Reemplazar la partida existente** o elija otra ranura |
+| Cierra el juego antes de escribir en su carpeta de partidas. | Probably Stolen o The Binding of Isaac están en ejecución | Cierre el juego y vuelva a intentarlo |
+| No se pudo leer el archivo. | El archivo no existe o no tiene permiso de lectura | Compruebe que el archivo existe y se puede leer |
+| No se pudo escribir la partida. El archivo anterior no ha cambiado. | Falló la escritura | Revise el espacio en disco y los permisos de la carpeta, y vuelva a intentarlo |
+| La partida se escribió, pero el juego no la lista con este nombre. | El archivo se escribió, pero el juego no lo lista; una causa habitual es que la misma ranura tenga otros archivos con fecha | Es un aviso, no un error. Compruebe en el juego que la partida está disponible; si hace falta, mueva a otro lugar los archivos antiguos sobrantes |
+| El juego no ofrece esta ranura para esta partida. | La ranura de destino ya no es válida | Elija otra ranura |
+| Una partida no se puede copiar sobre sí misma. | Eligió la ranura de la propia partida original | Elija otra ranura |
+| Termina primero la configuración del juego. | Falta la ruta de datos del juego | Complete la configuración de ese juego en [Configuración](/es-ES/user-guide/settings) |
+| Se produjo un error inesperado. | Otra causa | Reintente. Si se repite, infórmelo desde **Informar de un problema** en [Configuración](/es-ES/user-guide/settings) |
+
+## Migrar partidas a otro equipo
+
+1. En el equipo antiguo, cierre el juego, exporte las partidas que quiera migrar y obtenga los archivos `.zip`. Cada partida se exporta por separado.
+2. Copie los paquetes al nuevo equipo por el medio que prefiera, por ejemplo una memoria USB, un servicio de almacenamiento en la nube o una carpeta compartida de la red local.
+3. En el nuevo equipo, instale SuperDucky, complete la inicialización de ese juego y rellene la ruta del juego en la configuración. Si todavía no ha rellenado la ruta, también puede elegir a mano la ubicación de escritura con **Cambiar carpeta** en el cuadro de diálogo de importación.
+4. Cierre el juego, haga clic en **Importar partida**, elija el paquete, revise el cuadro de diálogo, elija la ranura y haga clic en **Importar**.
+5. Inicie el juego y compruebe que la partida aparece en él.
+
+Tenga en cuenta lo siguiente al migrar:
+
+- El paquete no guarda rutas del equipo, así que no hace falta cambiarlas.
+- Una versión antigua de SuperDucky no puede importar paquetes generados por una versión más nueva. Si es posible, use la misma versión en ambos equipos.
+- Las copias de seguridad no van dentro del paquete y no se migran con él. Si las necesita, cópielas aparte.
+
+## Páginas relacionadas
+
+- [Configuración](/es-ES/user-guide/settings): configure la ruta de datos de cada juego.
+- [Orden de carga y conjuntos](/es-ES/user-guide/load-order-and-profiles): un conjunto puede registrar el nombre de la partida asociada.
+- [Preguntas frecuentes](/es-ES/faq)

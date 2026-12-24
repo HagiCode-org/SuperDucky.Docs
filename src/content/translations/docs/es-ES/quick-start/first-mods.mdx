@@ -1,50 +1,52 @@
 ---
-title: Gestione sus primeros mods
-description: El flujo completo en SuperDucky, desde agrupar y activar mods hasta previsualizar el orden final de carga, guardar e iniciar el juego.
+title: Gestionar sus primeros mods
+description: Flujo completo para agrupar y activar mods con SuperDucky, revisar el orden final de carga, guardar los cambios e iniciar el juego.
 sidebar:
   order: 2
 ---
 
-Una vez configuradas las rutas, haga clic en **Gestión de mods** en la izquierda. SuperDucky analiza la carpeta local y la carpeta del Steam Workshop y muestra lo que encuentra. Los mods recién detectados van a "Sin grupo" de forma predeterminada.
+Cuando las rutas estén configuradas, pulse **Gestión de mods** en el menú de la izquierda. SuperDucky analizará la carpeta local y la carpeta de Steam Workshop, y mostrará los mods que encuentre. Los mods recién encontrados se colocan de forma predeterminada en «Sin grupo».
 
-![Página Gestión de mods con la lista de grupos a la izquierda, las tarjetas de mods a la derecha y los botones de perfil, Restaurar historial y Actualizar en la parte superior](../../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
+![Página Gestión de mods: lista de grupos a la izquierda, tarjetas de mods a la derecha y, arriba, el conjunto, los botones «Restaurar historial» y «Actualizar»](../../img/screenshots/user-guide/duckov-mods-en-us/original.avif)
 
-La página tiene tres partes:
+La página se divide en tres áreas:
 
-- **Lista de grupos (izquierda)**: el color, el nombre y el número de mods de cada grupo.
-- **Tarjetas de mods (derecha)**: cada tarjeta muestra el icono, el nombre, el autor, la versión y el origen del mod, y un interruptor en la esquina superior derecha lo activa o desactiva.
-- **Barra superior**: el perfil actual, "Restaurar historial" y "Actualizar"; debajo está el banner de salud de dependencias.
+- **Lista de grupos a la izquierda**: muestra el color, el nombre y el número de mods de cada grupo.
+- **Tarjetas de mods a la derecha**: cada tarjeta muestra el icono, el nombre, el autor, la versión y el origen del mod; el interruptor de la esquina superior derecha controla si está activado.
+- **Barra superior**: el conjunto actual, «Restaurar historial» y «Actualizar». Debajo de la barra superior hay además un aviso sobre el estado de las dependencias.
 
-## 1. Cree grupos
+## 1. Crear grupos
 
-1. Haga clic en **Nuevo** encima de la lista de grupos, escriba un nombre como "Combate" o "Interfaz", y haga clic en **Crear**.
-2. Arrastre tarjetas de mods a un grupo, o seleccione tarjetas y use **Mover a grupo** en la barra de acciones por lote.
-3. Los grupos también pueden arrastrarse para cambiar su orden.
+1. Pulse **Nuevo** encima de la lista de grupos, escriba un nombre, por ejemplo «Combate» o «Interfaz», y pulse **Crear**.
+2. Arrastre las tarjetas de mods hasta el grupo, o seleccione una tarjeta y use **Mover al grupo** en la barra de acciones en bloque.
+3. Los grupos también se pueden arrastrar para cambiar su orden.
 
-"Sin grupo" es el grupo predeterminado. Recibe los mods recién detectados y no se puede eliminar.
+«Sin grupo» es el grupo predeterminado, donde se colocan los mods recién encontrados. No se puede eliminar.
 
-## 2. Active mods
+## 2. Activar mods
 
-- Haga clic en el interruptor de la esquina superior derecha de una tarjeta para activar o desactivar un solo mod.
-- **Activar todo** y **Desactivar todo** en la barra de herramientas actúan sobre el resultado del filtro actual. Antes, reduzca la lista con **Origen**, **Estado** o el cuadro de búsqueda; es más seguro.
+- Pulse el interruptor de la esquina superior derecha de una tarjeta para activar o desactivar un solo mod.
+- **Activar todos** y **Desactivar todos** de la barra de herramientas afectan a los resultados filtrados. Antes de hacer una operación en bloque, conviene reducir la lista con **Origen**, **Estado** o el cuadro de **Buscar**.
 
-El banner verde "La configuración de mods está en buen estado" indica que no se encontró ningún problema de dependencias. Si falta una dependencia o el orden es incorrecto, el banner muestra el número de errores y advertencias; ábralo para ver el informe, active una dependencia que falta con un clic o ignore un problema.
+En la parte superior de la página, la barra verde «La configuración de mods está en buen estado» indica que no hay problemas de dependencias. Si hay dependencias que faltan o un orden incorrecto, aquí se muestran el número de errores y de advertencias; al abrirla puede ver el informe, activar de una vez las dependencias que faltan o **Ignorar** un problema concreto.
 
-## 3. Previsualice el orden final
+## 3. Revisar el orden final
 
-Haga clic en **Vista previa de resultados** en la esquina superior derecha. Todos los grupos se combinan en una sola lista con el orden de carga real, así que puede comprobarlo antes de iniciar el juego. La ordenación por arrastre no está disponible en modo de vista previa; haga clic de nuevo en el botón para salir.
+Pulse **Vista previa de resultados** en la esquina superior derecha: todos los grupos se combinan en una sola lista según el orden real de carga, para que pueda comprobarlo antes de iniciar el juego. En el modo de vista previa no se puede arrastrar para ordenar; para salir, vuelva a pulsar el mismo botón.
 
-![Vista previa de resultados con todos los grupos combinados en una sola lista y una nota al pie que indica que la ordenación por arrastre no está disponible en modo de vista previa](../../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
+![Vista previa de resultados: todos los grupos combinados en una lista, con una nota al pie que indica que en el modo de vista previa no se puede ordenar arrastrando](../../img/screenshots/user-guide/duckov-load-order-en-us/original.avif)
 
-## 4. Guarde e inicie
+## 4. Guardar e iniciar
 
-- Después de un cambio, la página indica "Tiene cambios sin guardar". Haga clic en **Guardar cambios** para aplicarlos.
-- Haga clic en **Iniciar juego** abajo a la izquierda. SuperDucky sincroniza primero la configuración de mods con el juego y luego lo inicia mediante Steam.
+- Después de hacer cambios aparece el mensaje «Tienes cambios sin guardar»; pulse **Guardar cambios** para que la configuración surta efecto.
+- Pulse **Iniciar juego** en la esquina inferior izquierda. SuperDucky sincronizará primero la configuración de los mods con el juego y, a continuación, lo iniciará a través de Steam. Durante el inicio se muestra una página de progreso a pantalla completa, desde la que puede cancelar el inicio; consulte [Iniciar el juego](/es-ES/user-guide/launching-the-game).
 
 :::caution
-Al iniciar, SuperDucky desconecta brevemente su propia conexión con Steam para no entrar en conflicto con el juego. Si Steam indica que "el juego está en ejecución", aumente "Tiempo de espera al iniciar el juego" en "Configuración → Opciones del juego".
+Al iniciar, SuperDucky desactiva temporalmente su propia conexión con Steam para evitar conflictos con el juego. Si Steam muestra «El juego ya está en ejecución», vaya a **Configuración → Opciones del juego** y aumente el valor de «Tiempo de espera al iniciar el juego».
 :::
 
-La página de progreso a pantalla completa que se muestra durante un inicio, y cómo cancelarlo, se describen en [Iniciar el juego](/es-ES/user-guide/launching-the-game).
+Si algo no funciona en el juego, revise en la página [Registro del juego](/es-ES/user-guide/logs) si los mods se han cargado correctamente.
 
-Si algo sale mal en el juego, abra el [Registro del juego](/es-ES/user-guide/logs) para ver si el mod se cargó.
+## Análisis de seguridad: primero Universidad de mods
+
+En la página «Seguridad» de la barra lateral está el análisis de seguridad de mods. Hasta que apruebe la evaluación de [Universidad de mods](/es-ES/user-guide/mod-university), el análisis y los informes permanecen bloqueados: la página solo muestra la explicación y el botón «Ir a Mod University». Esta evaluación solo hay que aprobarla una vez, y se aplica a todos los juegos. La configuración de los juegos y la gestión de mods no esperan a que la apruebe.

@@ -1,49 +1,53 @@
 ---
-title: Mod que no se carga
-description: Pasos a seguir cuando un mod está activado en SuperDucky pero no hace nada en el juego: guardar, forma de iniciar, rutas, dependencias, conflictos y registros.
+title: ¿Qué hacer si un mod no se carga?
+description: Pasos para revisar un mod que está activado en SuperDucky pero no surte efecto en el juego: guardado, forma de iniciar, rutas, dependencias, conflictos y registro.
 sidebar:
   order: 10
 ---
 
-Primero determine en qué capa falla: SuperDucky no ve el mod, lo ve pero no está activado, o se entregó al juego y el juego no lo cargó.
+Primero determine en qué punto está el problema: SuperDucky no ve el mod, lo ve pero no está activado, o ya se ha entregado al juego y el juego no lo carga.
 
-## Paso 1: ¿SuperDucky ve el mod?
+## Paso 1: ¿SuperDucky ve este mod?
 
-- Haga clic en **Actualizar** en Gestión de mods.
-- La lista está vacía: compruebe la **Carpeta de mods locales** y la **Carpeta del Steam Workshop** en "Configuración → Opciones del juego", o use **Detectar rutas automáticamente**.
-- Falta solo un mod:
-  - Escape from Duckov: la carpeta necesita un `info.ini`.
-  - Probably Stolen: la carpeta necesita un `manifest.xml` que contenga `<Capabilities>`. Un mod sin `<Capabilities>` no se puede activar.
-  - The Binding of Isaac: la carpeta necesita un `metadata.xml`.
-- Dos mods de Probably Stolen muestran conflicto: comparten el mismo `<ID>`. Elimine uno y el otro se podrá activar.
-- El mismo mod de The Binding of Isaac en la carpeta local `mods` y en la carpeta del Workshop muestra un conflicto. Elimine una de las dos copias.
+- En «Gestión de mods», pulse **Actualizar**.
+- Si la lista de mods está vacía: vaya a **Configuración → Opciones del juego** y revise **Carpeta de mods locales** y **Carpeta de Steam Workshop**; puede pulsar **Detectar rutas automáticamente**.
+- Si solo falta un mod concreto:
+  - Escape from Duckov: la carpeta del mod debe contener `info.ini`.
+  - Probably Stolen: la carpeta del mod debe contener `manifest.xml`, con `<Capabilities>`. Un mod sin `<Capabilities>` no se puede activar.
+  - The Binding of Isaac: la carpeta del mod debe contener `metadata.xml`.
+- Si dos mods de Probably Stolen aparecen en conflicto, es porque tienen el mismo `<ID>`. Elimine uno de ellos para poder activar el otro.
+- Si un mismo mod de The Binding of Isaac aparece a la vez en la carpeta local `mods` y en Workshop, ambas copias se marcan en conflicto. Elimine una de ellas.
 
-## Paso 2: ¿Activó y guardó?
+## Paso 2: ¿Activó el mod y guardó los cambios?
 
-- Después de activar, la página indica "Tiene cambios sin guardar". Haga clic en **Guardar cambios**.
-- Use "Vista previa de resultados" para confirmar que el mod aparece en la lista final de carga.
+- Después de activarlo, la página muestra «Tienes cambios sin guardar»; pulse **Guardar cambios**.
+- Use **Vista previa de resultados** para confirmar que el mod aparece en la lista final de carga.
 
-## Paso 3: ¿Inició de la forma correcta?
+## Paso 3: ¿Usa la forma correcta de iniciar?
 
-- **Probably Stolen** escribe su partida solo cuando hace clic en **Iniciar juego** de SuperDucky. Iniciar desde Steam usa lo que se escribió por última vez.
-- **The Binding of Isaac** escribe el estado de activación de los mods cuando guarda grupos, cambia de suite o inicia el juego. Iniciar desde Steam usa el último estado escrito.
-- Un mod recién activado con capacidades debe marcarse y confirmarse en el cuadro. Cancelar el cuadro no escribe nada.
-- Si ve "en ejecución, cierre el juego primero", salga del juego e inicie de nuevo.
+- **Probably Stolen** solo escribe el guardado al pulsar **Iniciar juego** en SuperDucky. No lo hace al guardar los grupos ni al cambiar de conjunto. Si inicia directamente desde Steam, se usa la última configuración escrita.
+- **The Binding of Isaac** escribe el estado de activación de los mods al guardar los grupos, al cambiar de conjunto y al iniciar el juego. Si inicia directamente desde Steam, se usa el último estado escrito.
+- Un mod recién activado que declara capacidades debe marcarse y confirmarse en el cuadro de confirmación. Si cancela el cuadro, no se escribe nada.
+- Si al iniciar aparecen **Reparar e iniciar**, **Iniciar igualmente** y **Cancelar**, significa que hay mods de un conjunto persistente que no se pudieron restaurar. Las reglas exactas están en [Repositorio local de mods](/es-ES/user-guide/mod-local-repository).
+- Si ve «Probably Stolen está en ejecución. Cierra el juego y vuelve a iniciarlo.» o «The Binding of Isaac está en ejecución. Cierra el juego antes de sincronizar.», cierre el juego y vuelva a intentarlo.
 
-## Paso 4: ¿Están sanas las dependencias?
+## Paso 4: ¿Son correctas las dependencias?
 
-Si el banner superior no dice "La configuración de mods está en buen estado", haga clic en **Ver informe**:
+Si el banner de la parte superior de la página no dice «La configuración de mods está en buen estado», pulse **Ver informe**:
 
-- dependencia faltante: suscríbase o instálela;
-- dependencia no activada: actívela;
-- orden incorrecto: mueva la dependencia antes del mod que la necesita;
-- dos mods con el mismo nombre activados: conserve solo uno.
+- Dependencia que falta: suscríbase a ella o instálela.
+- Dependencia desactivada: actívela.
+- Orden incorrecto: mueva la dependencia delante del mod que la necesita.
+- Mods con el mismo nombre activados a la vez: deje activado solo uno.
 
-## Paso 5: Lea el registro del juego
+## Paso 5: Revise el registro del juego
 
-Abra el [Registro del juego](/es-ES/user-guide/logs), haga clic en **Iniciar monitorización**, inicie el juego y busque el nombre del mod. Si no aparece ninguna línea, el juego no encontró el mod (vuelva al paso 1); las líneas con errores indican que debe informarlos junto con el registro exportado.
+Abra [Registro del juego](/es-ES/user-guide/logs), pulse **Iniciar monitorización**, inicie el juego y busque el nombre del mod en el cuadro de búsqueda.
 
-## Sigue atascado
+- Si no aparece ningún registro, eso no demuestra que el juego no haya cargado el mod. Vuelva al paso 1 y revise cada punto.
+- Solo si el registro del juego muestra errores relacionados con el mod, incluya esas líneas, junto con el registro exportado, al informar del problema.
 
-- Defina el nivel de registro en DEBUG en "Configuración → Herramientas de depuración", reproduzca el problema una vez y **exporte los registros recientes**.
-- Abra una incidencia en [GitHub Issues](https://github.com/ducky7go/SuperDucky/issues) indicando el juego, la versión de SuperDucky (abajo de la barra de navegación), el nombre del mod y lo que hizo.
+## Si sigue sin resolverse
+
+- Vaya a **Configuración → Herramientas de depuración**, cambie el **Nivel de registro** a DEBUG, reproduzca el problema y pulse **Exportar registros recientes**.
+- Abra una incidencia en [GitHub Issues](https://github.com/HagiCode-org/SuperDucky.Release/issues) indicando el juego, la versión de SuperDucky (en la parte inferior de la barra de navegación), el nombre del mod con el problema y lo que hizo.

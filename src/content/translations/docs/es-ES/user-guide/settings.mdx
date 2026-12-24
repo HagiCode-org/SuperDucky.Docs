@@ -1,24 +1,24 @@
 ---
 title: Configuración
-description: La página de Configuración de SuperDucky: ajustes básicos, opciones del juego y tiempo de espera al iniciar, asistente de instalación, mercado de mods, herramientas de depuración, centro de seguridad y galería de partidas.
+description: Página de configuración de SuperDucky: Básico (idioma de la interfaz, ubicación de datos, privacidad), opciones del juego y tiempo de espera al iniciar, asistente de instalación, mercado de mods, herramientas de depuración, centro de seguridad y galería de guardados.
 sidebar:
-  order: 9
+  order: 15
 ---
 
-Haga clic en **Configuración** en la barra de navegación. Las categorías están a la izquierda y sus opciones a la derecha. Después de un cambio, observe el estado de guardado en la página (guardando, guardado o fallido).
+En la barra de navegación, pulse **Configuración**. A la izquierda de la página aparece la lista de categorías y a la derecha, las opciones de cada una. Después de modificar algo, revise el estado de guardado de la página (guardando, guardado o error al guardar).
 
-## Básica
+## Básico
 
-- **Idioma de visualización**: el idioma de toda la aplicación. Hay diez idiomas, listados en [Idioma de visualización](#idioma-de-visualización) más abajo. Se aplica de inmediato y se mantiene tras reiniciar.
-- **Ubicación de la configuración y los datos**: muestra el archivo de configuración y la carpeta de datos en uso, útil para copias de seguridad y resolución de problemas.
-- **Privacidad y telemetría**: vea y controle la recopilación de datos; véase [Telemetría y privacidad](/es-ES/faq/data-and-privacy).
+- **Idioma de la interfaz**: elige el idioma de toda la aplicación; hay diez idiomas, véase más abajo en [Idioma de la interfaz](#idioma-de-la-interfaz). El cambio se aplica de inmediato y se conserva al reiniciar.
+- **Ubicación de la configuración y los datos**: muestra los archivos de configuración y la carpeta de datos que se están usando, para hacer copias de seguridad o investigar problemas.
+- **Privacidad**: el interruptor «Compartir datos de uso anónimos» y el acceso a la declaración de privacidad completa. Al desactivarlo, dejan de enviarse datos; hay que pulsar **Guardar** después de modificarlo. Más información en [Telemetría y privacidad](/es-ES/faq/data-and-privacy).
 
-## Idioma de visualización
+## Idioma de la interfaz
 
-SuperDucky admite los diez idiomas de interfaz indicados abajo. Puede elegir uno en el paso "Elija el idioma de visualización" del primer inicio, y aquí en Configuración. Toda la aplicación cambia a la vez.
+SuperDucky admite los diez idiomas de interfaz siguientes. Puede elegirlo en el paso «Elige el idioma de la interfaz» del primer inicio y también aquí; al elegirlo, toda la aplicación cambia de inmediato.
 
-| Idioma de interfaz | Código |
-|--------------------|--------|
+| Idioma de la interfaz | Código |
+|-----------------------|--------|
 | 简体中文 | zh-CN |
 | 繁體中文 | zh-Hant |
 | English (US) | en-US |
@@ -30,55 +30,57 @@ SuperDucky admite los diez idiomas de interfaz indicados abajo. Puede elegir uno
 | Português (Brasil) | pt-BR |
 | Русский | ru-RU |
 
-![El selector de idioma de visualización en Configuración, con la lista de los diez idiomas](../../img/screenshots/user-guide/settings-language-en-us/original.avif)
+![Selector de idioma de visualización en Configuración, con la lista de los diez idiomas](../../img/screenshots/user-guide/settings-language-en-us/original.avif)
 
 ## Opciones del juego
 
-Esta página trata del **juego actual**; al cambiar de juego muestra los ajustes de ese juego.
+Esta página se refiere al **juego actual**; al cambiar de juego muestra los ajustes de ese juego.
 
-- **Detectar rutas automáticamente**: deje que SuperDucky encuentre las carpetas del juego. Compruebe el resultado después.
-- **Repositorio local de mods**: activa o desactiva el Repositorio local de mods, define el intervalo de comparación y ejecuta Comprobar ahora. Véase [Repositorio local de mods](/es-ES/user-guide/mod-local-repository).
-- **Carpeta de mods locales**: la carpeta con los mods que instaló a mano.
-- **Carpeta del Steam Workshop**: donde Steam descarga los mods del Workshop.
-- **Ruta de datos del juego** (Escape from Duckov) / **Carpeta de partidas** (Probably Stolen) / **Carpeta de datos del juego** (The Binding of Isaac): se usa para sincronizar la configuración de mods con el juego.
-- **Tiempo de espera al iniciar el juego**: cuando SuperDucky inicia el juego, desconecta brevemente su propia conexión con Steam para no entrar en conflicto con el juego, y la vuelve a conectar después. Este es el número de segundos que espera antes de hacerlo.
+- **Detectar rutas automáticamente**: deja que SuperDucky localice la carpeta del juego; después de la detección, compruebe el resultado.
+- **Repositorio local de mods**: activa o desactiva el repositorio local de mods, configura el intervalo de comparación y permite comprobarlo de inmediato. Consulte [Repositorio local de mods](/es-ES/user-guide/mod-local-repository).
+- **Carpeta de mods locales**: la carpeta donde están los mods que instaló manualmente.
+- **Carpeta de Steam Workshop**: la ubicación donde Steam Workshop descarga los mods automáticamente.
+- **Ruta de datos del juego** (Escape from Duckov) / **Carpeta de guardado** (Probably Stolen) / **Carpeta de datos del juego** (The Binding of Isaac): se usan para sincronizar la configuración de los mods con el juego.
+- **Tiempo de espera al iniciar el juego**: cuando SuperDucky inicia el juego, desactiva temporalmente su propia conexión con Steam para evitar conflictos con el juego, y la restablece después de que el juego arranque. Este valor es el número de segundos que espera antes de restablecerla.
 
-### Cómo definir el tiempo de espera al iniciar
+### Cómo configurar el tiempo de espera al iniciar
 
-Asegúrese de que **el juego se haya iniciado por completo dentro de este tiempo** después de hacer clic en iniciar. Si la espera es demasiado corta, SuperDucky sigue reteniendo la conexión con Steam, Steam dice "el juego está en ejecución" y se niega a iniciarlo. Valores de referencia:
+Es necesario que, después de pulsar iniciar, **el juego termine de arrancar por completo dentro de ese tiempo**. Si el tiempo es demasiado corto, SuperDucky todavía tiene ocupada la conexión con Steam, y Steam muestra «El juego ya está en ejecución» sin poder iniciar el juego. Valores de referencia:
 
-| Entorno | Sugerencia |
-|---------|------------|
-| SSD, buena red | 5–15 segundos |
-| Disco duro, red media | 20–30 segundos |
-| Red lenta o PC de gama baja | 30–45 segundos |
-| Red deficiente | 45–60 segundos |
+| Entorno | Recomendación |
+|---------|---------------|
+| SSD, red buena | 5–15 segundos |
+| Disco mecánico, red normal | 20–30 segundos |
+| Red lenta o equipo con configuración baja | 30–45 segundos |
+| Red muy mala | 45–60 segundos |
 
 ## Asistente de instalación
 
-Puede **restablecer el estado del asistente** para que vuelva a mostrarse la próxima vez. El restablecimiento solo se aplica al juego actual, que debe configurarse de nuevo antes de poder usarse.
+Puede **restablecer el asistente**, para que el siguiente inicio vuelva a entrar en el proceso de primer inicio.
 
-El idioma de visualización y los acuerdos del primer inicio no pertenecen a un solo juego, así que un restablecimiento no los vuelve a mostrar. Una comprobación rápida que ya haya superado tampoco se vuelve a pedir tras un restablecimiento. Véase [Primer inicio](/es-ES/quick-start/first-launch).
+Restablecer borra los registros de inicialización de todos los juegos, así como el idioma guardado en el primer inicio, el registro de aceptación de los acuerdos y el registro de aprobación de Universidad de mods. Por eso, el siguiente inicio empieza por la elección del idioma, los acuerdos deben volver a sellarse y las funciones de seguridad necesitan que se vuelva a aprobar Universidad de mods. Las rutas de mods ya introducidas, los mods, los conjuntos, el historial de versiones y la caché se conservan. Consulte [Primer inicio](/es-ES/quick-start/first-launch).
 
 ## Mercado de mods
 
-- **Modo de vista predeterminado**: grande, normal o mínimo.
-- **Tamaño de página**: automático o un número fijo.
-- **Ajustes del mercado de Steam**: actualización automática, historial de actualizaciones, tiempo de caché y seguridad de suscripciones; véase [Mercado de mods](/es-ES/user-guide/marketplace).
-- **Ajustes del mercado NuGet**: activa o desactiva la fuente NuGet (solo Escape from Duckov).
+- **Modo de vista predeterminado**: tarjetas grandes, normales o mínimas.
+- **Elementos por página**: automático o número fijo.
+- **Configuración del mercado de Steam**: buscar actualizaciones de mods al iniciar, actualización automática, historial de actualizaciones, duración de la caché y seguridad de suscripción (incluidos el mínimo de suscriptores y la lista de autores bloqueados). Para restaurar el aviso de «No volver a recordármelo» y ver la explicación completa de las actualizaciones, consulte [Actualizaciones de mods y versiones](/es-ES/user-guide/updates); para la configuración de suscripciones, consulte [Mercado de mods](/es-ES/user-guide/marketplace).
+- **Configuración del mercado NuGet**: activa o desactiva las fuentes de NuGet (solo en Escape from Duckov).
 
 ## Herramientas de depuración
 
-Defina el nivel de registro (DEBUG, INFO, WARN, ERROR), la rotación de archivos de registro y cuántos archivos conservar, abra la carpeta de registros y exporte los registros. Véase [Registro del juego](/es-ES/user-guide/logs).
+Ajuste el nivel de registro (DEBUG, INFO, WARN, ERROR), la rotación de los archivos de registro y el número de archivos que se conservan; abra la carpeta de registros y exporte los registros. Consulte [Registro del juego](/es-ES/user-guide/logs).
 
 ## Centro de seguridad
 
-Cuando hace clic en un enlace externo de la aplicación, SuperDucky muestra primero un cuadro de confirmación. Marque "No volver a mostrar esto para este tipo de enlaces" para añadir el dominio a **Dominios de confianza**, cuyos enlaces se abrirán directamente después. Aquí puede revisar y eliminar dominios de confianza, o borrarlos todos.
+**Control de las funciones de seguridad** indica si ya se ha aprobado Universidad de mods. Solo cuando está aprobada se pueden usar el análisis y los informes de seguridad. Si pulsa restablecer, tendrá que volver a realizar la evaluación para usarlos de nuevo. El contenido de la evaluación y los pasos de confirmación del restablecimiento están en [Universidad de mods](/es-ES/user-guide/mod-university).
 
-## Galería de partidas
+Cuando pulsa un enlace externo de la aplicación, SuperDucky muestra primero un cuadro de confirmación. Si marca «No volver a mostrar esto para este tipo de enlaces», el dominio se añade a los **Dominios de confianza**, y los enlaces de ese dominio se abren directamente a partir de entonces. Aquí puede consultar y quitar los dominios de confianza, o pulsar **Borrar todo** para eliminarlos todos.
 
-Se muestra solo para Escape from Duckov. Contiene el interruptor de funciones de la galería y la ordenación de las propiedades de comparación.
+## Galería de guardados
 
-## Informar de problemas
+Esta entrada solo aparece en Escape from Duckov. Incluye los interruptores de funciones de la galería y el orden de las propiedades de comparación. Para los requisitos previos, los filtros y las preguntas frecuentes, consulte [Logros y galería de guardados](/es-ES/user-guide/achievements).
 
-Para problemas o sugerencias, abra una incidencia en [GitHub Issues](https://github.com/ducky7go/SuperDucky/issues). La página de Chat tiene la información del grupo de la comunidad.
+## Informar de un problema
+
+Si encuentra un problema o tiene una sugerencia, puede enviarla en [GitHub Issues](https://github.com/HagiCode-org/SuperDucky.Release/issues); también encontrará la información del grupo de la comunidad en la página «Chat».

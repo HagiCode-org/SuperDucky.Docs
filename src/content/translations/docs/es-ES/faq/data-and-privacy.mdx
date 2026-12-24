@@ -1,47 +1,63 @@
 ---
 title: Telemetría y privacidad
-description: Qué telemetría anónima recopila SuperDucky, qué no recopila, cómo verla o desactivarla en Configuración y dónde viven los datos de la aplicación en su equipo.
+description: Qué datos de uso anónimos envía SuperDucky a través de PostHog, qué no envía, cómo se da el consentimiento en el primer inicio, cómo desactivarlo en la configuración y en qué lugares del equipo se guardan los datos de la aplicación.
 sidebar:
   order: 11
 ---
 
-## Dónde viven los datos en este equipo
+## Dónde se guardan los datos en su equipo
 
-SuperDucky guarda sus ajustes, perfiles y cachés en la carpeta de datos de la aplicación. La carpeta de datos se llama `superducky`. La versión de Microsoft Store es una aplicación empaquetada, y Windows puede redirigir lo que escribe en `%APPDATA%/superducky/` al almacenamiento propio de la aplicación, así que guíese por la ruta que aparece en "Configuración → Básica → Ubicación de la configuración y los datos".
+Los ajustes, los conjuntos y la caché de SuperDucky se guardan en la carpeta de datos de la aplicación, que se llama `superducky`. En Windows suele estar en `%APPDATA%\superducky\`. La versión de Microsoft Store es una aplicación empaquetada, y el sistema puede redirigir esa escritura al almacenamiento propio de la aplicación. En Linux suele estar en `~/.config/superducky/`. La ruta de referencia es la que aparece en **Configuración → Básico → Ubicación de la configuración y los datos**.
 
-`config/settings.json` contiene los ajustes globales (idioma, interruptor de telemetría, rutas personalizadas). Las rutas de mods, perfiles, versiones del historial y cachés de cada juego están en `games/<game>/`. "Ubicación de la configuración y los datos" en "Configuración → Básica" muestra la ubicación en uso.
+`config/settings.json` guarda los ajustes globales, incluidos el idioma, el interruptor de telemetría y las rutas personalizadas. Los datos de cada juego están por separado en `games/<juego>/`, e incluyen las rutas de mods, los conjuntos, el historial de versiones y la caché. En **Configuración → Básico**, el apartado «Ubicación de la configuración y los datos» muestra la ubicación que se está usando.
 
-Al actualizar desde la versión de un solo juego, los datos antiguos se migran a la carpeta de Escape from Duckov. Los archivos originales se copian íntegramente a `migration-backups/<time>/` antes, y nunca se eliminan ni sobrescriben.
+Al actualizar desde una versión de un solo juego, los datos antiguos se migran a la carpeta de Escape from Duckov. Antes de migrar, los archivos originales se copian completos en `migration-backups/<fecha y hora>/`, y no se eliminan ni se sobrescriben.
 
-## Telemetría
+## Datos de uso anónimos
 
-SuperDucky usa Microsoft Application Insights para recopilar telemetría **anónima** que ayuda a mejorar el producto:
+SuperDucky recopila datos de uso **anónimos** a través de PostHog para mejorar el producto. Los datos se reenvían a PostHog a través de `t.hagicode.com`, y no se envían a ningún otro servicio de análisis.
 
-- **Datos de rendimiento**: tiempo de inicio, velocidad de carga de páginas, tiempo de respuesta de las funciones, uso de memoria y CPU;
-- **Uso de funciones**: qué páginas se visitan, qué funciones de gestión de mods se usan, acciones de perfiles, navegación por el mercado y cambios de configuración;
-- **Informes de error anónimos**: errores de script, información de fallos y operaciones fallidas. Los mensajes de error se anonimizan antes de enviarse, con rutas de archivo y datos personales similares eliminados.
+### Cuándo empieza el envío
 
-Lo que **no** recopila:
+- En el primer inicio, uno de los acuerdos es «Recopilación de datos». Al sellarlo, usted acepta compartir datos de uso anónimos. Para poder continuar hay que sellar todos los acuerdos, así que, al terminar el primer inicio, la opción queda activada por defecto.
+- El interruptor «Compartir datos de uso anónimos», en **Configuración → Básico → Privacidad**, se puede desactivar en cualquier momento. Si lo desactiva y pulsa **Guardar**, el envío se detiene de inmediato, sin necesidad de reiniciar. Para reactivarlo, vuelva a encender el interruptor y guarde.
 
-- nombres, direcciones de correo electrónico, nombres de usuario u otra información de identidad personal;
-- direcciones IP (el servicio está configurado para no registrarlas);
-- rutas de archivo exactas, que se sustituyen por marcadores como `[MOD_PATH]` y `[STEAM_PATH]`;
-- identificadores persistentes que le sigan entre sesiones; no se usan cookies de seguimiento.
+### Qué se envía
 
-Los datos no se venden ni se usan para publicidad dirigida.
+- **Actividad de la aplicación**: inicio y cierre de la aplicación, y páginas visitadas (solo el nombre de la página). Al activar, desactivar, instalar o desinstalar un mod se registra su origen (local, Steam Workshop o NuGet); los mods de Steam Workshop también registran su ID numérico. Además se registran el número de mods analizados, la creación, activación y eliminación de conjuntos (sin el nombre del conjunto) y los nuevos valores de algunos ajustes (idioma, modo de vista predeterminado, tema y confirmación de suscripciones).
+- **Uso de funciones**: los pasos de la configuración inicial. El inicio del juego y su resultado (iniciado, fallido, interrumpido o cancelado), así como el número de mods sincronizados y la duración en segundos. El número de pregunta, el tipo y si la respuesta fue correcta en Universidad de mods (sin el texto de las preguntas ni de las respuestas). El cambio de nombre de un conjunto, el interruptor de persistencia y si el conjunto tiene un guardado vinculado (solo sí o no, sin el nombre del guardado). El interruptor del repositorio local de mods y el número de resultados de las comprobaciones.
+- **Categorías de fallos y errores**: la categoría de las operaciones fallidas y la categoría de los errores de la aplicación (por ejemplo, un error al mostrar la interfaz). No incluye el mensaje de error.
+- **Información general**: versión de la aplicación, plataforma (Windows, macOS, Linux u otra), juego actual e idioma de visualización.
 
-## Ver y desactivar
+### Qué no se envía
 
-En **Privacidad y telemetría** de "Configuración → Básica" puede:
+- Rutas de archivos y nombres de carpetas
+- Nombres de mods, nombres de conjuntos, nombres e identificadores de guardados, y títulos y descripciones de Steam Workshop
+- Contenido de búsquedas, y contenido de los mods o de los guardados
+- Texto de las preguntas de Universidad de mods y sus respuestas
+- Mensajes de error y trazas de la pila de llamadas
+- Nombres, nombres de usuario, nombre del equipo o datos de la cuenta
+- Identificadores de usuario que permanezcan iguales entre dos inicios
 
-- ver si la recopilación de datos está activada;
-- desactivar la recopilación de datos;
-- leer la declaración de privacidad completa.
+### Identificadores
 
-## Datos del Repositorio local de mods
+Cada inicio genera un identificador anónimo nuevo, que solo existe en memoria y deja de existir al cerrar la aplicación. No se escribe en su equipo, y PostHog no crea un perfil de usuario para estos eventos.
 
-Con el [Repositorio local de mods](/es-ES/user-guide/mod-local-repository) activado, las versiones archivadas de cada mod se guardan en este equipo en `games/<game>/mod-history/`, un repositorio por mod. SuperDucky solo lee la carpeta de Steam y la carpeta local `Mods`, nunca las modifica y nunca elimina versiones archivadas automáticamente.
+## Consultar y desactivar
 
-## Sobre las partidas del juego
+En **Configuración → Básico → Privacidad** puede:
 
-SuperDucky cambia la configuración del juego solo cuando guarda una configuración, cambia de suite o inicia el juego. En Probably Stolen, la partida se copia de seguridad antes de cada escritura; véase [Probably Stolen](/es-ES/user-guide/probably-stolen). The Binding of Isaac no crea ningún archivo de copia de seguridad: solo crea o elimina `disable.it` en cada carpeta de mod, y restaura el estado que registró antes de una escritura fallida; véase [The Binding of Isaac](/es-ES/user-guide/isaac).
+- Consultar el estado actual de «Compartir datos de uso anónimos», modificarlo y pulsar **Guardar**.
+- Pulsar **Ver declaración de privacidad** para leer la declaración de privacidad completa en el idioma de la interfaz actual.
+
+## Datos del repositorio local de mods
+
+Cuando el [repositorio local de mods](/es-ES/user-guide/mod-local-repository) está activado, las versiones archivadas de los mods se guardan en `games/<juego>/mod-history/` del equipo, con un repositorio por mod. El archivado solo lee la carpeta de Steam y la carpeta local `Mods`, y no modifica los archivos de esas carpetas. SuperDucky tampoco elimina automáticamente las versiones archivadas.
+
+## Sobre los guardados del juego
+
+SuperDucky solo modifica la configuración del juego cuando usted guarda los ajustes, cambia de conjunto o inicia el juego, y el momento exacto depende de cada juego.
+
+- Escape from Duckov: actualiza `Global.json` y `Mods.ES3` en la carpeta `Saves` de los datos del juego. Antes de sobrescribir un archivo existente, crea una copia de seguridad junto a él, y conserva las 10 más recientes de cada archivo.
+- Probably Stolen: solo escribe el guardado al pulsar **Iniciar juego**. Hace una copia de seguridad antes de cada escritura; consulte [Probably Stolen](/es-ES/user-guide/probably-stolen).
+- The Binding of Isaac: no genera archivos de copia de seguridad. Solo crea o elimina `disable.it` en la carpeta del mod, y si la escritura falla restaura el estado registrado antes de escribir; consulte [The Binding of Isaac](/es-ES/user-guide/isaac).
