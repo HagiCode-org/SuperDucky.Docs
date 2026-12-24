@@ -202,6 +202,7 @@ const SIDEBAR_SECTION_TRANSLATIONS: Record<Exclude<DocsLocale, "root">, Partial<
     releaseNotes: "Примечания к выпуску",
     dlc: "DLC",
     bundles: "Наборы",
+    scenarios: "Сценарии и ограничения",
   },
 }
 
