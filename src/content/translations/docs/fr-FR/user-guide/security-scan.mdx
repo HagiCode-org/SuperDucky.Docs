@@ -1,89 +1,104 @@
 ---
 title: Analyse de sécurité des mods
-description: Analyser les signaux de sécurité d'un mod dans SuperDucky, lire les preuves statiques, les extraits ILSpy et la couverture, savoir quand relancer une analyse, analyser tous les mods, et comprendre ce que signifie une correspondance de règle.
+description: Analyser les signaux de sécurité d’un mod dans SuperDucky, lire les preuves statiques, les extraits ILSpy et la couverture, savoir quand relancer une analyse, analyser tous les mods, et comprendre ce que signifie une correspondance de règle.
 sidebar:
-  order: 10
+  order: 11
 ---
 
-Avant d'installer ou de conserver un mod, l'analyse de sécurité indique quelles API sensibles ses assemblages appellent. L'analyse s'exécute sur votre machine et fonctionne aussi hors ligne lorsque les fichiers du mod sont locaux. Elle concerne Escape from Duckov et Probably Stolen sous Windows x64 et Linux x64 ; l'analyseur, le runtime .NET et ILSpy nécessaires sont fournis avec l'application.
+Avant d’installer un mod ou de le garder, l’analyse de sécurité indique quelles API sensibles appellent ses assemblages. L’analyse s’exécute sur votre machine et fonctionne aussi hors ligne lorsque les fichiers du mod sont locaux. Elle concerne Escape from Duckov et Probably Stolen sous Windows x64 et Linux x64 ; l’analyseur nécessaire est livré avec l’application. The Binding of Isaac n’est pas pris en charge par l’analyse de sécurité pour le moment.
 
-Le résultat d'une analyse est un indice, pas un verdict. Une correspondance de règle signifie seulement que le code du mod contient un appel à une API surveillée par une règle. C'est à vous de décider si vous activez le mod.
+:::note
+Avant d’utiliser l’analyse de sécurité, vous devez réussir une évaluation sur la page [**Université des mods**](/fr-FR/user-guide/mod-university). L’évaluation comporte 21 questions, et chacune doit être réussie pour déverrouiller la fonction. Une fois déverrouillée, elle vaut pour tous les jeux ; les paramètres du jeu et la gestion des mods n’attendent pas l’évaluation.
+
+Tant qu’elle n’est pas réussie, la page **Sécurité** n’affiche que le message de verrouillage et la description des fonctions, avec les boutons **Aller à Mod University** et **Retour**. L’onglet **Sécurité** des détails d’un mod et **Analyser tous les mods** rappellent aussi qu’il faut d’abord réussir l’évaluation.
+:::
+
+![Page Sécurité verrouillée : un message en haut indique que les analyses et les rapports restent verrouillés tant que l’Université des mods n’est pas réussie. Sous ce message figurent le titre « Sécurité verrouillée » et quatre lignes de description, et en bas les boutons Aller à Mod University et Retour.](../../img/screenshots/user-guide/security-scan-locked-en-us/original.avif)
+
+Le résultat d’une analyse est un indice, pas un verdict. Une correspondance de règle signifie seulement que le code du mod contient un appel à une API surveillée par une règle. C’est à vous de décider si vous activez le mod.
 
 ## Analyser un mod
 
-1. Dans **Gestion des mods**, ouvrez les détails d'un mod installé, ou dans **Marché des mods**, ouvrez une entrée téléchargée du Atelier Steam.
-2. Ouvrez l'onglet **Sécurité** des détails du mod et cliquez sur **Analyser les signaux de sécurité**. Une entrée de l'Atelier doit d'abord avoir une copie locale.
-3. Pendant une analyse, vous pouvez cliquer sur **Annuler l'analyse**. Si elle échoue, cliquez sur **Réessayer l'analyse**.
+1. Dans **Gestion des mods**, ouvrez les détails d’un mod installé, ou dans le **Marché des mods**, ouvrez une entrée téléchargée du Steam Workshop.
+2. Ouvrez l’onglet **Sécurité** des détails du mod et cliquez sur **Rechercher des signaux de risque**. Une entrée du Workshop doit d’abord avoir une copie locale pour pouvoir être analysée.
+3. Pendant une analyse, vous pouvez cliquer sur **Annuler l’analyse**. Si elle échoue, cliquez sur **Relancer l’analyse**.
 
-L'onglet Sécurité affiche en haut le texte d'état du mod. Il comporte trois parties : l'état (texte et couleur), les données de la communauté Steam (date du premier envoi, nombre d'évaluations, abonnements, vues, mentions « j'aime » et motifs de risque) et l'analyse locale (le rapport et le bouton **Analyser les signaux de sécurité**). Un mod local n'a pas de données communautaires Steam ; une entrée de l'Atelier non installée nécessite une copie locale pour être analysée.
+En haut de l’onglet Sécurité s’affiche directement le texte d’état du mod. L’onglet comporte trois parties :
 
-Les onglets **Dépendances** et **Local** n'affichent aucune donnée d'analyse ou de risque, afin que les informations de sécurité d'une dépendance ne soient pas prises pour celles du mod actuel.
+- **État** : texte et couleur.
+- **Données communautaires Steam** : date de première publication, nombre d’évaluations, abonnements, ainsi que le niveau de risque et ses raisons.
+- **Analyse locale** : le rapport et le bouton **Rechercher des signaux de risque**.
+
+Un mod local ne dispose pas de données communautaires Steam ; une entrée du Workshop non installée nécessite une copie locale pour être analysée.
+
+Les onglets **Dépendances** et **Local** n’affichent aucune donnée d’analyse ou de risque, afin que les informations de sécurité d’une dépendance ne soient pas prises pour celles du mod en cours.
 
 ## Lire le rapport
 
 ### Preuves statiques et extraits ILSpy
 
-Le rapport présente d'abord les preuves extraites des assemblages. Chaque correspondance de règle affiche :
+Le rapport présente d’abord les preuves extraites des assemblages, regroupées par catégorie. Chaque correspondance de règle affiche :
 
-- l'assemblage et la méthode
-- l'API correspondante
-- l'emplacement dans le code (un décalage `IL_` ou une position dans les métadonnées)
+- l’assemblage et la méthode ;
+- l’API correspondante ;
+- l’emplacement dans le code (un décalage `IL_` ou une position dans les métadonnées).
 
-Cliquez sur **Voir l'extrait C# avec ILSpy** pour afficher le code décompilé de cette méthode dans le rapport, ce qui permet de comprendre le contexte de l'appel. Si l'extrait ne peut pas être généré, l'emplacement d'origine permet tout de même de retrouver le code.
+Cliquez sur **Voir l’extrait C# avec ILSpy** pour afficher le code décompilé de cette méthode dans le rapport, afin de comprendre le contexte de l’appel. Si l’extrait ne peut pas être généré, l’emplacement d’origine permet tout de même de retrouver le code.
 
 ### Couverture
 
-**Couverture** indique combien d'assemblages ont réellement été analysés. Développez **Détails de l'analyse et empreintes SHA-256** pour voir :
+**Couverture** indique le nombre d’assemblages réellement analysés. Développez **Détails de l’analyse et empreintes SHA-256** pour voir :
 
-- les DLL manquantes
-- les prérequis situés hors du périmètre de l'analyse
-- les références qui n'ont pas pu être résolues
-- les binaires natifs non couverts
-- les déclarations de capacités (pour Probably Stolen, le rapport lit les `<Capabilities>` du même manifeste et indique, pour les correspondances confirmées, si la capacité concernée est déclarée ; pour Escape from Duckov, cet élément n'est pas disponible)
+- les DLL manquantes ;
+- les prérequis situés hors du périmètre de l’analyse ;
+- les références qui n’ont pas pu être résolues ;
+- les binaires natifs non couverts ;
+- les déclarations de capacités (pour Probably Stolen, le rapport lit les `<Capabilities>` du même manifeste et indique, pour les correspondances confirmées, si la capacité concernée est déclarée ; pour Escape from Duckov, cet élément n’est pas disponible).
 
-Les preuves valides issues des assemblages analysés restent affichées même en présence de lacunes. La mention **Aucune règle intégrée n'a correspondu dans le code analysé** ne décrit que le code analysé et les règles intégrées de cette version. Elle ne signifie pas que le mod entier est sûr.
+Les preuves valides issues des assemblages analysés restent affichées même en présence de lacunes. La mention **Aucune règle intégrée n’a correspondu dans le code analysé** ne décrit que le code analysé et les règles intégrées de cette version. Elle ne signifie pas que le mod entier est sûr.
 
 Le périmètre dépend du jeu : pour Escape from Duckov, le fichier `<name>.dll` du dossier racine, où `name` est la valeur de `info.ini` ; pour Probably Stolen, les DLL listées sous `<Assemblies>` dans `manifest.xml`.
 
 ### Ce que signifie une correspondance
 
-- **Une correspondance signifie** : le code analysé fait référence à une API qu'une règle surveille.
-- **Une correspondance ne signifie pas** : que le mod est malveillant. De nombreux mods légitimes appellent aussi ces API.
-- **Que faire** : lisez les preuves et l'extrait ILSpy, tenez compte de l'objet et de la source du mod, puis décidez de l'activer ou non.
+- **Une correspondance signifie** : le code analysé fait référence à une API qu’une règle surveille.
+- **Une correspondance ne signifie pas** que le mod est malveillant. De nombreux mods légitimes appellent aussi ces API.
+- **Que faire** : lisez les preuves et l’extrait ILSpy, tenez compte de l’objet et de la source du mod, puis décidez de l’activer ou non.
 
 ## Quand relancer une analyse
 
-Après avoir mis à jour, remplacé ou modifié les fichiers d'un mod, le rapport peut indiquer qu'il est **périmé** ou que la copie actuelle ne peut pas être vérifiée. Cliquez alors sur **Relancer l'analyse** pour créer un rapport correspondant aux fichiers actuels.
+Après avoir mis à jour, remplacé ou modifié les fichiers d’un mod, le rapport peut indiquer qu’il est **périmé**, ou que la copie actuelle ne peut pas être vérifiée. Cliquez alors sur **Relancer l’analyse** pour créer un rapport correspondant aux fichiers actuels.
 
-Pour vérifier quels fichiers ont été couverts par une analyse, développez **Détails de l'analyse et empreintes SHA-256** : vous y verrez l'instantané de cette analyse et l'empreinte de chaque fichier.
+Pour vérifier quels fichiers ont été couverts par une analyse, développez **Détails de l’analyse et empreintes SHA-256** : vous y verrez l’instantané de cette analyse et l’empreinte de chaque fichier.
 
 ## Analyser tous les mods
 
-L'en-tête de la page Gestion des mods comporte le bouton **Scan all mods**, sur la même ligne que **Refresh**. Un clic ouvre la page **Sécurité** et lance l'analyse, dans l'ordre de la liste, de tous les mods installés analysables : les mods locaux et les mods de l'Atelier qui ont un identifiant d'Atelier. Les mods NuGet et les entrées de l'Atelier sans identifiant ne sont pas inclus. La progression et le résumé s'affichent sur la page **Sécurité**.
+L’en-tête de la page Gestion des mods comporte le bouton **Analyser tous les mods**, sur la même ligne qu’**Actualiser**. Un clic ouvre la page **Sécurité** et lance l’analyse, dans l’ordre de la liste, de tous les mods installés pouvant être analysés : les mods locaux, et les mods du Workshop qui ont un identifiant de Workshop. Les mods NuGet et les entrées du Workshop sans identifiant ne sont pas inclus. La progression et le résumé s’affichent sur la page **Sécurité**.
 
-- **Mods ignorés** : un mod n'est ignoré que si son rapport enregistré est terminé et à jour, c'est-à-dire s'il correspond encore aux fichiers actuels et aux règles de l'analyseur (sans modification). Les mods sans rapport, dont le rapport est périmé ou ne peut pas être vérifié, ou dont l'analyse a échoué ou été annulée sont analysés à nouveau.
-- **Progression** : pendant l'exécution, le haut de la page **Sécurité** affiche une barre de progression, le nom du mod en cours, et le nombre de mods analysés, ignorés et en échec.
-- **Stop** : annule l'analyse en cours et ne démarre pas les mods restant en file d'attente. Le résumé indique à quel endroit elle s'est arrêtée.
-- **Quitter la page** : passer à une autre page n'arrête pas l'analyse ; revenir à la page **Sécurité** affiche la même progression.
-- **Changer de jeu** : changer le jeu actif annule l'exécution et n'analyse pas les mods du nouveau jeu.
-- **Échec d'un mod** : un mod en échec est seulement compté comme tel, et l'exécution continue avec le mod suivant. Si l'analyseur lui-même ne peut pas s'exécuter (par exemple, plateforme non prise en charge), l'exécution entière s'arrête tôt et le résumé en donne la raison.
-- **Bouton désactivé** : le bouton est désactivé lorsque l'analyseur n'est pas disponible, lorsque le jeu actuel ne prend pas en charge l'analyse, ou lorsqu'aucun mod ne peut être analysé ; survolez-le pour voir la raison. Pendant une analyse, le bouton reste cliquable ; un clic ouvre seulement la page **Sécurité** pour suivre l'analyse en cours.
+- **Mods ignorés** : un mod n’est ignoré que si son rapport enregistré est terminé et à jour, c’est-à-dire s’il correspond encore aux fichiers actuels et aux règles de l’analyseur (sans modification). Les mods sans rapport, dont le rapport est périmé ou ne peut pas être vérifié, ou dont l’analyse a échoué ou a été annulée, sont analysés à nouveau.
+- **Ordre d’analyse** : les mods sont analysés dans l’ordre de tri de la page **Sécurité**. Les mods avec des correspondances de règles passent en premier, suivis des mods non analysés, à vérifier et sans correspondance ; à l’intérieur de chaque catégorie, le tri se fait par nom.
+- **Progression** : pendant l’exécution, le haut de la page **Sécurité** affiche une barre de progression, le nom du mod en cours, et le nombre de mods analysés, ignorés et en échec.
+- **Arrêter** : annule l’analyse en cours et ne démarre pas les mods restant en file d’attente. Le résumé indique à quel endroit elle s’est arrêtée.
+- **Quitter la page** : passer à une autre page n’arrête pas l’analyse ; revenir à la page **Sécurité** affiche la même progression.
+- **Changer de jeu** : changer le jeu actif annule l’exécution et n’analyse pas les mods du nouveau jeu.
+- **Échec d’un mod** : un mod en échec est seulement compté comme tel, et l’exécution continue avec le mod suivant. Si l’analyseur lui-même ne peut pas s’exécuter (par exemple, plateforme non prise en charge), l’exécution entière s’arrête tôt et le résumé en donne la raison.
+- **Bouton désactivé** : le bouton est désactivé lorsque l’analyseur n’est pas disponible, lorsque le jeu actuel ne prend pas en charge l’analyse, ou lorsqu’aucun mod ne peut être analysé ; survolez-le pour voir la raison. Pendant une analyse, le bouton reste cliquable ; un clic ouvre seulement la page **Sécurité** pour suivre l’analyse en cours.
 
-Pendant une analyse complète, l'onglet **Sécurité** des détails d'un mod affiche seulement une notification. Il ne lance pas d'analyse individuelle et n'annule pas l'analyse complète. Une fois l'exécution terminée, l'onglet fonctionne à nouveau normalement.
+Pendant une analyse complète, l’onglet **Sécurité** des détails d’un mod affiche seulement une notification. Il ne lance pas d’analyse individuelle et n’annule pas l’analyse complète. Une fois l’exécution terminée, l’onglet fonctionne à nouveau normalement.
 
 ## Page Sécurité
 
-La page **Sécurité** de la barre latérale réunit, sur une même carte, deux types d'informations pour chaque mod installé :
+La page **Sécurité** de la barre latérale réunit, sur une même carte, deux types d’informations pour chaque mod installé :
 
-- À gauche : les données communautaires du cache Steam local (date du premier envoi, nombre d'évaluations, abonnements et niveau de risque).
-- À droite : un résumé de votre propre rapport d'analyse (nombre de correspondances de règles, gravité, couverture et date de l'analyse).
+- à gauche : les données communautaires du cache Steam local (date de première publication, nombre d’évaluations, abonnements et niveau de risque) ;
+- à droite : un résumé de votre propre rapport d’analyse (nombre de correspondances de règles, gravité, couverture et date de l’analyse).
 
-La barre d'état en haut classe les mods en quatre groupes : **avec correspondances**, **non analysés**, **à vérifier** et **sans correspondance**. Cliquez sur un élément de la légende pour filtrer. **Analyser tous les mods non analysés** analyse un à un les mods sans rapport, et vous pouvez l'arrêter à tout moment.
+La barre d’état en haut classe les mods en quatre groupes : **avec correspondances**, **non analysés**, **à vérifier** et **sans correspondance**. Cliquez sur un élément de la légende pour filtrer. Le bouton d’analyse de cette page analyse un à un les mods qui n’ont pas encore de rapport, et vous pouvez l’arrêter à tout moment.
 
-Les rapports enregistrés restent consultables sur une plateforme où l'analyseur n'est pas disponible.
+Les rapports enregistrés restent consultables sur une plateforme où l’analyseur n’est pas disponible.
 
-## Pages connexes
+## Pages associées
 
 - Pour télécharger et mettre à jour des mods, voir [Marché des mods](/fr-FR/user-guide/marketplace).
-- Pour vérifier qu'un mod est chargé, voir [Journal du jeu](/fr-FR/user-guide/logs).
-- Pour les autres réglages de l'application, voir [Paramètres](/fr-FR/user-guide/settings).
+- Pour vérifier qu’un mod est chargé, voir [Journal du jeu](/fr-FR/user-guide/logs).
+- Pour les autres réglages de l’application, voir [Paramètres](/fr-FR/user-guide/settings).

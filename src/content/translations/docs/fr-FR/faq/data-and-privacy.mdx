@@ -1,47 +1,63 @@
 ---
 title: Télémétrie et confidentialité
-description: Quelle télémétrie anonyme SuperDucky collecte, ce qu'elle ne collecte pas, comment la consulter ou la désactiver dans les Paramètres, et où se trouvent les données de l'application sur votre ordinateur.
+description: Données anonymes que SuperDucky envoie via PostHog, ce qu’il n’envoie pas, comment accepter ou refuser lors de la première configuration, comment désactiver l’envoi dans les paramètres, et où se trouvent les données de l’application sur votre ordinateur.
 sidebar:
   order: 11
 ---
 
 ## Où se trouvent les données sur cet ordinateur
 
-SuperDucky conserve ses paramètres, profils et caches dans le dossier de données de l'application. Ce dossier s'appelle `superducky`. La version du Microsoft Store est une application empaquetée, et Windows peut rediriger ce qu'elle écrit dans `%APPDATA%/superducky/` vers le stockage propre de l'application ; fiez-vous donc au chemin affiché dans « Paramètres → Général → Emplacement de la configuration et des données ».
+SuperDucky conserve ses paramètres, profils et caches dans le dossier de données de l’application, nommé `superducky`. Sous Windows, il se trouve en général dans `%APPDATA%\superducky\`. La version du Microsoft Store est une application empaquetée : le système peut rediriger ce que l’application y écrit vers son propre espace de stockage. Sous Linux, il se trouve en général dans `~/.config/superducky/`. Référez-vous au chemin affiché dans « Paramètres → Configuration de base → Emplacement de la configuration et des données ».
 
-`config/settings.json` contient les paramètres globaux (langue, interrupteur de télémétrie, chemins personnalisés). Les chemins de mods, profils, versions historiques et caches de chaque jeu se trouvent sous `games/<jeu>/`. « Emplacement de la configuration et des données » dans « Paramètres → Général » indique l'emplacement utilisé.
+`config/settings.json` contient les paramètres globaux : langue, interrupteur de télémétrie et chemins personnalisés. Les données de chaque jeu sont rangées séparément sous `games/<jeu>/` : chemins des mods, profils, versions historiques et caches. Dans « Paramètres → Configuration de base », la rubrique « Emplacement de la configuration et des données » indique l’emplacement utilisé.
 
-Lors de la mise à niveau depuis la version mono-jeu, les anciennes données sont migrées dans le dossier de Escape from Duckov. Les fichiers d'origine sont intégralement sauvegardés au préalable dans `migration-backups/<horodatage>/` et ne sont jamais supprimés ni écrasés.
+Lors de la mise à niveau depuis une version qui ne gérait qu’un seul jeu, les anciennes données sont migrées dans le dossier d’Escape from Duckov. Avant la migration, les fichiers d’origine sont intégralement copiés dans `migration-backups/<heure>/` ; ils ne sont jamais supprimés ni écrasés.
 
-## Télémétrie
+## Données d’utilisation anonymes
 
-SuperDucky utilise Microsoft Application Insights pour collecter une télémétrie **anonyme** qui contribue à améliorer le produit :
+SuperDucky collecte des données d’utilisation **anonymes** via PostHog, pour améliorer le produit. Les données transitent par `t.hagicode.com` avant d’être traitées par PostHog ; elles ne sont envoyées à aucun autre service d’analyse.
 
-- **Données de performance** : temps de démarrage, vitesse de chargement des pages, temps de réponse des fonctions, utilisation de la mémoire et du processeur ;
-- **Utilisation des fonctions** : pages consultées, fonctions de gestion des mods utilisées, actions sur les profils, navigation dans le marché et modifications des paramètres ;
-- **Rapports d'erreurs anonymes** : erreurs de script, informations de plantage et opérations ayant échoué. Les messages d'erreur sont anonymisés avant l'envoi, les chemins de fichiers et détails personnels similaires étant retirés.
+### Quand l’envoi commence
 
-Ce qui n'est **pas** collecté :
+- Au premier lancement, l’un des accords est « Collecte de données ». Le sceller revient à accepter le partage de données d’utilisation anonymes. Tous les accords doivent être scellés pour continuer ; une fois le premier lancement terminé, le partage est donc activé par défaut.
+- Dans « Paramètres → Configuration de base → Confidentialité », l’interrupteur « Partager des données d’utilisation anonymes » peut être désactivé à tout moment. Une fois désactivé et enregistré avec **Enregistrer**, l’envoi s’arrête immédiatement, sans redémarrage. Réactivez l’interrupteur puis enregistrez pour reprendre l’envoi.
 
-- noms, adresses e-mail, noms d'utilisateur ou autres informations d'identité personnelle ;
-- adresses IP (le service est configuré pour ne pas les enregistrer) ;
-- chemins de fichiers exacts, remplacés par des espaces réservés tels que `[MOD_PATH]` et `[STEAM_PATH]` ;
-- identifiants persistants qui vous suivent d'une session à l'autre ; aucun cookie de suivi n'est utilisé.
+### Données envoyées
 
-Les données ne sont pas vendues et ne servent pas au ciblage publicitaire.
+- **Activité de l’application** : démarrage et fermeture de l’application, pages consultées (seul le nom de la page est retenu). L’activation, la désactivation, l’installation et la désinstallation des mods enregistrent leur source (local, Steam Workshop ou NuGet), et les mods du Steam Workshop enregistrent aussi leur identifiant numérique. S’y ajoutent le nombre de mods analysés, la création, l’activation et la suppression de profils (sans le nom du profil), ainsi que les nouvelles valeurs de quelques réglages (langue, mode d’affichage par défaut, thème, confirmation avant abonnement).
+- **Utilisation des fonctions** : étapes de la configuration initiale. Déclenchement du lancement du jeu et résultat (lancé, en échec, interrompu ou annulé), ainsi que le nombre de mods synchronisés et la durée en secondes. Numéro, type et réussite de chaque question de Mod University (sans le texte des questions ni des réponses). Renommage d’un profil, interrupteur de persistance, et présence ou non d’un lien avec une sauvegarde (seulement oui ou non, sans le nom de la sauvegarde). Activation du dépôt local des mods et nombre de résultats de vérification.
+- **Catégories d’échec et d’erreur** : catégorie de l’opération ayant échoué, et catégorie de l’erreur de l’application (par exemple une erreur de rendu de l’interface). Les messages d’erreur ne sont pas inclus.
+- **Informations générales** : version de l’application, plateforme (Windows, macOS, Linux ou autre), jeu en cours et langue d’affichage.
+
+### Données non envoyées
+
+- Chemins de fichiers et noms de dossiers
+- Noms de mods, noms de profils, noms et identifiants de sauvegardes, ainsi que titres et descriptions du Steam Workshop
+- Contenu des recherches, ainsi que le contenu des mods ou des sauvegardes
+- Texte des questions de Mod University et vos réponses
+- Messages d’erreur et traces d’exécution
+- Noms, identifiants d’utilisateur, nom de l’ordinateur ou informations de compte
+- Identifiants d’utilisateur persistants entre deux lancements
+
+### Identifiant
+
+Un nouvel identifiant anonyme est créé à chaque lancement. Il n’existe qu’en mémoire et devient caduc à la fermeture de l’application. Il n’est pas écrit sur votre ordinateur, et PostHog n’établit pas de profil d’utilisateur pour ces événements.
 
 ## Consulter et désactiver
 
-Sous **Confidentialité et télémétrie** dans « Paramètres → Général », vous pouvez :
+Dans **Confidentialité**, sous « Paramètres → Configuration de base », vous pouvez :
 
-- voir si la collecte de données est activée ;
-- désactiver la collecte de données ;
-- lire la déclaration de confidentialité complète.
+- consulter l’état actuel de « Partager des données d’utilisation anonymes », puis cliquer sur **Enregistrer** après une modification ;
+- cliquer sur **Voir la déclaration de confidentialité** pour lire la déclaration complète dans la langue d’affichage actuelle.
 
-## Données du Dépôt local des mods
+## Données du dépôt local des mods
 
-Lorsque le [Dépôt local des mods](/fr-FR/user-guide/mod-local-repository) est activé, les versions archivées de chaque mod sont conservées sur cet ordinateur sous `games/<jeu>/mod-history/`, un dépôt par mod. SuperDucky ne fait que lire le dossier Steam et le dossier local `Mods`, ne les modifie jamais, et ne supprime jamais automatiquement les versions archivées.
+Lorsque le [Dépôt local des mods](/fr-FR/user-guide/mod-local-repository) est activé, les versions archivées de chaque mod sont conservées sur cet ordinateur sous `games/<jeu>/mod-history/`, avec un dépôt par mod. L’archivage ne fait que lire le dossier Steam et le dossier local `Mods`, sans jamais modifier leurs fichiers. SuperDucky ne supprime pas non plus automatiquement les versions archivées.
 
 ## À propos des sauvegardes du jeu
 
-SuperDucky ne modifie la configuration du jeu que lorsque vous enregistrez une configuration, changez de suite ou lancez le jeu. Pour Probably Stolen, la sauvegarde est copiée avant chaque écriture ; consultez [Probably Stolen](/fr-FR/user-guide/probably-stolen). The Binding of Isaac ne crée pas de fichier de sauvegarde : il crée ou supprime seulement `disable.it` dans chaque dossier de mod, et restaure l'état enregistré avant une écriture ayant échoué ; consultez [The Binding of Isaac](/fr-FR/user-guide/isaac).
+SuperDucky ne modifie la configuration du jeu que lorsque vous enregistrez des paramètres, changez de profil ou lancez le jeu ; le moment précis dépend du jeu.
+
+- **Escape from Duckov** : met à jour `Global.json` et `Mods.ES3` dans le dossier `Saves` des données du jeu. Avant d’écraser un fichier existant, une copie de sécurité est faite à côté, et les 10 plus récentes de chaque fichier sont conservées.
+- **Probably Stolen** : la sauvegarde n’est écrite que lorsque vous cliquez sur **Lancer le jeu**. Une copie de sécurité est faite avant chaque écriture, voir [Probably Stolen](/fr-FR/user-guide/probably-stolen).
+- **The Binding of Isaac** : aucun fichier de copie n’est créé. Le jeu se contente de créer ou de supprimer `disable.it` dans le dossier de chaque mod ; en cas d’échec d’écriture, l’état enregistré avant l’écriture est rétabli, voir [The Binding of Isaac](/fr-FR/user-guide/isaac).

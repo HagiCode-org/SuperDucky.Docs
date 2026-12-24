@@ -1,13 +1,13 @@
 ---
 title: Dépôt local des mods
-description: Avec le dépôt local des mods activé, SuperDucky conserve chaque version que chaque mod a eue. Cette page couvre l’interrupteur, Vérifier maintenant, l’historique des versions, la réutilisation des versions archivées et la raison pour laquelle les versions stockées ne sont jamais supprimées en raison de leur ancienneté.
+description: Lorsque le dépôt local des mods est activé, SuperDucky conserve chaque version de chaque mod. Cette page explique l’interrupteur, la vérification immédiate, l’historique des versions, la réutilisation des versions archivées, la restauration des mods par un profil persistant au lancement, et pourquoi les versions enregistrées ne sont jamais supprimées en raison de leur ancienneté.
 sidebar:
   order: 5
 ---
 
-Le dépôt local des mods conserve, sur cet ordinateur, chaque version que chaque mod a eue. Il couvre les mods du Steam Workshop et le dossier local `Mods` du jeu. Utilisez-le pour revenir sur ce qu’une mise à jour a changé, et pour retrouver une version antérieure lorsqu’une mise à jour casse un mod.
+Le dépôt local des mods conserve sur cet ordinateur chaque version qu’a eue chaque mod, qu’il provienne du Steam Workshop ou du dossier local `Mods` du jeu. Il sert à revoir ce qu’une mise à jour a modifié. Si une mise à jour casse un mod, un profil persistant enregistré à l’avance peut restaurer la version conservée ici.
 
-Il se contente de stocker et d’afficher les versions. Le jeu charge toujours ce qui se trouve désormais dans le dossier des mods, et SuperDucky ne bascule pas automatiquement vers une ancienne version. Le seul élément qui remet une version stockée dans le dossier des mods est une [suite persistante](/fr-FR/user-guide/load-order-and-profiles), et uniquement au lancement.
+Le dépôt se contente d’archiver et d’afficher les versions : il ne change jamais de version à votre place. Le jeu charge toujours le contenu actuel du dossier des mods. La seule opération qui remet une version archivée dans le dossier des mods est un [profil persistant](/fr-FR/user-guide/load-order-and-profiles), et uniquement au lancement du jeu, voir « Restauration du profil persistant » ci-dessous.
 
 ![Page Dépôt local des mods : mods archivés, une carte par mod](../../img/screenshots/user-guide/mod-local-repository-list-en-us/original.avif)
 
@@ -18,11 +18,11 @@ Il se contente de stocker et d’afficher les versions. Le jeu charge toujours c
 
 ## Désactivé par défaut
 
-Le dépôt local des mods se règle par jeu et est désactivé par défaut. Tant qu’il est désactivé, SuperDucky n’archive rien et n’exécute aucune comparaison planifiée.
+Le dépôt local des mods se règle jeu par jeu et est désactivé par défaut. Tant qu’il est désactivé, SuperDucky n’archive rien et n’exécute aucune comparaison planifiée.
 
 Lorsqu’il est activé :
 
-- SuperDucky compare les mods à intervalles réguliers et archive toute nouvelle version trouvée. L’intervalle par défaut est de 60 minutes ; vous pouvez définir un nombre entier de minutes entre 5 et 1440.
+- SuperDucky compare les mods à intervalles réguliers et archive toute nouvelle version trouvée. L’intervalle par défaut est de 60 minutes ; vous pouvez choisir un nombre entier de minutes entre 5 et 1440.
 - **Vérifier maintenant** lance immédiatement une comparaison. Lorsque l’interrupteur est désactivé, Vérifier maintenant n’est pas disponible, et la page vous demande d’abord d’activer l’interrupteur.
 
 | Libellé dans l’application | Emplacement |
@@ -35,32 +35,55 @@ Lorsqu’il est activé :
 
 ## Page du dépôt
 
-- **Lorsqu’il est désactivé :** la page explique ce qu’est le dépôt local des mods et propose **Activer le dépôt local des mods**. Les mods archivés précédemment restent lisibles ci-dessous, en lecture seule, avec la mention que rien de nouveau n’est archivé tant qu’il est désactivé.
-- **Lorsqu’il est activé :** la page affiche les totaux, **Vérifier maintenant**, et une ligne par mod stocké. Ouvrez une ligne pour voir les versions de ce mod.
+- **Lorsqu’il est désactivé :** la page explique ce qu’est le dépôt local des mods et propose **Activer le dépôt local des mods**. Les mods archivés précédemment restent lisibles, en lecture seule, avec la mention que rien de nouveau n’est archivé tant qu’il est désactivé.
+- **Lorsqu’il est activé :** la page affiche les totaux, **Vérifier maintenant**, et une ligne par mod archivé. Ouvrez une ligne pour voir l’historique des versions de ce mod.
 
 ![Historique des versions d’un mod : chaque version archivée avec son empreinte et la version déclarée par le mod](../../img/screenshots/user-guide/mod-local-repository-versions-en-us/original.avif)
+
+L’historique des versions d’un mod installé est aussi disponible dans sa boîte de détails.
 
 ## Comment les versions sont distinguées
 
 - **Chaque version est identifiée par son empreinte de contenu.** Une comparaison qui retrouve le même contenu n’ajoute aucune version.
-- **L’heure de la version correspond au moment où SuperDucky l’a archivée**, en heure locale. Ce n’est pas la date de publication du mod par son auteur. Le numéro de version écrit par l’auteur n’est affiché qu’en texte secondaire.
-- **Revenir à une version archivée la réutilise.** Si un dossier de mod revient à une version déjà stockée, SuperDucky utilise la copie stockée et n’en enregistre pas une seconde.
-- **Le contenu actuel non encore archivé est affiché en premier, dans sa propre ligne :** « Steam actuel, pas encore archivé » ou « Actuel dans le dossier Mods, pas encore archivé ». Cette ligne n’a pas d’heure.
+- **L’heure d’une version est celle à laquelle SuperDucky l’a archivée**, en heure locale. Ce n’est pas la date de publication du mod par son auteur. Le numéro de version indiqué par l’auteur n’apparaît qu’en texte secondaire.
+- **Revenir à une version archivée la réutilise.** Si un dossier de mod revient à une version déjà archivée, SuperDucky utilise la copie existante et n’en enregistre pas une seconde.
+- **Le contenu actuel qui n’est pas encore archivé apparaît en premier, sur sa propre ligne :** « Version actuelle sur Steam, pas encore archivée » ou « Version actuelle dans le dossier des mods, pas encore archivée ». Cette ligne n’a pas d’heure.
+
+## L’historique des versions est en lecture seule
+
+La liste des versions ne comporte aucun bouton « Restaurer cette version », « Exporter » ou « Voir les différences ». Vous ne pouvez pas choisir ici une ancienne version à charger dans le jeu.
+
+## Restauration du profil persistant
+
+Lorsque vous activez le **Profil persistant** d’un profil, SuperDucky note la version actuelle de chaque mod du profil. Avant chaque lancement du jeu, il vérifie ces mods :
+
+- Un mod qui correspond exactement à la version enregistrée est seulement lu, jamais écrit.
+- Un mod qui ne correspond pas à la version enregistrée est restauré : la version enregistrée est copiée dans un dossier temporaire à côté du mod, chaque fichier est vérifié, puis ce dossier est échangé avec le dossier du mod. Après l’échange, une nouvelle vérification a lieu ; en cas d’échec, l’opération est annulée et le dossier d’origine reste tel quel.
+- Si le contenu actuel est complet, il est d’abord archivé dans le dépôt local des mods, puis remplacé ; rien n’est donc perdu.
+- Si le dossier actuel est incomplet (fichier de manifeste ou fichiers déclarés manquants), son empreinte ne peut pas être calculée : il **n’est pas archivé** et il est directement remplacé. Sauvegardez vous-même les modifications importantes avant.
+- Si le dossier du mod n’existe pas, il n’est pas restauré et cela n’empêche pas le lancement.
+- Si la version enregistrée est introuvable dans le dépôt, ou si le dossier actuel ne peut pas être lu ou comparé, ce mod n’est pas remplacé, le lancement s’arrête et la boîte « Un mod du profil persistant ne peut pas être restauré » s’affiche. Vous avez alors le choix entre :
+  - **Réparer et lancer** : supprime les restes d’un remplacement interrompu, puis effectue une nouvelle vérification ;
+  - **Lancer quand même** : lance le jeu sans restaurer le profil pour cette fois ; les mods restent dans leur état actuel ;
+  - **Annuler** : ne lance pas le jeu.
+- Le profil persistant est aussi appelé « Persistance » (onglet du guide des profils).
+- Si vous cliquez sur **Mettre à jour maintenant** dans la boîte de mise à jour, ou si vous remplacez un mod par une archive ZIP locale, le profil enregistre la nouvelle version pour ce mod : au lancement, l’ancienne version ne sera pas restaurée. Les mises à jour effectuées en arrière-plan par Steam et la mise à jour automatique du marché ne modifient pas cet enregistrement.
+- Lorsque le dépôt local des mods est désactivé, le profil persistant n’effectue aucune vérification. L’activation du profil persistant nécessite elle aussi d’activer d’abord le dépôt local des mods.
 
 ## Jamais supprimées en raison de leur ancienneté
 
-- Une version stockée n’est pas retirée parce qu’elle est ancienne, qu’elle n’a pas été utilisée depuis longtemps ou qu’elle n’a pas été vue sur Steam depuis un moment. Aucune tâche planifiée ne supprime les versions stockées.
+- Une version archivée n’est pas retirée parce qu’elle est ancienne, qu’elle n’a pas été utilisée depuis longtemps ou qu’elle n’apparaît plus sur Steam depuis un moment. Aucune tâche planifiée ne supprime les versions archivées.
 - SuperDucky ne propose aucune action permettant de supprimer une version archivée.
 - La page affiche la taille du dépôt.
 
 ## Limites
 
-- **Les originaux sont seulement lus.** SuperDucky copie depuis le dossier Steam et le dossier local `Mods` et ne les modifie jamais.
-- **Il utilise le Git intégré.** L’archivage utilise le Git livré avec SuperDucky. Si Git ne peut pas s’exécuter, le dépôt se met en pause : rien n’est archivé ni lu, et la page indique la raison.
-- **Un dépôt endommagé n’affecte que son mod.** Si le dépôt d’un mod ne peut pas être lu, la page signale le problème pour ce mod uniquement. Il est laissé en l’état et n’est ni réparé, ni reconstruit, ni supprimé.
-- **Vous ne pouvez pas choisir une ancienne version à charger.** Il n’existe pas encore de fonction « passer à cette version ».
+- **Les originaux ne sont que lus.** SuperDucky copie depuis le dossier Steam et le dossier local `Mods`, et ne les modifie jamais lors de l’archivage. Seul le profil persistant peut remplacer le contenu d’un dossier de mod, au lancement, selon les règles ci-dessus.
+- **Il utilise le Git intégré.** L’archivage utilise le Git fourni avec SuperDucky. Si Git ne peut pas s’exécuter, le dépôt se met en pause : rien n’est archivé ni lu, et la page indique la raison.
+- **Un dépôt endommagé n’affecte que son mod.** Si le dépôt d’un mod ne peut pas être lu, la page signale le problème pour ce mod uniquement. Il est laissé en l’état : il n’est ni réparé, ni reconstruit, ni supprimé.
+- **Vous ne pouvez pas choisir une ancienne version à charger.** Il n’existe pas de fonction « passer à cette version ».
 
 ## Pages associées
 
-- [Ordre de chargement et suites](/fr-FR/user-guide/load-order-and-profiles) : comment une suite persistante utilise les versions stockées au lancement.
-- [Lancer le jeu](/fr-FR/user-guide/launching-the-game) : les vérifications avant le lancement et comment annuler un lancement.
+- [Ordre de chargement et profils](/fr-FR/user-guide/load-order-and-profiles) : les réglages du profil persistant, et la manière dont les profils gèrent l’ordre de chargement.
+- [Lancer le jeu](/fr-FR/user-guide/launching-the-game) : les vérifications avant le lancement et l’interruption d’un lancement.

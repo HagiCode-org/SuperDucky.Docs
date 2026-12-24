@@ -1,15 +1,15 @@
 ---
-title: Présentation de l'interface
-description: Découvrez l'interface de SuperDucky : la navigation de gauche, le sélecteur de jeu en cours, le thème et la fonction de chaque page.
+title: Présentation de l’interface
+description: Découvrez l’interface de SuperDucky : la barre de navigation à gauche, le sélecteur de jeu en cours, le thème et la fonction de chaque page.
 sidebar:
   order: 1
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-L'interface de SuperDucky comporte une barre de navigation à gauche et le contenu de la page à droite. Cette section présente chaque page tour à tour ; allez directement à celle que vous utilisez.
+L’interface de SuperDucky comporte une barre de navigation à gauche et le contenu de la page à droite. Cette section présente chaque page tour à tour ; allez directement à celle que vous utilisez. Si vous ne savez pas encore si SuperDucky peut répondre à un besoin, commencez par [Cas d’usage et limites](/fr-FR/scenarios).
 
-![Page Gestion des mods en thème sombre, avec la barre de navigation, la liste des groupes et les cartes des mods](../../img/screenshots/product/dark-theme-en-us/original.avif)
+![Page Gestion des mods en thème sombre, avec la barre de navigation à gauche, la liste des groupes au centre et les cartes des mods à droite](../../img/screenshots/product/dark-theme-en-us/original.avif)
 
 ## Barre de navigation
 
@@ -17,35 +17,45 @@ De haut en bas :
 
 | Élément | Fonction |
 |---------|----------|
-| **Jeu en cours** | Change le jeu que vous gérez. Chaque jeu a ses propres mods, profils et paramètres, et toute l'application suit le changement |
+| **Jeu actuel** | Change le jeu que vous gérez. Chaque jeu a ses propres mods, profils et paramètres, et toute l’application suit le changement |
 | **Bouton de thème** | Bascule entre le thème clair et le thème sombre |
 | **Accueil** | Actions rapides |
 | **Gestion des mods** | Grouper, activer, trier et prévisualiser les mods ; voir [Mods et groupes](/fr-FR/user-guide/mods-and-groups) |
-| **Dépôt local des mods** | Chaque version qu'a eue chaque mod, conservée sur cet ordinateur ; désactivé par défaut et activé jeu par jeu ; voir [Dépôt local des mods](/fr-FR/user-guide/mod-local-repository) |
-| **Marché des mods** | Parcourir et s'abonner aux mods du Workshop, installer des ZIP depuis un dossier ; voir [Marché des mods](/fr-FR/user-guide/marketplace) |
-| **Galerie des sauvegardes** | Progression de la collection de la galerie en jeu ; Escape from Duckov uniquement |
-| **Système de journaux** | Journal du jeu en direct ; voir [Journal du jeu](/fr-FR/user-guide/logs) |
-| **Discussion** | Page de remerciements et de soutien, avec liens vers les retours et la communauté |
+| **Dépôt local des mods** | Chaque version qu’a eue chaque mod, conservée sur cet ordinateur ; désactivé par défaut et activé jeu par jeu ; voir [Dépôt local des mods](/fr-FR/user-guide/mod-local-repository) |
+| **Sécurité** | Analyser les signaux de sécurité des mods et consulter les rapports ; voir [Analyse de sécurité des mods](/fr-FR/user-guide/security-scan). Il faut d’abord réussir l’évaluation de Université des mods |
+| **Université des mods** | Évaluation de 21 questions. Une fois réussie, elle débloque l’analyse de sécurité ; les paramètres du jeu et la gestion des mods n’attendent pas cette évaluation, voir [Université des mods](/fr-FR/user-guide/mod-university) |
+| **Marché des mods** | Parcourir et s’abonner aux mods du Workshop, installer des ZIP depuis un dossier ; voir [Marché des mods](/fr-FR/user-guide/marketplace) |
+| **Galerie des sauvegardes** | Progression de la collection en jeu ; Escape from Duckov uniquement, voir [Succès et galerie des sauvegardes](/fr-FR/user-guide/achievements) |
+| **Sauvegardes** | Exporter une sauvegarde sous forme de paquet, ou importer un paquet dans le jeu ; voir [Import et export des sauvegardes](/fr-FR/user-guide/saves) |
+| **Journaux** | Journal du jeu en direct ; voir [Journal du jeu](/fr-FR/user-guide/logs) |
+| **Succès** | Consulter et modifier les succès Steam du jeu en cours. Les modifications sont écrites sur votre compte réel ; voir [Succès et galerie des sauvegardes](/fr-FR/user-guide/achievements) |
+| **Discussion** | Page de remerciements et de soutien, avec des liens vers les retours et la communauté |
 | **Paramètres** | Chemins, langue, marché, débogage et confidentialité ; voir [Paramètres](/fr-FR/user-guide/settings) |
 
-Le bas de la barre affiche la version de l'application et le bouton **Lancer le jeu**. Cliquez sur la petite flèche au bord de la barre pour la réduire aux seules icônes. Le lancement ouvre une page de progression plein écran ; voir [Lancer le jeu](/fr-FR/user-guide/launching-the-game).
+Le bas de la barre affiche la version de l’application et le bouton **Lancer le jeu**. Cliquez sur la petite flèche au bord de la barre pour la réduire aux seules icônes. Le lancement ouvre une page de progression plein écran ; voir [Lancer le jeu](/fr-FR/user-guide/launching-the-game).
 
-Les éléments varient selon le jeu : Probably Stolen et The Binding of Isaac n'ont pas de Galerie des sauvegardes, donc cet élément disparaît lorsque vous passez à l'un de ces jeux.
+Les éléments varient selon le jeu : Probably Stolen et The Binding of Isaac n’ont pas de Galerie des sauvegardes, donc cet élément disparaît lorsque vous passez à l’un de ces jeux.
 
 ## Galerie des sauvegardes
 
-La Galerie des sauvegardes (Escape from Duckov uniquement) affiche votre progression dans la collection en jeu. Vous pouvez filtrer par étiquette ou rareté, rechercher, et ajouter des objets à une comparaison. Les données de la galerie proviennent des informations d'objets exportées par le mod SuperDucky.Connector côté jeu. Si la page affiche « Fonction désactivée », activez-la dans « Paramètres → Paramètres de la galerie → Commutateurs de fonctions ».
+La Galerie des sauvegardes (Escape from Duckov uniquement) affiche votre progression dans la collection en jeu. Vous pouvez filtrer par étiquette ou par qualité, rechercher, et ajouter des objets à une comparaison. Les données de la galerie proviennent des informations d’objets exportées par le mod SuperDucky.Connector côté jeu. Si la page affiche « Fonction désactivée », activez-la dans « Paramètres → Paramètres de la galerie → Activation des fonctions ». Les prérequis et les questions fréquentes sont décrits dans [Succès et galerie des sauvegardes](/fr-FR/user-guide/achievements).
 
 ## Guides des pages
 
 <CardGrid>
-  <LinkCard title="Mods et groupes" href="/fr-FR/user-guide/mods-and-groups" description="Analyse, filtrage, actions groupées et vérification de santé des dépendances." />
-  <LinkCard title="Ordre de chargement et profils" href="/fr-FR/user-guide/load-order-and-profiles" description="Réordonner, aperçu des résultats, profils et restauration de l'historique." />
-  <LinkCard title="Lancer le jeu" href="/fr-FR/user-guide/launching-the-game" description="La page de progression du lancement, l'interruption d'un lancement et les contrôles avant le lancement." />
-  <LinkCard title="Dépôt local des mods" href="/fr-FR/user-guide/mod-local-repository" description="Chaque version enregistrée de chaque mod, et pourquoi rien n'est supprimé avec le temps." />
-  <LinkCard title="Probably Stolen" href="/fr-FR/user-guide/probably-stolen" description="Manifestes des mods, approbation des capacités et sauvegardes des parties." />
-  <LinkCard title="The Binding of Isaac" href="/fr-FR/user-guide/isaac" description="Dossiers des mods, activation et désactivation, pas d'ordre de chargement, limites connues." />
-  <LinkCard title="Marché des mods" href="/fr-FR/user-guide/marketplace" description="Abonnements au Workshop et installations de ZIP locaux." />
-  <LinkCard title="Journal du jeu" href="/fr-FR/user-guide/logs" description="Utiliser le journal pour comprendre pourquoi un mod ne s'est pas chargé." />
-  <LinkCard title="Paramètres" href="/fr-FR/user-guide/settings" description="Chemins, délai d'attente au lancement, langue et confidentialité." />
+  <LinkCard title="Cas d’usage et limites" href="/fr-FR/scenarios" description="Trouver selon votre besoin si SuperDucky peut le résoudre, comment faire, quelles limites il a, ce qu’il ne fait pas et les différences entre les jeux." />
+  <LinkCard title="Mods et groupes" href="/fr-FR/user-guide/mods-and-groups" description="Analyse, filtrage, actions groupées et contrôle de santé des dépendances." />
+  <LinkCard title="Ordre de chargement et profils" href="/fr-FR/user-guide/load-order-and-profiles" description="Réordonner, aperçu des résultats, profils et restauration de l’historique." />
+  <LinkCard title="Lancer le jeu" href="/fr-FR/user-guide/launching-the-game" description="La page de progression du lancement, l’interruption d’un lancement et les contrôles avant le lancement." />
+  <LinkCard title="Dépôt local des mods" href="/fr-FR/user-guide/mod-local-repository" description="Chaque version enregistrée de chaque mod, et pourquoi rien n’est supprimé avec le temps." />
+  <LinkCard title="Probably Stolen" href="/fr-FR/user-guide/probably-stolen" description="Manifestes des mods, confirmation des capacités et sauvegardes de parties." />
+  <LinkCard title="The Binding of Isaac" href="/fr-FR/user-guide/isaac" description="Dossiers des mods, activation et désactivation, pas d’ordre de chargement, limites connues." />
+  <LinkCard title="Marché des mods" href="/fr-FR/user-guide/marketplace" description="Abonnements au Workshop et installations depuis des ZIP locaux." />
+  <LinkCard title="Analyse de sécurité des mods" href="/fr-FR/user-guide/security-scan" description="Analyser les signaux de sécurité d’un mod et consulter le rapport ; l’évaluation de Université des mods doit être réussie avant." />
+  <LinkCard title="Journal du jeu" href="/fr-FR/user-guide/logs" description="Utiliser le journal pour comprendre pourquoi un mod ne s’est pas chargé." />
+  <LinkCard title="Mises à jour des mods et versions" href="/fr-FR/user-guide/updates" description="Vérification des mises à jour au démarrage et à la main, mise à jour un par un avec annulation, mise à jour automatique du marché, et que faire si un mod est cassé après une mise à jour." />
+  <LinkCard title="Université des mods" href="/fr-FR/user-guide/mod-university" description="Condition préalable à l’analyse de sécurité : évaluation de 21 questions, erreurs et progression, ce que la réussite débloque, et réinitialisation." />
+  <LinkCard title="Import et export des sauvegardes" href="/fr-FR/user-guide/saves" description="Exporter un paquet de sauvegarde, vérifier et sauvegarder avant l’import, copier vers un autre emplacement, et transférer vers un autre ordinateur." />
+  <LinkCard title="Succès et galerie des sauvegardes" href="/fr-FR/user-guide/achievements" description="Modifier les succès Steam (écrit sur le compte réel) et la galerie des sauvegardes d’Escape from Duckov." />
+  <LinkCard title="Paramètres" href="/fr-FR/user-guide/settings" description="Chemins, délai d’attente au lancement, langue et confidentialité." />
 </CardGrid>

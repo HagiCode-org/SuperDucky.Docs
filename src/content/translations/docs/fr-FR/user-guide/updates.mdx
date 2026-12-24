@@ -1,0 +1,141 @@
+---
+title: Mises à jour des mods et versions
+description: Comment SuperDucky met à jour les mods du Steam Workshop auxquels vous êtes abonné. Vérification au démarrage et fenêtre de dialogue, vérification manuelle, mise à jour un par un et annulation, rétablissement de l’option « Ne plus afficher », mise à jour automatique du marché et historique, comportement hors ligne, et ce qu’il faut faire si une mise à jour casse un mod.
+sidebar:
+  order: 7
+---
+
+Par mise à jour des mods, on entend ici les nouvelles versions de mods auxquels vous êtes abonné sur le Steam Workshop. SuperDucky propose deux modes de traitement :
+
+- **Vérification au démarrage** (activée par défaut) : la vérification a lieu au lancement ; si une mise à jour est trouvée, une fenêtre vous demande si vous voulez la télécharger.
+- **Mise à jour automatique du marché** (désactivée par défaut) : la vérification est périodique et les mises à jour sont traitées automatiquement. Ce mode supprime le dossier du mod avant de se réabonner ; lisez d’abord [la section consacrée à la mise à jour automatique](#mise-à-jour-automatique-du-marché-et-historique-des-mises-à-jour).
+
+Les mods locaux et les mods NuGet ne participent pas à ces deux vérifications. Pour les mises à jour de SuperDucky lui-même, voir [Télécharger et installer](/fr-FR/installation).
+
+## Vérification des mises à jour au démarrage
+
+À chaque démarrage de SuperDucky, la liste des mods auxquels vous êtes abonné est vérifiée une fois pour détecter les mises à jour que Steam n’a pas encore installées. La vérification a lieu une fois le service Steam prêt, sans bloquer le démarrage. Elle nécessite les conditions suivantes :
+
+- le client Steam est lancé ;
+- SuperDucky n’est pas en mode hors ligne ;
+- le jeu actuel est configuré ;
+- dans **Paramètres → Marché des mods**, l’option « Vérifier les mises à jour des mods au démarrage » est activée.
+
+Si SuperDucky est hors ligne au démarrage, la vérification attend que vous repassiez en ligne. Si Steam n’est pas lancé au démarrage, ou si le jeu n’est pas encore configuré, la vérification n’est pas refaite pendant cette session. Elle aura lieu au démarrage suivant, ou vous pouvez la lancer manuellement depuis la page Gestion des mods.
+
+Lorsqu’une mise à jour est détectée, la fenêtre « Mises à jour de mods disponibles » s’affiche. Elle apparaît sur toutes les pages, liste les mods à mettre à jour et précise « Les mods sont téléchargés un par un. Vos abonnements restent inchangés. ». Elle propose trois boutons :
+
+- **Mettre à jour maintenant** : lance les mises à jour une par une ; leur progression s’affiche dans le panneau de mise à jour.
+- **Plus tard** : ferme la fenêtre. Le rappel reviendra au démarrage suivant.
+- **Ne plus me le rappeler** : ferme la fenêtre, et la vérification ne sera plus faite au démarrage. Pour rétablir cette option, voir [Rétablir le rappel de mise à jour](#rétablir-le-rappel-de-mise-à-jour).
+
+Appuyer sur Échap, cliquer sur le bouton de fermeture ou cliquer en dehors de la fenêtre a le même effet que **Plus tard**.
+
+## Vérification manuelle
+
+En haut de la page Gestion des mods, cliquez sur **Vérifier les mises à jour des mods**. Pendant la vérification, le bouton affiche « Vérification des mises à jour des mods… ». Les résultats possibles sont les suivants :
+
+| Situation | Message affiché |
+|-----------|-----------------|
+| Aucune mise à jour | Tous les mods auxquels vous êtes abonné sont à jour |
+| Mise à jour trouvée | La fenêtre de mise à jour s’ouvre directement |
+| SuperDucky est en mode hors ligne | SuperDucky est hors ligne, les mises à jour des mods ne peuvent pas être vérifiées. Le bouton est indisponible |
+| Le jeu actuel n’est pas configuré | Le jeu actuel n’a pas encore été configuré, les mises à jour des mods ne peuvent pas être vérifiées |
+| Le client Steam n’est pas lancé | Le client Steam n’est pas lancé, les mises à jour des mods ne peuvent pas être vérifiées |
+| La mise à jour précédente n’est pas terminée | Une mise à jour des mods est déjà en cours, réessayez plus tard |
+| Erreur pendant la vérification | Échec de la vérification des mises à jour des mods |
+
+La vérification manuelle n’est pas affectée par « Ne plus me le rappeler ». Le bouton **Vérifier maintenant** de la page Dépôt local des mods ne vérifie que l’historique des versions : ce n’est pas la même opération que la vérification des mises à jour décrite ici.
+
+## Déroulement d’une mise à jour
+
+1. Les mises à jour sont traitées une par une, dans l’ordre des abonnements renvoyé par Steam. Le mod suivant ne commence qu’une fois le précédent terminé, en échec ou expiré.
+2. Pour chaque mod, si Steam le télécharge déjà, il est marqué comme « Ignoré ». Sinon, SuperDucky demande à Steam de le télécharger. Cette opération ne désabonne pas le mod. Le panneau affiche le pourcentage de téléchargement. Si aucune progression de téléchargement n’est constatée pendant 120 secondes, le mod est marqué comme « Échec ».
+3. Le panneau s’intitule « Mise à jour des mods en cours » et affiche « N / M ». Chaque mod peut être dans l’un des cinq états suivants : « En attente », « Téléchargement », « Terminé », « Échec » ou « Ignoré ». En cas d’annulation, l’état « Annulé » s’ajoute. Les mods en échec ou ignorés affichent la raison.
+4. Une fois toutes les mises à jour terminées, le panneau fait le bilan : « N mis à jour », « N en échec » ou « N annulé(s) ». Cliquez sur **Fermer** pour replier le panneau.
+
+### Annulation
+
+Cliquez sur **Annuler** dans le panneau : SuperDucky ne démarre plus aucun nouveau mod. Les mods pas encore commencés et ceux en cours de téléchargement sont marqués « Annulé ». Les mises à jour déjà terminées sont conservées, elles ne sont pas annulées, et les abonnements ne sont pas modifiés.
+
+SuperDucky ne demande pas à Steam d’arrêter le téléchargement. Les mods marqués « Annulé » peuvent donc continuer à se télécharger dans Steam. Si besoin, vérifiez la liste des téléchargements de Steam.
+
+### Échecs et interruptions
+
+Un mod en échec conserve ses fichiers d’origine ; il n’est ni restauré, ni relancé automatiquement. La raison de l’échec est enregistrée dans l’historique des mises à jour. Au démarrage suivant, si Steam indique toujours que le mod doit être mis à jour, il réapparaît dans la fenêtre.
+
+Si SuperDucky passe en mode hors ligne pendant une mise à jour, les mods non terminés sont marqués comme annulés, et le panneau indique « SuperDucky est passé hors ligne. Les mods non terminés ont été annulés. ».
+
+## Rétablir le rappel de mise à jour
+
+Après avoir cliqué sur **Ne plus me le rappeler**, la fenêtre de mise à jour n’apparaît plus au démarrage, mais la vérification manuelle reste disponible.
+
+Pour que le rappel réapparaisse au démarrage, ouvrez **Paramètres → Marché des mods** et activez l’option « Vérifier les mises à jour des mods au démarrage ». Ce réglage ne déclenche pas de vérification immédiate ; il prend effet au démarrage suivant.
+
+## Mise à jour automatique du marché et historique des mises à jour
+
+L’option **Mise à jour automatique des mods Steam** se trouve dans **Paramètres → Marché des mods** et est désactivée par défaut. Elle est indépendante de l’option « Vérifier les mises à jour des mods au démarrage ».
+
+Une fois activée, SuperDucky effectue une première vérification environ une minute après, puis une vérification toutes les 24 heures. Lorsqu’un mod a une mise à jour, il est traité ainsi :
+
+1. désabonnement ;
+2. suppression du dossier du mod ;
+3. attente d’environ 1 seconde ;
+4. réabonnement.
+
+Il y a environ 2 secondes entre deux mods. Ce processus n’affiche aucune confirmation et ne peut pas être annulé. La mise à jour automatique détermine s’il existe une mise à jour à partir de la date enregistrée localement, alors que la vérification au démarrage et la vérification manuelle lisent l’état de mise à jour fourni par Steam. Les deux peuvent donc donner des résultats différents.
+
+:::caution[La mise à jour automatique supprime le dossier du mod]
+Pour chaque mod ayant une mise à jour, la mise à jour automatique désabonne d’abord le mod, supprime son dossier, puis le réabonne. Si le réabonnement échoue (erreur de Steam, mode hors ligne, ou fermeture de SuperDucky en cours de route), le mod reste désabonné et son dossier a déjà été supprimé. SuperDucky ne restaure et ne relance pas l’opération automatiquement. Hors ligne, le réabonnement est refusé et enregistré comme échec dans l’historique.
+
+Si vous voulez pouvoir revenir à l’ancienne version après une mise à jour ratée, il faut activer le profil persistant avant la mise à jour ; le dépôt local des mods seul ne suffit pas. Voir [Que faire si une mise à jour a cassé un mod](#que-faire-si-une-mise-à-jour-a-cassé-un-mod).
+:::
+
+:::note
+Dans la version actuelle, après un redémarrage de SuperDucky, la mise à jour automatique ne reprend pas toute seule, mais l’interrupteur des paramètres peut toujours s’afficher comme activé. Pour la relancer, désactivez l’interrupteur, puis réactivez-le.
+:::
+
+### Historique des mises à jour
+
+Une fois la mise à jour automatique activée, le bouton **Voir l’historique** apparaît sous l’interrupteur et ouvre la fenêtre « Historique des mises à jour des mods Steam ».
+
+- Chaque entrée indique le résultat (réussite ou échec), le nom du mod, son identifiant, l’heure de la mise à jour, l’ancienne et la nouvelle version ; en cas d’échec, l’erreur est aussi affichée. Les colonnes « Ancienne version » et « Nouvelle version » affichent les heures avant et après la mise à jour, et non des numéros de version. Les résultats des mises à jour manuelles faites depuis le panneau sont aussi consignés ici.
+- Au maximum 30 entrées sont affichées. Au-delà, les plus anciennes sont supprimées.
+- Cliquez sur **Effacer l’historique** pour supprimer uniquement cet historique ; aucun mod n’est affecté.
+
+## Comportement hors ligne
+
+- Hors ligne, SuperDucky ne fait ni vérification au démarrage, ni vérification automatique, et ne télécharge rien.
+- Hors ligne, le bouton de vérification manuelle est indisponible et affiche « SuperDucky est hors ligne, les mises à jour des mods ne peuvent pas être vérifiées ».
+- Si vous êtes déjà hors ligne au moment de lancer une mise à jour, le message « SuperDucky est hors ligne. Les fonctions Steam sont désactivées tant que SuperDucky est hors ligne. Passez en ligne pour les utiliser. » s’affiche.
+- Si vous passez hors ligne pendant une mise à jour, les mods non terminés sont annulés, voir [Annulation](#annulation).
+
+Pour plus de détails sur le mode hors ligne, voir [Mode hors ligne de Steam](/fr-FR/user-guide/steam-offline-mode).
+
+## Que faire si une mise à jour a cassé un mod
+
+Commencez par ouvrir le [Journal du jeu](/fr-FR/user-guide/logs) pour identifier le mod qui n’a pas été chargé. Le fait de pouvoir revenir à l’ancienne version dépend de l’activation du profil persistant avant la mise à jour.
+
+Dans SuperDucky, seul le profil persistant (l’interrupteur porte ce nom) peut remettre une version précédente dans le dossier du mod. Le [Dépôt local des mods](/fr-FR/user-guide/mod-local-repository) liste les versions archivées, mais n’offre aucun bouton de restauration.
+
+| Déroulement de la mise à jour | Résultat au démarrage suivant, si le profil actuel est persistant |
+|-------------------------------|------------------------------------------------------------------|
+| Steam met à jour le mod en arrière-plan | La version enregistrée est restaurée |
+| Mise à jour automatique du marché | La version enregistrée est restaurée |
+| Vous cliquez sur **Mettre à jour maintenant** dans la fenêtre de mise à jour | Rien n’est restauré. L’enregistrement du profil suit la version mise à jour |
+| Vous remplacez le mod local par une archive ZIP | Rien n’est restauré. L’enregistrement du profil suit la version installée |
+
+Pour figer une version, activez donc le profil persistant pendant que la version fonctionne, et n’utilisez pas **Mettre à jour maintenant** pour ce mod. Si la fenêtre de mise à jour propose ce mod, cliquez sur **Plus tard**, car ce bouton met à jour tous les mods listés.
+
+Si vous activez le profil persistant après la mise à jour, l’enregistrement correspond à la version mise à jour, et vous ne pourrez pas revenir à l’ancienne version. Dans ce cas, attendez le correctif de l’auteur, ou désactivez le mod dans le profil actuel.
+
+Si la mise à jour automatique a supprimé le dossier sans réabonnement réussi, réabonnez-vous à partir de la page Steam Workshop du mod, puis cliquez sur **Actualiser** dans la page Gestion des mods.
+
+Si le problème persiste, signalez-le par le canal de retour indiqué dans [Paramètres](/fr-FR/user-guide/settings), en joignant les lignes pertinentes du journal du jeu, après avoir supprimé les chemins personnels qu’elles contiennent.
+
+## Pages associées
+
+- [Marché des mods](/fr-FR/user-guide/marketplace) : abonnement, désabonnement, sécurité des abonnements et réglages du marché.
+- [Dépôt local des mods](/fr-FR/user-guide/mod-local-repository) : conservation de chaque version des mods, utilisée par les profils persistants.
+- [Ordre de chargement et profils](/fr-FR/user-guide/load-order-and-profiles) : la persistance des profils et la restauration de l’historique.
+- [Paramètres](/fr-FR/user-guide/settings) : toutes les options du marché des mods.

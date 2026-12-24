@@ -1,45 +1,76 @@
 ---
 title: Télécharger et installer
-description: Obtenez SuperDucky (超级丫丫) depuis le Microsoft Store ou GitHub Releases : comment l'obtenir, comment télécharger les versions antérieures, la configuration requise, le mode de mise à jour et l'emplacement de ses données.
+description: Obtenez SuperDucky (超级丫丫) depuis le Microsoft Store ou GitHub Releases : quel paquet Windows ou Linux choisir, comment télécharger les versions antérieures, la configuration requise, le mode de mise à jour et l’emplacement de ses données.
 sidebar:
   order: 1
 ---
 
-Vous pouvez obtenir SuperDucky depuis le **Microsoft Store**, ou télécharger la dernière version et les versions antérieures depuis **GitHub Releases**. Windows installe et met à jour la version du Store pour vous ; vous n'avez besoin d'installer ni Node.js ni aucun autre environnement d'exécution au préalable.
+SuperDucky est disponible sur le **Microsoft Store** (Windows uniquement), et la dernière version ainsi que les versions antérieures se téléchargent depuis **GitHub Releases**, y compris les paquets Windows et Linux. La version du Microsoft Store est installée et mise à jour par Windows ; vous n’avez besoin d’installer ni Node.js ni aucun autre environnement d’exécution au préalable.
 
-## Obtenir l'application
+## Obtenir l’application
 
 | Élément | Détails |
 |---------|---------|
-| Où | Microsoft Store, ou [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
-| ID dans le Store | `9NDBTDKQBX30` |
-| Nom dans le Store | « 超级丫丫 » en chinois, SuperDucky en anglais |
-| Système | Windows 10 / 11 |
+| Où l’obtenir | Microsoft Store (Windows uniquement), ou [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
+| Identifiant de la boutique | `9NDBTDKQBX30` |
+| Nom dans la boutique | En chinois « 超级丫丫 », en anglais SuperDucky |
+| Système | Windows 10 / 11 ; Linux (x64). Il n’existe pas de version macOS pour le moment |
 
-1. Ouvrez le Microsoft Store et recherchez « SuperDucky » (ou « 超级丫丫 »), ou ouvrez directement la page d'ID `9NDBTDKQBX30`.
-2. Cliquez sur **Obtenir** et attendez la fin de l'installation.
+1. Ouvrez le Microsoft Store et recherchez « 超级丫丫 » ou SuperDucky, ou ouvrez directement la page de l’identifiant `9NDBTDKQBX30`.
+2. Cliquez sur **Obtenir**, puis attendez la fin de l’installation.
 3. Lancez SuperDucky depuis le menu Démarrer.
 
 ## Télécharger la dernière version et les versions antérieures depuis GitHub
 
-En dehors du Microsoft Store, vous pouvez télécharger n'importe quelle version, la dernière comme les plus anciennes, depuis la page des versions de [SuperDucky.Release](https://github.com/HagiCode-org/SuperDucky.Release/releases).
+En dehors du Microsoft Store, vous pouvez télécharger n’importe quelle version sur la page des publications de [SuperDucky.Release](https://github.com/HagiCode-org/SuperDucky.Release/releases), y compris la dernière version et les versions antérieures.
 
 1. Ouvrez [https://github.com/HagiCode-org/SuperDucky.Release/releases](https://github.com/HagiCode-org/SuperDucky.Release/releases).
-2. Choisissez la version souhaitée. L'entrée du haut est la plus récente ; les entrées plus bas constituent l'historique.
-3. Téléchargez le programme d'installation depuis les **Assets** de la version et exécutez-le.
+2. Choisissez la version souhaitée. La liste commence par la dernière version, les versions antérieures viennent ensuite.
+3. Dans la section **Assets** de cette version, choisissez le fichier adapté à votre système, puis suivez le tableau ci-dessous après le téléchargement.
 
-Une version téléchargée depuis GitHub n'est pas mise à jour par le Microsoft Store. Lorsque vous voulez une version plus récente, revenez sur la page des versions. Les changements de chaque version figurent dans les [notes de version](/fr-FR/release-notes).
+| Fichier | Système | Description |
+|---------|---------|-------------|
+| `SuperDucky.Setup.<version>.exe` | Windows | Programme d’installation ; une fois installé, lancez SuperDucky depuis le menu Démarrer. C’est le choix de la plupart des utilisateurs Windows |
+| `SuperDucky.<version>.exe` | Windows | Version portable, sans installation : lancez-la directement |
+| `SuperDucky.<version>.msix` | Windows | Paquet d’application MSIX. Son installation directe dépend de la confiance que le système accorde à sa signature |
+| `SuperDucky-<version>-x64.AppImage` | Linux | Image d’application ; après l’avoir rendue exécutable, lancez-la directement |
+| `SuperDucky-<version>-linux-x64.tar.gz`, `SuperDucky-linux-x64-<version>.zip` | Linux | Archives ; après décompression, lancez le programme `superducky` qu’elles contiennent |
 
-## Mises à jour
+Les versions téléchargées depuis GitHub ne se mettent pas à jour via le Microsoft Store. Pour une nouvelle version, revenez sur la page des publications. Les changements de chaque version sont décrits dans les [Notes de version](/fr-FR/release-notes).
 
-La version du Store se met à jour automatiquement. Vous pouvez aussi vérifier manuellement sous « Bibliothèque » dans le Microsoft Store. Une version téléchargée depuis GitHub doit être mise à jour en récupérant la nouvelle version sur la [page des versions](https://github.com/HagiCode-org/SuperDucky.Release/releases). Les changements de chaque version figurent dans les [notes de version](/fr-FR/release-notes).
+### Exécuter sous Linux
 
-## Après l'installation
+- **AppImage** : dans les propriétés du fichier, autorisez son exécution comme un programme, ou exécutez `chmod +x SuperDucky-<version>-x64.AppImage` dans un terminal, puis lancez-le.
+- **Archive** : décompressez-la dans le dossier de votre choix, entrez dans le dossier extrait et lancez `superducky`.
 
-- Le premier lancement ouvre l'assistant de configuration ; voir [Premier lancement](/fr-FR/quick-start/first-launch).
-- Les paramètres, les profils et les caches sont conservés dans le dossier de données de l'application. Son emplacement exact est affiché sous « Paramètres → Configuration de base → Emplacement de la configuration et des données » ; voir aussi [Télémétrie et confidentialité](/fr-FR/faq/data-and-privacy). Les données de chaque jeu se trouvent sous `games/<jeu>/` dans ce dossier, séparées des autres.
+La version Linux n’est disponible que pour l’architecture x64.
 
-## Configuration requise
+### Différences selon la plateforme
 
-- Le jeu que vous voulez gérer (Escape from Duckov, Probably Stolen ou The Binding of Isaac) installé via Steam.
-- Le client Steam en cours d'exécution, si vous voulez vous abonner aux mods du Workshop depuis le marché.
+| Fonction | Windows | Linux |
+|----------|---------|-------|
+| Installation et mise à jour via le Microsoft Store | Oui | Non |
+| Analyse de sécurité des mods | Oui (x64 requis) | Oui (x64 requis) |
+| Vérification des mises à jour dans l’application | Oui (sauf version MSIX, voir ci-dessous) | Oui |
+
+Les limites de The Binding of Isaac sous Linux sont décrites dans [The Binding of Isaac](/fr-FR/user-guide/isaac).
+
+## Mise à jour
+
+Les versions installées depuis le Microsoft Store sont mises à jour automatiquement par la boutique. Vous pouvez aussi vérifier les mises à jour à la main dans la « Bibliothèque » du Microsoft Store.
+
+Hors version Microsoft Store et paquet MSIX, les autres modes d’installation vérifient les mises à jour dans l’application : une fois à l’ouverture de la fenêtre principale, puis toutes les 6 heures. Lorsqu’une nouvelle version est disponible, « Mise à jour disponible : x.y.z » apparaît au-dessus du numéro de version dans la barre latérale ; un clic ouvre la page de publication de la nouvelle version. La vérification ne lit que les informations de publication et n’envoie aucune donnée utilisateur.
+
+Les versions exécutées au format MSIX, y compris la version du Microsoft Store, ne font pas de vérification dans l’application. Les fichiers `.msix` téléchargés depuis GitHub ne signalent pas non plus les mises à jour : consultez vous-même la [page des publications](https://github.com/HagiCode-org/SuperDucky.Release/releases).
+
+Les changements de chaque version sont décrits dans les [Notes de version](/fr-FR/release-notes).
+
+## Après l’installation
+
+- Le premier lancement ouvre l’initialisation, voir [Premier lancement](/fr-FR/quick-start/first-launch).
+- Les paramètres, profils et caches de l’application sont enregistrés dans son dossier de données. Son emplacement exact est affiché dans « Paramètres → Configuration de base → Emplacement de la configuration et des données ». Pour en savoir plus, voir [Télémétrie et confidentialité](/fr-FR/faq/data-and-privacy). Les données de chaque jeu se trouvent sous `games/<jeu>/` dans ce dossier, sans interférence entre elles.
+
+## Prérequis
+
+- Installez via Steam le jeu que vous voulez gérer (Escape from Duckov, Probably Stolen ou The Binding of Isaac).
+- Pour vous abonner à des mods du Workshop depuis le marché des mods, le client Steam doit être lancé.

@@ -1,6 +1,6 @@
 ---
 title: FAQ
-description: Questions fréquentes sur SuperDucky - jeux pris en charge, mods sans effet, message Steam indiquant que le jeu est en cours, approbation des capacités de Probably Stolen et signalement des problèmes.
+description: Questions fréquentes sur SuperDucky : jeux et plateformes pris en charge, utilisation sous Linux, modifications des fichiers de mods et des sauvegardes, mod sans effet, analyse de sécurité indisponible et signalement des problèmes.
 sidebar:
   order: 1
 ---
@@ -9,58 +9,103 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 ## Quels jeux et plateformes sont pris en charge ?
 
-Escape from Duckov, Probably Stolen et The Binding of Isaac. SuperDucky est diffusé via le Microsoft Store et GitHub Releases (la dernière version et les versions antérieures sont disponibles sur GitHub) et fonctionne sous Windows 10 / 11. Consultez [Téléchargement et installation](/fr-FR/installation).
+Escape from Duckov, Probably Stolen et The Binding of Isaac. Les plateformes sont Windows 10 / 11 et Linux (x64) ; il n’existe pas encore de version macOS. La version Windows s’installe depuis le Microsoft Store, et les paquets des deux plateformes se téléchargent sur GitHub Releases. Voir [Télécharger et installer](/fr-FR/installation).
 
-## Les mods de différents jeux s'influencent-ils mutuellement ?
+## SuperDucky fonctionne-t-il sous Linux ?
 
-Non. Chaque jeu dispose de ses propres chemins de mods, profils, groupes et caches, stockés sous `games/<jeu>/` dans le dossier de données utilisateur. Changer de jeu fait basculer toute l'application sur les données de ce jeu.
+Oui. La version Linux (x64) est fournie sous forme d’AppImage et d’archive compressée, voir [Télécharger et installer](/fr-FR/installation#exécuter-sous-linux). L’analyse de sécurité des mods est également disponible sous Linux x64. Sous Linux, pour The Binding of Isaac, les mods du Workshop chargés par le jeu proviennent du dossier de copie. SuperDucky ne peut pas confirmer si le jeu charge le dossier `mods` du répertoire d’installation, voir [The Binding of Isaac](/fr-FR/user-guide/isaac).
 
-## J'ai activé un mod, mais il ne fait rien dans le jeu
+## Les mods des différents jeux s’influencent-ils ?
 
-Vérifiez dans cet ordre ; les étapes complètes figurent dans [Mod non chargé](/fr-FR/faq/mod-not-loading) :
+Non. Chaque jeu a ses propres chemins de mods, profils, groupes et caches, qui sont enregistrés sous `games/<jeu>/` dans le dossier de données de l’utilisateur. Lorsque vous changez de jeu, l’application bascule entièrement sur les données de ce jeu.
+
+## SuperDucky modifie-t-il mes fichiers de mods ou mes sauvegardes ?
+
+Activer, désactiver et réordonner ne modifie pas le contenu des fichiers de mods. The Binding of Isaac fait exception : il active et désactive les mods en créant ou en supprimant `disable.it` dans le dossier du mod, voir [The Binding of Isaac](/fr-FR/user-guide/isaac).
+
+Les opérations suivantes suppriment ou remplacent des dossiers de mods :
+
+- **Se désabonner d’un mod du Workshop** : après un désabonnement dans SuperDucky, le dossier du Workshop de ce mod est supprimé.
+- **Nettoyage des mods désabonnés lors de l’analyse** : après un désabonnement dans le jeu ou dans Steam, si le dossier subsiste encore, SuperDucky le supprime lorsqu’il analyse les mods alors qu’il est connecté à Steam.
+- **Désinstaller un mod NuGet** : supprime le paquet installé. L’application n’a pas de bouton pour désinstaller un mod local : pour retirer un mod local, supprimez son dossier à la main.
+- **Installer depuis un ZIP** : si un mod de même nom est déjà installé, le contenu de l’archive remplace le dossier d’origine.
+- **Mise à jour automatique du marché** : lorsqu’elle est activée, les mods du Workshop qui ont une mise à jour sont d’abord désabonnés, leur dossier est supprimé, puis ils sont réabonnés. Si le réabonnement échoue, le dossier n’est pas restauré. Voir [Mises à jour des mods et versions](/fr-FR/user-guide/updates).
+- **Profil persistant** : avant le lancement, les mods qui diffèrent de l’enregistrement sont remplacés par la version enregistrée. Un mod complet est d’abord archivé dans le [dépôt local des mods](/fr-FR/user-guide/mod-local-repository). Un dossier incomplet, sans manifeste ni fichier de déclaration, ne peut pas être archivé et est directement remplacé.
+
+Si vous avez modifié à la main le contenu d’un dossier de mod, faites-en une copie de sécurité vous-même avant ces opérations.
+
+La manière dont la configuration et les sauvegardes sont écrites varie selon le jeu :
+
+- **Escape from Duckov** : lorsque vous cliquez sur **Enregistrer les modifications**, changez de profil ou lancez le jeu, les fichiers `Global.json` et `Mods.ES3` du dossier `Saves` des données du jeu sont mis à jour. Avant d’écraser un fichier existant, une copie de sécurité est créée à côté sous le nom `<nom du fichier>.superducky_back_<heure>` ; les 10 copies les plus récentes de chaque fichier sont conservées.
+- **Probably Stolen** : la sauvegarde n’est écrite que lorsque vous cliquez sur **Lancer le jeu**. Une copie de sécurité est faite avant chaque écriture, voir [Probably Stolen](/fr-FR/user-guide/probably-stolen).
+- **The Binding of Isaac** : aucun fichier de copie n’est créé. Si l’écriture de `disable.it` échoue, l’état enregistré avant l’écriture est rétabli.
+
+SuperDucky ne copie ni ne change automatiquement vos sauvegardes.
+
+## J’ai activé un mod, mais il n’a aucun effet dans le jeu
+
+Vérifiez dans cet ordre ; les étapes détaillées figurent dans [Le mod ne se charge pas](/fr-FR/faq/mod-not-loading) :
 
 1. Avez-vous cliqué sur **Enregistrer les modifications** après la modification ?
-2. Avez-vous lancé le jeu avec le bouton **Lancer le jeu** de SuperDucky ? (Pour Probably Stolen, la sauvegarde n'est écrite qu'à ce moment-là.)
+2. Avez-vous lancé le jeu avec le bouton **Lancer le jeu** de SuperDucky ? (Pour Probably Stolen, la sauvegarde n’est écrite qu’à ce moment-là.)
 3. La bannière « La configuration des mods est saine » affiche-t-elle une erreur de dépendance ?
 4. Recherchez le nom du mod dans le [journal du jeu](/fr-FR/user-guide/logs).
 
-## Steam indique « le jeu est en cours d'exécution » après que j'ai cliqué sur Lancer le jeu
+## Steam affiche « Le jeu est déjà en cours d’exécution » après Lancer le jeu
 
-Lors d'un lancement depuis SuperDucky, l'application coupe brièvement sa propre connexion à Steam. Si l'attente est trop courte, la connexion n'a pas encore été libérée et Steam pense que le jeu est déjà lancé. Augmentez **Temps d'attente avant le lancement du jeu** dans « Paramètres → Options du jeu » ; les valeurs de référence figurent dans [Paramètres](/fr-FR/user-guide/settings).
+Lorsque vous lancez le jeu depuis SuperDucky, l’application coupe brièvement sa propre connexion à Steam. Si le délai d’attente est trop court, la connexion n’est pas encore libérée, et Steam considère que le jeu tourne déjà. Dans « Paramètres → Options du jeu », augmentez **Délai d’attente au lancement du jeu** ; les valeurs de référence figurent dans [Paramètres](/fr-FR/user-guide/settings).
 
 ## Pourquoi Probably Stolen me demande-t-il de confirmer les capacités ?
 
-Seul un mod **nouvellement activé** qui déclare des capacités, ou un mod déjà activé qui **ajoute** une capacité que vous n'avez pas approuvée, déclenche la boîte de dialogue. Chaque mod nécessite sa propre case à cocher, il n'existe pas de « tout approuver », et les approbations ne sont pas mémorisées. Annuler n'écrit rien. Consultez [Probably Stolen](/fr-FR/user-guide/probably-stolen).
+La boîte de dialogue ne s’affiche que pour un mod **nouvellement activé** qui déclare des capacités, ou pour un mod déjà activé qui **ajoute** une capacité que vous n’aviez pas approuvée. Chaque mod exige sa propre case à cocher ; il n’existe pas de bouton « tout approuver ». La confirmation est enregistrée dans les données de sauvegarde, au niveau de ce mod, et ne sera plus demandée tant que le mod n’ajoute pas de nouvelle capacité. Annuler n’écrit rien. Voir [Probably Stolen](/fr-FR/user-guide/probably-stolen).
 
-## Probably Stolen indique que le jeu est en cours et me demande de le fermer
+## Probably Stolen affiche un message indiquant que le jeu est en cours d’exécution
 
-SuperDucky ne modifie jamais la sauvegarde pendant que le jeu tourne. Fermez le jeu puis relancez-le. Si le jeu est fermé mais que ce message persiste, la vérification des processus a échoué et SuperDucky considère par précaution que le jeu est en cours d'exécution ; patientez un instant ou redémarrez SuperDucky, puis réessayez.
+SuperDucky ne modifie jamais la sauvegarde pendant que le jeu tourne. Fermez le jeu, puis relancez-le depuis SuperDucky. Si le jeu est fermé mais que le message persiste, la vérification des processus a échoué : SuperDucky considère alors, par précaution, que le jeu tourne. Patientez un instant ou redémarrez SuperDucky, puis réessayez.
 
-## Mon mod Workshop n'apparaît pas dans la gestion des mods
+## Mon mod du Workshop n’apparaît pas dans Gestion des mods
 
-Cliquez sur **Actualiser** pour relancer l'analyse, et vérifiez que le chemin du dossier Steam Workshop dans « Paramètres → Options du jeu » est correct. Un mod que vous venez de vous abonner à partir de Steam doit d'abord avoir fini de se télécharger dans Steam.
+Dans Gestion des mods, cliquez sur **Actualiser** pour relancer l’analyse, et vérifiez que le chemin du **Dossier du Steam Workshop** dans « Paramètres → Options du jeu » est correct. Un mod auquel vous venez de vous abonner doit d’abord être entièrement téléchargé par Steam.
 
-## Où sont mes données, et sont-elles envoyées quelque part ?
+## Où sont enregistrées mes données, et sont-elles envoyées ?
 
 Consultez [Télémétrie et confidentialité](/fr-FR/faq/data-and-privacy).
 
-## Que se passe-t-il si j'annule un lancement ?
+## Que se passe-t-il si j’interromps un lancement ?
 
-L'annulation n'est prise en compte qu'à des points sûrs, et après une annulation réussie, le jeu ne démarre pas. Une sauvegarde déjà écrite est conservée, avec son fichier de sauvegarde à côté. Une fois le jeu transmis à Steam, l'annulation arrête seulement l'attente ; Steam peut tout de même ouvrir le jeu. Consultez [Lancer le jeu](/fr-FR/user-guide/launching-the-game).
+L’interruption n’est prise en compte qu’à des points sûrs ; une fois l’interruption réussie, le jeu ne démarre pas. Une sauvegarde déjà écrite est conservée, avec son fichier de copie de sécurité à côté. Une fois le jeu transmis à Steam, l’interruption ne fait qu’arrêter l’attente : Steam peut tout de même ouvrir le jeu. Voir [Lancer le jeu](/fr-FR/user-guide/launching-the-game).
 
-## Le Dépôt local des mods va-t-il occuper beaucoup d'espace, et est-il supprimé automatiquement ?
+## Le dépôt local des mods prend-il beaucoup de place, et est-il supprimé automatiquement ?
 
-La page affiche la **taille du dépôt** utilisée. SuperDucky ne supprime pas les versions archivées en raison de leur ancienneté, et aucune action ne supprime une version archivée. Consultez [Dépôt local des mods](/fr-FR/user-guide/mod-local-repository).
+La page affiche la **taille du dépôt** utilisée. SuperDucky ne supprime pas les versions archivées en fonction de leur ancienneté, et aucune action ne permet de supprimer une version archivée. Voir [Dépôt local des mods](/fr-FR/user-guide/mod-local-repository).
 
-## Quelles langues l'interface prend-elle en charge ?
+## Quelles langues l’interface prend-elle en charge ?
 
-Dix : 简体中文, 繁體中文, English (US), 日本語, 한국어, Deutsch, Français, Español, Português (Brasil) et Русский. Changez de langue dans les Paramètres ; le changement prend effet immédiatement. Les détails figurent dans [Paramètres](/fr-FR/user-guide/settings#langue-daffichage).
+Dix langues : 简体中文, 繁體中文, English (US), 日本語, 한국어, Deutsch, Français, Español, Português (Brasil) et Русский. Modifiez-la dans les Paramètres ; le changement est immédiat. Voir [Paramètres](/fr-FR/user-guide/settings#langue-daffichage).
 
 ## Où signaler un problème ?
 
-Ouvrez un ticket sur [GitHub Issues](https://github.com/ducky7go/SuperDucky/issues). Joindre le journal exporté depuis « Paramètres → Outils de débogage » facilite beaucoup la recherche de la cause.
+Ouvrez un ticket sur [GitHub Issues](https://github.com/HagiCode-org/SuperDucky.Release/issues). Joindre les journaux exportés depuis « Paramètres → Outils de débogage » facilite beaucoup la recherche de la cause. Dans l’application, la page Discussion propose la même entrée de retour, ainsi que les informations du groupe d’échange.
+
+## J’ai coché « Ne plus me le rappeler » : comment revoir les notifications de mise à jour ?
+
+Ouvrez **Paramètres → Marché des mods** et activez « Vérifier les mises à jour des mods au démarrage ». Ce réglage prend effet au prochain lancement. La vérification manuelle des mises à jour reste toujours disponible, voir [Mises à jour des mods et versions](/fr-FR/user-guide/updates).
+
+## Pourquoi ne puis-je pas lancer l’analyse de sécurité ?
+
+L’analyse de sécurité et les rapports exigent de réussir d’abord une fois l’évaluation de la page [Université des mods](/fr-FR/user-guide/mod-university), composée de 21 questions. Une fois réussie, elle vaut pour tous les jeux. Avant cela, la page **Sécurité** n’affiche que le message de verrouillage et le bouton « Aller à Mod University ».
+
+L’analyse a aussi deux conditions : elle n’est prise en charge que pour Escape from Duckov et Probably Stolen, The Binding of Isaac n’ayant pas d’analyse de sécurité ; elle exige en outre Windows x64 ou Linux x64. Si l’évaluation est réussie et que l’analyse reste impossible, vérifiez que votre système et votre jeu remplissent ces deux conditions.
+
+## Que faire si l’import d’une sauvegarde échoue ou demande de fermer le jeu ?
+
+L’import et la copie réécrivent les fichiers de sauvegarde du jeu. Probably Stolen et The Binding of Isaac refusent d’écrire pendant que le jeu tourne : fermez le jeu, puis réessayez. SuperDucky ne vérifie pas si Escape from Duckov tourne : fermez-le vous-même avant de procéder. Le sens de chaque message et la marche à suivre sont décrits dans [Import et export des sauvegardes](/fr-FR/user-guide/saves).
+
+## Que faire si une mise à jour a cassé un mod ?
+
+Commencez par vérifier dans le journal du jeu quel mod pose problème. Vous ne pouvez revenir à l’ancienne version que si la persistance du profil était activée avant la mise à jour. Un mod mis à jour avec **Mettre à jour maintenant** dans la boîte de dialogue ne revient pas en arrière. Le dépôt local des mods ne fait que lister les versions, sans bouton de restauration. Le détail figure dans [Mises à jour des mods et versions](/fr-FR/user-guide/updates#que-faire-si-une-mise-à-jour-a-cassé-un-mod).
 
 <CardGrid>
-  <LinkCard title="Mod non chargé" href="/fr-FR/faq/mod-not-loading" description="Étapes allant de l'enregistrement et du lancement aux dépendances et aux journaux." />
-  <LinkCard title="Télémétrie et confidentialité" href="/fr-FR/faq/data-and-privacy" description="Ce qui est collecté, ce qui ne l'est pas, et où les données sont stockées." />
+  <LinkCard title="Le mod ne se charge pas" href="/fr-FR/faq/mod-not-loading" description="Étapes de dépannage : enregistrement, mode de lancement, dépendances et journaux." />
+  <LinkCard title="Télémétrie et confidentialité" href="/fr-FR/faq/data-and-privacy" description="Ce qui est collecté, ce qui ne l’est pas, et où les données sont enregistrées." />
 </CardGrid>

@@ -1,0 +1,119 @@
+---
+title: Succès et galerie des sauvegardes
+description: Consulter et modifier les succès Steam dans SuperDucky. Le déverrouillage et le verrouillage sont écrits dans votre vrai compte Steam. Cette page présente les conditions d’utilisation, les boîtes de confirmation, les filtres et le tri, les niveaux de rareté, les erreurs courantes, ainsi que la source des données, les prérequis et l’activation de la galerie des sauvegardes, réservée à Escape from Duckov.
+sidebar:
+  order: 13
+---
+
+Cette page comporte deux parties. La page « Succès » concerne Escape from Duckov, Deep Space Pawn Shop et The Binding of Isaac. La « Galerie des sauvegardes » n’est disponible que pour Escape from Duckov.
+
+:::caution[Les modifications sont écrites dans votre vrai compte Steam]
+Les boutons **Déverrouiller** et **Verrouiller** de la page Succès modifient directement l’état des succès sur votre compte Steam, et pas seulement l’affichage dans SuperDucky. Une fois l’écriture effectuée, le succès est déjà modifié sur Steam. Pour revenir à l’état précédent, il faut cliquer à nouveau sur le bouton correspondant, ce qui écrit de nouveau dans votre compte.
+
+Une boîte de confirmation s’affiche avant chaque modification. Avant de confirmer, demandez-vous si vous voulez vraiment la faire.
+:::
+
+## Page Succès
+
+### Champ d’application
+
+La page Succès concerne trois jeux. Le bouton « Succès » de la barre de navigation ne s’ouvre qu’une fois le jeu en cours initialisé, voir [Présentation de l’interface](/fr-FR/user-guide/).
+
+### Conditions d’utilisation
+
+- **Le client Steam doit être lancé.** Si Steam n’est pas détecté, la page affiche « Le client Steam n’est pas lancé. » et « Lancez le client Steam, puis réessayez. ». Lancez Steam, puis cliquez sur **Réessayer**.
+- **SuperDucky ne doit pas être en mode hors ligne.** Hors ligne, la page affiche « Le mode hors ligne de Steam est activé. » et « Passez en ligne pour lire et modifier les succès. », avec le bouton **Passer en ligne**. Le mode hors ligne est décrit dans [Mode hors ligne de Steam](/fr-FR/user-guide/steam-offline-mode).
+
+### Déverrouiller et verrouiller
+
+1. Repérez le succès à modifier dans la liste, puis cliquez sur **Déverrouiller** ou **Verrouiller**.
+2. Dans la boîte de confirmation, vérifiez le nom du succès et l’action. La boîte indique « Cela marque le succès comme déverrouillé sur votre compte Steam. » ou « Cela marque le succès comme verrouillé sur votre compte Steam. ».
+3. Ce n’est qu’après avoir cliqué sur le bouton de confirmation (**Déverrouiller** ou **Verrouiller**) que SuperDucky écrit dans Steam. Pendant l’écriture, la ligne affiche « Enregistrement... », puis l’état se met à jour une fois l’opération terminée.
+
+À noter :
+
+- Cliquer sur **Annuler**, appuyer sur Échap ou cliquer en dehors de la boîte de confirmation n’écrit rien.
+- Il n’y a pas d’option « Ne plus demander » : chaque modification doit être confirmée.
+- Chaque fois, une seule modification est effectuée.
+- Si l’écriture échoue, la page affiche « Impossible de modifier « nom du succès » : raison ».
+
+### Filtres, recherche et tri
+
+- **Afficher les succès** : Tous, Déverrouillés, Verrouillés, avec le nombre pour chaque option.
+- **Recherche** : saisissez un nom, une description ou le nom d’API Steam du succès. La recherche ne tient pas compte de la casse.
+- **Trier les succès** : Ordre du jeu (par défaut), Rareté la plus élevée en premier, Déverrouillés récemment.
+- **Le plus facile ensuite** : parmi les succès verrouillés pour lesquels un pourcentage global est disponible, celui que le plus grand nombre de joueurs a obtenu. Cliquer dessus réinitialise les filtres et affiche la ligne correspondante.
+
+En haut de la page s’affiche « N sur M déverrouillés ».
+
+### Rareté
+
+Steam fournit pour chaque succès un pourcentage global, c’est-à-dire la part des joueurs qui l’ont obtenu. SuperDucky le répartit ainsi :
+
+| Rareté | Condition |
+|--------|-----------|
+| Légendaire | Obtenu par 5 % des joueurs ou moins |
+| Rare | Plus de 5 %, et 15 % ou moins |
+| Peu commun | Plus de 15 %, et 40 % ou moins |
+| Commun | Plus de 40 % |
+| Non classé | Steam n’a fourni aucun pourcentage |
+
+Si les données de pourcentage n’arrivent pas dans un délai d’environ 10 secondes, la page affiche « Les pourcentages globaux n’ont pas été reçus à temps, ils ne sont donc pas affichés. ». Cela n’empêche pas de déverrouiller ou de verrouiller un succès ; cliquez sur **Actualiser** pour relancer la lecture.
+
+### Erreurs courantes
+
+| Message de la page | Signification | Que faire |
+|--------------------|---------------|-----------|
+| Le client Steam n’est pas lancé. | Aucun processus Steam détecté | Lancez Steam, puis cliquez sur **Réessayer** |
+| Le mode hors ligne de Steam est activé. | SuperDucky est en mode hors ligne | Cliquez sur **Passer en ligne** |
+| Steam n’est pas encore prêt. Réessayez dans un instant. | Les données de succès de Steam ne sont pas encore chargées, ou Steam n’a pas confirmé la modification | Patientez un instant, puis réessayez |
+| Steam n’a pas répondu à temps. | La requête a expiré | Réessayez plus tard |
+| Steam a refusé la modification. | Steam n’a pas accepté la modification | Réessayez plus tard. Si l’erreur revient, signalez-la par le canal de retour indiqué dans [Paramètres](/fr-FR/user-guide/settings) |
+| Ce jeu ne définit aucun succès Steam. | Le jeu n’a pas de liste de succès sur Steam | Aucune action nécessaire |
+| Les pourcentages globaux n’ont pas été reçus à temps, ils ne sont donc pas affichés. | Le chargement des pourcentages a expiré | Sans effet sur les modifications ; cliquez sur **Actualiser** |
+
+## Galerie des sauvegardes (Escape from Duckov uniquement)
+
+La galerie des sauvegardes présente la progression de la collection intégrée au jeu. Vous pouvez filtrer par étiquette, qualité et état d’obtention, rechercher un objet et l’ajouter à une comparaison. Cet élément n’apparaît dans la barre de navigation que pour Escape from Duckov, sous le nom « Galerie des sauvegardes ».
+
+### Source des données
+
+Les données de la galerie sont écrites par **SuperDucky.Connector**, installé dans le jeu, et comprennent les informations sur les objets et l’historique de collecte. SuperDucky lit ces données dans le dossier des données du jeu et les affiche sur la page. La liste des sauvegardes provient du dossier des sauvegardes et est distincte de la galerie.
+
+### Prérequis
+
+1. **Activer la fonction.** Allez dans « Paramètres → Paramètres de la galerie → Activation des fonctions » et activez « Galerie des sauvegardes ». Cette option est désactivée par défaut. Lorsqu’elle est désactivée, la page affiche « Fonction désactivée » et propose un bouton pour ouvrir les paramètres.
+2. **Installer SuperDucky.Connector.** C’est une dépendance obligatoire de la galerie. Lorsque la page constate qu’elle manque, elle affiche « Dépendances requises » ; cliquez sur **Installer et activer** pour que SuperDucky l’installe. Elle est installée via NuGet ; avant la première installation, une confirmation des risques NuGet s’affiche, et l’installation n’a lieu qu’après votre accord.
+3. **Renseigner le chemin des données du jeu.** Dans les paramètres, saisissez le « Chemin des données du jeu » d’Escape from Duckov. Si ce champ est vide, la page ne signale pas d’erreur, la liste d’objets est vide et affiche seulement « Aucun objet correspondant ».
+
+Si la liste reste vide, vérifiez ces trois points, puis cliquez sur **Actualiser**.
+
+### Filtres, recherche et comparaison
+
+- **Recherche** : saisissez le nom ou la description d’un objet, sans tenir compte de la casse. Si vous saisissez uniquement des chiffres, la recherche porte sur le numéro de l’objet et ignore les autres filtres.
+- **Filtrer par étiquette** : vous pouvez choisir « Aucun filtre d’étiquettes » ou « Filtre par étiquettes ». Dans ce second cas, vous définissez deux groupes : les étiquettes à inclure (il suffit d’une seule) et les étiquettes à exclure (il suffit d’une seule pour exclure l’objet).
+- **Qualité** : Toutes les qualités, Commun, Peu commun, Rare, Légendaire. La qualité est déterminée par les données écrites par Connector.
+- **État de la collection** : Tous, Obtenus, Non obtenus.
+- **Éléments par page** : 24, 48, 96, 192 ou 384. Par défaut : 48.
+- **Actualiser** : relit les données de la galerie et vide le cache.
+
+Pour la comparaison :
+
+- Cliquez sur **Ajouter à la comparaison** sur un objet ; vous pouvez comparer jusqu’à 6 objets à la fois. Au-delà, un message indique « Vous pouvez comparer jusqu’à 6 objets ».
+- Vous pouvez définir un objet de référence dans la comparaison.
+- L’ordre d’affichage des propriétés se règle par glisser-déposer dans « Paramètres → Paramètres de la galerie », et est enregistré.
+
+### Questions fréquentes
+
+| Message affiché | Cause | Que faire |
+|-----------------|-------|-----------|
+| Fonction désactivée | L’interrupteur « Galerie des sauvegardes » n’est pas activé dans les paramètres | Allez dans « Paramètres → Paramètres de la galerie → Activation des fonctions » et activez-le |
+| Dépendances requises | SuperDucky.Connector n’est pas installé | Cliquez sur **Installer et activer**, puis acceptez la confirmation des risques NuGet |
+| Aucun objet correspondant | Le chemin des données du jeu n’est pas renseigné, ou les données de Connector ne sont pas disponibles | Vérifiez le chemin et la dépendance, puis cliquez sur **Actualiser** |
+| Items directory not found | Le dossier des objets de la galerie n’existe pas (message affiché en anglais dans l’interface) | Vérifiez que SuperDucky.Connector est bien installé, puis cliquez sur **Actualiser**. Si le message persiste, signalez-le par le canal de retour indiqué dans [Paramètres](/fr-FR/user-guide/settings) |
+
+## Pages associées
+
+- [Paramètres](/fr-FR/user-guide/settings) : l’activation de la galerie et le chemin des données du jeu se règlent ici.
+- [Import et export des sauvegardes](/fr-FR/user-guide/saves) : export, import et copie des sauvegardes.
+- [Journal du jeu](/fr-FR/user-guide/logs) : pour investiguer les problèmes liés au jeu.

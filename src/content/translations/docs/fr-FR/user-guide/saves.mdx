@@ -1,0 +1,158 @@
+---
+title: Import et export des sauvegardes
+description: Exporter une sauvegarde de jeu dans un paquet, puis l’importer à l’emplacement des sauvegardes du jeu ou la copier dans un autre emplacement du même jeu. Cette page indique quels fichiers comptent comme sauvegardes pour chaque jeu, les vérifications avant l’import, la sauvegarde lors d’un remplacement, les restrictions quand le jeu tourne, les messages courants et la migration vers un autre ordinateur.
+sidebar:
+  order: 12
+---
+
+La page Import et export des sauvegardes permet de regrouper une sauvegarde de jeu dans un fichier `.zip`, de réimporter ce paquet dans le jeu, ou de copier une sauvegarde vers un autre emplacement dans le même jeu. Toutes les opérations se font sur cette machine. SuperDucky n’envoie pas les sauvegardes et ne les synchronise pas avec d’autres ordinateurs. Lors d’un changement d’ordinateur, vous devez copier vous-même le fichier paquet.
+
+:::caution
+L’import et la copie modifient les fichiers de sauvegarde du jeu. Avant de commencer, fermez le jeu et exportez d’abord un paquet de la sauvegarde concernée, pour garder une copie. Probably Stolen et The Binding of Isaac refusent d’écrire pendant que le jeu tourne ; Escape from Duckov ne propose pas cette vérification pour le moment, voir [Limites lorsque le jeu tourne](#limites-lorsque-le-jeu-tourne).
+:::
+
+## Ce qui est possible et ce qui ne l’est pas
+
+Ce qui est possible :
+
+- **Exporter** : regrouper une sauvegarde dans un paquet.
+- **Importer** : vérifier un paquet, puis l’écrire à l’emplacement choisi.
+- **Copier** : copier une sauvegarde vers un autre emplacement disponible du même jeu.
+
+Ce qui n’est pas possible :
+
+- les sauvegardes automatiques, planifiées ou dans le cloud ;
+- la restauration en un clic : les fichiers de sauvegarde laissés lors d’un remplacement doivent être recopiés à la main, voir [Sauvegarde lors d’un remplacement](#sauvegarde-lors-dun-remplacement) ;
+- la modification des paramètres du jeu ou des fichiers de mods, ni celle de la liaison de sauvegarde enregistrée dans un profil ;
+- l’import d’un paquet dans un autre jeu que celui auquel il appartient.
+
+## Quels fichiers comptent comme sauvegardes
+
+La liste des sauvegardes lit les fichiers de l’emplacement de sauvegarde du jeu qui correspondent aux règles du tableau ci-dessous. L’emplacement de chaque jeu se configure dans [Paramètres](/fr-FR/user-guide/settings), section « Options du jeu » : Escape from Duckov utilise le « Chemin des données du jeu », Probably Stolen le « Dossier des sauvegardes », et The Binding of Isaac le « Dossier des données du jeu ».
+
+| Jeu | Emplacement des sauvegardes | Fichiers comptés comme sauvegardes | Fichiers non listés |
+|-----|-----------------------------|------------------------------------|---------------------|
+| Escape from Duckov | Dossier `Saves` dans le chemin des données du jeu | Fichiers `.sav` ou `.save` placés directement dans `Saves` ; le nom de la sauvegarde est le nom du fichier sans extension | `Global.json`, `Mods.ES3`, sous-dossiers, fichiers de sauvegarde de sécurité |
+| Probably Stolen | Le dossier des sauvegardes lui-même | Fichiers `save_` suivi d’un nombre puis `.es3`, par exemple `save_1.es3` ; le nom de la sauvegarde est `save_1` | `SaveFile.es3`, `saves_index.es3`, donjons quotidiens, fichiers de sauvegarde de sécurité |
+| The Binding of Isaac | Le dossier des données du jeu lui-même | `persistentgamedata1.dat` à `persistentgamedata3.dat`, ainsi que les fichiers de même nom avec une date ou un préfixe (`rep_`, `rep+`, `abp_`). Lorsqu’un même emplacement contient plusieurs fichiers datés, seul le plus récemment modifié est listé | Le 4e emplacement, `options.ini`, fichiers de sauvegarde de sécurité |
+
+La liste des sauvegardes est triée par date de modification, la plus récente en premier.
+
+![Page Import et export des sauvegardes : la liste affiche trois sauvegardes triées par date de modification, chaque ligne comporte les boutons Copier vers… et Exporter, et le bouton Importer une sauvegarde se trouve en haut à droite](../../img/screenshots/user-guide/saves-list-en-us/original.avif)
+
+## Exporter
+
+1. Dans la liste des sauvegardes, repérez celle à exporter et cliquez sur **Exporter** sur sa ligne.
+2. Dans la boîte d’enregistrement du système, choisissez l’emplacement. Le nom de fichier par défaut suit le format « identifiant du jeu-nom de la sauvegarde-année-mois-jour-heure-minute-seconde.zip », par exemple `duckov-Save_1-20261127-201530.zip`. L’emplacement par défaut est le dossier de téléchargements du système.
+3. Une fois l’export réussi, la page affiche « Sauvegarde exportée vers » suivi du chemin d’enregistrement.
+
+Le paquet est un fichier ZIP contenant deux parties :
+
+- une description qui indique le jeu, le nom de la sauvegarde, le nom du fichier, la taille, la valeur de contrôle SHA-256, la date de modification de la sauvegarde, la date d’export et la version de SuperDucky. La description ne contient ni chemin de cet ordinateur, ni nom d’utilisateur, ni nom de machine ;
+- le fichier de sauvegarde d’origine, placé dans le dossier `save`. Son contenu n’est jamais modifié.
+
+Deux points à noter lors de l’export :
+
+- L’export ne vérifie pas si le jeu tourne. Pour que la sauvegarde soit dans un état stable, il est conseillé de fermer le jeu avant d’exporter.
+- Si l’emplacement choisi est le dossier des sauvegardes du jeu, l’export est refusé avec le message « L’export ne peut pas écrire dans le dossier de sauvegardes du jeu. Choisissez un autre dossier. ». Si un fichier du même nom existe déjà à l’emplacement choisi, c’est la boîte d’enregistrement du système qui demande confirmation du remplacement ; SuperDucky ne sauvegarde pas l’ancien fichier.
+
+## Importer
+
+1. Cliquez sur **Importer une sauvegarde** sur la page et sélectionnez un paquet `.zip`.
+2. SuperDucky vérifie d’abord le paquet localement. Si la vérification réussit, la boîte de dialogue « Importer une sauvegarde » s’ouvre. En cas d’échec, la page affiche le message d’erreur correspondant, et aucun fichier n’est écrit.
+3. Dans la boîte de dialogue, vérifiez le jeu, la sauvegarde, la taille, la date d’export, l’intégrité, l’emplacement de la sauvegarde et le lieu d’écriture. La ligne « Intégrité » affiche « Vérifiée. La taille et le SHA-256 correspondent au paquet. » lorsque le contenu de la sauvegarde correspond à la description.
+4. Choisissez l’emplacement de la sauvegarde. La liste déroulante propose trois types d’options : « Nom (occupé) », « Nom (vide) » et « Nouvel emplacement (nom) ». Par défaut, c’est le nom d’origine dans le paquet.
+5. Confirmez le lieu d’écriture. Par défaut, c’est l’emplacement des sauvegardes du jeu ; le bouton **Changer de dossier** permet de choisir un dossier déjà existant. SuperDucky ne crée pas de dossier à votre place.
+6. Cliquez sur **Importer**. Une fois l’opération réussie, la page affiche « Sauvegarde importée vers » suivi du chemin d’écriture. Cliquer sur **Annuler** n’écrit rien et ne crée aucune sauvegarde de sécurité.
+
+![Boîte de dialogue Importer une sauvegarde : affiche le jeu, la sauvegarde, la taille, l’heure d’export et le résultat de la vérification d’intégrité, avec l’emplacement et le lieu d’écriture dessous ; écraser une sauvegarde existante exige de cocher Remplacer la sauvegarde existante](../../img/screenshots/user-guide/saves-import-en-us/original.avif)
+
+Avant l’import, SuperDucky contrôle les points suivants. Si l’un d’eux n’est pas satisfait, aucun fichier n’est écrit :
+
+- le fichier est un paquet de sauvegarde SuperDucky, et ne contient qu’une description et un fichier de sauvegarde ;
+- le paquet appartient au jeu actuellement sélectionné ;
+- le paquet n’a pas été produit par une version plus récente de SuperDucky ;
+- la taille du paquet ne dépasse pas 256 Mio, et la taille et le SHA-256 de la sauvegarde correspondent à la description ;
+- l’emplacement choisi fait partie de ceux que le jeu fournit ;
+- le nom du fichier de sauvegarde respecte les règles du jeu actuel (voir le tableau plus haut).
+
+## Sauvegarde lors d’un remplacement
+
+Lorsqu’une sauvegarde de même nom existe déjà à l’emplacement de destination, l’import n’est possible que dans les conditions suivantes :
+
+- si la case **Remplacer la sauvegarde existante** n’est pas cochée, l’import est refusé avec le message « Une sauvegarde du même nom existe déjà. Cochez l’option de remplacement pour l’écraser. ». Vous pouvez alors cocher la case ou choisir un autre emplacement.
+- lorsque la case est cochée, l’ancien fichier est d’abord copié dans le même emplacement avant l’import. Le nom de la copie est le nom d’origine suivi de `.superducky-bak-` et d’un horodatage, par exemple `save_11.es3.superducky-bak-20261127T201530-123`. L’horodatage est en UTC, précis à la milliseconde.
+- au maximum 10 copies de sécurité sont conservées par fichier de sauvegarde. Après chaque remplacement, les copies excédentaires sont supprimées, les plus anciennes en premier.
+- les copies de sécurité sont placées dans le même dossier que le fichier d’origine, mais n’apparaissent pas dans la liste des sauvegardes, et le jeu ne les lit pas.
+
+Pour revenir à une ancienne sauvegarde, fermez d’abord le jeu, copiez le fichier de sécurité vers l’emplacement des sauvegardes, puis retirez de son nom la partie `.superducky-bak-` et ce qui suit. Avant la copie, il est conseillé de sauvegarder aussi la sauvegarde actuelle.
+
+## Copier vers un autre emplacement du même jeu
+
+1. Dans la liste des sauvegardes, repérez celle à copier et cliquez sur **Copier vers…** sur sa ligne.
+2. Dans la boîte de dialogue « Copier la sauvegarde », choisissez l’emplacement de destination, puis cliquez sur **Copier**.
+
+![Boîte de dialogue Copier la sauvegarde : Save_1 est copiée vers « Nouvel emplacement (Save_4) », avec les boutons Annuler et Copier en bas](../../img/screenshots/user-guide/saves-copy-en-us/original.avif)
+
+La copie s’écrit directement à l’emplacement des sauvegardes du jeu, sans créer de paquet ; la sauvegarde d’origine n’est pas modifiée. Les emplacements proposés sont fixés par le jeu, et ne comprennent pas l’emplacement où se trouve déjà la sauvegarde d’origine :
+
+- **Escape from Duckov** : les emplacements de sauvegarde déjà existants. Si le nom de la sauvegarde d’origine comporte un numéro, un nouvel emplacement à numéro incrémenté est ajouté.
+- **Probably Stolen** : les emplacements de sauvegarde déjà existants, plus un nouvel emplacement numéroté.
+- **The Binding of Isaac** : les emplacements 1 à 3 du même préfixe.
+
+Si l’emplacement de destination contient déjà une sauvegarde, la boîte indique « Cet emplacement contient déjà une sauvegarde. La copie le remplacera et conservera une copie de l’ancien fichier. », et l’ancien fichier laisse lui aussi une copie de sécurité. La copie vers l’emplacement où se trouve déjà la sauvegarde est refusée, de même que la copie d’une sauvegarde dépassant 256 Mio.
+
+## Limites lorsque le jeu tourne
+
+| Jeu | Import ou copie pendant que le jeu tourne | Export pendant que le jeu tourne |
+|-----|-------------------------------------------|----------------------------------|
+| Probably Stolen, The Binding of Isaac | Refusé, avec le message « Fermez le jeu avant d’écrire dans son dossier de sauvegardes. » | Aucune restriction |
+| Escape from Duckov | SuperDucky ne vérifie pas, l’import et la copie ne sont refusés ni signalés | Aucune restriction |
+
+Pour Probably Stolen et The Binding of Isaac, la copie vérifie toujours si le jeu tourne. L’import ne vérifie que lorsque l’écriture a lieu dans le dossier des sauvegardes du jeu ; l’écriture dans un autre dossier choisi n’est pas vérifiée.
+
+Si SuperDucky ne peut pas lire la liste des processus du système, il considère que le jeu tourne et refuse l’écriture.
+
+Quel que soit le jeu, fermez-le complètement avant un import ou une copie. Pour Escape from Duckov, SuperDucky ne peut pas savoir si le jeu écrasera ou ignorera une sauvegarde écrite pendant son exécution ; il faut donc fermer le jeu avant toute opération.
+
+## Messages courants et solutions
+
+| Message de la page | Cause | Solution |
+|--------------------|-------|----------|
+| Ce fichier n’est pas un paquet de sauvegarde SuperDucky. | Le `.zip` sélectionné n’a pas été exporté depuis cette page | Sélectionnez un paquet exporté depuis cette page |
+| Ce paquet a été produit par une version plus récente de SuperDucky. | Le format du paquet est plus récent que la version actuelle | Mettez SuperDucky à jour avant d’importer, voir [Télécharger et installer](/fr-FR/installation) |
+| Le paquet contient une entrée qui ne devrait pas s’y trouver. | Le paquet a été modifié | Utilisez un autre paquet |
+| Le paquet est endommagé : la sauvegarde qu’il contient ne correspond pas à sa description. | Paquet endommagé ou modifié | Utilisez un autre paquet |
+| Le paquet dépasse la limite de 256 Mio. | Paquet trop volumineux | Ce paquet ne peut pas être importé |
+| Ce paquet appartient à un autre jeu. | Le paquet ne correspond pas au jeu actuel | Passez au jeu auquel appartient le paquet, puis importez-le |
+| Le jeu ne reconnaît pas ce nom de fichier de sauvegarde. | Le nom ne respecte pas les règles du jeu actuel | Cette sauvegarde ne peut pas être importée dans le jeu actuel |
+| Le dossier d’écriture n’existe pas, choisissez un autre dossier. | Le dossier choisi a été supprimé ou déplacé | Cliquez sur **Changer de dossier** et choisissez un dossier existant |
+| Une sauvegarde du même nom existe déjà. Cochez l’option de remplacement pour l’écraser. | Un fichier du même nom existe à l’emplacement de destination | Cochez **Remplacer la sauvegarde existante**, ou choisissez un autre emplacement |
+| Fermez le jeu avant d’écrire dans son dossier de sauvegardes. | Probably Stolen ou The Binding of Isaac est en cours d’exécution | Fermez le jeu, puis réessayez |
+| Impossible de lire ce fichier. | Le fichier n’existe pas, ou vous n’avez pas le droit de le lire | Vérifiez que le fichier existe et qu’il est lisible |
+| La sauvegarde n’a pas pu être écrite, l’ancien fichier est inchangé. | Échec pendant l’écriture | Vérifiez l’espace disque et les droits du dossier, puis réessayez |
+| La sauvegarde a été écrite, mais le jeu ne la liste pas sous ce nom. | Le fichier est bien écrit, mais le jeu ne le liste pas ; cela arrive souvent lorsque l’emplacement contient encore des fichiers datés d’autres dates | Ce message n’est pas un échec. Vérifiez dans le jeu que la sauvegarde est utilisable ; si besoin, déplacez les anciens fichiers en trop vers un autre dossier |
+| Le jeu ne fournit pas cet emplacement pour cette sauvegarde. | L’emplacement de destination de la copie n’est plus valable | Sélectionnez de nouveau un emplacement |
+| Une sauvegarde ne peut pas être copiée sur elle-même. | L’emplacement sélectionné est celui de la sauvegarde d’origine | Choisissez un autre emplacement |
+| Veuillez d’abord terminer la configuration du jeu. | Le chemin de données n’est pas encore renseigné pour ce jeu | Terminez la configuration de ce jeu dans [Paramètres](/fr-FR/user-guide/settings) |
+| Une erreur inattendue s’est produite. | Autre cause | Réessayez. Si le problème persiste, signalez-le par le canal de retour indiqué dans [Paramètres](/fr-FR/user-guide/settings) |
+
+## Migrer les sauvegardes vers un autre ordinateur
+
+1. Sur l’ancien ordinateur, fermez le jeu, puis exportez chaque sauvegarde à migrer. Chaque sauvegarde doit être exportée séparément, et vous obtenez un `.zip` par sauvegarde.
+2. Copiez les paquets sur le nouvel ordinateur, par le moyen de votre choix : clé USB, stockage en ligne, partage réseau local.
+3. Sur le nouvel ordinateur, installez SuperDucky, terminez la configuration de ce jeu et renseignez son chemin dans les paramètres. Si le chemin n’est pas encore renseigné, vous pouvez aussi choisir manuellement l’emplacement d’écriture dans l’aperçu lors de l’import.
+4. Fermez le jeu, cliquez sur **Importer une sauvegarde**, sélectionnez le paquet, vérifiez l’aperçu, choisissez l’emplacement, puis cliquez sur **Importer**.
+5. Lancez le jeu et vérifiez que la sauvegarde apparaît bien dans le jeu.
+
+Points d’attention pour la migration :
+
+- les paquets ne contiennent aucun chemin de l’ancien ordinateur ; il n’y a donc rien à modifier dans les chemins ;
+- une version plus ancienne de SuperDucky ne peut pas importer un paquet produit par une version plus récente. Utilisez autant que possible la même version de SuperDucky sur les deux ordinateurs ;
+- les copies de sécurité ne figurent pas dans les paquets et ne sont donc pas migrées. Si vous en avez besoin, copiez-les séparément.
+
+## Pages associées
+
+- [Paramètres](/fr-FR/user-guide/settings) : configuration des chemins de données de chaque jeu.
+- [Ordre de chargement et profils](/fr-FR/user-guide/load-order-and-profiles) : les profils peuvent mémoriser le nom de la sauvegarde associée.
+- [FAQ](/fr-FR/faq/) : questions fréquentes.

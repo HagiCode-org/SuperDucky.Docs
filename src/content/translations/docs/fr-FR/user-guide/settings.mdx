@@ -1,17 +1,17 @@
 ---
 title: Paramètres
-description: La page Paramètres de SuperDucky - réglages de base, options du jeu et délai d’attente au lancement, assistant d’installation, marché des mods, outils de débogage, centre de sécurité et galerie de sauvegardes.
+description: La page Paramètres de SuperDucky - configuration de base, options du jeu et délai d’attente au lancement, assistant d’installation, marché des mods, outils de débogage, centre de sécurité et galerie des sauvegardes.
 sidebar:
-  order: 9
+  order: 15
 ---
 
 Cliquez sur **Paramètres** dans la barre de navigation. Les catégories figurent à gauche et leurs options à droite. Après une modification, surveillez l’état d’enregistrement sur la page (enregistrement en cours, enregistré ou échec).
 
-## Général
+## Configuration de base
 
 - **Langue d’affichage** : la langue de l’ensemble de l’application. Dix langues sont disponibles, listées dans [Langue d’affichage](#langue-daffichage) ci-dessous. Le changement s’applique immédiatement et persiste après un redémarrage.
 - **Emplacement de la configuration et des données** : affiche le fichier de configuration et le dossier de données utilisés, utile pour les sauvegardes et le dépannage.
-- **Confidentialité et télémétrie** : consultez et contrôlez la collecte de données ; voir [Télémétrie et confidentialité](/fr-FR/faq/data-and-privacy).
+- **Confidentialité et télémétrie** : l’interrupteur « Partager des données d’utilisation anonymes », ainsi que l’accès à la déclaration de confidentialité complète. Lorsqu’il est désactivé, plus aucune donnée n’est envoyée ; après une modification, cliquez sur **Enregistrer les modifications**. Voir [Télémétrie et confidentialité](/fr-FR/faq/data-and-privacy).
 
 ## Langue d’affichage
 
@@ -36,16 +36,16 @@ SuperDucky prend en charge les dix langues d’interface ci-dessous. Vous pouvez
 
 Cette page concerne le **jeu actuel** ; si vous changez de jeu, elle affiche les paramètres de ce jeu.
 
-- **Détection automatique des chemins** : laissez SuperDucky trouver les dossiers du jeu. Vérifiez le résultat ensuite.
-- **Dépôt local des mods** : active ou désactive le dépôt local des mods, définit l’intervalle de comparaison et lance Vérifier maintenant. Voir [Dépôt local des mods](/fr-FR/user-guide/mod-local-repository).
+- **Détection automatique des chemins** : laissez SuperDucky trouver les dossiers du jeu. Vérifiez ensuite le résultat.
+- **Dépôt local des mods** : active ou désactive le dépôt local des mods, définit l’intervalle de comparaison et lance **Vérifier maintenant**. Voir [Dépôt local des mods](/fr-FR/user-guide/mod-local-repository).
 - **Dossier local des mods** : le dossier contenant les mods que vous avez installés à la main.
 - **Dossier du Steam Workshop** : l’emplacement où Steam télécharge les mods du Workshop.
-- **Chemin des données du jeu** (Escape from Duckov) / **Dossier de sauvegarde** (Probably Stolen) / **Dossier de données du jeu** (The Binding of Isaac) : utilisé pour synchroniser la configuration des mods avec le jeu.
+- **Chemin des données du jeu** (Escape from Duckov) / **Dossier des sauvegardes** (Probably Stolen) / **Dossier des données du jeu** (The Binding of Isaac) : utilisé pour synchroniser la configuration des mods avec le jeu.
 - **Délai d’attente au lancement du jeu** : lorsque SuperDucky lance le jeu, il coupe brièvement sa propre connexion Steam pour ne pas entrer en conflit avec le jeu, puis la rétablit. Il s’agit du nombre de secondes d’attente avant de le faire.
 
 ### Régler le délai d’attente au lancement
 
-Assurez-vous que **le jeu a entièrement démarré dans ce délai** après que vous avez cliqué sur lancer. Si le délai est trop court, la connexion Steam est encore retenue par SuperDucky et Steam affiche « le jeu est en cours d’exécution » puis refuse de le démarrer. Valeurs de référence :
+Assurez-vous que **le jeu a entièrement démarré dans ce délai** après que vous avez cliqué sur lancer. Si le délai est trop court, la connexion Steam est encore retenue par SuperDucky, et Steam affiche « le jeu est en cours d’exécution » puis refuse de le démarrer. Valeurs de référence :
 
 | Environnement | Suggestion |
 |---------------|------------|
@@ -56,29 +56,31 @@ Assurez-vous que **le jeu a entièrement démarré dans ce délai** après que v
 
 ## Assistant d’installation
 
-Vous pouvez **réinitialiser l’état de l’assistant** afin que l’assistant de configuration s’affiche à nouveau la prochaine fois. La réinitialisation ne s’applique qu’au jeu actuel, qui doit être configuré de nouveau avant utilisation.
+Vous pouvez **réinitialiser l’assistant** afin que l’assistant de configuration s’affiche à nouveau au prochain démarrage.
 
-La langue d’affichage et les accords du premier lancement ne dépendent pas d’un seul jeu : une réinitialisation ne les fait donc pas revenir. Un quiz déjà réussi n’est pas non plus reposé après une réinitialisation. Voir [Premier lancement](/fr-FR/quick-start/first-launch).
+La réinitialisation efface l’état d’initialisation de tous les jeux, ainsi que la langue d’affichage enregistrée au premier lancement, la trace de l’acceptation des accords et la réussite de l’Université des mods. Au prochain démarrage, vous repartez donc du choix de la langue, vous devez accepter de nouveau les accords, et les fonctions de sécurité exigent de réussir à nouveau l’évaluation de l’Université des mods. Les chemins de mods déjà renseignés, les mods, les profils, l’historique des versions et les caches sont conservés. Voir [Premier lancement](/fr-FR/quick-start/first-launch).
 
 ## Marché des mods
 
 - **Mode d’affichage par défaut** : grand, normal ou minimal.
-- **Taille de page** : automatique ou un nombre fixe.
-- **Paramètres du marché Steam** : mise à jour automatique, historique des mises à jour, durée du cache et sécurité des abonnements ; voir [Marché des mods](/fr-FR/user-guide/marketplace).
+- **Éléments par page** : automatique ou un nombre fixe.
+- **Paramètres du marché Steam** : vérification des mises à jour au démarrage, mise à jour automatique, historique des mises à jour, durée du cache et sécurité des abonnements (y compris la liste du nombre minimal d’abonnés et des auteurs bloqués). La façon de rétablir l’option « Ne plus afficher » et le détail des mises à jour se trouvent dans [Mises à jour des mods et versions](/fr-FR/user-guide/updates), et les réglages d’abonnement dans [Marché des mods](/fr-FR/user-guide/marketplace).
 - **Paramètres du marché NuGet** : active ou désactive le flux NuGet (Escape from Duckov uniquement).
 
 ## Outils de débogage
 
-Définissez le niveau des journaux (DEBUG, INFO, WARN, ERROR), la rotation des fichiers journaux et le nombre de fichiers à conserver, ouvrez le dossier des journaux et exportez-les. Voir [Journal du jeu](/fr-FR/user-guide/logs).
+Réglez le niveau des journaux (DEBUG, INFO, WARN, ERROR), la rotation des fichiers journaux et le nombre de fichiers conservés, ouvrez le dossier des journaux et exportez-les. Voir [Journal du jeu](/fr-FR/user-guide/logs).
 
 ## Centre de sécurité
 
-Lorsque vous cliquez sur un lien externe dans l’application, SuperDucky affiche d’abord une boîte de dialogue de confirmation. Cochez « Ne plus afficher pour ce type de lien » pour ajouter le domaine aux **Domaines de confiance**, dont les liens s’ouvrent ensuite directement. Ici, vous pouvez consulter et retirer les domaines de confiance, ou tous les effacer.
+**Contrôle des fonctions de sécurité** indique si l’Université des mods a été réussie. Une fois réussie, l’analyse de sécurité et les rapports sont disponibles. Après une réinitialisation, il faut repasser l’évaluation pour les utiliser à nouveau. Le contenu de l’évaluation et l’étape de confirmation de la réinitialisation sont décrits dans [Université des mods](/fr-FR/user-guide/mod-university).
 
-## Galerie de sauvegardes
+Lorsque vous cliquez sur un lien externe, SuperDucky affiche d’abord une boîte de dialogue de confirmation. Cocher « Ne plus afficher pour ce type de lien » ajoute le domaine aux **Domaines de confiance** ; les liens de ce domaine s’ouvrent ensuite directement. Vous pouvez consulter et retirer les domaines de confiance ici, ou tous les effacer.
 
-Affichée uniquement pour Escape from Duckov. Elle contient l’interrupteur de fonctionnalité de la galerie et l’ordre de tri des propriétés de comparaison.
+## Galerie des sauvegardes
+
+Affichée uniquement pour Escape from Duckov. Elle contient l’interrupteur de la fonction et l’ordre de tri des propriétés de comparaison. Les prérequis, les filtres et les questions fréquentes sont décrits dans [Succès et galerie des sauvegardes](/fr-FR/user-guide/achievements).
 
 ## Signaler un problème
 
-Pour un problème ou une suggestion, ouvrez un ticket sur [GitHub Issues](https://github.com/ducky7go/SuperDucky/issues). La page Discussion contient les informations sur le groupe de la communauté.
+Pour un problème ou une suggestion, ouvrez un ticket sur [GitHub Issues](https://github.com/HagiCode-org/SuperDucky.Release/issues). Vous trouverez aussi les informations sur le groupe d’échange dans la page **Discussion**.

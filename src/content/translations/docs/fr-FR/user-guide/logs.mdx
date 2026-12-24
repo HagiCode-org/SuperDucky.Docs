@@ -1,51 +1,55 @@
 ---
 title: Journal du jeu
-description: Lisez le journal du jeu en direct dans la page Système de journaux de SuperDucky, recherchez-y du texte, activez le défilement automatique, ouvrez-le dans un éditeur et vérifiez si un mod a bien été chargé.
+description: Consultez le journal du jeu en direct dans la page Système de journaux de SuperDucky, recherchez-y du texte, activez le défilement automatique, ouvrez-le dans un éditeur et vérifiez si un mod a bien été chargé.
 sidebar:
-  order: 8
+  order: 14
 ---
 
-Lorsqu'un mod n'a aucun effet, l'indice le plus clair se trouve dans le journal du jeu. La page Système de journaux lit en direct le journal du jeu en cours à l'intérieur de SuperDucky, vous n'avez donc pas à chercher vous-même le fichier journal.
+Lorsqu’un mod n’a aucun effet, le journal du jeu contient souvent l’indice le plus clair. La page Système de journaux lit en direct le journal du jeu en cours dans SuperDucky : vous n’avez pas à chercher vous-même le fichier journal.
 
-![Page Système de journaux qui surveille le journal de Escape from Duckov, avec une ligne de chargement pour chaque mod](../../img/screenshots/user-guide/game-log-en-us/original.avif)
+![Page Système de journaux surveillant le journal de Escape from Duckov, avec une ligne de chargement pour chaque mod](../../img/screenshots/user-guide/game-log-en-us/original.avif)
 
 ## Utilisation
 
-1. Cliquez sur **Système de journaux** dans la barre de navigation.
-2. Cliquez sur **Démarrer la surveillance**. Un badge « Surveillance » apparaît en haut à droite et les nouvelles lignes s'ajoutent en direct.
-3. Cliquez sur **Arrêter la surveillance** lorsque vous voulez lire tranquillement.
+1. Cliquez sur **Journaux** dans la barre de navigation.
+2. Cliquez sur **Démarrer la surveillance** : le badge « Surveillance » apparaît en haut à droite et les nouvelles lignes s’ajoutent en direct.
+3. Pour vous arrêter et lire tranquillement, cliquez sur **Arrêter la surveillance**.
 
-La barre d'outils :
+La barre d’outils :
 
-| Bouton | Ce qu'il fait |
-|--------|---------------|
-| **Arrêter la surveillance** | Met en pause la lecture des nouvelles lignes du journal |
-| **Effacer les journaux** | Efface ce que la page affiche |
+| Bouton ou contrôle | Rôle |
+|--------------------|------|
+| **Démarrer la surveillance** / **Arrêter la surveillance** | Démarre ou met en pause la lecture des nouvelles lignes du journal |
+| **Effacer** | Vide ce qui est affiché sur la page, sans modifier le fichier journal |
 | **Éditeur** | Ouvre le fichier journal dans un éditeur |
 | **Dossier** | Ouvre le dossier qui contient le journal |
-| **Haut / Bas** | Va au début ou à la fin du journal |
-| **Rechercher dans les journaux** | N'affiche que les lignes qui contiennent le mot-clé |
-| **Défilement automatique** | Garde la vue sur la ligne la plus récente |
+| **Haut** / **Bas** | Va au début ou à la fin du journal |
+| Zone de recherche (« Rechercher dans les journaux... ») | N’affiche que les lignes qui contiennent le mot-clé, avec le nombre de correspondances |
+| Interrupteur **Défilement automatique** | Une fois activé, la vue reste sur la ligne la plus récente |
 
-Le pied de page affiche l'état de la surveillance, le nombre de lignes affichées (par exemple `18 / 18`) et la taille du journal.
+Le pied de page affiche l’état de la surveillance, le nombre de lignes affichées (par exemple `18 / 18`) et la taille du fichier journal.
 
 ## Comment le lire
 
 :::note
-Le journal de la capture d'écran contient des données de démonstration, pas le format de sortie réel du jeu. Un journal réel dépend du jeu et de chaque mod.
+Le journal de la capture d’écran contient des données de démonstration, et non le format de sortie réel du jeu. Un journal réel dépend du jeu et de chaque mod.
 :::
 
 Lorsque vous déboguez un mod, utilisez le journal de la façon suivante :
 
-- **Recherchez par nom de mod** : saisissez le nom du mod dans la zone de recherche pour ne voir que ses lignes, avec le nombre de correspondances. Si rien ne correspond, le jeu n'a probablement jamais trouvé le mod ; revenez à la Gestion des mods et vérifiez qu'il est activé et que vous l'avez enregistré.
-- **Vérifiez l'ordre** : l'ordre dans lequel les mods journalisent leur chargement est l'ordre de chargement réel, que vous pouvez comparer avec « Aperçu des résultats ».
-- **Cherchez les erreurs** : recherchez `error`, `exception` ou le nom du mod ; l'erreur se trouve en général à côté des lignes de chargement de ce mod.
-- **Vérifiez qu'il est allé jusqu'au bout** : après un démarrage normal, le journal continue de grandir. Un journal qui s'arrête à mi-chemin signifie qu'un mod ou le jeu lui-même a échoué à cet endroit.
+- **Rechercher par mot-clé** : saisissez le nom du mod ou `error` dans la zone de recherche pour ne voir que les lignes concernées, avec le nombre de correspondances. Le journal ne cite pas forcément le nom du mod : ne rien trouver ne prouve donc pas que le jeu n’a pas chargé le mod. Revenez alors à [Le mod ne se charge pas](/fr-FR/faq/mod-not-loading) pour vérifier que SuperDucky voit bien le mod, et qu’il est activé et enregistré.
+- **Comparer avec « Aperçu des résultats »** : l’ordre dans lequel les mods apparaissent dans le journal peut vous aider à le comparer à « Aperçu des résultats ». Il ne garantit toutefois pas l’ordre de chargement du jeu.
+- **Repérer les erreurs et les exceptions** : recherchez `error`, `exception` ou le nom du mod. Le message d’erreur peut se trouver juste à côté des lignes de chargement de ce mod.
+- **Vérifier que le journal va jusqu’au bout** : après un démarrage normal, le journal continue de grandir. S’il s’arrête en cours de route, un mod ou le jeu lui-même a peut-être échoué à cet endroit.
 
-Les trois jeux conservent leurs journaux à des emplacements différents, et SuperDucky les trouve tout seul. Si la page est vide, vérifiez que le jeu a été lancé au moins une fois et que le chemin des données du jeu (Escape from Duckov), le dossier de sauvegarde (Probably Stolen) ou le dossier de données du jeu (The Binding of Isaac) est défini dans [Paramètres](/fr-FR/user-guide/settings).
+SuperDucky trouve le fichier journal à partir des chemins définis dans les paramètres ; vous n’avez pas à indiquer le fichier lui-même. Le réglage correspondant diffère selon le jeu : « Chemin des données du jeu » pour Escape from Duckov, « Dossier des sauvegardes » pour Probably Stolen et « Dossier des données du jeu » pour The Binding of Isaac. Si la page est vide, vérifiez d’abord que le jeu a déjà été lancé au moins une fois, puis renseignez le chemin correspondant dans les [Paramètres](/fr-FR/user-guide/settings).
 
-Le journal de The Binding of Isaac est en général `log.txt` dans son dossier de données du jeu. Cet emplacement n'a pas été vérifié sur une vraie machine ; voir [The Binding of Isaac](/fr-FR/user-guide/isaac).
+Le journal de The Binding of Isaac est `log.txt`, placé dans son dossier de données du jeu. Sous Windows, l’emplacement exact est celui qui est affiché dans les paramètres. Voir [The Binding of Isaac](/fr-FR/user-guide/isaac).
 
-## Le journal de SuperDucky
+## Journaux du client Steam
 
-Le journal propre à SuperDucky est séparé du journal du jeu. Dans « Paramètres → Outils de débogage », vous pouvez définir le niveau de journalisation (DEBUG, INFO, WARN, ERROR) et la rotation des journaux, ouvrir le dossier des journaux, et **exporter les journaux récents / exporter tous les journaux**. Joignez un journal exporté lorsque vous signalez un problème.
+Si le client Steam n’est pas détecté au lancement, la boîte de dialogue « Le client Steam n’est pas lancé » s’affiche. Le bouton **Exporter les journaux Steam** de cette boîte de dialogue enregistre les journaux du client Steam dans une archive. Cette archive peut contenir des chemins locaux et des informations réseau : vérifiez-la avant de l’envoyer. Pour cette boîte de dialogue, voir [Mode hors ligne Steam](/fr-FR/user-guide/steam-offline-mode).
+
+## Journal propre à SuperDucky
+
+Le journal de SuperDucky lui-même est séparé du journal du jeu. Dans « Paramètres → Outils de débogage », vous pouvez régler le niveau de journalisation (DEBUG, INFO, WARN, ERROR), activer la rotation des journaux et ouvrir le dossier des journaux. Pour signaler un problème, cliquez sur **Exporter les journaux récents** ou **Exporter tous les journaux**, puis joignez le fichier exporté : cela aide beaucoup.

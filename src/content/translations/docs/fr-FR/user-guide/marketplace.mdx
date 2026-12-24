@@ -2,10 +2,10 @@
 title: Marché des mods
 description: Parcourir, rechercher et s’abonner aux mods du Steam Workshop dans SuperDucky, vérifier les dépendances et installer des mods locaux depuis des archives ZIP placées dans un dossier.
 sidebar:
-  order: 7
+  order: 6
 ---
 
-Le marché est l’endroit où vous trouvez et installez de nouveaux mods. Il comporte plusieurs sources, chacune étant un **fournisseur** entre lequel vous basculez en haut de la page.
+Le marché des mods permet de trouver et d’installer de nouveaux mods. Il comporte plusieurs sources, chacune étant un **fournisseur** entre lequel vous basculez en haut de la page.
 
 | Fournisseur | Ce qu’il fait | Jeux |
 |-------------|---------------|------|
@@ -14,47 +14,69 @@ Le marché est l’endroit où vous trouvez et installez de nouveaux mods. Il co
 | **Flux NuGet** | Obtenir des mods depuis un flux NuGet | Escape from Duckov uniquement |
 
 :::note
-Le fournisseur Steam Workshop nécessite que le client Steam soit lancé. Si la page indique qu’aucune source de mods n’est disponible, démarrez Steam puis réessayez.
+Le fournisseur Steam Workshop nécessite que le client Steam soit lancé. Si la page affiche « Aucune source de mods trouvée. », démarrez Steam puis réessayez.
 :::
 
 ## Steam Workshop
 
-La page s’ouvre sur **Mods populaires**. Saisissez un mot-clé, une étiquette ou un auteur, puis cliquez sur **Rechercher** pour afficher les résultats.
+La page s’ouvre sur **Mods populaires**. Saisissez un mot-clé, une étiquette ou un nom d’auteur, puis cliquez sur **Rechercher** pour afficher les résultats.
 
 - **Tri** : pertinence, mises à jour récentes, mises à jour les plus anciennes, mieux notés, moins bien notés, plus d’abonnés, moins d’abonnés, plus téléchargés.
-- **Affichage** : grand (avec aperçus et détails), normal et minimal (une liste qui affiche davantage de mods à l’écran). Définissez l’affichage par défaut et la taille de page dans « Paramètres → Marché des mods » ; vous pouvez toujours changer temporairement d’affichage sur la page.
+- **Affichage** : grand (avec aperçus et détails), normal et minimal (une liste qui affiche davantage de mods à l’écran). L’affichage par défaut et le nombre d’éléments par page se règlent dans « Paramètres → Marché des mods » ; vous pouvez toujours changer temporairement d’affichage sur la page.
 - **Cartes** : affichent l’auteur, la note, le nombre d’abonnés et la date de mise à jour. **Voir les détails** ouvre les captures d’écran, la description et les dépendances.
 
 ### Abonnement et dépendances
 
-- Cliquez sur **S’abonner** et Steam télécharge le mod. Un mod auquel vous êtes abonné affiche « Abonné » ; lorsqu’une nouvelle version existe, il affiche « Mise à jour disponible » et un bouton **Mettre à jour**.
-- Cliquez sur **Se désabonner** pour supprimer l’abonnement.
-- Le panneau **Dépendances** des détails liste chaque dépendance comme installée, manquante ou inconnue, et permet de **s’abonner à toutes les dépendances manquantes** en une fois. Les dépendances circulaires sont signalées.
-- Si un mod a très peu d’abonnés ou si son auteur figure dans votre liste de blocage, les paramètres « Sécurité des abonnements » ci-dessous s’appliquent.
+- Cliquez sur **S’abonner** : Steam télécharge le mod. Un mod auquel vous êtes abonné affiche « Abonné » ; lorsqu’une nouvelle version existe, il affiche « Mise à jour disponible » et un bouton **Mettre à jour**.
+- Cliquez sur **Se désabonner** pour annuler l’abonnement. Le dossier Workshop de ce mod est alors supprimé, voir « Actions qui suppriment ou remplacent un dossier de mod » ci-dessous.
+- Le panneau **Dépendances** des détails indique pour chaque dépendance si elle est installée, manquante ou inconnue, et permet de **S’abonner aux dépendances manquantes** en une seule fois. Les dépendances circulaires sont signalées.
+- Si un mod compte très peu d’abonnés, ou si son auteur figure dans votre liste de blocage, les paramètres « Sécurité des abonnements » ci-dessous s’appliquent.
 
-Les mods auxquels vous êtes abonné sont téléchargés dans le dossier Workshop. Revenez à Gestion des mods et cliquez sur **Actualiser** : ils apparaissent dans « Sans groupe ».
+Les mods auxquels vous êtes abonné sont téléchargés dans le dossier Workshop. Revenez sur Gestion des mods et cliquez sur **Actualiser** : ils apparaissent dans « Sans groupe ».
 
 ### Sécurité des abonnements
 
-Sous « Paramètres → Marché des mods → Paramètres du marché Steam » :
+Dans « Paramètres → Marché des mods → Paramètres du marché Steam », vous pouvez régler :
 
-- **Nombre minimal d’abonnés** : les mods en dessous de ce nombre disparaissent des listes, des recherches et des mods populaires ; `0` désactive ce filtre. Les mods auxquels vous êtes déjà abonné restent toujours visibles.
-- **Auteurs bloqués** : saisissez un identifiant Steam à 17 chiffres ou un lien `steamcommunity.com/profiles/`, et les mods de cet auteur cessent d’apparaître. Les liens de profil personnalisés (`/id/...`) ne sont pas acceptés.
-- **Confirmer avant de s’abonner** : affiche le nombre d’abonnés et l’historique de l’auteur avant le début d’un abonnement Steam ; vous pouvez toujours continuer.
-- **Mise à jour automatique des mods Steam** : détecte les mises à jour de vos mods auxquels vous êtes abonné et lance le téléchargement ; « Historique des mises à jour » en conserve la trace.
+- **Nombre minimal d’abonnés** : par défaut `0`, ce qui désactive le filtre. Les mods qui ont moins d’abonnés que cette valeur disparaissent des listes, des recherches et des mods populaires. Les mods auxquels vous êtes abonné restent toujours visibles.
+- **Auteurs bloqués** : par défaut vide. Saisissez un identifiant Steam à 17 chiffres ou un lien `steamcommunity.com/profiles/` : les mods de cet auteur restent affichés, mais sont classés « Fortement déconseillé », et une alerte listant les raisons apparaît avant l’abonnement. Les liens de profil personnalisés (`steamcommunity.com/id/...`) ne sont pas acceptés.
+- **Confirmer avant de s’abonner** : par défaut désactivé. Lorsqu’il est activé, une boîte de confirmation s’affiche avant chaque abonnement, avec le nombre d’abonnés et l’historique de l’auteur ; vous pouvez aussi bloquer l’auteur depuis cette boîte. Un avertissement ne vous empêche pas de vous abonner.
+- **Mise à jour automatique des mods Steam** : par défaut désactivé. Lorsqu’il est activé, SuperDucky vérifie périodiquement les mises à jour des mods auxquels vous êtes abonné et, pour chaque mod concerné, se désabonne, supprime le dossier du mod, puis se réabonne. Ce processus ne demande aucune confirmation, voir [Mises à jour des mods et versions](/fr-FR/user-guide/updates#mise-à-jour-automatique-du-marché-et-historique-des-mises-à-jour). Le journal est consultable dans **Historique des mises à jour des mods Steam** (30 entrées au maximum).
+
+Lorsque **Confirmer avant de s’abonner** est désactivé, seuls les mods classés « Fortement déconseillé » déclenchent une boîte de confirmation. Si vous cliquez sur Annuler dans cette boîte, aucun des abonnements de ce lot n’est effectué. Lorsque la vérification de sécurité ne peut pas s’exécuter, la boîte reste affichée si la confirmation est activée, avec le message « Les contrôles de sécurité n’ont pas pu s’exécuter. Vous pouvez tout de même vous abonner. ». Lorsque la confirmation est désactivée, l’abonnement se fait normalement.
+
+Au démarrage de SuperDucky, il est aussi vérifié si des mods auxquels vous êtes abonné ont des mises à jour que Steam n’a pas encore installées ; SuperDucky vous demande avant de les télécharger. Cette vérification est indépendante de la mise à jour automatique ci-dessus. Pour le détail de la vérification au démarrage et de la vérification manuelle, voir [Mises à jour des mods et versions](/fr-FR/user-guide/updates).
+
+### Rappels liés aux données communautaires
+
+SuperDucky se base sur les données communautaires Steam mises en cache localement pour vous signaler les mods qui présentent peut-être un risque. Ces rappels ne sont que des indications : ils ne signifient pas qu’un mod pose forcément un problème.
+
+- **Avant l’abonnement** : un mod classé « Fortement déconseillé » porte la mention « Non recommandé » sur sa carte, et la boîte de confirmation de l’abonnement liste les raisons.
+- **À l’activation** : après avoir activé un mod du Workshop, un rappel s’affiche si sa première publication date de moins de 14 jours, s’il a moins de 50 évaluations, ou si aucune donnée communautaire n’est disponible localement pour lui. Ce rappel n’empêche pas l’activation. Les mods locaux et les mods NuGet ne font pas l’objet de cette vérification par défaut.
+
+### Actions qui suppriment ou remplacent un dossier de mod
+
+Les actions suivantes suppriment ou remplacent un dossier de mod. Vérifiez que vous en avez besoin avant de les effectuer :
+
+- **Se désabonner** : supprime le dossier Workshop de ce mod. Impossible lorsque SuperDucky est hors ligne. Le dossier n’est supprimé qu’après la confirmation de Steam ; en cas d’échec de la suppression, le dossier est conservé.
+- **Nettoyage lors de l’analyse** : lorsque SuperDucky est connecté à Steam, chaque analyse des mods (y compris un clic sur **Actualiser**) vérifie le dossier Workshop. Un mod du Workshop qui a été désabonné mais dont le dossier est encore présent voit son dossier supprimé. Si SuperDucky est hors ligne, si la lecture de la liste des abonnements échoue, ou si la liste est vide, aucun nettoyage n’a lieu. Ce nettoyage ne concerne que les mods du Workshop ; les mods locaux ne sont pas touchés. Voir « Nettoyage lors de l’analyse » dans la page Mods et groupes.
+- **Remplacement par une archive ZIP locale** : si l’identifiant du mod contenu dans l’archive est identique à celui d’un mod local installé, le contenu de l’archive remplace le dossier d’origine, sans copie de sauvegarde. Si le mod de même identifiant provient d’une autre source, l’affichage indique « En conflit avec … » et rien n’est remplacé.
+- **Mise à jour automatique du marché** : lorsqu’elle est activée, un mod du Workshop ayant une mise à jour est désabonné, son dossier est supprimé, puis il est réabonné. Si le réabonnement échoue, le dossier n’est pas restauré et le mod reste désabonné. Voir [Mises à jour des mods et versions](/fr-FR/user-guide/updates).
 
 ## Dossier local
 
 Lorsque les mods se présentent sous forme d’archives ZIP, utilisez ce fournisseur pour les installer en lot :
 
 1. Cliquez sur **Choisir le dossier** et sélectionnez le dossier qui contient les ZIP. **Chaque ZIP correspond à un mod**.
-2. La liste affiche l’identifiant du mod, la version et le nom de fichier lus dans chaque archive. Une archive sans manifeste valide affiche « Installation impossible » avec la raison.
+2. La liste affiche l’identifiant du mod, la version et le nom de fichier lus dans chaque archive. Une archive sans manifeste valide affiche « Installation impossible : » suivi de la raison.
 3. Cliquez sur **Installer** pour une archive, ou sur **Tout installer**.
 4. Chaque résultat est « Installé », « Remplacé », « Ignoré » ou « Échec », avec un récapitulatif en bas de page. Un conflit avec un mod existant affiche « En conflit avec … ».
 
-L’identité du mod dans l’archive est lue en premier (`info.ini` pour Escape from Duckov, `manifest.xml` pour Probably Stolen, `metadata.xml` pour The Binding of Isaac) puis vérifiée à nouveau avant que le mod ne soit placé ; le mod se retrouve dans un dossier portant le nom de son identifiant. Les installations sont refusées pendant que Probably Stolen ou The Binding of Isaac est en cours d’exécution.
+L’identité du mod dans l’archive est lue en premier (`info.ini` pour Escape from Duckov, `manifest.xml` pour Probably Stolen, `metadata.xml` pour The Binding of Isaac), puis vérifiée à nouveau avant que le mod ne soit placé ; le mod se retrouve dans un dossier portant le nom de son identifiant. Les installations sont refusées pendant que Probably Stolen ou The Binding of Isaac est en cours d’exécution.
+
+L’application ne propose pas de bouton pour désinstaller un mod local. Pour retirer un mod local, il faut supprimer son dossier manuellement.
 
 ## Escape from Duckov uniquement : NuGet et BML
 
-- **Flux NuGet** : peut être activé ou désactivé dans « Paramètres → Marché des mods ».
-- **Import BML** : importez une configuration BML depuis la gestion des profils ; voir [Ordre de chargement et profils](/fr-FR/user-guide/load-order-and-profiles).
+- **Flux NuGet** : désactivé par défaut, il peut être activé ou désactivé dans « Paramètres → Marché des mods ». À la première activation, lisez les avertissements de risque, puis cliquez sur « Je comprends les risques, activer ». Les mods NuGet ne participent pas à la vérification des mises à jour.
+- **Import BML** : dans **Gestion des profils**, cliquez sur **Import BML** pour importer la configuration BML comme nouveau profil, voir [Ordre de chargement et profils](/fr-FR/user-guide/load-order-and-profiles).
