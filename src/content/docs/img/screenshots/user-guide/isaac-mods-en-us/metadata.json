@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "assetId": "isaac-mods-en-us",
+  "slug": "isaac-mods-en-us",
+  "title": "Isaac Mods En Us",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "binding of isaac",
+    "mod management",
+    "en-US"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/isaac-mods-en-us.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/isaac-mods-en-us",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T11:32:47.720Z",
+    "updatedAt": "2026-12-24T11:32:55.571Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/isaac-mods-en-us.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "Binding of Isaac mod management",
+    "description": "Mod Management for The Binding of Isaac, listing four fictional mods (one local, three Steam Workshop), all disabled."
+  }
+}

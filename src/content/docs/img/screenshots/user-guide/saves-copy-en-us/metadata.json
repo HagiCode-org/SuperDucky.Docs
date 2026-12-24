@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "assetId": "saves-copy-en-us",
+  "slug": "saves-copy-en-us",
+  "title": "Saves Copy En Us",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "saves",
+    "copy",
+    "en-US"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/saves-copy-en-us.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/saves-copy-en-us",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T11:33:18.238Z",
+    "updatedAt": "2026-12-24T11:33:23.051Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/saves-copy-en-us.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "Copy save dialog",
+    "description": "Copy save dialog: save Save_1 is copied to a new slot (Save_4). Cancel and Copy buttons are at the bottom."
+  }
+}

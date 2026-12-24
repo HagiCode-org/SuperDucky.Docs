@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "assetId": "mod-university-quiz-zh-cn",
+  "slug": "mod-university-quiz-zh-cn",
+  "title": "Mod University Quiz Zh Cn",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "模组大学",
+    "答题",
+    "zh-CN"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/mod-university-quiz-zh-cn.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/mod-university-quiz-zh-cn",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T11:33:10.809Z",
+    "updatedAt": "2026-12-24T11:33:18.237Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/mod-university-quiz-zh-cn.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "模组大学答题页",
+    "description": "模组大学答题页停在第 1 题，题号显示 01/21，下方是四个选项，尚未选择答案。"
+  }
+}

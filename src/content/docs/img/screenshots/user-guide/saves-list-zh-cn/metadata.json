@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "assetId": "saves-list-zh-cn",
+  "slug": "saves-list-zh-cn",
+  "title": "Saves List Zh Cn",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "存档导入导出",
+    "存档列表",
+    "zh-CN"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/saves-list-zh-cn.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/saves-list-zh-cn",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T11:33:44.319Z",
+    "updatedAt": "2026-12-24T11:33:50.322Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/saves-list-zh-cn.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "存档列表",
+    "description": "存档导入导出页的存档列表：三个存档按修改时间排列，每行有“复制到…”和“导出”两个按钮，页面右上角是“导入存档”。"
+  }
+}

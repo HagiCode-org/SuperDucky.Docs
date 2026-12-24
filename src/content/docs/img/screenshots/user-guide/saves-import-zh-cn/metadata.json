@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "assetId": "saves-import-zh-cn",
+  "slug": "saves-import-zh-cn",
+  "title": "Saves Import Zh Cn",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "存档导入导出",
+    "导入",
+    "zh-CN"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/saves-import-zh-cn.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/saves-import-zh-cn",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T11:33:33.163Z",
+    "updatedAt": "2026-12-24T11:33:38.465Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/saves-import-zh-cn.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "导入存档对话框",
+    "description": "导入存档对话框显示存档包的游戏、存档名、大小、导出时间和完整性校验结果，下方是存档槽位和写入位置。目标位置已有同名存档时，需要勾选“替换已有存档”。"
+  }
+}

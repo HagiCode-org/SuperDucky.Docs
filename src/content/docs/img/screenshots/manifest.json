@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T00:26:42.067Z",
+  "generatedAt": "2026-12-24T11:34:31.412Z",
   "libraryRoot": "src/content/docs/img/screenshots",
   "items": [
     {
@@ -287,6 +287,54 @@
       "analysisStatus": "skipped"
     },
     {
+      "id": "user-guide/isaac-mods-en-us",
+      "slug": "isaac-mods-en-us",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "Binding of Isaac mod management",
+      "alt": "Mod Management for The Binding of Isaac, listing four fictional mods (one local, three Steam Workshop), all disabled.",
+      "description": "Mod Management for The Binding of Isaac, listing four fictional mods (one local, three Steam Workshop), all disabled.",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "binding of isaac",
+        "mod management",
+        "en-US"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/isaac-mods-en-us/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/isaac-mods-en-us",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/isaac-mods-en-us/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/isaac-mods-en-us/original.avif",
+      "updatedAt": "2026-12-24T11:32:55.571Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/isaac-mods-zh-cn",
+      "slug": "isaac-mods-zh-cn",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "以撒的结合模组管理页",
+      "alt": "以撒的结合的模组管理页，列出四个虚构模组：一个本地模组，三个创意工坊模组，全部处于停用状态。",
+      "description": "以撒的结合的模组管理页，列出四个虚构模组：一个本地模组，三个创意工坊模组，全部处于停用状态。",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "以撒的结合",
+        "模组管理",
+        "zh-CN"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/isaac-mods-zh-cn/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/isaac-mods-zh-cn",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/isaac-mods-zh-cn/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/isaac-mods-zh-cn/original.avif",
+      "updatedAt": "2026-12-24T11:33:03.046Z",
+      "analysisStatus": "skipped"
+    },
+    {
       "id": "user-guide/launch-stage-en-us",
       "slug": "launch-stage-en-us",
       "category": "user-guide",
@@ -431,6 +479,54 @@
       "analysisStatus": "skipped"
     },
     {
+      "id": "user-guide/mod-university-quiz-en-us",
+      "slug": "mod-university-quiz-en-us",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "Mod University quiz",
+      "alt": "Mod University quiz page on question 1 of 21, with four answer choices and none selected.",
+      "description": "Mod University quiz page on question 1 of 21, with four answer choices and none selected.",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "mod university",
+        "quiz",
+        "en-US"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/mod-university-quiz-en-us/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/mod-university-quiz-en-us",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/mod-university-quiz-en-us/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/mod-university-quiz-en-us/original.avif",
+      "updatedAt": "2026-12-24T11:33:10.808Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/mod-university-quiz-zh-cn",
+      "slug": "mod-university-quiz-zh-cn",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "模组大学答题页",
+      "alt": "模组大学答题页停在第 1 题，题号显示 01/21，下方是四个选项，尚未选择答案。",
+      "description": "模组大学答题页停在第 1 题，题号显示 01/21，下方是四个选项，尚未选择答案。",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "模组大学",
+        "答题",
+        "zh-CN"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/mod-university-quiz-zh-cn/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/mod-university-quiz-zh-cn",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/mod-university-quiz-zh-cn/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/mod-university-quiz-zh-cn/original.avif",
+      "updatedAt": "2026-12-24T11:33:18.237Z",
+      "analysisStatus": "skipped"
+    },
+    {
       "id": "user-guide/probably-stolen-all-groups-en-us",
       "slug": "probably-stolen-all-groups-en-us",
       "category": "user-guide",
@@ -520,6 +616,198 @@
       "metadataPath": "src/content/docs/img/screenshots/user-guide/probably-stolen-mods-zh-cn/metadata.json",
       "originalPath": "src/content/docs/img/screenshots/user-guide/probably-stolen-mods-zh-cn/original.avif",
       "updatedAt": "2026-11-23T17:48:18.572Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/saves-copy-en-us",
+      "slug": "saves-copy-en-us",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "Copy save dialog",
+      "alt": "Copy save dialog: save Save_1 is copied to a new slot (Save_4). Cancel and Copy buttons are at the bottom.",
+      "description": "Copy save dialog: save Save_1 is copied to a new slot (Save_4). Cancel and Copy buttons are at the bottom.",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "saves",
+        "copy",
+        "en-US"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/saves-copy-en-us/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/saves-copy-en-us",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/saves-copy-en-us/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/saves-copy-en-us/original.avif",
+      "updatedAt": "2026-12-24T11:33:23.051Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/saves-copy-zh-cn",
+      "slug": "saves-copy-zh-cn",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "复制存档对话框",
+      "alt": "复制存档对话框：存档 Save_1 复制到“新槽位（Save_4）”，对话框底部是“取消”和“复制”按钮。",
+      "description": "复制存档对话框：存档 Save_1 复制到“新槽位（Save_4）”，对话框底部是“取消”和“复制”按钮。",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "存档导入导出",
+        "复制",
+        "zh-CN"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/saves-copy-zh-cn/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/saves-copy-zh-cn",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/saves-copy-zh-cn/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/saves-copy-zh-cn/original.avif",
+      "updatedAt": "2026-12-24T11:33:27.477Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/saves-import-en-us",
+      "slug": "saves-import-en-us",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "Import save dialog",
+      "alt": "Import save dialog showing the game, save name, size, export time and integrity check, then the slot and the destination. When a save with the same name exists, Replace the existing save must be ticked.",
+      "description": "Import save dialog showing the game, save name, size, export time and integrity check, then the slot and the destination. When a save with the same name exists, Replace the existing save must be ticked.",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "saves",
+        "import",
+        "en-US"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/saves-import-en-us/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/saves-import-en-us",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/saves-import-en-us/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/saves-import-en-us/original.avif",
+      "updatedAt": "2026-12-24T11:33:33.162Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/saves-import-zh-cn",
+      "slug": "saves-import-zh-cn",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "导入存档对话框",
+      "alt": "导入存档对话框显示存档包的游戏、存档名、大小、导出时间和完整性校验结果，下方是存档槽位和写入位置。目标位置已有同名存档时，需要勾选“替换已有存档”。",
+      "description": "导入存档对话框显示存档包的游戏、存档名、大小、导出时间和完整性校验结果，下方是存档槽位和写入位置。目标位置已有同名存档时，需要勾选“替换已有存档”。",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "存档导入导出",
+        "导入",
+        "zh-CN"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/saves-import-zh-cn/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/saves-import-zh-cn",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/saves-import-zh-cn/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/saves-import-zh-cn/original.avif",
+      "updatedAt": "2026-12-24T11:33:38.465Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/saves-list-en-us",
+      "slug": "saves-list-en-us",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "Saves list",
+      "alt": "Saves page list: three saves sorted by modified time. Each row has a Copy to… button and an Export button; Import save is at the top right.",
+      "description": "Saves page list: three saves sorted by modified time. Each row has a Copy to… button and an Export button; Import save is at the top right.",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "saves",
+        "save list",
+        "en-US"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/saves-list-en-us/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/saves-list-en-us",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/saves-list-en-us/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/saves-list-en-us/original.avif",
+      "updatedAt": "2026-12-24T11:33:44.318Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/saves-list-zh-cn",
+      "slug": "saves-list-zh-cn",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "存档列表",
+      "alt": "存档导入导出页的存档列表：三个存档按修改时间排列，每行有“复制到…”和“导出”两个按钮，页面右上角是“导入存档”。",
+      "description": "存档导入导出页的存档列表：三个存档按修改时间排列，每行有“复制到…”和“导出”两个按钮，页面右上角是“导入存档”。",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "存档导入导出",
+        "存档列表",
+        "zh-CN"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/saves-list-zh-cn/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/saves-list-zh-cn",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/saves-list-zh-cn/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/saves-list-zh-cn/original.avif",
+      "updatedAt": "2026-12-24T11:33:50.322Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/security-scan-locked-en-us",
+      "slug": "security-scan-locked-en-us",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "Security page while locked",
+      "alt": "Security page before Mod University is passed: the lock notice, four feature notes, and the Go to Mod University and Back buttons.",
+      "description": "Security page before Mod University is passed: the lock notice, four feature notes, and the Go to Mod University and Back buttons.",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "security",
+        "locked",
+        "en-US"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/security-scan-locked-en-us/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/security-scan-locked-en-us",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/security-scan-locked-en-us/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/security-scan-locked-en-us/original.avif",
+      "updatedAt": "2026-12-24T11:33:56.839Z",
+      "analysisStatus": "skipped"
+    },
+    {
+      "id": "user-guide/security-scan-locked-zh-cn",
+      "slug": "security-scan-locked-zh-cn",
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "title": "安全页的锁定说明",
+      "alt": "尚未通过模组大学时，安全页显示锁定说明、四条功能说明，以及“前往模组大学”和“返回”按钮。",
+      "description": "尚未通过模组大学时，安全页显示锁定说明、四条功能说明，以及“前往模组大学”和“返回”按钮。",
+      "tags": [
+        "superducky",
+        "user-guide",
+        "安全",
+        "锁定",
+        "zh-CN"
+      ],
+      "relativeImagePath": "img/screenshots/user-guide/security-scan-locked-zh-cn/original.avif",
+      "assetDir": "src/content/docs/img/screenshots/user-guide/security-scan-locked-zh-cn",
+      "metadataPath": "src/content/docs/img/screenshots/user-guide/security-scan-locked-zh-cn/metadata.json",
+      "originalPath": "src/content/docs/img/screenshots/user-guide/security-scan-locked-zh-cn/original.avif",
+      "updatedAt": "2026-12-24T11:34:03.381Z",
       "analysisStatus": "skipped"
     },
     {

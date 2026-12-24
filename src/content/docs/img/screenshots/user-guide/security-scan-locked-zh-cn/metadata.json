@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "assetId": "security-scan-locked-zh-cn",
+  "slug": "security-scan-locked-zh-cn",
+  "title": "Security Scan Locked Zh Cn",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "安全",
+    "锁定",
+    "zh-CN"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/security-scan-locked-zh-cn.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/security-scan-locked-zh-cn",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T11:33:56.840Z",
+    "updatedAt": "2026-12-24T11:34:03.381Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/security-scan-locked-zh-cn.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "安全页的锁定说明",
+    "description": "尚未通过模组大学时，安全页显示锁定说明、四条功能说明，以及“前往模组大学”和“返回”按钮。"
+  }
+}

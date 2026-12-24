@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "assetId": "isaac-mods-zh-cn",
+  "slug": "isaac-mods-zh-cn",
+  "title": "Isaac Mods Zh Cn",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "以撒的结合",
+    "模组管理",
+    "zh-CN"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/isaac-mods-zh-cn.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/isaac-mods-zh-cn",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T11:32:55.572Z",
+    "updatedAt": "2026-12-24T11:33:03.046Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/isaac-mods-zh-cn.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "以撒的结合模组管理页",
+    "description": "以撒的结合的模组管理页，列出四个虚构模组：一个本地模组，三个创意工坊模组，全部处于停用状态。"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "assetId": "saves-list-en-us",
+  "slug": "saves-list-en-us",
+  "title": "Saves List En Us",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "saves",
+    "save list",
+    "en-US"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/saves-list-en-us.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/saves-list-en-us",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T11:33:38.466Z",
+    "updatedAt": "2026-12-24T11:33:44.318Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/saves-list-en-us.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "Saves list",
+    "description": "Saves page list: three saves sorted by modified time. Each row has a Copy to… button and an Export button; Import save is at the top right."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "assetId": "saves-copy-zh-cn",
+  "slug": "saves-copy-zh-cn",
+  "title": "Saves Copy Zh Cn",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "存档导入导出",
+    "复制",
+    "zh-CN"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/saves-copy-zh-cn.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/saves-copy-zh-cn",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T11:33:23.052Z",
+    "updatedAt": "2026-12-24T11:33:27.477Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/saves-copy-zh-cn.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "复制存档对话框",
+    "description": "复制存档对话框：存档 Save_1 复制到“新槽位（Save_4）”，对话框底部是“取消”和“复制”按钮。"
+  }
+}

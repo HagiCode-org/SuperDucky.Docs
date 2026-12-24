@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "assetId": "saves-import-en-us",
+  "slug": "saves-import-en-us",
+  "title": "Saves Import En Us",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "saves",
+    "import",
+    "en-US"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/saves-import-en-us.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/saves-import-en-us",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T11:33:27.478Z",
+    "updatedAt": "2026-12-24T11:33:33.162Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/saves-import-en-us.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "Import save dialog",
+    "description": "Import save dialog showing the game, save name, size, export time and integrity check, then the slot and the destination. When a save with the same name exists, Replace the existing save must be ticked."
+  }
+}

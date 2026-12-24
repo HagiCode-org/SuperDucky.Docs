@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "assetId": "security-scan-locked-en-us",
+  "slug": "security-scan-locked-en-us",
+  "title": "Security Scan Locked En Us",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "security",
+    "locked",
+    "en-US"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/security-scan-locked-en-us.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/security-scan-locked-en-us",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T11:33:50.323Z",
+    "updatedAt": "2026-12-24T11:33:56.839Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/security-scan-locked-en-us.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "Security page while locked",
+    "description": "Security page before Mod University is passed: the lock notice, four feature notes, and the Go to Mod University and Back buttons."
+  }
+}

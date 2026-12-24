@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "assetId": "mod-university-quiz-en-us",
+  "slug": "mod-university-quiz-en-us",
+  "title": "Mod University Quiz En Us",
+  "description": "",
+  "tags": [
+    "superducky",
+    "user-guide",
+    "mod university",
+    "quiz",
+    "en-US"
+  ],
+  "source": {
+    "type": "imported",
+    "originalPath": "screenshot-staging/user-guide/mod-university-quiz-en-us.png"
+  },
+  "paths": {
+    "assetDir": "src/content/docs/img/screenshots/user-guide/mod-university-quiz-en-us",
+    "original": "original.avif"
+  },
+  "status": {
+    "generation": "skipped",
+    "recognition": "skipped",
+    "thumbnail": "skipped"
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T11:33:03.047Z",
+    "updatedAt": "2026-12-24T11:33:10.808Z"
+  },
+  "extra": {
+    "docsScreenshot": {
+      "category": "user-guide",
+      "categorySegments": [
+        "user-guide"
+      ],
+      "relativeSourcePath": "user-guide/mod-university-quiz-en-us.png",
+      "duplicateStrategy": "direct"
+    }
+  },
+  "manual": {
+    "title": "Mod University quiz",
+    "description": "Mod University quiz page on question 1 of 21, with four answer choices and none selected."
+  }
+}
