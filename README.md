@@ -12,6 +12,7 @@ SuperDucky Docs is the documentation site for SuperDucky. It brings product intr
 
 - [Product overview](https://sd.hagicode.com/en-US/product-overview/) — Start here to learn what SuperDucky is.
 - [Installation](https://sd.hagicode.com/en-US/installation/) — Get SuperDucky from the Microsoft Store or GitHub Releases, and find where it keeps its data.
+- [Web demo](https://sd-demo.hagicode.com) — Try the SuperDucky interface in a desktop browser; the data in it is made up.
 - [Quick start](https://sd.hagicode.com/en-US/quick-start/first-launch/) — Walk through the first launch and set up your game's mod folder.
 - [User guide](https://sd.hagicode.com/en-US/user-guide/) — Learn the interface, mods, groups, load order, saves and more.
 - [Scenarios and limits](https://sd.hagicode.com/en-US/scenarios/) — Check whether SuperDucky can handle your task, and what it cannot do.

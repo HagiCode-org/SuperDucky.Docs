@@ -180,6 +180,7 @@ Tests: `src/lib/posthog-events.test.ts` (wrapper rules and the exact allowlisted
 - Use repo scripts for content materialization, translation, release notes, and screenshot workflows instead of editing generated output directly.
 - Keep docs-specific concerns here; broader product marketing belongs in `repos/site`.
 - Tag new calls to action for Google Analytics with `gaEventAttributes()`.
+- The web demo link (`https://sd-demo.hagicode.com`) appears in four places: the header `extraLinks` in `astro.config.mjs`, the hard-coded link in `src/components/ProductOverviewLead.astro`, the `demoLabel`/`demoNote` props in `src/content/docs/product-overview.mdx`, and `src/content/docs/installation/index.mdx` in every locale. Change the URL in all of them together.
 
 ## References
 
