@@ -11,6 +11,7 @@ import { hagilight as hagilightDiscovery } from "@hagicode/hagilight/integration
 import cachedLinkValidator from "./src/integrations/link-check-result-cache.js"
 import { rehypePagefindOptimize } from "./src/integrations/rehype-pagefind-optimize.mjs"
 import { DOCS_SIDEBAR } from "./src/config/sidebar.ts"
+import { THEME_MODE_SCRIPT } from "./src/scripts/theme-mode.mjs"
 import { BLOG_UI_TRANSLATIONS, DOCS_LOCALE_RESOURCES, DOCS_LOCALES } from "./src/i18n/generated/docs-locale-resources.mjs"
 // rehype-raw 暂时禁用，可能与 MDX 处理冲突
 // import rehypeRaw from "rehype-raw";
@@ -97,6 +98,8 @@ export default defineConfig({
       title: DEFAULT_DOCS_UI.site.title,
       description: DEFAULT_DOCS_UI.site.description,
       favicon: "/favicon.ico",
+      // Sets the `dark` class that the @hagicode/ui tokens use, from data-theme (see src/scripts/theme-mode.mjs).
+      head: [{ tag: "script", content: THEME_MODE_SCRIPT }],
       // The app logo (same artwork as public/logo.svg, from repos/SuperDucky). Without this,
       // hagilight-starlight falls back to the HagiCode logo in the header.
       logo: { src: "./src/assets/logo.svg", alt: "SuperDucky" },

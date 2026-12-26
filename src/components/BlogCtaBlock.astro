@@ -111,8 +111,8 @@ const avatarPool = getR2PoolObjectKeys(avatar);
 
 <style>
   .blog-cta {
-    --cta-text-high: #111827;
-    --cta-text-normal: #334155;
+    --cta-text-high: var(--foreground);
+    --cta-text-normal: var(--muted-foreground);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
@@ -128,11 +128,6 @@ const avatarPool = getR2PoolObjectKeys(avatar);
         transparent 55%
       ),
       color-mix(in srgb, var(--sl-color-bg-nav) 92%, var(--sl-color-bg));
-  }
-
-  :global([data-theme='dark']) .blog-cta {
-    --cta-text-high: #f8fafc;
-    --cta-text-normal: #cbd5e1;
   }
 
   .blog-cta__inner {
@@ -225,14 +220,14 @@ const avatarPool = getR2PoolObjectKeys(avatar);
   }
 
   .blog-cta__btn--primary {
-    background: var(--sl-color-accent, #0080ff);
-    color: #f8fbff;
-    box-shadow: 0 12px 28px rgb(37 99 235 / 0.16);
-    -webkit-text-fill-color: #f8fbff !important;
+    background: var(--sl-color-accent, var(--primary-text));
+    color: var(--primary-foreground);
+    box-shadow: 0 12px 28px color-mix(in oklab, var(--primary) 16%, transparent);
+    -webkit-text-fill-color: var(--primary-foreground) !important;
   }
 
   .blog-cta__btn--primary:hover {
-    background: var(--sl-color-accent-high, #245ea8);
+    background: var(--sl-color-accent-high, var(--primary-text));
   }
 
   .blog-cta__btn--secondary {

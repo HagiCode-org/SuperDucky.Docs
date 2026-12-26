@@ -1,14 +1,17 @@
 /**
  * Starlight 主题样式覆盖
- * 将 Starlight 变量映射到 Hagicode 品牌颜色
- * 与首页 homepage.css 保持一致
+ * Forest（默认）配色由 @hagicode/ui 主题令牌映射到 Starlight 变量，品牌色见 brand-tokens.css。
+ * Ocean、Sakura 保留 HagiLight 原色。
  */
 
 /* ==========================================================================
-   字体配置导入
+   主题令牌与字体配置导入
    ========================================================================== */
+@import "@hagicode/ui/theme.css";
+@import "./brand-tokens.css";
 @import "./fonts.css";
 @import "./install-button.css";
+
 
 /* ==========================================================================
    全局字体覆盖
@@ -21,89 +24,57 @@
 }
 
 /* ==========================================================================
-   CSS Variables - 品牌颜色
+   Palette
+   Forest (HagiLight's default) takes its colours from the @hagicode/ui tokens (theme.css and brand-tokens.css).
+   HagiLight sets Forest with (0,3,0) selectors, so these are (0,4,0) and win whatever the stylesheet order.
+   They match Forest only (data-hagilight-theme), so Ocean and Sakura keep their HagiLight palettes.
+   The `dark` class is set by src/scripts/theme-mode.mjs from data-theme.
    ========================================================================== */
-:root,
-[data-theme="light"] {
-  /* GitHub-like neutral light palette: softer surfaces, dark slate text, restrained blue accent. */
-  --sl-color-white: #1f2937;
-  --sl-color-gray-1: #1f2937;
-  --sl-color-gray-2: #334155;
-  --sl-color-gray-3: #64748b;
-  --sl-color-gray-4: #94a3b8;
-  --sl-color-gray-5: #d6dee8;
-  --sl-color-gray-6: #edf2f7;
-  --sl-color-gray-7: #f7f9fc;
-  --sl-color-black: #fbfcfe;
-  --sl-color-accent-high: #245ea8;
-  --sl-color-accent: #3b82f6;
-  --sl-color-accent-low: #dbeafe;
+:root[data-hagilight-theme="forest"][data-theme="light"]:not(.dark),
+:root[data-hagilight-theme="forest"][data-theme="dark"].dark {
+  --sl-search-corners: var(--radius);
+  --sl-shadow-sm: var(--shell-panel-shadow);
+  --sl-shadow-md: var(--shell-panel-shadow);
+  --sl-shadow-lg: var(--shell-panel-shadow);
+  --sl-color-white: var(--foreground);
+  --sl-color-black: var(--background);
+  --sl-color-gray-1: color-mix(in oklab, var(--foreground) 93%, var(--background));
+  --sl-color-gray-2: color-mix(in oklab, var(--foreground) 80%, var(--background));
+  --sl-color-gray-3: color-mix(in oklab, var(--foreground) 66%, var(--background));
+  --sl-color-gray-4: color-mix(in oklab, var(--foreground) 45%, var(--background));
+  --sl-color-gray-5: color-mix(in oklab, var(--foreground) 22%, var(--background));
+  --sl-color-gray-6: color-mix(in oklab, var(--foreground) 8%, var(--background));
+  --sl-color-gray-7: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  --sl-color-accent-low: color-mix(in oklab, var(--primary) 16%, var(--background));
+  --sl-color-accent: var(--primary-text);
+  --sl-color-accent-high: color-mix(in oklab, var(--primary-text) 70%, var(--foreground));
   --sl-color-text: var(--sl-color-gray-2);
   --sl-color-text-accent: var(--sl-color-accent-high);
   --sl-color-text-invert: var(--sl-color-black);
   --sl-color-text-high: var(--sl-color-gray-1);
   --sl-color-bg: var(--sl-color-black);
   --sl-color-bg-nav: var(--sl-color-gray-7);
-  --sl-color-bg-sidebar: #f9fbfd;
-  --sl-color-bg-inline-code: #f1f5f9;
+  --sl-color-bg-sidebar: var(--sidebar);
+  --sl-color-bg-inline-code: var(--muted);
   --sl-color-bg-accent: var(--sl-color-accent);
   --sl-color-hairline-light: var(--sl-color-gray-6);
   --sl-color-hairline: var(--sl-color-gray-5);
   --sl-color-hairline-shade: var(--sl-color-gray-6);
-  --sl-color-backdrop-overlay: rgba(71, 85, 105, 0.36);
-  --color-primary: #3b82f6;
-  --color-secondary: #14b8a6;
-  --color-success: #22c55e;
-  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #2f7de1 52%, #14b8a6 100%);
-  --docs-edit-link-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(239, 246, 255, 0.98) 100%);
-  --docs-edit-link-surface-hover: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(219, 234, 254, 1) 100%);
-  --docs-edit-link-border: rgba(37, 99, 235, 0.18);
-  --docs-edit-link-border-strong: rgba(37, 99, 235, 0.34);
-  --docs-edit-link-shadow: 0 14px 34px rgba(37, 99, 235, 0.12);
-  --docs-edit-link-shadow-strong: 0 20px 40px rgba(37, 99, 235, 0.18);
-  --docs-edit-link-focus-ring: rgba(59, 130, 246, 0.28);
-  --docs-wide-content-shell-gap: 18rem;
-  --docs-wide-content-sidebar-width: clamp(45rem, calc(100vw - var(--sl-sidebar-width) - var(--docs-wide-content-shell-gap)), 82rem);
-  --docs-wide-content-no-sidebar-width: clamp(67.5rem, calc(100vw - 8rem), 96rem);
+  --color-primary: var(--primary);
+  --color-secondary: var(--chart-2);
+  --color-success: var(--status-success);
+  --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-text) 52%, var(--chart-2) 100%);
 }
 
-[data-theme="dark"] {
-  /* GitHub-like dark palette: deep slate background with softened off-white text. */
-  --sl-color-white: #f3f6fb;
-  --sl-color-gray-1: #dbe4ef;
-  --sl-color-gray-2: #b6c2d2;
-  --sl-color-gray-3: #8b9bb0;
-  --sl-color-gray-4: #5d6b7d;
-  --sl-color-gray-5: #253346;
-  --sl-color-gray-6: #182332;
-  --sl-color-black: #0f1724;
-  --sl-color-accent-low: #17365f;
-  --sl-color-accent: #5b9cff;
-  --sl-color-accent-high: #9ec5ff;
-  --sl-color-text: #c7d2df;
-  --sl-color-text-accent: var(--sl-color-accent-high);
-  --sl-color-text-invert: var(--sl-color-black);
-  --sl-color-text-high: #e7edf5;
-  --sl-color-bg: var(--sl-color-black);
-  --sl-color-bg-nav: #131d2b;
-  --sl-color-bg-sidebar: #131d2b;
-  --sl-color-bg-inline-code: #1b2736;
-  --sl-color-bg-accent: var(--sl-color-accent-high);
-  --sl-color-hairline-light: var(--sl-color-gray-5);
-  --sl-color-hairline: var(--sl-color-gray-6);
-  --sl-color-hairline-shade: #0b1220;
-  --sl-color-backdrop-overlay: rgba(15, 23, 36, 0.72);
-  --color-primary: #5b9cff;
-  --color-secondary: #22c7b8;
-  --color-success: #4ade80;
-  --gradient-primary: linear-gradient(135deg, #5b9cff 0%, #4f8af0 52%, #22c7b8 100%);
-  --docs-edit-link-surface: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(23, 54, 95, 0.92) 100%);
-  --docs-edit-link-surface-hover: linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(31, 79, 143, 0.96) 100%);
-  --docs-edit-link-border: rgba(91, 156, 255, 0.2);
-  --docs-edit-link-border-strong: rgba(158, 197, 255, 0.38);
-  --docs-edit-link-shadow: 0 16px 36px rgba(2, 6, 23, 0.28);
-  --docs-edit-link-shadow-strong: 0 22px 48px rgba(2, 6, 23, 0.38);
-  --docs-edit-link-focus-ring: rgba(158, 197, 255, 0.34);
+/* Site chrome (edit link, wide content): theme tokens in every HagiLight theme. */
+:root {
+  --docs-edit-link-surface: linear-gradient(135deg, color-mix(in oklab, var(--card) 98%, transparent) 0%, color-mix(in oklab, var(--primary) 8%, var(--card)) 100%);
+  --docs-edit-link-surface-hover: linear-gradient(135deg, var(--card) 0%, color-mix(in oklab, var(--primary) 14%, var(--card)) 100%);
+  --docs-edit-link-border: color-mix(in oklab, var(--primary) 18%, transparent);
+  --docs-edit-link-border-strong: color-mix(in oklab, var(--primary) 34%, transparent);
+  --docs-edit-link-shadow: 0 14px 34px color-mix(in oklab, var(--primary) 12%, transparent);
+  --docs-edit-link-shadow-strong: 0 20px 40px color-mix(in oklab, var(--primary) 18%, transparent);
+  --docs-edit-link-focus-ring: color-mix(in oklab, var(--primary) 28%, transparent);
   --docs-wide-content-shell-gap: 18rem;
   --docs-wide-content-sidebar-width: clamp(45rem, calc(100vw - var(--sl-sidebar-width) - var(--docs-wide-content-shell-gap)), 82rem);
   --docs-wide-content-no-sidebar-width: clamp(67.5rem, calc(100vw - 8rem), 96rem);
@@ -242,53 +213,34 @@ body:has(.posts) .content-panel:first-of-type {
 
 /* ==========================================================================
    Docs Image Lightbox Theme Tokens
-   Keep overlay chrome aligned with Starlight theme surfaces.
+   Surfaces, text and controls come from the theme tokens, so they follow light and dark mode. The overlay is ink
+   in light mode and the page background in dark mode (set in .dark below).
    ========================================================================== */
-:root,
-[data-theme="light"] {
-  --docs-lightbox-overlay-bg: rgba(15, 23, 42, 0.78);
-  --docs-lightbox-surface-bg: rgba(255, 255, 255, 0.92);
-  --docs-lightbox-surface-border: rgba(148, 163, 184, 0.36);
-  --docs-lightbox-surface-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
-  --docs-lightbox-surface-radius: 1rem;
-  --docs-lightbox-text-color: #0f172a;
-  --docs-lightbox-muted-color: rgba(15, 23, 42, 0.72);
-  --docs-lightbox-button-bg: rgba(255, 255, 255, 0.94);
-  --docs-lightbox-button-hover-bg: rgba(255, 255, 255, 1);
-  --docs-lightbox-button-border: rgba(148, 163, 184, 0.42);
-  --docs-lightbox-button-hover-border: rgba(0, 128, 255, 0.42);
-  --docs-lightbox-button-color: #0f172a;
-  --docs-lightbox-button-hover-color: #020617;
-  --docs-lightbox-button-disabled-bg: rgba(255, 255, 255, 0.58);
-  --docs-lightbox-button-disabled-border: rgba(148, 163, 184, 0.22);
-  --docs-lightbox-button-disabled-color: rgba(15, 23, 42, 0.42);
-  --docs-lightbox-focus-ring: rgba(0, 128, 255, 0.4);
+:root {
+  --docs-lightbox-overlay-bg: color-mix(in oklab, var(--foreground) 78%, transparent);
+  --docs-lightbox-surface-bg: color-mix(in oklab, var(--card) 92%, transparent);
+  --docs-lightbox-surface-border: color-mix(in oklab, var(--border) 36%, transparent);
+  --docs-lightbox-surface-shadow: var(--shell-panel-shadow);
+  --docs-lightbox-surface-radius: var(--radius);
+  --docs-lightbox-text-color: var(--foreground);
+  --docs-lightbox-muted-color: color-mix(in oklab, var(--foreground) 72%, transparent);
+  --docs-lightbox-button-bg: color-mix(in oklab, var(--card) 94%, transparent);
+  --docs-lightbox-button-hover-bg: var(--card);
+  --docs-lightbox-button-border: color-mix(in oklab, var(--border) 42%, transparent);
+  --docs-lightbox-button-hover-border: color-mix(in oklab, var(--primary) 42%, transparent);
+  --docs-lightbox-button-color: var(--foreground);
+  --docs-lightbox-button-hover-color: var(--foreground);
+  --docs-lightbox-button-disabled-bg: color-mix(in oklab, var(--card) 58%, transparent);
+  --docs-lightbox-button-disabled-border: color-mix(in oklab, var(--border) 22%, transparent);
+  --docs-lightbox-button-disabled-color: color-mix(in oklab, var(--foreground) 42%, transparent);
+  --docs-lightbox-focus-ring: color-mix(in oklab, var(--primary) 40%, transparent);
   --docs-lightbox-control-radius: 999px;
-  --docs-lightbox-control-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  --docs-lightbox-control-shadow: var(--shell-panel-shadow);
   --docs-lightbox-toolbar-padding: 0.75rem;
 }
 
-[data-theme="dark"] {
-  --docs-lightbox-overlay-bg: rgba(2, 6, 23, 0.88);
-  --docs-lightbox-surface-bg: rgba(15, 23, 42, 0.84);
-  --docs-lightbox-surface-border: rgba(148, 163, 184, 0.22);
-  --docs-lightbox-surface-shadow: 0 24px 48px rgba(2, 6, 23, 0.45);
-  --docs-lightbox-surface-radius: 1rem;
-  --docs-lightbox-text-color: #e2e8f0;
-  --docs-lightbox-muted-color: rgba(226, 232, 240, 0.74);
-  --docs-lightbox-button-bg: rgba(15, 23, 42, 0.88);
-  --docs-lightbox-button-hover-bg: rgba(30, 41, 59, 0.96);
-  --docs-lightbox-button-border: rgba(148, 163, 184, 0.24);
-  --docs-lightbox-button-hover-border: rgba(0, 212, 255, 0.36);
-  --docs-lightbox-button-color: #f8fafc;
-  --docs-lightbox-button-hover-color: #ffffff;
-  --docs-lightbox-button-disabled-bg: rgba(15, 23, 42, 0.52);
-  --docs-lightbox-button-disabled-border: rgba(148, 163, 184, 0.14);
-  --docs-lightbox-button-disabled-color: rgba(226, 232, 240, 0.42);
-  --docs-lightbox-focus-ring: rgba(0, 212, 255, 0.38);
-  --docs-lightbox-control-radius: 999px;
-  --docs-lightbox-control-shadow: 0 20px 40px rgba(2, 6, 23, 0.32);
-  --docs-lightbox-toolbar-padding: 0.75rem;
+.dark {
+  --docs-lightbox-overlay-bg: color-mix(in oklab, var(--background) 88%, transparent);
 }
 
 /* ==========================================================================

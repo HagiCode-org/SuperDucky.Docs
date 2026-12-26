@@ -293,21 +293,21 @@ const bundle = locale === 'en'
     border-radius: 999px;
     border: 1px solid color-mix(in srgb, var(--sl-color-accent-high) 28%, transparent);
     background: var(--sl-color-accent);
-    color: #f8fbff;
+    color: var(--primary-foreground);
     font-weight: 700;
     text-decoration: none;
     transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
-    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.14);
-    color: #f8fbff !important;
-    -webkit-text-fill-color: #f8fbff;
+    box-shadow: 0 10px 24px color-mix(in oklab, var(--primary) 14%, transparent);
+    color: var(--primary-foreground) !important;
+    -webkit-text-fill-color: var(--primary-foreground);
   }
 
   .product-video-showcase__action:link,
   .product-video-showcase__action:visited,
   .product-video-showcase__action:hover,
   .product-video-showcase__action:active {
-    color: #fff !important;
-    -webkit-text-fill-color: #fff;
+    color: var(--primary-foreground) !important;
+    -webkit-text-fill-color: var(--primary-foreground);
     text-decoration: none;
   }
 
@@ -315,7 +315,7 @@ const bundle = locale === 'en'
     transform: translateY(-1px);
     border-color: color-mix(in srgb, var(--sl-color-accent-high) 46%, transparent);
     background: var(--sl-color-accent-high);
-    box-shadow: 0 14px 28px rgba(37, 99, 235, 0.18);
+    box-shadow: 0 14px 28px color-mix(in oklab, var(--primary) 18%, transparent);
   }
 
   .product-video-showcase__action:focus-visible {

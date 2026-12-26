@@ -1,4 +1,6 @@
 ---
+import '@hagicode/ui/theme.css';
+import '../styles/brand-tokens.css';
 import {
   TRAFFIC_ENTRY_FALLBACK_URL,
   TRAFFIC_ENTRY_PLATFORM_QUERY_PARAM,
@@ -17,12 +19,6 @@ import {
     <style>
       :root {
         color-scheme: light;
-        --bg: #f3efe7;
-        --panel: rgba(255, 252, 245, 0.92);
-        --text: #1f2d2f;
-        --muted: #5a6d6b;
-        --accent: #b54b33;
-        --border: rgba(31, 45, 47, 0.12);
       }
 
       body {
@@ -33,18 +29,18 @@ import {
         font-family:
           var(--font-body, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "WenQuanYi Micro Hei", "Segoe UI", system-ui, sans-serif);
         background:
-          radial-gradient(circle at top, rgba(181, 75, 51, 0.18), transparent 35%),
-          linear-gradient(135deg, #efe6d2 0%, var(--bg) 45%, #dfe8e5 100%);
-        color: var(--text);
+          radial-gradient(circle at top, color-mix(in oklab, var(--primary) 18%, transparent), transparent 35%),
+          linear-gradient(135deg, var(--muted) 0%, var(--background) 45%, var(--card) 100%);
+        color: var(--foreground);
       }
 
       main {
         width: min(36rem, calc(100vw - 2rem));
         padding: 2rem;
-        border: 1px solid var(--border);
+        border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
         border-radius: 24px;
-        background: var(--panel);
-        box-shadow: 0 24px 80px rgba(31, 45, 47, 0.14);
+        background: color-mix(in oklab, var(--card) 92%, transparent);
+        box-shadow: 0 24px 80px color-mix(in oklab, var(--foreground) 14%, transparent);
       }
 
       h1 {
@@ -58,11 +54,11 @@ import {
       p {
         margin: 0;
         line-height: 1.7;
-        color: var(--muted);
+        color: var(--muted-foreground);
       }
 
       code {
-        color: var(--accent);
+        color: var(--primary-text);
         font-size: 0.95em;
       }
 
@@ -75,7 +71,7 @@ import {
       }
 
       .destination a {
-        color: var(--accent);
+        color: var(--primary-text);
         word-break: break-all;
       }
     </style>

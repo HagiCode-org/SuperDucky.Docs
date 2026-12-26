@@ -649,7 +649,7 @@ const isVerdict = role === 'verdict' || role === 'bottom';
     text-decoration: none;
     font-weight: 600;
     line-height: 1.2;
-    box-shadow: 0 10px 26px rgb(37 99 235 / 0.08);
+    box-shadow: 0 10px 26px color-mix(in oklab, var(--primary) 8%, transparent);
     transition:
       transform 180ms ease,
       box-shadow 180ms ease,
@@ -674,7 +674,7 @@ const isVerdict = role === 'verdict' || role === 'bottom';
       var(--sl-color-accent)
     );
     color: var(--sl-color-white);
-    box-shadow: 0 14px 30px rgb(37 99 235 / 0.16);
+    box-shadow: 0 14px 30px color-mix(in oklab, var(--primary) 16%, transparent);
   }
 
   .structured-cta-group a.secondary {

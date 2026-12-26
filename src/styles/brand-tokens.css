@@ -1,0 +1,17 @@
+/* SuperDucky brand colour: emerald, the same values as repos/SuperDucky (src/renderer/styles/main.css).
+   Import after @hagicode/ui/theme.css. Set in both :root and .dark, because theme.css sets the accent in both.
+   --primary-text is deeper in light mode than the brand: at oklch(0.6 0.13 163) text in that colour is 3.48:1 on the
+   light background; oklch(0.52 0.13 163) gives 4.75:1. Dark mode keeps the brand value (7.49:1). */
+:root {
+  --primary: oklch(0.6 0.13 163);
+  --primary-text: oklch(0.52 0.13 163);
+  --primary-foreground: oklch(0.98 0.02 166);
+  --ring: oklch(0.6 0.13 163);
+}
+
+.dark {
+  --primary: oklch(0.7 0.15 162);
+  --primary-text: oklch(0.7 0.15 162);
+  --primary-foreground: oklch(0.26 0.05 173);
+  --ring: oklch(0.7 0.15 162);
+}
