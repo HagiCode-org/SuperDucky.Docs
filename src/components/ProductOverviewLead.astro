@@ -1,4 +1,5 @@
 ---
+import QQGroup from '@hagicode/hagilight-core/QQGroup';
 import { Picture } from 'astro:assets';
 import leadAvatar from '@/assets/r2/cat-head-gallery/g022-blueprint-03.avif';
 import { getR2Entry, getR2PoolObjectKeys } from '@/lib/r2-images';
@@ -56,6 +57,10 @@ const avatarPool = getR2PoolObjectKeys(avatar);
     </div>
   </div>
 
+  <div class="po-lead__community">
+    <QQGroup group="mods" />
+  </div>
+
   <p class="po-lead__note">{demoNote}</p>
 
   <ul class="po-lead__facts">
@@ -64,6 +69,14 @@ const avatarPool = getR2PoolObjectKeys(avatar);
 </div>
 
 <style>
+  .po-lead__community {
+    --hagilight-qq-surface: var(--sl-color-bg);
+    --hagilight-qq-text: var(--sl-color-text);
+    --hagilight-qq-accent: var(--sl-color-text-accent);
+    --hagilight-qq-on-accent: var(--sl-color-bg);
+    margin-top: 0.75rem;
+  }
+
   .po-lead {
     margin-block: 1.5rem 2rem;
   }
