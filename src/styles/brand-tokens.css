@@ -15,3 +15,10 @@
   --primary-foreground: oklch(0.26 0.05 173);
   --ring: oklch(0.7 0.15 162);
 }
+
+/* Shape values the theme does not provide. --radius-pill is a fully round end (chips, tags, pill buttons);
+   --radius-card is the large card radius of the go page. Same in both themes. */
+:root {
+  --radius-pill: 999px;
+  --radius-card: 1.5rem;
+}

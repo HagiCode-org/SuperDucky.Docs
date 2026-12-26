@@ -101,7 +101,7 @@ const pageProps = getPageProps(Astro.locals.t('starlightBlog.sidebar.tags'));
     align-items: center;
     background: var(--sl-color-bg-nav);
     border: 1px solid var(--sl-color-hairline);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     color: var(--sl-color-white);
     display: inline-flex;
     gap: 0.5rem;
@@ -118,7 +118,7 @@ const pageProps = getPageProps(Astro.locals.t('starlightBlog.sidebar.tags'));
   .tag-directory__count,
   .tag-section__count {
     background: var(--sl-color-hairline-light);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     color: var(--sl-color-gray-2);
     display: inline-flex;
     font-size: var(--sl-text-xs);

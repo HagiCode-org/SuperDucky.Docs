@@ -355,7 +355,7 @@
   justify-content: center;
   min-height: 2.25rem;
   padding: 0 0.875rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid currentColor;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -495,7 +495,7 @@
   display: inline-flex;
   align-items: center;
   padding: 0.3125rem 0.625rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--dropdown-header-badge-border);
   background: var(--dropdown-header-badge-surface);
   color: var(--dropdown-header-badge-text);
@@ -702,7 +702,7 @@
   display: inline-flex;
   align-items: center;
   padding: 0.18rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--dropdown-chip-default-border);
   background: var(--dropdown-chip-default-surface);
   color: var(--dropdown-chip-default-text);
@@ -767,7 +767,7 @@
   display: inline-flex;
   align-items: center;
   padding: 0.0625rem 0.3125rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--dropdown-badge-surface);
   color: currentColor;
   font-size: 0.8125rem;

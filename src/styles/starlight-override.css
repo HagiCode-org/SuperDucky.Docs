@@ -110,7 +110,7 @@ body:has(.posts) .content-panel:first-of-type {
   max-width: 100%;
   padding: 0.625rem 0.95rem;
   border: 1px solid var(--docs-edit-link-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--docs-edit-link-surface);
   box-shadow: var(--docs-edit-link-shadow);
   color: var(--sl-color-text-high);
@@ -234,7 +234,7 @@ body:has(.posts) .content-panel:first-of-type {
   --docs-lightbox-button-disabled-border: color-mix(in oklab, var(--border) 22%, transparent);
   --docs-lightbox-button-disabled-color: color-mix(in oklab, var(--foreground) 42%, transparent);
   --docs-lightbox-focus-ring: color-mix(in oklab, var(--primary) 40%, transparent);
-  --docs-lightbox-control-radius: 999px;
+  --docs-lightbox-control-radius: var(--radius-pill);
   --docs-lightbox-control-shadow: var(--shell-panel-shadow);
   --docs-lightbox-toolbar-padding: 0.75rem;
 }
