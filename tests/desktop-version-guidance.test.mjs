@@ -17,19 +17,13 @@ void test("shared index no longer re-exports the retired local version helper", 
   assert.doesNotMatch(content, /export\s+\*\s+from\s+['"]\.\/version['"]/)
 })
 
-void test("repository guidance keeps runtime fetch as primary and version-index as fallback detail", async () => {
+void test("repository guidance points readers to the release repository for desktop versions", async () => {
   const readme = await readFile(path.join(docsRoot, "README.md"), "utf8")
   const readmeCn = await readFile(path.join(docsRoot, "README_cn.md"), "utf8")
 
-  assert.match(readme, /fetched at runtime/i)
-  assert.match(readme, /https:\/\/index\.hagicode\.com\/desktop\/history\//i)
-  assert.match(readme, /public\/version-index\.json/)
-  assert.match(readme, /offline fallback/i)
-  assert.match(readme, /repos\/index`?\s+remains a referenced dependency only/i)
+  assert.match(readme, /\[Releases \(latest and earlier versions\)\]\(https:\/\/github\.com\/HagiCode-org\/SuperDucky\.Release\/releases\)/)
+  assert.match(readme, /\[Download from the Microsoft Store\]\(https:\/\/apps\.microsoft\.com\/detail\/9ndbtdkqbx30\)/)
 
-  assert.match(readmeCn, /运行时.*拉取/)
-  assert.match(readmeCn, /https:\/\/index\.hagicode\.com\/desktop\/history\//)
-  assert.match(readmeCn, /public\/version-index\.json/)
-  assert.match(readmeCn, /离线 fallback/)
-  assert.match(readmeCn, /仅作为被引用依赖/)
+  assert.match(readmeCn, /\[发行版\(最新版与历史版本\)\]\(https:\/\/github\.com\/HagiCode-org\/SuperDucky\.Release\/releases\)/)
+  assert.match(readmeCn, /\[从 Microsoft Store 获取\]\(https:\/\/apps\.microsoft\.com\/detail\/9ndbtdkqbx30\)/)
 })
