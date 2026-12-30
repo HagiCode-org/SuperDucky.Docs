@@ -98,14 +98,14 @@ void test("root and localized blog navigation use the Hagilight header links", (
   assertSharedShell(englishBlog, "docs-product-overview-fallback-en")
 })
 
-void test("docs and translated docs retain shared width, disclosures, and article promotion", () => {
+void test("docs and translated docs retain shared width, disclosures without the parent product promotion", () => {
   const chineseDocs = readRoute("product-overview/index.html")
   const englishDocs = readRoute("en-US/product-overview/index.html")
 
   for (const html of [chineseDocs, englishDocs]) {
     assert.equal(countMatches(html, /data-hagilight-content-width-choice=/g), 2)
     assert.match(html, /hagilight-content-width/)
-    assert.match(html, /class="[^"]*\bhagilight-article-promotion\b/)
+    assert.doesNotMatch(html, /class="[^"]*\bhagilight-article-promotion\b/)
     assert.match(html, /class="[^"]*\bhagilight-ai-disclosure\b/)
   }
 

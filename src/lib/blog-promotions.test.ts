@@ -34,6 +34,8 @@ describe("blog promotions", () => {
     expect(getDocsPromoteFallback("zh-Hant").id).toBe("docs-product-overview-fallback-zh")
     expect(getDocsPromoteFallback("ja-JP").id).toBe("docs-product-overview-fallback-en")
     expect(getDocsPromoteFallback(undefined).id).toBe("docs-product-overview-fallback-en")
+    expect(getDocsPromoteFallback("zh-Hant").link).toBe("/zh-Hant/product-overview/")
+    expect(getDocsPromoteFallback("ja-JP").link).toBe("/ja-JP/product-overview/")
   })
 
   it("keeps hideAd behavior and skips ads outside blog posts", () => {

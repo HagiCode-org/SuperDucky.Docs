@@ -152,8 +152,8 @@ void test("landing helpers expose the same summary and body HTML on every route 
   assert.equal(zhEntries[0].repositoryCount, 1)
   assert.equal(zhEntries[0].totalCommitCount, 3)
   assert.equal(zhEntries[0].releaseDate, "2026-04-13")
-  assert.match(zhCopy.intro, /HagiCode/)
-  assert.match(enCopy.intro, /Browse synchronized HagiCode release notes in English/)
+  assert.match(zhCopy.intro, /SuperDucky/)
+  assert.match(enCopy.intro, /Release notes for SuperDucky/)
   assert.notEqual(zhCopy.intro, enCopy.intro)
   assert.equal(Object.hasOwn(zhCopy, "archiveLinkLabel"), false)
   assert.equal(Object.hasOwn(zhEntries[0], "archiveRoute"), false)
@@ -185,8 +185,8 @@ void test("landing helpers preserve informative empty states when no synchronize
 
   assert.deepEqual(zhEntries, [])
   assert.deepEqual(enEntries, [])
-  assert.match(getReleaseNotesLandingCopy("zh-CN").empty, /当前语言下还没有可浏览的同步版本/)
-  assert.match(getReleaseNotesLandingCopy("en").empty, /No synchronized release notes are available yet/)
+  assert.match(getReleaseNotesLandingCopy("zh-CN").empty, /还没有发布任何版本更新说明/)
+  assert.match(getReleaseNotesLandingCopy("en").empty, /No release notes have been published here yet/)
 })
 
 void test("release-notes input verification fails when index references a missing detail file", async () => {

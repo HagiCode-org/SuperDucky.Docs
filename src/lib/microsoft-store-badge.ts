@@ -1,4 +1,4 @@
-export const DEFAULT_WINDOWS_STORE_PRODUCT_ID = "9N3PM0N3SVDW"
+export const DEFAULT_WINDOWS_STORE_PRODUCT_ID = "9NDBTDKQBX30"
 
 export function resolveDocsMicrosoftStoreBadgeLanguage(locale?: "zh" | "en"): string {
   return locale === "zh" ? "zh-cn" : "en-us"

@@ -164,6 +164,8 @@ export default defineConfig({
             markdownContent: false,
           },
           contentImages: { enabled: true },
+          // The end-of-article introduction promotes HagiCode, not SuperDucky.
+          hagicodePromotion: { enabled: false },
           promoto: { enabled: false },
         }),
         {

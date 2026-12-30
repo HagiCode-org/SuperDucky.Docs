@@ -51,7 +51,10 @@ const blogAdProps = resolveBlogAdProps({
       {!hideCta ? <BlogCtaBlock locale={currentLocale} /> : null}
     </div>
   ) : (
-    <SharedMarkdownContent aiDisclosures={{ isAITranslation: true, isAIAuthor: true, sourceLocale: 'root' }}>
+    <SharedMarkdownContent
+      aiDisclosures={{ isAITranslation: true, isAIAuthor: true, sourceLocale: 'root' }}
+      hagicodePromotionEnabled={false}
+    >
       <slot />
     </SharedMarkdownContent>
   )

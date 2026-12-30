@@ -664,16 +664,16 @@ const LANDING_TITLES = {
   "ru-RU": "Заметки о релизах",
 }
 const LANDING_DESCRIPTIONS = {
-  "zh-CN": "浏览已同步到文档站的 HagiCode 版本更新说明。",
-  en: "Browse synchronized HagiCode release notes across all published versions.",
-  "zh-Hant": "瀏覽已同步到文件站的 HagiCode 版本更新說明。",
-  "ja-JP": "ドキュメントサイトに同期された HagiCode リリースノートを参照できます。",
-  "ko-KR": "문서 사이트에 동기화된 HagiCode 릴리스 노트를 확인할 수 있습니다.",
-  "de-DE": "Durchsuchen Sie synchronisierte HagiCode-Release-Notes aller veröffentlichten Versionen.",
-  "fr-FR": "Parcourez les notes de version HagiCode synchronisées pour toutes les versions publiées.",
-  "es-ES": "Consulta las notas de versión de HagiCode sincronizadas en todas las versiones publicadas.",
-  "pt-BR": "Consulte as notas de versão do HagiCode sincronizadas em todas as versões publicadas.",
-  "ru-RU": "Просматривайте синхронизированные заметки о релизах HagiCode для всех опубликованных версий.",
+  "zh-CN": "浏览已同步到文档站的 SuperDucky 版本更新说明。",
+  en: "Browse synchronized SuperDucky release notes across all published versions.",
+  "zh-Hant": "瀏覽已同步到文件站的 SuperDucky 版本更新說明。",
+  "ja-JP": "ドキュメントサイトに同期された SuperDucky リリースノートを参照できます。",
+  "ko-KR": "문서 사이트에 동기화된 SuperDucky 릴리스 노트를 확인할 수 있습니다.",
+  "de-DE": "Durchsuchen Sie synchronisierte SuperDucky-Release-Notes aller veröffentlichten Versionen.",
+  "fr-FR": "Parcourez les notes de version SuperDucky synchronisées pour toutes les versions publiées.",
+  "es-ES": "Consulta las notas de versión de SuperDucky sincronizadas en todas las versiones publicadas.",
+  "pt-BR": "Consulte as notas de versão do SuperDucky sincronizadas em todas as versões publicadas.",
+  "ru-RU": "Просматривайте синхронизированные заметки о релизах SuperDucky для всех опубликованных версий.",
 }
 
 function createLandingPageContent(locale) {

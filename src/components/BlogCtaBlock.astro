@@ -5,12 +5,12 @@
  * 解决问题：blog 流量进入文档站后没有统一的回收口，用户读完即流失。
  * 此组件在每篇博客正文（含相关链接区）之后固定渲染，提供两条出口：
  *   1. Microsoft Store 安装（外链，直接转化）
- *   2. 版本与定价页（站内，回收至 product-overview 的定价区）
+ *   2. 产品概览页（站内）
  *
  * 设计原则：
  * - 纯服务端渲染，无 JS 依赖，不依赖外部 promotion 数据源。
  * - 与 BlogFooterAd 解耦：即便相关链接为空或被 hideAd 关闭，此 CTA 仍然固定存在。
- * - 文案走 zh / en 两套，其余 locale 回退到 en。
+ * - 文案按站点的全部 locale 提供。
  */
 import { gaEventAttributes } from '@hagicode/hagilight-core/analytics-events';
 import { resolveDocsLocale, type DocsLocale } from '@/lib/i18n';
@@ -30,28 +30,91 @@ const currentLocale: DocsLocale = resolveDocsLocale(Astro.currentLocale, locale,
 
 const MICROSOFT_STORE_HREF = `https://apps.microsoft.com/detail/${DEFAULT_WINDOWS_STORE_PRODUCT_ID}`;
 
-const copy = currentLocale === 'en'
-  ? {
-      kicker: 'Get HagiCode',
-      title: 'Install once, start in minutes',
-      description:
-        'HagiCode for Windows is free on the Microsoft Store. Open the store to install and stay up to date, or compare editions and pricing before you decide.',
-      storeLabel: 'Get it from Microsoft Store',
-      pricingLabel: 'Compare editions & pricing',
-      storeAria: 'Open HagiCode on Microsoft Store',
-    }
-  : {
-      kicker: '开始使用 HagiCode',
-      title: '一次安装，几分钟上手',
-      description:
-        'HagiCode for Windows 在 Microsoft Store 免费提供。打开商店即可安装并保持更新；也可以先对比各版本与定价，再决定从哪个渠道开始。',
-      storeLabel: '前往 Microsoft Store 安装',
-      pricingLabel: '查看版本与定价',
-      storeAria: '在 Microsoft Store 打开 HagiCode',
-    };
+const COPY = {
+  'root': {
+    kicker: '开始使用 SuperDucky',
+    title: '从 Microsoft Store 安装',
+    description: 'Windows 版可以从 Microsoft Store 安装，由商店保持更新。Linux 版请从 GitHub Releases 下载。',
+    storeLabel: '前往 Microsoft Store',
+    overviewLabel: '查看产品概览',
+    storeAria: '在 Microsoft Store 打开 SuperDucky',
+  },
+  'en-US': {
+    kicker: 'Get SuperDucky',
+    title: 'Install from the Microsoft Store',
+    description: 'On Windows you can install SuperDucky from the Microsoft Store, which keeps it up to date. Linux builds are on GitHub Releases.',
+    storeLabel: 'Open Microsoft Store',
+    overviewLabel: 'See the product overview',
+    storeAria: 'Open SuperDucky on Microsoft Store',
+  },
+  'zh-Hant': {
+    kicker: '開始使用 SuperDucky',
+    title: '從 Microsoft Store 安裝',
+    description: 'Windows 版可以從 Microsoft Store 安裝，由商店保持更新。Linux 版請從 GitHub Releases 下載。',
+    storeLabel: '前往 Microsoft Store',
+    overviewLabel: '查看產品概覽',
+    storeAria: '在 Microsoft Store 開啟 SuperDucky',
+  },
+  'ja-JP': {
+    kicker: 'SuperDucky を使う',
+    title: 'Microsoft Store からインストール',
+    description: 'Windows 版は Microsoft Store からインストールでき、更新はストアが行います。Linux 版は GitHub Releases からダウンロードしてください。',
+    storeLabel: 'Microsoft Store を開く',
+    overviewLabel: '製品概要を見る',
+    storeAria: 'Microsoft Store で SuperDucky を開く',
+  },
+  'ko-KR': {
+    kicker: 'SuperDucky 시작하기',
+    title: 'Microsoft Store에서 설치',
+    description: 'Windows에서는 Microsoft Store에서 설치할 수 있으며 업데이트는 스토어가 처리합니다. Linux 빌드는 GitHub Releases에서 받으세요.',
+    storeLabel: 'Microsoft Store 열기',
+    overviewLabel: '제품 개요 보기',
+    storeAria: 'Microsoft Store에서 SuperDucky 열기',
+  },
+  'de-DE': {
+    kicker: 'SuperDucky holen',
+    title: 'Aus dem Microsoft Store installieren',
+    description: 'Unter Windows installieren Sie SuperDucky aus dem Microsoft Store, der es aktuell hält. Linux-Builds finden Sie in den GitHub Releases.',
+    storeLabel: 'Microsoft Store öffnen',
+    overviewLabel: 'Produktübersicht ansehen',
+    storeAria: 'SuperDucky im Microsoft Store öffnen',
+  },
+  'fr-FR': {
+    kicker: 'Obtenir SuperDucky',
+    title: 'Installer depuis le Microsoft Store',
+    description: 'Sous Windows, installez SuperDucky depuis le Microsoft Store, qui le tient à jour. Les versions Linux sont disponibles dans les GitHub Releases.',
+    storeLabel: 'Ouvrir le Microsoft Store',
+    overviewLabel: 'Voir la présentation du produit',
+    storeAria: 'Ouvrir SuperDucky dans le Microsoft Store',
+  },
+  'es-ES': {
+    kicker: 'Consigue SuperDucky',
+    title: 'Instálalo desde Microsoft Store',
+    description: 'En Windows puedes instalar SuperDucky desde Microsoft Store, que lo mantiene actualizado. Las versiones para Linux están en GitHub Releases.',
+    storeLabel: 'Abrir Microsoft Store',
+    overviewLabel: 'Ver la descripción del producto',
+    storeAria: 'Abrir SuperDucky en Microsoft Store',
+  },
+  'pt-BR': {
+    kicker: 'Baixe o SuperDucky',
+    title: 'Instale pela Microsoft Store',
+    description: 'No Windows, instale o SuperDucky pela Microsoft Store, que o mantém atualizado. As versões para Linux estão no GitHub Releases.',
+    storeLabel: 'Abrir a Microsoft Store',
+    overviewLabel: 'Ver a visão geral do produto',
+    storeAria: 'Abrir o SuperDucky na Microsoft Store',
+  },
+  'ru-RU': {
+    kicker: 'Установите SuperDucky',
+    title: 'Установка из Microsoft Store',
+    description: 'В Windows SuperDucky можно установить из Microsoft Store, и магазин будет его обновлять. Сборки для Linux доступны в GitHub Releases.',
+    storeLabel: 'Открыть Microsoft Store',
+    overviewLabel: 'Открыть обзор продукта',
+    storeAria: 'Открыть SuperDucky в Microsoft Store',
+  },
+};
+const copy = COPY[currentLocale];
 
-// 定价锚点随 locale 翻译变化，统一指向 product-overview 页（定价表格位于页面内）。
-const pricingHref = localizeDocsHref('/product-overview/', currentLocale);
+const overviewHref = localizeDocsHref('/product-overview/', currentLocale);
 // Decorative avatar: vendored default in the HTML, optional random swap from the manifest pool.
 const avatar = getR2Entry('blog-cta-avatar');
 const avatarPool = getR2PoolObjectKeys(avatar);
@@ -79,10 +142,10 @@ const avatarPool = getR2PoolObjectKeys(avatar);
       </a>
       <a
         class="blog-cta__btn blog-cta__btn--secondary"
-        href={pricingHref}
+        href={overviewHref}
         {...gaEventAttributes({ category: 'navigation', label: 'productOverview', location: 'blog_cta' })}
       >
-        {copy.pricingLabel}
+        {copy.overviewLabel}
       </a>
     </div>
   </div>
