@@ -34,6 +34,33 @@ La page s’ouvre sur **Mods populaires**. Saisissez un mot-clé, une étiquette
 
 Les mods auxquels vous êtes abonné sont téléchargés dans le dossier Workshop. Revenez sur Gestion des mods et cliquez sur **Actualiser** : ils apparaissent dans « Sans groupe ».
 
+### Page de détails d’un mod
+
+Ouvrir un mod du Workshop depuis une carte du marché, ou cliquer sur un mod du Workshop installé dans la gestion des mods, affiche la même page. En haut figurent le titre, l’auteur et les étiquettes, avec **Voir sur le Steam Workshop**. En dessous, les onglets **Aperçu**, **Mises à jour**, **Dépendances** et **Sécurité** ; un mod installé a en plus l’onglet **Sur ce PC**.
+
+La page présente aussi (en dessous dans une fenêtre étroite) :
+
+- **Évaluation de la communauté** : un verdict formulé comme sur Steam, la part d’avis positifs et le nombre d’évaluations, ainsi que les nombres d’avis positifs et négatifs s’ils sont disponibles.
+- **Renommée** : un rang que SuperDucky calcule à partir des abonnés actuels et des évaluations. Il n’apparaît que sur cette page et n’est pas une note de Steam.
+- **Données d’abonnement et de jeu** : Abonnés, Abonnements cumulés, Favoris, Suiveurs, Visiteurs de la page, Commentaires, Temps de jeu cumulé, Sessions de jeu, Première publication, Dernière mise à jour et Mods requis. Les valeurs que Steam ne fournit pas sont omises.
+- **Versions du jeu prises en charge** : affichées si le mod déclare une plage de versions sur Steam.
+- **Liens de l’auteur** : ouvre la page Workshop du mod. Hors ligne, les liens Steam sont désactivés.
+
+Rangs de renommée :
+
+| Rang | Condition |
+|------|-----------|
+| Commun | Moins de 500 abonnés |
+| En vue | 500 abonnés |
+| Renommé | 5 000 abonnés, au moins 20 évaluations et 70 % d’avis positifs |
+| Légendaire | 30 000 abonnés, au moins 20 évaluations et 70 % d’avis positifs |
+
+Un mod assez suivi mais qui ne remplit pas la condition sur les évaluations reste « En vue », et la page indique ce qui manque. Sans données d’abonnés, il est « Non classé ».
+
+L’onglet **Mises à jour** indique la date de première publication et de dernière mise à jour. SuperDucky ne peut pas obtenir l’historique des versions du Workshop, il n’y a donc pas de notes de modification ; consultez la page Workshop pour savoir ce qui a changé.
+
+Quand vous ouvrez un mod non installé, la page propose aussi **Ajouter à la liste de blocage** (voir [Liste de blocage](#liste-de-blocage)). Si les données locales connaissent l’auteur et qu’il n’est pas encore bloqué, **Bloquer cet auteur** apparaît également ; son effet est décrit plus bas dans « Sécurité des abonnements ».
+
 ### Sécurité des abonnements
 
 Dans « Paramètres → Marché des mods → Paramètres du marché Steam », vous pouvez régler :
@@ -53,6 +80,20 @@ SuperDucky se base sur les données communautaires Steam mises en cache localeme
 
 - **Avant l’abonnement** : pour un mod classé « Fortement déconseillé », la boîte de confirmation liste les raisons. Les cartes du marché ne portent aucune mention.
 - **À l’activation** : après avoir activé un mod du Workshop, un rappel s’affiche si sa première publication date de moins de 14 jours, s’il a moins de 50 évaluations, ou si aucune donnée communautaire n’est disponible localement pour lui. Ce rappel n’empêche pas l’activation. Les mods locaux et les mods NuGet ne font pas l’objet de cette vérification par défaut. L’interrupteur se trouve dans « Paramètres → Marché des mods → Paramètres du marché Steam → Ignorer la vérification communautaire des mods locaux » ; désactivez-le pour recevoir aussi le rappel pour ces mods. Quand SuperDucky est hors ligne, les mods sans données communautaires ne déclenchent aucun rappel.
+
+### Liste de blocage
+
+Pour ne plus voir un mod dans le marché, ouvrez ses détails, cliquez sur **Ajouter à la liste de blocage** et confirmez. Il est retiré de la liste affichée. Pour un mod du Workshop, le bouton n’apparaît que si le mod n’est pas installé. Les listes sont enregistrées sur votre ordinateur, une par source.
+
+Gérez-les dans « Paramètres → Marché des mods » : la liste Steam dans les **Paramètres du marché Steam**, la liste NuGet dans les **Paramètres du marché NuGet**, sous « Liste de blocage (nombre) ». Les entrées sont désignées par leur ID.
+
+- **En retirer une** : cliquez sur la corbeille à côté de l’entrée, puis sur **Retirer**.
+- **Tout vider** : cliquez sur **Effacer**, puis confirmez avec **Vider**. Cette action est irréversible.
+
+Deux points à connaître sur la version actuelle :
+
+- Après un redémarrage, le marché ne filtre qu’une fois la liste chargée. Tant que vous n’avez pas ouvert « Paramètres → Marché des mods », des mods bloqués peuvent apparaître. L’abonnement à un mod Steam bloqué affiche toujours une confirmation qui le classe « À éviter ».
+- Une entrée NuGet est enregistrée avec un numéro de version dans son ID. La confirmation annonce que toutes les versions du paquet seront masquées, mais le paquet peut réapparaître lorsque la liste en affiche une autre version.
 
 ### Actions qui suppriment ou remplacent un dossier de mod
 
@@ -80,3 +121,18 @@ L’application ne propose pas de bouton pour désinstaller un mod local. Pour r
 
 - **Flux NuGet** : désactivé par défaut, il peut être activé ou désactivé dans « Paramètres → Marché des mods ». À la première activation, lisez les avertissements de risque, puis cliquez sur « Je comprends les risques, activer ». Les mods NuGet ne participent pas à la vérification des mises à jour.
 - **Import BML** : dans **Gestion des profils**, cliquez sur **Import BML** pour importer la configuration BML comme nouveau profil, voir [Ordre de chargement et profils](/fr-FR/user-guide/load-order-and-profiles).
+
+### Choisir une version, mettre à niveau, rétrograder, désinstaller
+
+Ouvrez les détails d’un paquet NuGet. **Versions disponibles** les classe de la plus récente à la plus ancienne publication, avec les badges « Dernière », « Préversion » et « Actuelle ». Le bouton dépend de la version choisie :
+
+| Version choisie | Bouton |
+|-----------------|--------|
+| Aucune version installée | **Installer v…** |
+| Plus récente que l’installée | **Mettre à niveau vers v…** |
+| Plus ancienne que l’installée | **Rétrograder vers v…** |
+| La version installée | « Installé v… » (inactif), avec **Désinstaller le mod** en dessous |
+
+Une mise à niveau ou un retour en arrière remplace le contenu que le paquet avait dans le dossier des mods par la version choisie. Pour désinstaller, sélectionnez la version marquée « Actuelle », puis cliquez sur **Désinstaller le mod**. Le lien du paquet est retiré du dossier des mods ; les fichiers téléchargés restent dans le dossier de données de l’application.
+
+Il n’y a pas de bouton de réinstallation pour la version installée. Désinstallez-la, puis réinstallez la même version.

@@ -47,10 +47,22 @@ Die Werkzeugleiste bietet vier Möglichkeiten, die Auswahl einzugrenzen:
 
 - **Quelle**: nur lokale oder nur Workshop-Mods anzeigen.
 - **Status**: nur aktivierte oder nur deaktivierte Mods anzeigen.
-- **Suchfeld**: nach Name, Autor oder Beschreibung suchen. Mit `/` springen Sie schnell ins Suchfeld.
+- **Suchfeld**: nach Name, Autor oder Beschreibung suchen. Mit `/` oder `Ctrl+F` springen Sie ins Suchfeld. Mods mit übersetztem Titel finden Sie über den Titel in jeder Sprache oder über ihren eigenen Titel.
 - **Ansicht**: Standardansicht, Kompaktansicht und einzeilige Ansicht. Bei vielen Mods lassen sich Kompakt- oder einzeilige Ansicht besser durchsehen.
 
 Nach dem Filtern wirkt **Gefilterte aktivieren** oder **Gefilterte deaktivieren** nur auf die gerade sichtbaren Mods. Ohne Filter lauten die Schaltflächen **Alle aktivieren** und **Alle deaktivieren**. Führt eine Filterkombination dazu, dass alle Mods ausgeblendet sind, zeigt die Seite einen Hinweis und bietet **Suche und Filter zurücksetzen** an.
+
+## Sprache der Mod-Titel
+
+Für manche Mods bringt SuperDucky übersetzte Titel mit. Die Mod-Liste wählt den Titel in dieser Reihenfolge:
+
+1. Der übersetzte Titel in der aktuellen App-Sprache.
+2. Sonst der englische übersetzte Titel.
+3. Sonst der Titel, den der Mod selbst mitbringt.
+
+Weicht der angezeigte Titel vom eigenen Titel ab, steht der eigene darunter auf der Karte (wenn sie breit genug ist), ebenso auf der Detailseite eines lokalen oder NuGet-Mods. Die Detailseite eines Workshop-Mods zeigt den Titel von Steam. Nach einem Sprachwechsel ändern sich die Titel in der Liste ohne neuen Scan.
+
+Die übersetzten Titel sind in der App enthalten und ändern sich mit den App-Versionen. Ein Mod ohne Eintrag zeigt seinen eigenen Titel.
 
 ## Gruppen
 
@@ -70,6 +82,20 @@ Wollen Sie die Mods aller Gruppen gleichzeitig sehen, verwenden Sie [Ergebnisse 
 - **Massenaktionen**: Wählen Sie mehrere Karten aus. Dann erscheint die Leiste für Massenaktionen, mit der Sie gemeinsam aktivieren, deaktivieren, In Gruppe verschieben oder an den Anfang bzw. an das Ende der Gruppe verschieben können. Mit `Esc` heben Sie die Auswahl auf.
 
 Nach dem Verschieben eines Mods zeigt die Seite „Sie haben nicht gespeicherte Änderungen“. Erst wenn Sie auf **Änderungen speichern** klicken, werden sie wirksam.
+
+## Tastenkürzel
+
+| Tasten | Wirkung |
+|--------|---------|
+| `/` oder `Ctrl+F` | Ins Suchfeld springen und den Text markieren |
+| `Ctrl+A` | Alle angezeigten Mods auswählen; durch Suche oder Filter ausgeblendete bleiben außen vor |
+| `Ctrl` + Klick auf eine Karte | Karte zur Auswahl hinzufügen oder entfernen |
+| `Shift` + Klick auf eine Karte | Zusammenhängenden Bereich auswählen |
+| `Esc` | Auswahl aufheben |
+
+Unter macOS können Sie `⌘` statt `Ctrl` verwenden; für die Mehrfachauswahl nehmen Sie `⌘` + Klick. Solange etwas ausgewählt ist, fügt auch ein einfacher Klick auf eine andere Karte diese hinzu oder entfernt sie, statt die Details zu öffnen.
+
+`/`, `Ctrl+F`, `Ctrl+A` und `Esc` wirken nicht, während Sie in ein Feld tippen oder ein Dialog oder Menü offen ist. `Ctrl+A` und `Esc` stehen auch in der Vorschau nicht zur Verfügung.
 
 ## Abhängigkeitsprüfung
 

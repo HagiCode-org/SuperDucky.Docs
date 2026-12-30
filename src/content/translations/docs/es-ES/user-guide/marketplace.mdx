@@ -34,6 +34,33 @@ Al abrir la página se muestran de forma predeterminada los **Mods en tendencia*
 
 Después de suscribirse, el mod se descarga en la carpeta de Workshop. Vuelva a «Gestión de mods» y pulse **Actualizar** para que aparezca en «Sin grupo».
 
+### Página de detalles de un mod
+
+Al abrir un mod de Workshop desde una tarjeta del mercado, o al pulsar un mod de Workshop instalado en la gestión de mods, se muestra la misma página. Arriba están el título, el autor y las etiquetas, además de **Ver en Steam Workshop**. Debajo, las pestañas **Resumen**, **Actualizaciones**, **Dependencias** y **Seguridad**; un mod instalado tiene además **En este equipo**.
+
+La página también muestra (debajo si la ventana es estrecha):
+
+- **Valoración de la comunidad**: un veredicto con la terminología de Steam, el porcentaje de valoraciones positivas y el número de valoraciones, y los recuentos positivos y negativos cuando existen.
+- **Reputación**: un rango que SuperDucky calcula con los suscriptores actuales y las valoraciones. Solo aparece en esta página y no es una calificación de Steam.
+- **Datos de suscripción y juego**: Suscriptores, Suscritos alguna vez, Favoritos, Seguidores, Visitas a la página, Comentarios, Tiempo jugado, Sesiones de juego, Primera publicación, Última actualización y Mods requeridos. Se omiten los datos que Steam no devuelve.
+- **Versiones del juego**: aparece si el mod declara un intervalo de versiones en Steam.
+- **Enlaces del autor**: abre la página de Workshop del mod. Sin conexión, los enlaces de Steam están desactivados.
+
+Rangos de reputación:
+
+| Rango | Requisito |
+|-------|-----------|
+| Común | Menos de 500 suscriptores |
+| En auge | 500 suscriptores |
+| Popular | 5000 suscriptores, al menos 20 valoraciones y 70 % positivas |
+| Legendario | 30 000 suscriptores, al menos 20 valoraciones y 70 % positivas |
+
+Un mod con suscriptores suficientes que no cumpla las valoraciones se queda en «En auge», y la página indica qué falta. Sin datos de suscriptores aparece «Sin clasificar».
+
+La pestaña **Actualizaciones** muestra la primera publicación y la última actualización. SuperDucky no puede obtener el historial de versiones de Workshop, así que aquí no hay texto de cambios; consulte la página de Workshop para saber qué ha cambiado.
+
+Al abrir un mod no instalado, la página ofrece también **Añadir a la lista negra** (vea [Lista negra](#lista-negra)). Si los datos locales conocen al autor y aún no está bloqueado, aparece además **Bloquear a este autor**; su efecto se explica abajo en «Seguridad de la suscripción».
+
 ### Seguridad de la suscripción
 
 En «Configuración → Mercado de mods → Configuración del mercado de Steam» puede ajustar:
@@ -53,6 +80,20 @@ SuperDucky usa los datos de la comunidad de Steam guardados en caché en el equi
 
 - **Antes de suscribirse**: en los mods marcados como «Evitar», el cuadro de confirmación enumera los motivos. Las tarjetas del mercado no llevan ninguna marca.
 - **Al activar**: después de activar un mod de Workshop, si su primera subida tiene menos de 14 días, si tiene menos de 50 valoraciones o si no hay datos de la comunidad guardados en el equipo, aparece un aviso. El aviso no impide la activación. Los mods locales y los mods NuGet no pasan por esta comprobación de forma predeterminada. El interruptor está en «Configuración → Mercado de mods → Configuración del mercado de Steam → Omitir la comprobación de la comunidad en los mods locales»; al desactivarlo, el aviso aparece también para esos mods. Cuando SuperDucky está sin conexión, los mods sin datos de la comunidad no generan aviso.
+
+### Lista negra
+
+Para dejar de ver un mod en el mercado, abra sus detalles, pulse **Añadir a la lista negra** y confirme. Se quita de la lista actual. En los mods de Workshop el botón solo aparece si el mod no está instalado. Las listas se guardan en su equipo, una por origen.
+
+Se gestionan en «Configuración → Mercado de mods»: la de Steam en **Configuración del mercado de Steam** y la de NuGet en **Configuración del mercado NuGet**, bajo «Lista negra (número)». Las entradas aparecen por ID.
+
+- **Quitar una**: pulse el icono de papelera junto a la entrada y luego **Quitar**.
+- **Vaciar**: pulse **Borrar** y confirme con **Borrar**. No se puede deshacer.
+
+Dos cosas a tener en cuenta en la versión actual:
+
+- Tras reiniciar, el mercado solo filtra cuando la lista se ha cargado. Hasta que abra «Configuración → Mercado de mods», pueden aparecer mods bloqueados. Al suscribirse a un mod de Steam de la lista negra, la confirmación lo sigue calificando como «Evitar».
+- Una entrada de NuGet se guarda con el número de versión en el ID. La confirmación dice que se ocultan todas las versiones del paquete, pero este puede aparecer cuando la lista muestre otra versión.
 
 ### Operaciones que eliminan o reemplazan carpetas de mods
 
@@ -80,3 +121,18 @@ En la aplicación no hay ningún botón para desinstalar un mod local. Para elim
 
 - **Fuente NuGet**: desactivada por defecto; se puede activar o desactivar en «Configuración → Mercado de mods». La primera vez que la active, debe leer la advertencia de riesgo y pulsar «Entiendo los riesgos, activar». Los mods de NuGet no participan en la comprobación de actualizaciones de mods.
 - **Importar BML**: en **Gestión de perfiles** pulse **Importar BML** para convertir la configuración de BML en un conjunto nuevo; consulte [Orden de carga y conjuntos](/es-ES/user-guide/load-order-and-profiles).
+
+### Elegir versión, actualizar, volver a una anterior y desinstalar
+
+Abra los detalles de un paquete NuGet. **Versiones disponibles** las ordena de la publicación más reciente a la más antigua, con las marcas «Última», «Preliminar» y «Actual». El botón depende de la versión elegida:
+
+| Versión elegida | Botón |
+|-----------------|-------|
+| Ninguna instalada | **Instalar v…** |
+| Más nueva que la instalada | **Actualizar a v…** |
+| Más antigua que la instalada | **Volver a v…** |
+| La instalada | «Instalado v…» (desactivado), con **Desinstalar mod** debajo |
+
+Al actualizar o volver atrás, la versión elegida sustituye lo que el paquete tenía en la carpeta de mods. Para desinstalar, seleccione la versión marcada como «Actual» y pulse **Desinstalar mod**. Se quita el enlace del paquete de la carpeta de mods; los archivos descargados siguen en la carpeta de datos de la aplicación.
+
+La versión instalada no tiene un botón de reinstalación. Desinstálela y vuelva a instalar la misma versión.

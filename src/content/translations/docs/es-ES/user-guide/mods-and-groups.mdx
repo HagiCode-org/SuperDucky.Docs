@@ -47,10 +47,22 @@ La barra de herramientas ofrece cuatro formas de reducir la lista:
 
 - **Origen**: muestra solo los mods locales o solo los de Workshop.
 - **Estado**: muestra solo los mods activados o solo los desactivados.
-- **Buscar**: busca por nombre, autor o descripción; pulse `/` para ir rápidamente al cuadro de búsqueda.
+- **Buscar**: busca por nombre, autor o descripción; pulse `/` o `Ctrl+F` para ir al cuadro de búsqueda. Un mod con título traducido se encuentra por su título en cualquier idioma o por su título propio.
 - **Modo de vista**: vista predeterminada, vista compacta y vista de una línea. Con muchos mods, la vista compacta o la de una línea facilitan la exploración.
 
 Después de filtrar, pulse **Activar los filtrados** o **Desactivar los filtrados**; solo afectan a los mods que están visibles. Si no hay ningún filtro, estos botones son **Activar todos** y **Desactivar todos**. Cuando los filtros dejan todos los mods ocultos, la página lo indica y ofrece **Borrar búsqueda y filtros**.
+
+## Idioma de los títulos de los mods
+
+SuperDucky tiene títulos traducidos para algunos mods. La lista de mods elige el título en este orden:
+
+1. El título traducido al idioma actual de la aplicación.
+2. Si no lo hay, el título traducido al inglés.
+3. Si tampoco, el título que trae el mod.
+
+Cuando el título mostrado difiere del propio del mod, la tarjeta muestra el propio debajo (si es lo bastante ancha), igual que la página de detalles de un mod local o de NuGet. La página de detalles de un mod de Workshop muestra el título de Steam. Al cambiar de idioma, los títulos de la lista cambian sin volver a escanear.
+
+Los títulos traducidos van incluidos en la aplicación y cambian con sus versiones. Un mod sin traducción muestra su propio título.
 
 ## Grupos
 
@@ -70,6 +82,20 @@ Para ver a la vez los mods de todos los grupos, use la [vista previa de resultad
 - **Operaciones en bloque**: seleccione varias tarjetas para que aparezca la barra de acciones en bloque, con la que puede activar, desactivar, mover al grupo o mover al principio o al final del grupo. Pulse `Esc` para cancelar la selección.
 
 Después de mover mods aparece el mensaje «Tienes cambios sin guardar»; pulse **Guardar cambios** para que surtan efecto.
+
+## Atajos de teclado
+
+| Teclas | Efecto |
+|--------|--------|
+| `/` o `Ctrl+F` | Ir al cuadro de búsqueda y seleccionar su contenido |
+| `Ctrl+A` | Seleccionar todos los mods que muestra la lista; los ocultos por la búsqueda o los filtros quedan fuera |
+| `Ctrl` + clic en una tarjeta | Añadirla a la selección o quitarla |
+| `Shift` + clic en una tarjeta | Seleccionar un rango continuo |
+| `Esc` | Anular la selección |
+
+En macOS puede usar `⌘` en lugar de `Ctrl`; para la selección múltiple use `⌘` + clic. Mientras haya algo seleccionado, un clic normal en otra tarjeta también la añade o la quita en vez de abrir los detalles.
+
+`/`, `Ctrl+F`, `Ctrl+A` y `Esc` no actúan mientras escribe en un campo o hay un cuadro de diálogo o menú abierto. `Ctrl+A` y `Esc` tampoco están disponibles en la vista previa.
 
 ## Comprobación de dependencias
 

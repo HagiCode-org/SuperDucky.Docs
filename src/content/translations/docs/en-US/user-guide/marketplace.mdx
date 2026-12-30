@@ -34,6 +34,33 @@ The page opens on **Trending mods**. Type a keyword, tag or author and click **S
 
 Subscribed mods download into the Workshop folder. Go back to Mod Management and click **Refresh**, and they appear in "Ungrouped".
 
+### Mod details page
+
+Opening a Workshop mod from a market card, or clicking an installed Workshop mod in Mod Management, shows the same details page. The top has the title, author and tags, plus **View on the Steam Workshop**. Below are the **Overview**, **Updates**, **Dependencies** and **Security** tabs; an installed mod also has a **Local** tab.
+
+The page also lists the following (below the tabs in a narrow window):
+
+- **Community rating**: a verdict in Steam's wording, the share of positive ratings and the number of ratings, plus the positive and negative counts when available.
+- **Renown**: a tier SuperDucky derives from current subscribers and ratings. It appears only on this page and is not a Steam rating.
+- **Subscription and play figures**: Subscribers, Ever subscribed, Favorites, Followers, Page visitors, Comments, Time played, Play sessions, First published, Last updated and Required mods. Figures Steam does not return are left out.
+- **Game versions**: shown when the mod declares a version range on Steam.
+- **Author links**: opens the mod's Workshop page. Steam links are disabled while SuperDucky is offline.
+
+Renown tiers:
+
+| Tier | Requirement |
+|------|-------------|
+| Common | Fewer than 500 subscribers |
+| Rising | 500 subscribers |
+| Popular | 5,000 subscribers, at least 20 ratings and at least 70% positive |
+| Legendary | 30,000 subscribers, at least 20 ratings and at least 70% positive |
+
+A mod with enough subscribers that misses the rating requirement stays at Rising, and the page says what is missing. Without subscriber data it shows Unranked.
+
+The **Updates** tab shows when the mod was first published and last updated. SuperDucky cannot get the Workshop version history, so there is no change log text here; check the Workshop page to see what changed.
+
+When you open a mod that is not installed, the page also has **Add to blocklist** (see [Blacklist](#blacklist)). If the local data knows the author and the author is not blocked yet, it has **Block this author** too; see "Subscription safety" below for the effect.
+
 ### Subscription safety
 
 Under "Settings → Mod market → Steam market settings":
@@ -53,6 +80,20 @@ SuperDucky uses the Steam community data in its local cache to point out mods th
 
 - **Before you subscribe**: for a mod rated "avoid", the confirmation lists the reasons. Market cards carry no marker.
 - **When you enable a mod**: after you enable a Workshop mod, a reminder appears if its first upload is less than 14 days old, it has fewer than 50 ratings, or there is no community data for it locally. The reminder does not stop the mod from being enabled. Local and NuGet mods are skipped by default. The switch is **Settings → Mod market → Steam market settings → Skip the community check for local mods**; turn it off to get the reminder for them too. While SuperDucky is offline, mods with no community data get no reminder.
+
+### Blacklist
+
+To stop seeing a mod in the market, open its details, click **Add to blocklist** and confirm. It is removed from the current market list. For Workshop mods the button appears only for a mod that is not installed. The lists are stored on your computer, one per source.
+
+Manage them under "Settings → Mod market": the Steam list is in **Steam market settings** and the NuGet list in **NuGet market settings**, headed "Blacklist (count)". Entries are listed by ID.
+
+- **Remove one**: click the trash icon beside the entry, then **Remove**.
+- **Clear all**: click **Clear**, then confirm with **Clear**. This cannot be undone.
+
+The current version has two limitations:
+
+- After a restart, the market filters only once the list has been loaded. Until you open "Settings → Mod market", blacklisted mods may still appear. Subscribing to a blacklisted Steam mod still brings up a confirmation that rates it "avoid".
+- A NuGet entry is stored with a version number in its ID. The confirmation says every version of the package is hidden, but the package may still appear when the list shows a different version of it.
 
 ### Actions that delete or replace mod folders
 
@@ -80,3 +121,18 @@ The app has no button to uninstall a local mod. To remove one, delete its folder
 
 - **NuGet feed**: off by default. It can be enabled or disabled in "Settings → Mod market". The first time you enable it, read the risk notice, then click "I understand the risks, enable". NuGet mods are not included in update checks.
 - **BML import**: in **Profile Management**, click **BML Import** to turn a BML setup into a new profile; see [Load order and profiles](/en-US/user-guide/load-order-and-profiles).
+
+### Choose a version, upgrade, downgrade and uninstall
+
+Open a NuGet package's details. **Available versions** lists them from newest to oldest release, with "Latest", "Preview" and "Current" badges. The button follows the version you select:
+
+| Selected version | Button |
+|------------------|--------|
+| No version installed yet | **Install v…** |
+| Newer than the installed one | **Upgrade to v…** |
+| Older than the installed one | **Downgrade to v…** |
+| The installed one | "Installed v…" (disabled), with **Uninstall mod** below |
+
+Upgrading or downgrading replaces what the package had in the mod folder with the selected version. To uninstall, select the version marked "Current", then click **Uninstall mod**. This removes the package's link from the mod folder; the downloaded package files stay in the app data folder.
+
+There is no separate reinstall button for the installed version. Uninstall it, then install the same version again.

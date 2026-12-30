@@ -47,10 +47,22 @@ The toolbar gives you four ways to narrow the list:
 
 - **Source**: only local or only Workshop mods.
 - **Status**: only enabled or only disabled mods.
-- **Search box**: search by name, author or description; press `/` to focus it.
+- **Search box**: search by name, author or description; press `/` or `Ctrl+F` to focus it. A mod with a translated title can be found by its title in any language or by its own title.
 - **View**: default, compact and one-line views. Compact or one-line is easier to browse with many mods.
 
 After filtering, **Enable filtered** and **Disable filtered** act only on the mods you can see. With no filter, the same buttons read **Enable all** and **Disable all**. If the filters hide every mod, the page says so and offers "Clear search and filters".
+
+## Mod title language
+
+SuperDucky has translated titles for some mods. The mod list picks a title in this order:
+
+1. The translated title in the current app language.
+2. Otherwise, the English translated title.
+3. Otherwise, the title that comes with the mod.
+
+When the shown title differs from the mod's own title, the card shows the own title underneath (if the card is wide enough), and so does the details page of a local or NuGet mod. The details page of a Workshop mod shows the title from Steam. Changing the app language updates the titles in the list without a new scan.
+
+The translated titles ship inside the app and change with app versions. A mod without one shows its own title.
 
 ## Groups
 
@@ -70,6 +82,20 @@ To see the mods of all groups at once, use [Preview results](/en-US/user-guide/l
 - **Bulk actions**: select several cards and a bulk toolbar appears to enable, disable, move to a group, or move to the top or end of a group. Press `Esc` to clear the selection.
 
 After moving mods the page says "You have unsaved changes". Click **Save changes** to apply them.
+
+## Keyboard shortcuts
+
+| Keys | What it does |
+|------|--------------|
+| `/` or `Ctrl+F` | Jump to the search box and select its text |
+| `Ctrl+A` | Select every mod the list shows; mods hidden by search or filters are not selected |
+| `Ctrl` + click a card | Add the card to the selection, or remove it |
+| `Shift` + click a card | Select a continuous range of cards |
+| `Esc` | Clear the selection |
+
+On macOS you can use `⌘` instead of `Ctrl`; use `⌘` + click to multi-select. While something is selected, a plain click on another card also adds or removes it instead of opening the details.
+
+`/`, `Ctrl+F`, `Ctrl+A` and `Esc` do nothing while you are typing in a field or while a dialog or menu is open. `Ctrl+A` and `Esc` are also unavailable in the preview.
 
 ## Dependency health check
 

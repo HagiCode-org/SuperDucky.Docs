@@ -47,10 +47,22 @@ A barra de ferramentas oferece quatro formas de reduzir a lista:
 
 - **Origem**: mostra só os mods locais ou só os do Workshop.
 - **Status**: mostra só os mods ativados ou só os desativados.
-- **Caixa de pesquisa**: busca por nome, autor ou descrição. Pressione `/` para focar a caixa.
+- **Caixa de pesquisa**: busca por nome, autor ou descrição. Pressione `/` ou `Ctrl+F` para focar a caixa. Um mod com título traduzido pode ser encontrado pelo título em qualquer idioma ou pelo título próprio.
 - **Modo de exibição**: exibição padrão, exibição compacta e exibição em uma linha. Com muitos mods, as exibições compacta e em uma linha facilitam a navegação.
 
 Depois de filtrar, **Ativar filtrados** ou **Desativar filtrados** atuam somente sobre os mods visíveis. Sem filtros, os botões são **Ativar todos** e **Desativar todos**. Se os filtros esconderem todos os mods, a página avisa e oferece **Limpar pesquisa e filtros**.
+
+## Idioma dos títulos dos mods
+
+O SuperDucky tem títulos traduzidos para alguns mods. A lista de mods escolhe o título nesta ordem:
+
+1. O título traduzido no idioma atual do aplicativo.
+2. Se não houver, o título traduzido em inglês.
+3. Se também não houver, o título que vem com o mod.
+
+Quando o título exibido difere do título do próprio mod, o cartão mostra o original embaixo (se for largo o bastante), e a página de detalhes de um mod local ou do NuGet também. A página de detalhes de um mod do Workshop mostra o título do Steam. Ao trocar o idioma, os títulos da lista mudam sem nova varredura.
+
+Os títulos traduzidos vêm dentro do aplicativo e mudam com as versões dele. Um mod sem tradução mostra o próprio título.
 
 ## Grupos
 
@@ -70,6 +82,20 @@ Para ver os mods de todos os grupos juntos, use a [Prévia dos resultados](/pt-B
 - **Ações em lote**: marque vários cartões e aparece a barra de ações em lote, com ativar, desativar, mover para grupo ou mover para o topo ou o fim do grupo. Pressione `Esc` para cancelar a seleção.
 
 Depois de mover um mod, a página avisa "Você tem alterações não salvas". Clique em **Salvar alterações** para aplicar.
+
+## Atalhos de teclado
+
+| Teclas | O que faz |
+|--------|-----------|
+| `/` ou `Ctrl+F` | Vai para a caixa de pesquisa e seleciona o texto |
+| `Ctrl+A` | Seleciona todos os mods exibidos na lista; os ocultos por pesquisa ou filtros ficam de fora |
+| `Ctrl` + clique em um cartão | Adiciona ou remove o cartão da seleção |
+| `Shift` + clique em um cartão | Seleciona um intervalo contínuo |
+| `Esc` | Limpa a seleção |
+
+No macOS você pode usar `⌘` no lugar de `Ctrl`; para selecionar vários, use `⌘` + clique. Enquanto houver algo selecionado, um clique comum em outro cartão também o adiciona ou remove, sem abrir os detalhes.
+
+`/`, `Ctrl+F`, `Ctrl+A` e `Esc` não funcionam enquanto você digita em um campo ou há um diálogo ou menu aberto. `Ctrl+A` e `Esc` também não estão disponíveis na prévia.
 
 ## Verificação de saúde das dependências
 

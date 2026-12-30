@@ -47,10 +47,22 @@ La barre d’outils vous offre quatre façons de réduire la liste :
 
 - **Source** : uniquement les mods locaux ou uniquement ceux du Workshop.
 - **Statut** : uniquement les mods activés ou uniquement les mods désactivés.
-- **Champ de recherche** : recherchez par nom, auteur ou description ; appuyez sur `/` pour le sélectionner.
+- **Champ de recherche** : recherchez par nom, auteur ou description ; appuyez sur `/` ou `Ctrl+F` pour le sélectionner. Un mod au titre traduit se trouve par son titre dans n’importe quelle langue ou par son titre d’origine.
 - **Affichage** : par défaut, affichage compact ou affichage sur une ligne. Les affichages compact ou sur une ligne sont plus pratiques pour parcourir de nombreux mods.
 
 Après le filtrage, **Activer les résultats filtrés** et **Désactiver les résultats filtrés** n’agissent que sur les mods visibles. Sans filtre, les mêmes boutons affichent **Tout activer** et **Tout désactiver**. Si les filtres masquent tous les mods, la page l’indique et propose « Effacer la recherche et les filtres ».
+
+## Langue des titres de mods
+
+SuperDucky dispose de titres traduits pour certains mods. La liste des mods choisit le titre dans cet ordre :
+
+1. le titre traduit dans la langue de l’application ;
+2. à défaut, le titre traduit en anglais ;
+3. à défaut, le titre fourni par le mod.
+
+Quand le titre affiché diffère de celui du mod, la carte montre ce dernier en dessous (si elle est assez large), de même que la page de détails d’un mod local ou NuGet. La page de détails d’un mod du Workshop affiche le titre de Steam. Changer la langue met à jour les titres de la liste sans nouvelle analyse.
+
+Les titres traduits sont intégrés à l’application et évoluent avec ses versions. Un mod sans traduction affiche son propre titre.
 
 ## Groupes
 
@@ -70,6 +82,20 @@ Pour voir les mods de tous les groupes à la fois, utilisez [Aperçu des résult
 - **Actions groupées** : sélectionnez plusieurs cartes et une barre d’outils groupée apparaît pour activer, désactiver, envoyer vers un groupe, ou déplacer en haut ou en bas du groupe. Appuyez sur `Échap` pour effacer la sélection.
 
 Après avoir déplacé des mods, la page indique « Vous avez des modifications non enregistrées ». Cliquez sur **Enregistrer les modifications** pour les appliquer.
+
+## Raccourcis clavier
+
+| Touches | Effet |
+|---------|-------|
+| `/` ou `Ctrl+F` | Aller au champ de recherche et sélectionner son contenu |
+| `Ctrl+A` | Sélectionner tous les mods affichés ; ceux masqués par la recherche ou les filtres sont exclus |
+| `Ctrl` + clic sur une carte | Ajouter la carte à la sélection ou l’en retirer |
+| `Shift` + clic sur une carte | Sélectionner une plage continue |
+| `Esc` | Annuler la sélection |
+
+Sur macOS, vous pouvez utiliser `⌘` à la place de `Ctrl` ; pour la sélection multiple, faites `⌘` + clic. Tant qu’une sélection existe, un simple clic sur une autre carte l’ajoute ou la retire sans ouvrir les détails.
+
+`/`, `Ctrl+F`, `Ctrl+A` et `Esc` sont sans effet pendant la saisie dans un champ ou quand une boîte de dialogue ou un menu est ouvert. `Ctrl+A` et `Esc` sont aussi indisponibles dans l’aperçu.
 
 ## Contrôle de santé des dépendances
 

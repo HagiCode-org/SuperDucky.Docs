@@ -34,6 +34,33 @@ Nach dem Öffnen der Seite zeigt sie standardmäßig **Beliebte Mods**. Geben Si
 
 Abonnierte Mods landen im Workshop-Ordner. Wechseln Sie zur „Mod-Verwaltung“ und klicken Sie auf **Aktualisieren**, dann erscheinen sie unter „Ohne Gruppe“.
 
+### Detailseite eines Mods
+
+Ob Sie einen Workshop-Mod aus einer Marktkarte öffnen oder einen installierten Workshop-Mod in der Mod-Verwaltung anklicken: Sie sehen dieselbe Detailseite. Oben stehen Titel, Autor und Tags sowie **Im Steam Workshop ansehen**. Darunter folgen die Tabs **Übersicht**, **Updates**, **Abhängigkeiten** und **Sicherheit**; installierte Mods haben zusätzlich den Tab **Lokal**.
+
+Die Seite zeigt außerdem (in schmalen Fenstern weiter unten):
+
+- **Community-Bewertung**: ein Urteil in Steam-Formulierung, den Anteil positiver Bewertungen und deren Anzahl, falls vorhanden auch die positiven und negativen Stimmen.
+- **Ansehen**: eine Stufe, die SuperDucky aus aktuellen Abonnenten und Bewertungen ableitet. Sie erscheint nur hier und ist keine Steam-Bewertung.
+- **Abonnement- und Spieldaten**: Aktuelle Abonnenten, Insgesamt abonniert, Favoriten, Follower, Seitenaufrufe, Kommentare, Spielzeit gesamt, Spielsitzungen, Erstveröffentlicht, Zuletzt aktualisiert und Erforderliche Mods. Werte, die Steam nicht liefert, fehlen.
+- **Unterstützte Spielversionen**: wenn der Mod auf Steam einen Versionsbereich angibt.
+- **Links des Autors**: öffnet die Workshop-Seite des Mods. Im Offline-Modus sind Steam-Links deaktiviert.
+
+Stufen des Ansehens:
+
+| Stufe | Bedingung |
+|-------|-----------|
+| Gewöhnlich | Weniger als 500 Abonnenten |
+| Aufstrebend | 500 Abonnenten |
+| Bekannt | 5.000 Abonnenten, mindestens 20 Bewertungen und mindestens 70 % positiv |
+| Legendär | 30.000 Abonnenten, mindestens 20 Bewertungen und mindestens 70 % positiv |
+
+Reichen die Abonnenten, aber nicht die Bewertungen, bleibt der Mod bei „Aufstrebend“, und die Seite nennt, was fehlt. Ohne Abonnentendaten steht „Ohne Rang“ da.
+
+Der Tab **Updates** zeigt, wann der Mod erstmals veröffentlicht und zuletzt aktualisiert wurde. SuperDucky kann den Versionsverlauf des Workshops nicht abrufen, daher gibt es hier keinen Änderungstext; sehen Sie auf der Workshop-Seite nach.
+
+Öffnen Sie einen nicht installierten Mod, finden Sie auch **Zur Sperrliste hinzufügen** (siehe [Sperrliste](#sperrliste)). Kennt der lokale Datenbestand den Autor und ist er noch nicht gesperrt, gibt es zudem **Diesen Autor sperren**; die Wirkung beschreibt „Sicherheit beim Abonnieren“ weiter unten.
+
 ### Sicherheit beim Abonnieren
 
 Unter „Einstellungen → Mod-Markt → Steam-Markteinstellungen“ können Sie Folgendes einstellen:
@@ -53,6 +80,20 @@ SuperDucky weist anhand der lokal zwischengespeicherten Steam-Community-Daten au
 
 - **Vor dem Abonnieren**: Bei Mods, die als „Dringend abgeraten“ bewertet sind, nennt das Bestätigungsfenster die Gründe. Die Karten im Markt sind nicht gekennzeichnet.
 - **Beim Aktivieren**: Nach dem Aktivieren eines Workshop-Mods erscheint ein Hinweis, wenn seine erste Veröffentlichung weniger als 14 Tage zurückliegt, er weniger als 50 Bewertungen hat oder lokal keine Community-Daten vorliegen. Der Hinweis blockiert das Aktivieren nicht. Lokale Mods und NuGet-Mods werden standardmäßig nicht geprüft. Der Schalter liegt unter „Einstellungen → Mod-Markt → Steam-Markteinstellungen → Community-Prüfung für lokale Mods überspringen“. Ist er ausgeschaltet, erscheint der Hinweis auch für diese Mods. Solange SuperDucky offline ist, gibt es für Mods ohne Community-Daten keinen Hinweis.
+
+### Sperrliste
+
+Möchten Sie einen Mod nicht mehr im Markt sehen, öffnen Sie seine Details, klicken Sie auf **Zur Sperrliste hinzufügen** und bestätigen Sie. Er verschwindet aus der aktuellen Marktliste. Bei Workshop-Mods erscheint der Knopf nur bei nicht installierten Mods. Die Listen werden je Quelle auf Ihrem Rechner gespeichert.
+
+Verwalten können Sie sie unter „Einstellungen → Mod-Markt“: die Steam-Liste in den **Steam-Markteinstellungen**, die NuGet-Liste in den **NuGet-Markt-Einstellungen**, jeweils unter „Sperrliste (Anzahl)“. Einträge werden mit ihrer ID aufgeführt.
+
+- **Einen entfernen**: Papierkorbsymbol neben dem Eintrag anklicken, dann **Entfernen**.
+- **Alle leeren**: **Leeren** anklicken und mit **Leeren** bestätigen. Das lässt sich nicht rückgängig machen.
+
+Zwei Punkte zur aktuellen Version:
+
+- Nach einem Neustart filtert der Markt erst, wenn die Liste geladen ist. Bis Sie „Einstellungen → Mod-Markt“ öffnen, können gesperrte Mods erscheinen. Beim Abonnieren eines gesperrten Steam-Mods stuft die Bestätigung ihn weiterhin als „Meiden“ ein.
+- Ein NuGet-Eintrag wird mit Versionsnummer in der ID gespeichert. Die Bestätigung spricht davon, dass alle Versionen des Pakets ausgeblendet werden, doch das Paket kann erscheinen, wenn die Liste eine andere Version zeigt.
 
 ### Vorgänge, die Mod-Ordner löschen oder ersetzen
 
@@ -80,3 +121,18 @@ In der App gibt es keine Schaltfläche zum Deinstallieren lokaler Mods. Um einen
 
 - **NuGet-Feed**: Standardmäßig ausgeschaltet. Sie können ihn unter „Einstellungen → Mod-Markt“ ein- oder ausschalten. Beim ersten Einschalten lesen Sie zuerst den Risikohinweis und klicken dann auf „Risiken verstanden, aktivieren“. NuGet-Mods werden bei der Prüfung auf Updates nicht berücksichtigt.
 - **BML-Import**: Klicken Sie in der **Profilverwaltung** auf **BML-Import**, um die BML-Konfiguration als neue Suite zu importieren. Siehe [Ladereihenfolge und Suiten](/de-DE/user-guide/load-order-and-profiles).
+
+### Version wählen, hoch- und zurückstufen, deinstallieren
+
+Öffnen Sie die Details eines NuGet-Pakets. **Verfügbare Versionen** listet sie von der neuesten zur ältesten Veröffentlichung, mit den Kennzeichen „Neueste“, „Vorschau“ und „Aktuell“. Der Knopf richtet sich nach der gewählten Version:
+
+| Gewählte Version | Knopf |
+|------------------|-------|
+| Noch keine installiert | **v… installieren** |
+| Neuer als die installierte | **Auf v… aktualisieren** |
+| Älter als die installierte | **Auf v… zurückstufen** |
+| Die installierte | „Installiert v…“ (deaktiviert), darunter **Mod deinstallieren** |
+
+Beim Aktualisieren oder Zurückstufen ersetzt die gewählte Version, was das Paket bisher im Mod-Ordner hatte. Zum Deinstallieren wählen Sie die mit „Aktuell“ markierte Version und klicken auf **Mod deinstallieren**. Dabei wird die Verknüpfung des Pakets aus dem Mod-Ordner entfernt; die heruntergeladenen Paketdateien bleiben im App-Datenordner.
+
+Für die installierte Version gibt es keinen eigenen Knopf zum Neuinstallieren. Deinstallieren Sie sie und installieren Sie dieselbe Version erneut.

@@ -34,6 +34,33 @@ Ao abrir a página, aparecem por padrão os **Mods em alta**. Digite palavras-ch
 
 Os mods assinados são baixados para a pasta do Workshop. Volte para o Gerenciamento de mods e clique em **Atualizar varredura de mods** para que eles apareçam em "Sem grupo".
 
+### Página de detalhes do mod
+
+Abrir um mod do Workshop por um cartão do mercado, ou clicar em um mod do Workshop instalado no gerenciamento de mods, mostra a mesma página. No topo ficam o título, o autor e as tags, além de **Ver no Steam Workshop**. Abaixo estão as abas **Visão geral**, **Atualizações**, **Dependências** e **Segurança**; um mod instalado tem também a aba **Neste PC**.
+
+A página também mostra (abaixo, em janelas estreitas):
+
+- **Avaliação da comunidade**: um veredito nos termos do Steam, a porcentagem de avaliações positivas e o número de avaliações, além das contagens positivas e negativas quando disponíveis.
+- **Renome**: um nível que o SuperDucky calcula com os assinantes atuais e as avaliações. Aparece só nesta página e não é uma nota do Steam.
+- **Dados de assinatura e jogo**: Assinantes, Já assinaram, Favoritos, Seguidores, Visitantes da página, Comentários, Tempo jogado, Sessões de jogo, Publicado em, Última atualização e Mods obrigatórios. O que o Steam não retorna fica de fora.
+- **Versões do jogo**: aparece quando o mod declara um intervalo de versões no Steam.
+- **Links do autor**: abre a página do mod no Workshop. Offline, os links do Steam ficam desativados.
+
+Níveis de renome:
+
+| Nível | Requisito |
+|-------|-----------|
+| Comum | Menos de 500 assinantes |
+| Em alta | 500 assinantes |
+| Conhecido | 5.000 assinantes, pelo menos 20 avaliações e 70% positivas |
+| Lendário | 30.000 assinantes, pelo menos 20 avaliações e 70% positivas |
+
+Um mod com assinantes suficientes que não atende às avaliações fica em “Em alta”, e a página diz o que falta. Sem dados de assinantes, aparece “Sem classificação”.
+
+A aba **Atualizações** mostra a primeira publicação e a última atualização. O SuperDucky não consegue obter o histórico de versões do Workshop, então não há texto de alterações; veja a página do Workshop para saber o que mudou.
+
+Ao abrir um mod não instalado, a página também tem **Adicionar à lista de bloqueio** (veja [Lista de bloqueio](#lista-de-bloqueio)). Se os dados locais conhecem o autor e ele ainda não foi bloqueado, há também **Bloquear este autor**; o efeito está em “Segurança de assinatura”, abaixo.
+
 ### Segurança de assinatura
 
 Em "Configurações → Mercado de mods → Configurações do mercado Steam" você pode ajustar:
@@ -53,6 +80,20 @@ O SuperDucky usa os dados da comunidade do Steam guardados em cache local para a
 
 - **Antes de assinar**: para mods avaliados como "Evitar", a caixa de confirmação da assinatura lista os motivos. Os cartões do mercado não têm nenhuma marca.
 - **Ao ativar**: depois de ativar um mod do Workshop, aparece um lembrete se a primeira publicação dele tiver menos de 14 dias, se tiver menos de 50 avaliações, ou se não houver dados da comunidade locais para ele. O lembrete não impede a ativação. Mods locais e NuGet não passam por essa verificação por padrão. O interruptor fica em "Configurações → Mercado de mods → Configurações do mercado Steam → Pular a verificação da comunidade para mods locais"; desligue-o para receber o lembrete também para esses mods. Com o SuperDucky offline, mods sem dados da comunidade não geram lembrete.
+
+### Lista de bloqueio
+
+Para não ver mais um mod no mercado, abra os detalhes, clique em **Adicionar à lista de bloqueio** e confirme. Ele sai da lista atual. Em mods do Workshop, o botão só aparece quando o mod não está instalado. As listas ficam salvas no seu computador, uma por fonte.
+
+Gerencie em "Configurações → Mercado de mods": a lista do Steam fica em **Configurações do mercado Steam** e a do NuGet em **Configurações do mercado NuGet**, sob “Lista de bloqueio (quantidade)”. Os itens aparecem pelo ID.
+
+- **Remover um**: clique na lixeira ao lado do item e depois em **Remover**.
+- **Limpar tudo**: clique em **Limpar** e confirme em **Limpar**. Não dá para desfazer.
+
+Dois pontos sobre a versão atual:
+
+- Depois de reiniciar, o mercado só filtra quando a lista é carregada. Até você abrir "Configurações → Mercado de mods", mods bloqueados podem aparecer. Ao assinar um mod do Steam bloqueado, a confirmação continua classificando-o como “Evitar”.
+- Um item do NuGet é salvo com o número da versão no ID. A confirmação diz que todas as versões do pacote ficam ocultas, mas ele pode aparecer quando a lista mostrar outra versão.
 
 ### Ações que excluem ou substituem pastas de mods
 
@@ -80,3 +121,18 @@ A aplicação não tem botão para desinstalar mods locais. Para remover um mod 
 
 - **Feed NuGet**: desativado por padrão. Pode ser ativado ou desativado em "Configurações → Mercado de mods". Na primeira ativação, leia o aviso de risco e clique em "Entendo os riscos, ativar". Mods NuGet não participam da verificação de atualizações.
 - **Importação BML**: em **Gerenciamento de perfis**, clique em **Importação BML** para importar a configuração do BML como um novo perfil. Veja [Ordem de carregamento e perfis](/pt-BR/user-guide/load-order-and-profiles).
+
+### Escolher versão, atualizar, rebaixar e desinstalar
+
+Abra os detalhes de um pacote NuGet. **Versões disponíveis** lista da publicação mais nova para a mais antiga, com os selos “Mais recente”, “Prévia” e “Atual”. O botão acompanha a versão escolhida:
+
+| Versão escolhida | Botão |
+|------------------|-------|
+| Nenhuma instalada | **Instalar v…** |
+| Mais nova que a instalada | **Atualizar para v…** |
+| Mais antiga que a instalada | **Rebaixar para v…** |
+| A instalada | “Instalado v…” (desativado), com **Desinstalar mod** abaixo |
+
+Ao atualizar ou rebaixar, a versão escolhida substitui o que o pacote tinha na pasta de mods. Para desinstalar, selecione a versão marcada como “Atual” e clique em **Desinstalar mod**. O link do pacote é removido da pasta de mods; os arquivos baixados continuam na pasta de dados do aplicativo.
+
+Não há botão de reinstalar para a versão instalada. Desinstale e instale a mesma versão de novo.
