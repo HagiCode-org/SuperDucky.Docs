@@ -115,9 +115,8 @@ The game log is `log.txt` in the game data folder. You can read it on the [Game 
 
 ## Known limits
 
-- There is no load order and no debug interface. SuperDucky cannot confirm which mods the game actually loaded. It can only see the `disable.it` state in the mod folder (the copy on Linux).
+- There is no load order. SuperDucky cannot confirm which mods the game actually loaded. It can only see the `disable.it` state in the mod folder (the copy on Linux).
 - On Linux, the Mod Local Repository reads and writes the copy for a Workshop mod that has one, and the Workshop folder for one that does not. Whether a Workshop update overwrites restored content in the copy has not been confirmed.
 - After an unsubscribe, a copy the game left behind shows up as a local mod. SuperDucky does not delete the copy.
-- Whether the game keeps a copy's `disable.it` when it updates a Workshop mod has not been confirmed.
 - macOS is not supported. SuperDucky cannot find the game path or check whether the game is running, so it refuses to write.
 - Save gallery, NuGet market, BML import, launcher dependency check and capability approval are not offered.

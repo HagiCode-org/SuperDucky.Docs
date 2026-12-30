@@ -46,6 +46,8 @@ Basculer un interrupteur dans Gestion des mods ne modifie que le profil actuel. 
 3. Chaque mod nécessite **sa propre case à cocher** (« J’ai lu ces capacités et j’autorise ce mod à les utiliser »). Il n’existe ni « tout approuver » ni approbation mémorisée ;
 4. Cliquez sur **Confirmer et lancer** une fois que chaque mod est coché. **Annuler** n’écrit rien et ne lance pas le jeu.
 
+L’approbation est inscrite dans l’enregistrement de confiance de la sauvegarde (`modTrust`). Tant que le mod reste activé, on ne vous redemande rien aux lancements suivants ; seule une nouvelle capacité dans son manifeste entraîne une nouvelle demande. Désactiver un mod supprime son enregistrement de confiance, et il faudra confirmer de nouveau à sa prochaine activation.
+
 ## Fichier de sauvegarde et sauvegardes
 
 SuperDucky active, désactive et ordonne les mods en modifiant la sauvegarde du jeu `SaveFile.es3`. Il ne modifie que trois membres de premier niveau : l’ordre de chargement (`modOrder`), les enregistrements de confiance (`modTrust`), et supprime la signature (`modTrustMac`) afin que le jeu signe à nouveau le fichier. Tous les autres octets sont conservés.
