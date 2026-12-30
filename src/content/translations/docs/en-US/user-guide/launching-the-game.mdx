@@ -20,7 +20,7 @@ The progress page shows four phases in this order:
 | Write the save | Writes the enabled mods and their load order into the game (The Binding of Isaac has no load order and writes only the enable state) |
 | Hand off to Steam | The game has been handed to Steam; the page waits for the game to appear |
 
-While preparing, the title reads "Preparing `<game>`". After the hand-off it reads "Handing `<game>` to Steam", with a countdown that shows how many seconds are left before the Workshop reconnects.
+While preparing, the title reads "Preparing `<game>`". After the hand-off it reads "Handing `<game>` to Steam", with a countdown that shows the most seconds left before the Workshop reconnects. On Windows and Linux the countdown is cut short once the game process is detected, and ends a few seconds later.
 
 If you do not want to keep the page open, click **Continue in the background** (or press `Esc`). The launch carries on; the page simply stops covering the window.
 
@@ -42,6 +42,7 @@ Before each launch, SuperDucky checks what it is about to hand to the game. What
 
 - **A persistent suite.** Before the save is synced, SuperDucky compares every file of each mod with the recorded version. A mod whose files all match is only read, never written. A mod that differs is replaced with the recorded version. The replacement is copied to a temporary folder next to the mod. It is checked there and only then swapped in. Any failure rolls back.
   - If a mod cannot be compared, or its recorded version is no longer in the repository, the launch is refused. Nothing is written and the game does not start. The page then offers three choices: **Repair and launch** (clean up what an interrupted swap left and check the repository again), **Launch anyway** (skips the check this time; no mod file is replaced), or **Cancel**.
+- **Launcher dependency check in Escape from Duckov.** If a feature you have turned on, such as the save gallery, needs a dependency that is missing, disabled or too old, a "Launcher dependency check" dialog appears. You can install, enable or update each item there, or choose **Launch anyway** or **Cancel launch**.
 - **Probably Stolen capability approval.** A newly enabled mod that declares capabilities first shows an approval dialog. The progress page steps aside until you have dealt with the dialog.
 - **Sync failures.** If the sync fails in Escape from Duckov or The Binding of Isaac, the game still starts and the error is shown on the progress page. In Probably Stolen, a failed sync stops the launch, and the game does not start.
 

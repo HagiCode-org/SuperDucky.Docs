@@ -20,7 +20,7 @@ La página de progreso muestra cuatro fases en orden:
 | Escribir el guardado | Escribe en el juego los mods activados y el orden de carga (The Binding of Isaac no tiene orden de carga, así que solo escribe el estado de activación) |
 | Entregar a Steam | El juego ya se ha entregado a Steam; la página espera a que aparezca el juego |
 
-Durante la preparación, la parte superior de la página muestra «Preparando» seguido del nombre del juego; después de entregarlo a Steam, muestra «Entregando» el nombre del juego «a Steam». Tras la entrega aparece una cuenta atrás con los segundos que faltan para que se restablezca la conexión con Workshop.
+Durante la preparación, la parte superior de la página muestra «Preparando» seguido del nombre del juego; después de entregarlo a Steam, muestra «Entregando» el nombre del juego «a Steam». Tras la entrega aparece una cuenta atrás con los segundos que faltan, como máximo, para que se restablezca la conexión con Workshop. En Windows y Linux, cuando se detecta el proceso del juego, la cuenta atrás se acorta y termina a los pocos segundos.
 
 Si no quiere tener esta página delante, pulse **Continuar en segundo plano** (o pulse `Esc`) para cerrarla. El inicio sigue su curso; la página simplemente deja de cubrir la ventana.
 
@@ -42,6 +42,7 @@ Antes de cada inicio, SuperDucky revisa lo que va a entregar al juego. Lo que ha
 
 - **Conjunto persistente.** Antes de sincronizar el guardado, SuperDucky compara cada archivo de los mods con la versión registrada. Los mods cuyos archivos coinciden totalmente solo se leen, nunca se escriben. Los mods que difieren se reemplazan por la versión registrada. El reemplazo primero copia el contenido nuevo en una carpeta temporal junto al mod, y solo sustituye la carpeta original después de que la comprobación sea correcta; si cualquier paso falla, se revierte.
   - Si un mod no se puede comparar, o si su versión registrada ya no está en el repositorio, el inicio se rechaza: no se escribe nada y el juego no se inicia. La página ofrece tres opciones: **Reparar e iniciar** (limpia los restos de un reemplazo interrumpido, vuelve a comprobar el repositorio), **Iniciar igualmente** (omite la comprobación en esta ocasión y no reemplaza ningún archivo de mod) o **Cancelar**.
+- **Comprobación de dependencias del lanzador en Escape from Duckov.** Si una función activada, como la galería de guardados, necesita una dependencia que falta, está desactivada o es demasiado antigua, aparece el cuadro «Comprobación de dependencias del lanzador». En él puede instalar, activar o actualizar cada elemento, o elegir **Iniciar igualmente** o **Cancelar inicio**.
 - **Confirmación de capacidades de Probably Stolen.** Los mods recién activados que declaran capacidades muestran primero un cuadro de confirmación; la página de progreso se mantiene a un lado hasta que termina de responder a ese cuadro.
 - **Error de sincronización.** En Escape from Duckov y The Binding of Isaac, el juego se inicia aunque falle la sincronización, y el error aparece en el progreso del inicio. En Probably Stolen, si falla la sincronización el inicio se bloquea y el juego no se inicia.
 

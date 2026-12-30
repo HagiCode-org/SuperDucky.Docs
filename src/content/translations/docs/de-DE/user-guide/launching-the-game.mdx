@@ -20,7 +20,7 @@ Die Fortschrittsseite zeigt die vier Phasen in dieser Reihenfolge:
 | Speicherstand schreiben | Schreibt die aktivierten Mods und die Ladereihenfolge in das Spiel (The Binding of Isaac hat keine Ladereihenfolge und schreibt nur den Aktivierungszustand) |
 | An Steam übergeben | Das Spiel ist an Steam übergeben, die Seite wartet, bis das Spiel erscheint |
 
-Oben auf der Seite steht während der Vorbereitung „Spielname wird vorbereitet“ und nach der Übergabe an Steam „Spielname wird an Steam übergeben“. Nach der Übergabe an Steam läuft ein Countdown, der angibt, wie viele Sekunden noch vergehen, bis die Verbindung zum Steam Workshop wieder aufgebaut ist.
+Oben auf der Seite steht während der Vorbereitung „Spielname wird vorbereitet“ und nach der Übergabe an Steam „Spielname wird an Steam übergeben“. Nach der Übergabe an Steam läuft ein Countdown, der angibt, wie viele Sekunden höchstens noch vergehen, bis die Verbindung zum Steam Workshop wieder aufgebaut ist. Unter Windows und Linux verkürzt er sich, sobald der Spielprozess erkannt wird, und endet wenige Sekunden später.
 
 Wenn Sie die Seite nicht ständig im Blick behalten möchten, klicken Sie auf **Im Hintergrund fortsetzen** (oder drücken Sie Esc). Die Seite schließt sich, der Start läuft aber weiter. Nur überdeckt die Seite das Fenster nicht mehr.
 
@@ -42,6 +42,7 @@ Vor jedem Start prüft SuperDucky, was an das Spiel übergeben wird. Was geprüf
 
 - **Festgeschriebene Suite.** Vor dem Synchronisieren des Speicherstands vergleicht SuperDucky jede Datei jedes Mods mit der gespeicherten Version. Mods, deren Dateien vollständig übereinstimmen, werden nur gelesen und nicht geschrieben. Mods, die abweichen, werden durch die gespeicherte Version ersetzt. Beim Ersetzen kopiert SuperDucky den neuen Inhalt zuerst in einen temporären Ordner neben dem Mod. Erst nach erfolgreichem Vergleich wird der ursprüngliche Ordner ersetzt. Schlägt ein Schritt fehl, wird zurückgerollt.
   - Kann ein Mod nicht verglichen werden oder ist seine gespeicherte Version nicht mehr im Repository vorhanden, wird der Start abgelehnt. Es wird nichts geschrieben, und das Spiel startet nicht. Die Seite bietet drei Möglichkeiten: **Reparieren und starten** (entfernt Reste einer unterbrochenen Ersetzung und prüft das Repository erneut), **Trotzdem starten** (überspringt die Prüfung diesmal und ersetzt keine Mod-Dateien) oder **Abbrechen**.
+- **Prüfung der Launcher-Abhängigkeiten bei Escape from Duckov.** Braucht eine eingeschaltete Funktion, etwa die Speicherstand-Galerie, eine Abhängigkeit, die fehlt, deaktiviert oder zu alt ist, erscheint der Dialog „Prüfung der Launcher-Abhängigkeiten“. Dort können Sie jeden Eintrag installieren, aktivieren oder aktualisieren oder **Trotzdem starten** bzw. **Start abbrechen** wählen.
 - **Fähigkeitsbestätigung bei Probably Stolen.** Neu aktivierte Mods, die Fähigkeiten deklarieren, öffnen zuerst einen Bestätigungsdialog. Die Fortschrittsseite tritt zurück, bis Sie den Dialog bearbeitet haben.
 - **Fehlgeschlagene Synchronisierung.** Bei Escape from Duckov und The Binding of Isaac wird das Spiel trotzdem gestartet, wenn die Synchronisierung fehlschlägt. Der Fehler wird im Startfortschritt angezeigt. Bei Probably Stolen wird der Start blockiert, das Spiel startet dann nicht.
 

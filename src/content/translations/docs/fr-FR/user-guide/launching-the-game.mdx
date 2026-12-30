@@ -20,7 +20,7 @@ La page de progression affiche quatre phases, dans cet ordre :
 | Écrire la sauvegarde | Écrit dans le jeu les mods activés et leur ordre de chargement (The Binding of Isaac n’a pas d’ordre de chargement et n’écrit que l’état d’activation) |
 | Transmettre à Steam | Le jeu a été transmis à Steam ; la page attend que le jeu apparaisse |
 
-Pendant la préparation, le titre affiche « Préparation de `<jeu>` ». Après la transmission, il affiche « Transmission de `<jeu>` à Steam », avec un compte à rebours indiquant le nombre de secondes restantes avant la reconnexion du Workshop.
+Pendant la préparation, le titre affiche « Préparation de `<jeu>` ». Après la transmission, il affiche « Transmission de `<jeu>` à Steam », avec un compte à rebours indiquant au plus le nombre de secondes restantes avant la reconnexion du Workshop. Sous Windows et Linux, ce compte à rebours est écourté dès que le processus du jeu est détecté et se termine quelques secondes plus tard.
 
 Si vous ne voulez pas garder cette page ouverte, cliquez sur **Continuer en arrière-plan** (ou appuyez sur `Échap`) pour la fermer. Le lancement se poursuit ; la page ne recouvre simplement plus la fenêtre.
 
@@ -42,6 +42,7 @@ Avant chaque lancement, SuperDucky vérifie ce qu’il s’apprête à transmett
 
 - **Profil persistant.** Avant de synchroniser la sauvegarde, SuperDucky compare un à un chaque fichier de chaque mod à la version enregistrée. Un mod dont les fichiers correspondent entièrement n’est que lu, jamais écrit. Un mod qui diffère est remplacé par la version enregistrée. Le remplacement passe d’abord par la copie du nouveau contenu dans un dossier temporaire à côté du mod ; ce n’est qu’après une vérification réussie que le dossier d’origine est remplacé. En cas d’échec à une étape, tout est annulé.
   - Si un mod ne peut pas être comparé, ou si sa version enregistrée n’existe plus dans le dépôt, le lancement est refusé : rien n’est écrit et le jeu ne démarre pas. La page propose alors trois choix : **Réparer et lancer** (nettoie les restes d’un remplacement interrompu et revérifie le dépôt), **Lancer quand même** (cette fois sans vérification, et aucun fichier de mod n’est remplacé) ou **Annuler**.
+- **Vérification des dépendances du lanceur dans Escape from Duckov.** Si une fonction activée, comme la galerie des sauvegardes, a besoin d’une dépendance absente, désactivée ou trop ancienne, la boîte de dialogue « Vérification des dépendances du lanceur » s’affiche. Vous pouvez y installer, activer ou mettre à jour chaque élément, ou choisir **Lancer quand même** ou **Annuler le lancement**.
 - **Confirmation des capacités de Probably Stolen.** Un mod nouvellement activé qui déclare des capacités affiche d’abord une boîte de dialogue de confirmation. La page de progression s’efface jusqu’à ce que vous ayez traité cette boîte de dialogue.
 - **Échecs de synchronisation.** Si la synchronisation échoue dans Escape from Duckov ou The Binding of Isaac, le jeu démarre tout de même et l’erreur s’affiche dans la progression du lancement. Dans Probably Stolen, un échec de synchronisation bloque le lancement : le jeu ne démarre pas.
 
