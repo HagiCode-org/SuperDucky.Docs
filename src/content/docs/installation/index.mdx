@@ -16,7 +16,7 @@ SuperDucky 可以通过 **Microsoft Store** 获取（仅 Windows），也可以�
 | 获取方式 | Microsoft Store（仅 Windows），或 [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
 | 商店标识 | `9NDBTDKQBX30` |
 | 商店里的名称 | 中文“超级丫丫”，英文 SuperDucky |
-| 适用系统 | Windows 10 / 11；Linux（x64）。目前没有 macOS 版本 |
+| 适用系统 | Windows 10 / 11；Linux（x64）；macOS（Apple 芯片和 Intel） |
 
 1. 打开 Microsoft Store，搜索“超级丫丫”或 SuperDucky，或直接打开商店标识为 `9NDBTDKQBX30` 的页面。
 2. 点击**获取**，等待安装完成。
@@ -37,6 +37,8 @@ SuperDucky 可以通过 **Microsoft Store** 获取（仅 Windows），也可以�
 | `SuperDucky.<版本>.msix` | Windows | MSIX 应用包。能否直接安装，取决于系统是否信任它的签名 |
 | `SuperDucky-<版本>-x64.AppImage` | Linux | 应用镜像，加上执行权限后直接运行 |
 | `SuperDucky-<版本>-linux-x64.tar.gz`、`SuperDucky-linux-x64-<版本>.zip` | Linux | 压缩包，解压后运行其中的 `superducky` |
+| `SuperDucky-<版本>-arm64.dmg` | macOS | Apple 芯片（M 系列）Mac 的安装镜像 |
+| `SuperDucky-<版本>-x64.dmg` | macOS | Intel Mac 的安装镜像 |
 
 从 GitHub 下载的版本不会通过 Microsoft Store 更新。需要新版本时，请回到发布页下载。每个版本的变化见[版本更新说明](/release-notes)。
 
@@ -46,6 +48,18 @@ SuperDucky 可以通过 **Microsoft Store** 获取（仅 Windows），也可以�
 - **压缩包**：解压到任意文件夹，进入解压出的文件夹，运行 `superducky`。
 
 Linux 版本只提供 x64 架构。
+
+### 在 macOS 上运行
+
+打开下载的 `.dmg`，把 SuperDucky 拖到“应用程序”文件夹。
+
+macOS 版没有 Apple 开发者签名，也没有经过公证，首次打开会被系统拦截。到“系统设置 → 隐私与安全性”点击“仍要打开”，或在终端执行下面的命令后再打开：
+
+```bash
+xattr -dr com.apple.quarantine /Applications/SuperDucky.app
+```
+
+macOS 版没有模组安全扫描，《以撒的结合》不能写入。其他功能还没有在 macOS 上用真实游戏完整验证过。
 
 ### 平台差异
 

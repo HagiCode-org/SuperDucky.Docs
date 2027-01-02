@@ -16,7 +16,7 @@ Want a look before installing? The [web demo](https://sd-demo.hagicode.com) runs
 | Where | Microsoft Store (Windows only), or [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
 | Store ID | `9NDBTDKQBX30` |
 | Name in the Store | "超级丫丫" in Chinese, SuperDucky in English |
-| System | Windows 10 / 11; Linux (x64). There is no macOS version at the moment |
+| System | Windows 10 / 11; Linux (x64); macOS (Apple silicon and Intel) |
 
 1. Open the Microsoft Store and search for "SuperDucky" (or "超级丫丫"), or open the page with Store ID `9NDBTDKQBX30` directly.
 2. Click **Get** and wait for the installation to finish.
@@ -37,6 +37,8 @@ Besides the Microsoft Store, you can download any version, including the latest 
 | `SuperDucky.<version>.msix` | Windows | MSIX app package. Whether Windows installs it directly depends on whether it trusts the package's signature |
 | `SuperDucky-<version>-x64.AppImage` | Linux | AppImage. Make it executable, then run it |
 | `SuperDucky-<version>-linux-x64.tar.gz` and `SuperDucky-linux-x64-<version>.zip` | Linux | Archives. Extract them and run the `superducky` program inside |
+| `SuperDucky-<version>-arm64.dmg` | macOS | Disk image for Apple silicon (M series) Macs |
+| `SuperDucky-<version>-x64.dmg` | macOS | Disk image for Intel Macs |
 
 A version downloaded from GitHub is not updated by the Microsoft Store. When you want a newer version, come back to the releases page. Changes in each version are in the [release notes](/en-US/release-notes).
 
@@ -46,6 +48,18 @@ A version downloaded from GitHub is not updated by the Microsoft Store. When you
 - **Archives**: extract them to any folder, open the extracted folder, and run `superducky`.
 
 The Linux builds are x64 only.
+
+### Running on macOS
+
+Open the downloaded `.dmg` and drag SuperDucky to the Applications folder.
+
+The macOS build has no Apple developer signature and is not notarized, so macOS blocks it the first time. Open "System Settings → Privacy & Security" and click "Open Anyway", or run this command in Terminal and then open the app:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/SuperDucky.app
+```
+
+The macOS build has no mod security scan and cannot write changes for The Binding of Isaac. The other features have not been fully checked with real games on macOS.
 
 ### Platform differences
 

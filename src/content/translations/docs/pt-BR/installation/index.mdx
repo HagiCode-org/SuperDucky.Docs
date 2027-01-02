@@ -16,7 +16,7 @@ Quer ver antes de instalar? A [demonstração web](https://sd-demo.hagicode.com)
 | Forma de obter | Microsoft Store (somente Windows), ou [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
 | Identificador na loja | `9NDBTDKQBX30` |
 | Nome na loja | Em chinês, “超级丫丫”; em inglês, SuperDucky |
-| Sistemas compatíveis | Windows 10 / 11; Linux (x64). Atualmente não há versão para macOS |
+| Sistemas compatíveis | Windows 10 / 11; Linux (x64); macOS (Apple silicon e Intel) |
 
 1. Abra a Microsoft Store, pesquise “超级丫丫” ou SuperDucky, ou abra diretamente a página com o identificador `9NDBTDKQBX30`.
 2. Clique em **Obter** e aguarde a instalação terminar.
@@ -37,6 +37,8 @@ Além da Microsoft Store, você também pode baixar qualquer versão na página 
 | `SuperDucky.<versão>.msix` | Windows | Pacote de aplicativo MSIX. Se ele pode ser instalado diretamente depende de o sistema confiar na assinatura do pacote |
 | `SuperDucky-<versão>-x64.AppImage` | Linux | Imagem de aplicativo. Depois de dar permissão de execução, execute-a diretamente |
 | `SuperDucky-<versão>-linux-x64.tar.gz`, `SuperDucky-linux-x64-<versão>.zip` | Linux | Pacote compactado. Depois de extrair, execute o `superducky` que está dentro dele |
+| `SuperDucky-<versão>-arm64.dmg` | macOS | Imagem de disco para Macs com Apple silicon (série M) |
+| `SuperDucky-<versão>-x64.dmg` | macOS | Imagem de disco para Macs com Intel |
 
 As versões baixadas pelo GitHub não são atualizadas pela Microsoft Store. Quando precisar de uma versão nova, volte à página de releases para baixá-la. As mudanças de cada versão estão em [Notas de versão](/pt-BR/release-notes).
 
@@ -46,6 +48,18 @@ As versões baixadas pelo GitHub não são atualizadas pela Microsoft Store. Qua
 - **Pacote compactado**: extraia em qualquer pasta, entre na pasta extraída e execute `superducky`.
 
 A versão para Linux é oferecida apenas na arquitetura x64.
+
+### Executar no macOS
+
+Abra o arquivo `.dmg` baixado e arraste o SuperDucky para a pasta Aplicativos.
+
+A versão para macOS não tem assinatura de desenvolvedor da Apple nem é notarizada, por isso o macOS a bloqueia na primeira vez. Em “Ajustes do Sistema → Privacidade e Segurança”, clique em “Abrir Mesmo Assim”, ou execute este comando no Terminal e depois abra o app:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/SuperDucky.app
+```
+
+A versão para macOS não tem verificação de segurança de mods e não consegue gravar alterações em The Binding of Isaac. Os demais recursos ainda não foram totalmente verificados no macOS com jogos reais.
 
 ### Diferenças entre plataformas
 

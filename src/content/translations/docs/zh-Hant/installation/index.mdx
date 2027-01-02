@@ -16,7 +16,7 @@ SuperDucky 可以透過 **Microsoft Store** 取得（僅限 Windows），也可�
 | 取得方式 | Microsoft Store（僅限 Windows），或 [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
 | 商店識別碼 | `9NDBTDKQBX30` |
 | 商店裡的名稱 | 中文「超級丫丫」，英文 SuperDucky |
-| 適用系統 | Windows 10 / 11；Linux（x64）。目前沒有 macOS 版本 |
+| 適用系統 | Windows 10 / 11；Linux（x64）；macOS（Apple 晶片和 Intel） |
 
 1. 開啟 Microsoft Store，搜尋「超級丫丫」或 SuperDucky，或直接開啟商店識別碼為 `9NDBTDKQBX30` 的頁面。
 2. 點擊**取得**，等待安裝完成。
@@ -37,6 +37,8 @@ SuperDucky 可以透過 **Microsoft Store** 取得（僅限 Windows），也可�
 | `SuperDucky.<版本>.msix` | Windows | MSIX 應用程式套件。能否直接安裝，取決於系統是否信任它的簽章 |
 | `SuperDucky-<版本>-x64.AppImage` | Linux | 應用程式映像，加上執行權限後直接執行 |
 | `SuperDucky-<版本>-linux-x64.tar.gz`、`SuperDucky-linux-x64-<版本>.zip` | Linux | 壓縮檔，解壓縮後執行其中的 `superducky` |
+| `SuperDucky-<版本>-arm64.dmg` | macOS | Apple 晶片（M 系列）Mac 的安裝映像檔 |
+| `SuperDucky-<版本>-x64.dmg` | macOS | Intel Mac 的安裝映像檔 |
 
 從 GitHub 下載的版本不會透過 Microsoft Store 更新。需要新版本時，請回到發佈頁面下載。每個版本的變化見[版本更新說明](/zh-Hant/release-notes)。
 
@@ -46,6 +48,18 @@ SuperDucky 可以透過 **Microsoft Store** 取得（僅限 Windows），也可�
 - **壓縮檔**：解壓縮到任意資料夾，進入解壓出的資料夾，執行 `superducky`。
 
 Linux 版本只提供 x64 架構。
+
+### 在 macOS 上執行
+
+開啟下載的 `.dmg`，把 SuperDucky 拖到「應用程式」資料夾。
+
+macOS 版沒有 Apple 開發者簽章，也沒有經過公證，第一次開啟會被系統攔截。到「系統設定 → 隱私權與安全性」點選「仍要打開」，或在終端機執行下面的指令後再開啟：
+
+```bash
+xattr -dr com.apple.quarantine /Applications/SuperDucky.app
+```
+
+macOS 版沒有模組安全掃描，《以撒的結合》無法寫入。其他功能還沒有在 macOS 上用實際遊戲完整驗證過。
 
 ### 平台差異
 

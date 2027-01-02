@@ -16,7 +16,7 @@ SuperDucky は **Microsoft Store**（Windows のみ）から入手できるほ�
 | 入手方法 | Microsoft Store（Windows のみ）、または [GitHub Releases](https://github.com/HagiCode-org/SuperDucky.Release/releases) |
 | ストア ID | `9NDBTDKQBX30` |
 | ストアでの名称 | 中国語名「SuperDucky」、英語名 SuperDucky |
-| 対応システム | Windows 10 / 11、Linux（x64）。現在 macOS 版はありません |
+| 対応システム | Windows 10 / 11、Linux（x64）、macOS（Apple シリコンと Intel） |
 
 1. Microsoft Store を開き、「SuperDucky」または SuperDucky と検索するか、ストア ID が `9NDBTDKQBX30` のページを直接開いてください。
 2. **入手**をクリックし、インストールが完了するまで待ちます。
@@ -37,6 +37,8 @@ Microsoft Store のほか、[SuperDucky.Release](https://github.com/HagiCode-org
 | `SuperDucky.<版本>.msix` | Windows | MSIX アプリパッケージです。直接インストールできるかどうかは、システムがその署名を信頼しているかどうかによります |
 | `SuperDucky-<版本>-x64.AppImage` | Linux | AppImage 形式のアプリです。実行権限を付与すると、そのまま実行できます |
 | `SuperDucky-<版本>-linux-x64.tar.gz`、`SuperDucky-linux-x64-<版本>.zip` | Linux | 圧縮ファイルです。解凍後、中の `superducky` を実行してください |
+| `SuperDucky-<版本>-arm64.dmg` | macOS | Apple シリコン（M シリーズ）搭載 Mac 用のディスクイメージ |
+| `SuperDucky-<版本>-x64.dmg` | macOS | Intel Mac 用のディスクイメージ |
 
 GitHub からダウンロードしたバージョンは、Microsoft Store では更新されません。新しいバージョンが必要な場合は、リリースページに戻ってダウンロードしてください。各バージョンの変更内容は[リリースノート](/ja-JP/release-notes)をご覧ください。
 
@@ -46,6 +48,18 @@ GitHub からダウンロードしたバージョンは、Microsoft Store では
 - **圧縮ファイル**：任意のフォルダーに解凍し、解凍されたフォルダーに移動して、`superducky` を実行してください。
 
 Linux 版は x64 アーキテクチャのみ提供しています。
+
+### macOS での実行
+
+ダウンロードした `.dmg` を開き、SuperDucky を「アプリケーション」フォルダにドラッグします。
+
+macOS 版には Apple の開発者署名がなく、公証も受けていないため、初回起動はブロックされます。「システム設定 → プライバシーとセキュリティ」で「このまま開く」をクリックするか、ターミナルで次のコマンドを実行してから開いてください。
+
+```bash
+xattr -dr com.apple.quarantine /Applications/SuperDucky.app
+```
+
+macOS 版には Mod セキュリティスキャンがなく、The Binding of Isaac への書き込みもできません。その他の機能は、macOS では実際のゲームでまだ十分に確認していません。
 
 ### プラットフォームの違い
 
